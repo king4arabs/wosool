@@ -58,7 +58,10 @@ try {
     await page.locator('main button').click();await page.locator('main').getByRole('status').waitFor()
     assert.equal(requests[2].path,'/api/v1/newsletter/unsubscribe')
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false)
+    // The confirm/unsubscribe page must not offer a second signup box in the footer.
+    assert.equal(await page.locator('#newsletter-email').count(),0,'/newsletter has no footer signup')
     assert.deepEqual(errors,[])
+    await page.goto(origin+'/',{waitUntil:'networkidle'})
     await page.locator('footer section').screenshot({path:`/tmp/newsletter-${locale}-${width}.png`})
     console.log(`PASS newsletter ${locale}/${width}`);await ctx.close()
   }

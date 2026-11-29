@@ -6,7 +6,7 @@ import Link from "next/link"
 import { ArrowUp, ArrowUpRight } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { useLocale } from "@/lib/locale"
-import { publicJourney } from "@/lib/navigation"
+import { footerPromotions, publicJourney } from "@/lib/navigation"
 import styles from "./footer.module.css"
 
 const footerCopy = {
@@ -89,6 +89,7 @@ export function Footer() {
   const copy = footerCopy[locale]
   const pathname = usePathname()
   const { isEoa } = publicJourney(pathname)
+  const promotions = footerPromotions(pathname)
   const ar = locale === "ar"
   const footerColumns: Array<[string, Array<{ href: string; label: string }>]> = isEoa ? [
     [ar ? "المسرّعة" : "Accelerator", [
@@ -119,8 +120,8 @@ export function Footer() {
   return (
     <footer className={styles.footer} lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} aria-label={locale === "ar" ? "تذييل الموقع" : "Site footer"}>
       <div className={styles.container}>
-        <NewsletterSignup />
-        {!isEoa && (
+        {promotions.newsletter && <NewsletterSignup />}
+        {promotions.invitation && (
           <div className={styles.invitation}>
             <div>
               <p>{locale === "ar" ? "من مؤسس إلى مؤسس" : "FOUNDERS TO FOUNDERS"}</p>

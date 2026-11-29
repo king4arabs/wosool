@@ -51,12 +51,31 @@ async function assertRows(cards) {
   }
 }
 
+// In-flight Next.js RSC requests (`?_rsc=`) per page, mostly link prefetches.
+const pendingRsc = new WeakMap()
+
 async function createCheckedPage(context, errors) {
   const page = await context.newPage()
   page.setDefaultTimeout(15000)
   page.setDefaultNavigationTimeout(20000)
   page.on('pageerror', error => errors.push(error.message))
+  const pending = new Set()
+  pendingRsc.set(page, pending)
+  page.on('request', request => { if (new URL(request.url()).searchParams.has('_rsc')) pending.add(request) })
+  page.on('requestfinished', request => pending.delete(request))
+  page.on('requestfailed', request => pending.delete(request))
   return page
+}
+
+// WebKit reports a prefetch that a new page.goto() cancels as an uncaught
+// "Fetch API cannot load …?_rsc=… due to access control checks" page error.
+// Users never navigate within the same frame tick, so let in-flight route
+// prefetches finish before the next scripted navigation. Script errors are still
+// collected and asserted for every viewport.
+async function gotoAfterPrefetches(page, url) {
+  const pending = pendingRsc.get(page)
+  for (let waited = 0; pending?.size && waited < 5000; waited += 50) await new Promise(resolve => setTimeout(resolve, 50))
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 })
 }
 
 async function waitForReadyDocument(page, locale) {
@@ -132,7 +151,7 @@ try {
           // The assertions below wait for every piece of data and every image they use.
           // DOMContentLoaded avoids making this isolated fixture test depend on a
           // browser-specific network-idle signal after a renderer recovery.
-          await page.goto(`${origin}/eoa/${path}`, { waitUntil: 'domcontentloaded', timeout: 20000 })
+          await gotoAfterPrefetches(page, `${origin}/eoa/${path}`)
           await waitForReadyDocument(page, locale)
         if (path === 'eligibility') {
           await page.locator('.eoa-fee dd').first().waitFor()
@@ -253,7 +272,7 @@ try {
         if (width === 320) {
           unavailable = true
           for (const path of ['eligibility', 'partners']) {
-            await page.goto(`${origin}/eoa/${path}`, { waitUntil: 'domcontentloaded', timeout: 20000 })
+            await gotoAfterPrefetches(page, `${origin}/eoa/${path}`)
             await page.locator('.eoa-error').waitFor()
             await assertContained(page, '.eoa-error')
           }

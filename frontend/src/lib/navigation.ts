@@ -11,6 +11,22 @@ export function publicJourney(pathname: string) {
   }
 }
 
+// Account entry routes: the visitor is already signing up or signing in.
+const accountEntryPaths = ['/apply', '/register', '/login', '/forgot-password', '/reset-password', '/verify-email', '/onboarding', '/activate-founder']
+
+/** Which footer promotions to show, so the footer never repeats the page's own task. */
+export function footerPromotions(pathname: string) {
+  const path = pathname.toLowerCase().replace(/\/+$/, '') || '/'
+  const { isEoa } = publicJourney(path)
+  const inAccountEntry = accountEntryPaths.some(entry => path === entry || path.startsWith(`${entry}/`))
+  return {
+    // "Join Wosool" links to /apply, which is pointless on the signup and sign-in pages themselves.
+    invitation: !isEoa && !inAccountEntry,
+    // /newsletter is where a subscriber confirms or unsubscribes; a second signup box there is confusing.
+    newsletter: path !== '/newsletter',
+  }
+}
+
 export function workspacePath(user: {
   registration_step?: string | null
   isAdmin?: boolean
