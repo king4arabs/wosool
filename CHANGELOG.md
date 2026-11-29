@@ -1,3 +1,10 @@
+## Footer no longer repeats the page's own task; EOA WebKit prefetch race — 2026-11-29
+
+- **Found (390px, Arabic and English):** the footer's "Join Wosool" invitation, which links to `/apply`, appeared on the signup and sign-in pages themselves (`/register`, `/login`, password recovery, email verification, onboarding, founder activation). On `/newsletter`, where a subscriber confirms or unsubscribes, a second "subscribe" box sat directly under the unsubscribe button.
+- **Changed:** a new `footerPromotions(pathname)` helper in `frontend/src/lib/navigation.ts` hides the invitation on those account-entry routes (EOA pages already hid it) and hides the footer newsletter box on `/newsletter` only. Every other page, and the newsletter box on the account pages, is unchanged. Two new tests in `navigation.test.ts`; the wiring test fails on the old footer.
+- **CI gate:** PR #293's last `frontend` run failed once at `webkit/en/320px` with `Fetch API cannot load …/eoa/eligibility?_rsc=… due to access control checks`: WebKit reports an RSC prefetch cancelled by the next scripted `page.goto` as an uncaught page error. `check-eoa-public-layout.mjs` now lets in-flight `_rsc` requests finish (up to 5 s) before each navigation. The script-error assertion is unchanged.
+- **Verified locally:** `npm run verify` passes; full QA crawl 422 visits / 0 problems before the change and a focused 40-visit crawl after it. WebKit is not installed in this sandbox, so the browser gate itself is a CI result. No API, data, dependency, deployment or hosting change.
+
 ## Company stage shows as words in Arabic and English — 2026-11-28
 
 - **Found:** founder cards, founder profiles, the `/founders` stage filter and the member profile/company stage pickers printed the stored stage as-is. The profile form saves codes (`seed`, `series-a`) and the company form saves English labels (`Seed`, `Series A`), so Arabic pages showed English and English pages could show lowercase codes such as `seed`.
