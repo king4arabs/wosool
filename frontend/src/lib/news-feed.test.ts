@@ -375,3 +375,16 @@ test('28 November briefs retain source dates, bilingual facts and exact XEBO fou
   }
   assert.deepEqual(newsFounders(curatedNews.find(n => n.slug === 'xebo-ai-egf-series-a-november-2026')!).map(n => n.slug).sort(), ['anand-nigam-xebo-ai', 'yash-sultania-xebo-ai'])
 })
+
+
+test('29 November briefs retain actual dates and source-backed acquisition and fund facts', () => {
+  for (const [slug, date] of [['igloo-democrance-acquisition-november-2026', '2026-11-26'], ['iliad-partners-final-close-november-2026', '2026-11-25']] as const) {
+    const item = curatedNews.find(n => n.slug === slug)!
+    assert.ok(item)
+    assert.equal(item.publishedAt, date)
+    assert.equal(item.imageUrl, '')
+    assert.ok(safeNewsUrl(item.sourceUrl))
+    assert.equal(item.keyFacts?.length, 3)
+    assert.equal(item.translations?.ar.keyFacts?.length, 3)
+  }
+})

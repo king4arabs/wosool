@@ -1,3 +1,7 @@
+## Founder and startup news refresh — 2026-11-29
+
+- Added Democrance founder and two bilingual news briefs on its acquisition and Iliad Partners' final fund close. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-11-29.md). Candidate only; no production import or deployment.
+
 ## Database assurance and scoped fixture corrections — 2026-11-28
 
 - Added the first deterministic database feature map and drift gate, covering the existing named-admin readiness probe and a new disabled-by-default, expiring project-scoped Agent command for one-row corrections to unclaimed non-production founder fixtures.

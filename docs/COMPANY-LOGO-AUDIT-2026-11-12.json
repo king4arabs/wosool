@@ -2611,5 +2611,16 @@
     "reviewed_at": "2026-11-28",
     "status": "unresolved",
     "reason": "Official brand confirmed; reusable original artwork permission not established. Retain readable company-name fallback."
+  },
+  {
+    "company_key": "democrance",
+    "company": "Democrance by Igloo",
+    "website": "https://www.democrance.com/",
+    "source_page": "https://www.democrance.com/our-story/",
+    "src": null,
+    "tone": null,
+    "reviewed_at": "2026-11-29",
+    "status": "unresolved",
+    "reason": "Official brand confirmed; reusable original artwork permission not established. Retain readable company-name fallback."
   }
 ]
