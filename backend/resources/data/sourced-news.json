@@ -6907,5 +6907,90 @@
         ]
       }
     }
+  },
+  {
+    "imageUrl": "",
+    "imageCredit": "",
+    "author": "Wosool news desk",
+    "id": "sourced-njd-games-investment-november-2026",
+    "slug": "njd-games-investment-november-2026",
+    "title": "Saudi game studio NJD Games secures $1.1 million",
+    "excerpt": "Impact46 and Merak Capital co-led the investment in the Riyadh racing game developer.",
+    "content": "On 23 November 2026, Sharikat Mubasher reported a US$1.1 million investment in NJD Games, co-led by Impact46 and Merak Capital. The studio develops mobile racing and drifting games inspired by Saudi car culture. At the time of the report, its games had passed eight million downloads and 200,000 monthly active players. The financing supports plans for international expansion and game development.",
+    "category": "Funding",
+    "region": "saudi",
+    "sourceUrl": "https://www.sharikatmubasher.com/media-hub/news/21588945/impact46-merak-capital-co-lead-11mn-investment-in-njd-games",
+    "sourceName": "Sharikat Mubasher",
+    "companies": [
+      "NJD Games"
+    ],
+    "publishedAt": "2026-11-23",
+    "tags": [
+      "Saudi Arabia",
+      "Gaming",
+      "Investment"
+    ],
+    "keyFacts": [
+      "US$1.1 million investment",
+      "Co-led by Impact46 and Merak Capital",
+      "8 million-plus downloads and 200,000-plus monthly active players reported"
+    ],
+    "translations": {
+      "ar": {
+        "title": "استوديو نجد للألعاب السعودي يحصل على استثمار بقيمة 1.1 مليون دولار",
+        "excerpt": "قاد إمباكت 46 وميراك كابيتال الاستثمار في مطوّر ألعاب السباقات في الرياض.",
+        "body": [
+          "أفادت شركات مباشر في 23 نوفمبر 2026 باستثمار قيمته 1.1 مليون دولار في استوديو نجد للألعاب بقيادة مشتركة من إمباكت 46 وميراك كابيتال. يطوّر الاستوديو ألعاب السباقات والانجراف للهواتف مستوحاة من ثقافة السيارات السعودية. ووفق التقرير، تجاوزت ألعابه ثمانية ملايين تنزيل و200 ألف لاعب نشط شهرياً. يدعم التمويل خطط التوسع الدولي وتطوير الألعاب."
+        ],
+        "keyFacts": [
+          "استثمار بقيمة 1.1 مليون دولار",
+          "بقيادة مشتركة من إمباكت 46 وميراك كابيتال",
+          "أكثر من 8 ملايين تنزيل و200 ألف لاعب نشط شهرياً وفق التقرير"
+        ]
+      }
+    }
+  },
+  {
+    "imageUrl": "",
+    "imageCredit": "",
+    "author": "Wosool news desk",
+    "id": "sourced-trella-pre-series-c-november-2026",
+    "slug": "trella-pre-series-c-november-2026",
+    "title": "Egyptian freight platform Trella raises $22 million",
+    "excerpt": "The pre-Series C round supports expansion across Egypt, Saudi Arabia and the UAE.",
+    "content": "On 29 November 2026, Trella announced US$22 million in pre-Series C funding, co-led by Beltone Venture Capital and Verod-Kepple Africa Ventures, with RAED Ventures and Maersk participating. The freight marketplace connects shippers with truck owners and fleet operators. The company reports about 900,000 loads moved and nearly 1,400 shippers served to date. The round will support freight network expansion and the development of its Bosla enterprise logistics software.",
+    "category": "Funding",
+    "region": "mena",
+    "sourceUrl": "https://www.wamda.com/index.php/ar/2026/11/egypt-trella-raises-22-million-pre-series-c-led-beltone-vc-vkav",
+    "sourceName": "Wamda (company announcement)",
+    "companies": [
+      "Trella"
+    ],
+    "publishedAt": "2026-11-29",
+    "tags": [
+      "Egypt",
+      "Saudi Arabia",
+      "Logistics",
+      "Pre-Series C"
+    ],
+    "keyFacts": [
+      "US$22 million pre-Series C",
+      "Beltone Venture Capital and VKAV co-led",
+      "Approximately 900,000 loads moved, company-reported"
+    ],
+    "translations": {
+      "ar": {
+        "title": "تريلا المصرية تجمع 22 مليون دولار في جولة ما قبل الفئة ج",
+        "excerpt": "يدعم التمويل توسع منصة الشحن في مصر والسعودية والإمارات.",
+        "body": [
+          "أعلنت تريلا في 29 نوفمبر 2026 جمع 22 مليون دولار في جولة ما قبل الفئة ج، بقيادة مشتركة من بلتون لرأس المال المخاطر وفيرود-كيبل أفريقيا فنتشرز، وبمشاركة رائد فنتشرز وميرسك. تربط المنصة شركات الشحن بأصحاب الشاحنات ومشغلي الأساطيل. وتفيد الشركة بأنها نقلت نحو 900 ألف شحنة وخدمت قرابة 1400 جهة شحن حتى الآن. يدعم التمويل توسيع شبكة الشحن وتطوير برمجيات بوصلة للخدمات اللوجستية المؤسسية."
+        ],
+        "keyFacts": [
+          "22 مليون دولار في جولة ما قبل الفئة ج",
+          "بقيادة مشتركة من بلتون لرأس المال المخاطر وVKAV",
+          "نحو 900 ألف شحنة وفقاً للشركة"
+        ]
+      }
+    }
   }
 ]

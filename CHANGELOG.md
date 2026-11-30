@@ -1,3 +1,7 @@
+## Founder and startup news refresh — 2026-11-30
+
+- Added two Saudi NJD Games co-founders and bilingual briefs on NJD Games and Trella funding. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-11-30.md). Source candidate only; no production import or deployment.
+
 ## Footer no longer repeats the page's own task; EOA WebKit prefetch race — 2026-11-29
 
 - **Found (390px, Arabic and English):** the footer's "Join Wosool" invitation, which links to `/apply`, appeared on the signup and sign-in pages themselves (`/register`, `/login`, password recovery, email verification, onboarding, founder activation). On `/newsletter`, where a subscriber confirms or unsubscribes, a second "subscribe" box sat directly under the unsubscribe button.

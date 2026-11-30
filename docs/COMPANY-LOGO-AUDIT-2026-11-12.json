@@ -2611,5 +2611,16 @@
     "reviewed_at": "2026-11-28",
     "status": "unresolved",
     "reason": "Official brand confirmed; reusable original artwork permission not established. Retain readable company-name fallback."
+  },
+  {
+    "company_key": "njd-games",
+    "company": "NJD Games",
+    "website": "https://www.njdgames.com/",
+    "source_page": "https://www.njdgames.com/",
+    "src": null,
+    "tone": null,
+    "reviewed_at": "2026-11-30",
+    "status": "unresolved",
+    "reason": "Original artwork reuse permission not established; retain readable company-name fallback."
   }
 ]
