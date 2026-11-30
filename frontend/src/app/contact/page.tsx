@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
 import Link from "next/link"
-import { Building, CheckCircle2, Clock, Handshake, Loader2, Mail, Newspaper, Users, type LucideIcon } from "lucide-react"
+import { Building, CheckCircle2, Clock, Handshake, Loader2, Mail, Newspaper, Rocket, Users, type LucideIcon } from "lucide-react"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { PageHero } from "@/components/sections/PageHero"
 import { api, ApiError } from "@/lib/api"
@@ -12,15 +12,16 @@ import { useLocale } from "@/lib/locale"
 type Category = "general" | "partnerships" | "sponsorship" | "media" | "founder-support" | "office-hours" | "eoa-coaching" | "eoa-fees" | "eoa-privacy"
 
 const categories: { value: Category; icon: LucideIcon; ar: [string, string]; en: [string, string] }[] = [
-  { value: "eoa-privacy", icon: Mail, ar: ["خصوصية EOA", "تواصل مع فريق المسرّعة"], en: ["EOA privacy", "Contact the Accelerator team"] },
-  { value: "eoa-fees", icon: Mail, ar: ["رسوم EOA", "تواصل مع فريق المسرّعة"], en: ["EOA fees", "Contact the Accelerator team"] },
-  { value: "eoa-coaching", icon: Mail, ar: ["تدريب EOA", "تواصل مع فريق المسرّعة"], en: ["EOA coaching", "Contact the Accelerator team"] },
   { value: "general", icon: Mail, ar: ["سؤال عام", "عن وصول أو العضوية أو أي شيء آخر"], en: ["General question", "About Wosool, membership or anything else"] },
   { value: "founder-support", icon: Users, ar: ["دعم المؤسسين", "حسابك أو ملفك أو التعارف"], en: ["Founder support", "Your account, profile or introductions"] },
   { value: "partnerships", icon: Handshake, ar: ["شراكة", "برامج أو فعاليات مشتركة"], en: ["Partnership", "Joint programs or events"] },
   { value: "sponsorship", icon: Building, ar: ["رعاية", "رعاية فعالية أو لقاء مؤسسين"], en: ["Sponsorship", "Sponsor an event or founder gathering"] },
   { value: "media", icon: Newspaper, ar: ["إعلام", "طلبات الصحافة والمقابلات"], en: ["Media", "Press requests and interviews"] },
   { value: "office-hours", icon: Clock, ar: ["جلسة مع الفريق", "حجز وقت قصير للنقاش"], en: ["Time with the team", "Book a short call"] },
+  // EO Riyadh Accelerator topics come last: most visitors to this page are not applicants.
+  { value: "eoa-fees", icon: Rocket, ar: ["رسوم EOA", "رسوم مسرّعة EO الرياض وطريقة الدفع"], en: ["EOA fees", "EO Riyadh Accelerator fees and payment"] },
+  { value: "eoa-coaching", icon: Rocket, ar: ["تدريب EOA", "جلسات التدريب في مسرّعة EO الرياض"], en: ["EOA coaching", "Coaching sessions in the EO Riyadh Accelerator"] },
+  { value: "eoa-privacy", icon: Rocket, ar: ["خصوصية EOA", "بيانات طلبك في مسرّعة EO الرياض"], en: ["EOA privacy", "Your EO Riyadh Accelerator application data"] },
 ]
 
 type Fields = { name: string; email: string; company: string; category: Category; subject: string; message: string }

@@ -29,3 +29,17 @@ test("inbox and contact form offer the same categories as the API", () => {
     assert.ok(page.includes(`"${value}"`), `inbox filter is missing ${value}`)
   }
 })
+
+test("the main contact form leads with general topics and explains each Accelerator topic", () => {
+  const form = readFileSync(new URL("../app/contact/page.tsx", import.meta.url), "utf8")
+  const options = [...form.matchAll(/\{ value: "([a-z-]+)", icon: \w+, ar: \["[^"]+", "([^"]+)"\], en: \["[^"]+", "([^"]+)"\] \}/g)]
+    .map(([, value, arHint, enHint]) => ({ value, arHint, enHint }))
+  assert.equal(options.length, 9)
+  assert.equal(options[0].value, "general", "General question is the first topic")
+  const firstEoa = options.findIndex(option => option.value.startsWith("eoa-"))
+  assert.ok(options.slice(firstEoa).every(option => option.value.startsWith("eoa-")), "Accelerator topics are grouped after Wosool topics")
+  const eoa = options.filter(option => option.value.startsWith("eoa-"))
+  assert.equal(new Set(eoa.map(option => option.enHint)).size, eoa.length, "Each Accelerator topic has its own English description")
+  assert.equal(new Set(eoa.map(option => option.arHint)).size, eoa.length, "Each Accelerator topic has its own Arabic description")
+  assert.ok(eoa.every(option => option.enHint.includes("EO Riyadh Accelerator") && option.arHint.includes("مسرّعة EO الرياض")), "Descriptions name the program instead of the EOA acronym alone")
+})

@@ -62,6 +62,6 @@ export function BrandLogo({ src, name, website, className = "", loading }: { src
       loading={loading}
       onError={fail}
       onLoad={event => inspectContrast(event.currentTarget)}
-    /> : <span className={styles.fallback}>{name}</span>}
+    /> : <span className={styles.fallback} data-logo-fallback>{name}</span>}
   </span>
 }
