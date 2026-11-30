@@ -32,3 +32,7 @@ Return to the [README](../README.md) or [changelog](../CHANGELOG.md).
 ## Agenda styling — 25 November 2026
 
 The organizer-supplied schedule includes Asr at 2:45 PM, the 3–5 PM golf tournament (first come, first served), a 4:30 PM winners announcement within that block, the 5:30 PM formal opening and 7 PM main session with special guests. Maghrib and Isha retain their previous time slots. Verify actual local prayer times with the organizer before the event. Check Arabic and English text, logical-start accent borders, legible foreground contrast and all ten rows on mobile and desktop. Colors are supplementary: all activities have explicit textual labels. No change to registration, event hours, location, dependencies or hosting. CI and live verification remain separate.
+
+## Venue relocation — 30 November 2026
+
+The organizer changed the venue to [Riyadh Golf Club](https://riyadhgolf.com/), Riyadh. The 3–5 PM activity is now [Experience RGC](https://riyadhgolf.com/experience-rgc) / تجربة قولف; first-come-first-served remains. Verify the new local QR code and directions, metadata, calendar location, emails and migrated database record. Existing decorative golf artwork is not a photograph of the new venue. No event time, membership or approval changes. Update the independent Luma listing and notify previously registered attendees through the organizer's approved process; previously delivered emails and downloaded calendar files cannot be silently changed.
