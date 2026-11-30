@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { readFileSync } from 'node:fs'
 import { chromium, firefox, webkit } from 'playwright'
+import { settledDirectoryLogoState } from './eoa-logo-settling.mjs'
 
 const origin = 'http://127.0.0.1:18095'
 const organizations = JSON.parse(readFileSync(new URL('../../backend/database/data/eoa-organizations.json', import.meta.url), 'utf8'))
@@ -87,9 +88,37 @@ async function directoryState(page) {
       articles: directory?.querySelectorAll('article').length ?? 0,
       logoSpaces: directory?.querySelectorAll('[data-brand-logo]').length ?? 0,
       images: [...(directory?.querySelectorAll('img') ?? [])].map(image => ({ src: image.currentSrc || image.src, complete: image.complete, naturalWidth: image.naturalWidth })),
+      fallbacks: directory?.querySelectorAll('[data-logo-fallback]').length ?? 0,
     }
   }).catch(error => ({ unavailable: error.message }))
   return Promise.race([state, new Promise(resolve => setTimeout(() => resolve({ unavailable: 'renderer did not answer within 5 s' }), 5000))])
+}
+
+async function directoryLogoSpaces(page) {
+  const evaluation = page.locator('[data-eoa-directory] [data-brand-logo]').evaluateAll(elements => elements.map(element => ({
+    images: [...element.querySelectorAll('img')].map(image => ({ complete: image.complete, naturalWidth: image.naturalWidth })),
+    framed: Boolean(element.querySelector('svg[role="img"]')),
+    fallback: Boolean(element.querySelector('[data-logo-fallback]')),
+  })))
+  return Promise.race([
+    evaluation,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('renderer did not report directory logo state within 1 s')), 1000)),
+  ])
+}
+
+async function waitForSettledDirectoryLogos(page, expected) {
+  const spaces = page.locator('[data-eoa-directory] [data-brand-logo]')
+  for (let index = 0; index < expected; index++) {
+    await spaces.nth(index).evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }))
+  }
+  let last
+  for (let waited = 0; waited < 15000; waited += 100) {
+    const snapshot = await directoryLogoSpaces(page)
+    last = settledDirectoryLogoState(snapshot, expected)
+    if (last.ready) return last
+    await new Promise(resolve => setTimeout(resolve, 100))
+  }
+  throw new Error(`Directory logo spaces did not settle: ${JSON.stringify(last)}`)
 }
 
 async function failWithDirectoryDiagnostics(page, label, error) {
@@ -156,6 +185,10 @@ try {
       await context.route('**/*', route => {
         const url = new URL(route.request().url())
         if (url.origin !== origin) return route.abort()
+        // Exercise the real public fallback once without depending on an external
+        // host or a permanently missing asset. Every other matrix cell uses the
+        // reviewed local artwork.
+        if (engine === 'chromium' && locale === 'en' && width === 390 && url.pathname === '/partners/the-garage.png') return route.abort('failed')
         if (url.pathname.endsWith('/eoa/program')) return route.fulfill({ status: unavailable ? 503 : 200, json: { data: program } })
         if (url.pathname.endsWith('/eoa/directory')) {
           if (directoryRecoveryPage && route.request().frame().page() === directoryRecoveryPage) {
@@ -241,22 +274,14 @@ try {
         } else {
           page = await waitForDirectory({ context, errors, label: viewportLabel, locale, page })
           assert.equal(await page.locator('[data-eoa-directory] [data-brand-logo]').count(), organizations.length, 'Every organization has a logo space')
-          const logos = page.locator('[data-eoa-directory] img')
           try {
-            for (let index = 0; index < await logos.count(); index++) {
-              // The partner rail can animate at a sub-pixel level while WebKit waits
-              // for scrollIntoViewIfNeeded() stability. Native instant scrolling still
-              // exercises lazy image loading without depending on a stable frame.
-              await logos.nth(index).evaluate(image => image.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }))
-              // Firefox can reject decode() for an already rendered SVG. Verify
-              // actual image loading instead, including lazy off-screen images.
-              await page.waitForFunction(position => {
-                const image = document.querySelectorAll('[data-eoa-directory] img')[position]
-                return image?.complete && image.naturalWidth > 0
-              }, index, { timeout: 15000, polling: 100 })
-            }
+            await waitForSettledDirectoryLogos(page, organizations.length)
           } catch (error) {
             await failWithDirectoryDiagnostics(page, viewportLabel, error)
+          }
+          if (engine === 'chromium' && locale === 'en' && width === 390) {
+            const garage = page.locator('[data-eoa-directory] article').filter({ has: page.getByRole('heading', { name: 'The Garage', exact: true }) })
+            await garage.locator('[data-logo-fallback]').getByText('The Garage', { exact: true }).waitFor()
           }
           await assertRows(page.locator('[data-eoa-directory]:visible article'))
           const links = await page.locator('[data-eoa-directory]:visible article').evaluateAll(elements => elements.map(element => {
