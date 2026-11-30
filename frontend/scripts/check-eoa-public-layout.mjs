@@ -64,7 +64,41 @@ async function createCheckedPage(context, errors) {
   page.on('request', request => { if (new URL(request.url()).searchParams.has('_rsc')) pending.add(request) })
   page.on('requestfinished', request => pending.delete(request))
   page.on('requestfailed', request => pending.delete(request))
+  // Same-origin image requests that fail or return an error status. A failed logo
+  // makes BrandLogo fall back (and eventually drop its <img>), which otherwise
+  // surfaces only as an unexplained locator timeout.
+  const imageFailures = []
+  imageProblems.set(page, imageFailures)
+  const isImage = request => request.resourceType() === 'image' && new URL(request.url()).origin === origin
+  page.on('requestfailed', request => { if (isImage(request)) imageFailures.push(`${request.failure()?.errorText ?? 'failed'} ${request.url()}`) })
+  page.on('response', response => { if (response.status() >= 400 && isImage(response.request())) imageFailures.push(`HTTP ${response.status()} ${response.url()}`) })
   return page
+}
+
+const imageProblems = new WeakMap()
+
+// page.evaluate has no timeout; a stalled WebKit renderer must not hide the original error.
+async function directoryState(page) {
+  const state = page.evaluate(() => {
+    const directory = document.querySelector('[data-eoa-directory]')
+    return {
+      url: location.href,
+      readyState: document.readyState,
+      articles: directory?.querySelectorAll('article').length ?? 0,
+      logoSpaces: directory?.querySelectorAll('[data-brand-logo]').length ?? 0,
+      images: [...(directory?.querySelectorAll('img') ?? [])].map(image => ({ src: image.currentSrc || image.src, complete: image.complete, naturalWidth: image.naturalWidth })),
+    }
+  }).catch(error => ({ unavailable: error.message }))
+  return Promise.race([state, new Promise(resolve => setTimeout(() => resolve({ unavailable: 'renderer did not answer within 5 s' }), 5000))])
+}
+
+async function failWithDirectoryDiagnostics(page, label, error) {
+  const details = {
+    page: await directoryState(page),
+    imageFailures: (imageProblems.get(page) ?? []).slice(-20),
+    serverLog: log.slice(-1500),
+  }
+  throw new Error(`EOA directory logos did not load: ${label}\n${JSON.stringify(details, null, 2)}`, { cause: error })
 }
 
 // WebKit reports a prefetch that a new page.goto() cancels as an uncaught
@@ -208,17 +242,21 @@ try {
           page = await waitForDirectory({ context, errors, label: viewportLabel, locale, page })
           assert.equal(await page.locator('[data-eoa-directory] [data-brand-logo]').count(), organizations.length, 'Every organization has a logo space')
           const logos = page.locator('[data-eoa-directory] img')
-          for (let index = 0; index < await logos.count(); index++) {
-            // The partner rail can animate at a sub-pixel level while WebKit waits
-            // for scrollIntoViewIfNeeded() stability. Native instant scrolling still
-            // exercises lazy image loading without depending on a stable frame.
-            await logos.nth(index).evaluate(image => image.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }))
-            // Firefox can reject decode() for an already rendered SVG. Verify
-            // actual image loading instead, including lazy off-screen images.
-            await page.waitForFunction(position => {
-              const image = document.querySelectorAll('[data-eoa-directory] img')[position]
-              return image?.complete && image.naturalWidth > 0
-            }, index, { timeout: 15000, polling: 100 })
+          try {
+            for (let index = 0; index < await logos.count(); index++) {
+              // The partner rail can animate at a sub-pixel level while WebKit waits
+              // for scrollIntoViewIfNeeded() stability. Native instant scrolling still
+              // exercises lazy image loading without depending on a stable frame.
+              await logos.nth(index).evaluate(image => image.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }))
+              // Firefox can reject decode() for an already rendered SVG. Verify
+              // actual image loading instead, including lazy off-screen images.
+              await page.waitForFunction(position => {
+                const image = document.querySelectorAll('[data-eoa-directory] img')[position]
+                return image?.complete && image.naturalWidth > 0
+              }, index, { timeout: 15000, polling: 100 })
+            }
+          } catch (error) {
+            await failWithDirectoryDiagnostics(page, viewportLabel, error)
           }
           await assertRows(page.locator('[data-eoa-directory]:visible article'))
           const links = await page.locator('[data-eoa-directory]:visible article').evaluateAll(elements => elements.map(element => {

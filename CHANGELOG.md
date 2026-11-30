@@ -1,3 +1,10 @@
+## Contact page leads with Wosool topics; EOA browser gate explains logo failures — 2026-11-30
+
+- **Found (390px, Arabic and English):** the main `/contact` form opened with three EO Riyadh Accelerator topics ("EOA privacy", "EOA fees", "EOA coaching"), each with the same description ("Contact the Accelerator team"), above "General question". Visitors who are not applicants met an unexplained acronym first, and the three options could not be told apart without knowing the program.
+- **Changed:** Wosool topics now come first (General question stays the default) and the Accelerator topics are grouped last with their own descriptions that name the program in both languages (fees and payment, coaching sessions, application data). Category values and labels are unchanged, so the API, admin inbox filters, `/eoa/contact` and `?category=` links are unaffected. New test in `frontend/src/lib/contact-inbox.test.ts`; it fails on the old order.
+- **CI gate:** the last `main` run (#293 merge) failed in `check-eoa-public-layout.mjs` at `webkit/ar/1440px` partners: after the planned fresh-page recovery, the first directory logo `<img>` disappeared and the step timed out with no further detail. A failing logo makes `BrandLogo` fall back and finally drop its `<img>`, which matches that symptom but could not be confirmed here (no WebKit in this sandbox). The logo loop now reports, on failure, the page's article/logo/image state, same-origin image requests that failed or returned an error status, and the Next.js server log. No assertion, retry or timeout changed. Checked locally in Chromium by forcing image failures.
+- No API, schema, data, dependency, deployment or hosting change.
+
 ## Footer no longer repeats the page's own task; EOA WebKit prefetch race — 2026-11-29
 
 - **Found (390px, Arabic and English):** the footer's "Join Wosool" invitation, which links to `/apply`, appeared on the signup and sign-in pages themselves (`/register`, `/login`, password recovery, email verification, onboarding, founder activation). On `/newsletter`, where a subscriber confirms or unsubscribes, a second "subscribe" box sat directly under the unsubscribe button.
