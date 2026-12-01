@@ -3,14 +3,18 @@
   "project": "wosool",
   "repository": "king4arabs/wosool",
   "trust_stage": "local-observed-partial",
-  "scope_note": "Only verified database-operation entry points are mapped in this first slice. Public bilingual journey acceptance and cloud eval promotion remain unverified.",
+  "scope_note": "Database-operation entry points and regional hero source/server rendering are mapped. Client interaction, cloud eval promotion and protected auto-merge remain unverified where noted.",
   "features": [
     {
       "id": "DB-READINESS-ADMIN-001",
       "status": "verified-source-and-isolated-test",
       "description": "A nominated verified platform administrator can request a status-only database readiness result without receiving rows, counts, or diagnostics.",
-      "platforms": ["api"],
-      "locales": ["not-applicable"],
+      "platforms": [
+        "api"
+      ],
+      "locales": [
+        "not-applicable"
+      ],
       "role": "named-platform-admin",
       "entry_point": {
         "type": "http",
@@ -18,7 +22,12 @@
         "value": "/api/v1/admin/data-readiness",
         "source": "backend/routes/api.php"
       },
-      "states": ["unauthenticated", "forbidden", "ready", "unavailable"],
+      "states": [
+        "unauthenticated",
+        "forbidden",
+        "ready",
+        "unavailable"
+      ],
       "synthetic_data": "RefreshDatabase users and founder profiles only",
       "evidence": {
         "implementation": "backend/app/Http/Controllers/Api/Admin/DataReadinessController.php",
@@ -29,8 +38,12 @@
       "id": "DB-AGENT-CORRECTION-001",
       "status": "verified-source-pending-hosted-test",
       "description": "A distinct, expiring Wosool Agent identity can preview or apply one allowlisted public-URL correction to an unclaimed synthetic founder in local/testing only, with optimistic locking and a value-redacted audit.",
-      "platforms": ["cli"],
-      "locales": ["not-applicable"],
+      "platforms": [
+        "cli"
+      ],
+      "locales": [
+        "not-applicable"
+      ],
       "role": "project-scoped-agent",
       "entry_point": {
         "type": "command",
@@ -38,11 +51,87 @@
         "value": "wosool:agent-correct-founder",
         "source": "backend/app/Console/Commands/ApplyScopedAgentDataCorrection.php"
       },
-      "states": ["disabled", "denied", "expired", "stale", "previewed", "applied", "no_change", "rolled_back"],
+      "states": [
+        "disabled",
+        "denied",
+        "expired",
+        "stale",
+        "previewed",
+        "applied",
+        "no_change",
+        "rolled_back"
+      ],
       "synthetic_data": "Disposable SQLite founder fixtures; no production identity or row",
       "evidence": {
         "implementation": "backend/app/Services/ScopedAgentDataCorrection.php",
         "test": "backend/tests/Feature/ScopedAgentDataCorrectionTest.php"
+      }
+    },
+    {
+      "id": "HOME-REGIONAL-METRICS-001",
+      "status": "verified-source-and-ssr; client-interaction-unverified",
+      "description": "A public visitor selects Saudi Arabia, GCC, MENA or World to read scoped founder/company counts and growth evidence; unsupported founders display an accessible unavailable dash.",
+      "platforms": [
+        "web"
+      ],
+      "locales": [
+        "ar",
+        "en"
+      ],
+      "role": "public",
+      "prerequisites": [
+        "local production build; no account required"
+      ],
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/",
+        "source": "frontend/src/app/page.tsx"
+      },
+      "selectors": {
+        "panel": {
+          "role": "complementary",
+          "name": [
+            "Ecosystem indicators",
+            "مؤشرات المنظومة"
+          ]
+        },
+        "regions": {
+          "role": "button",
+          "name": [
+            "Saudi Arabia",
+            "GCC",
+            "MENA",
+            "World",
+            "السعودية",
+            "الخليج",
+            "الشرق الأوسط وشمال أفريقيا",
+            "العالم"
+          ]
+        }
+      },
+      "steps": [
+        "Open /",
+        "Select a regional button by name",
+        "Inspect four cards, source links, scope and period",
+        "Select World and confirm founders unavailable"
+      ],
+      "keyboard": "Buttons support focus and Enter by native semantics; browser test authored, runtime verification blocked.",
+      "states": {
+        "success": "Sourced value, population, period and HTTPS source",
+        "unavailable": "Dash announced Unavailable / غير متاح without source link",
+        "loading": "Not applicable: checked-in values; no data fetch",
+        "error": "Not applicable to metric-data retrieval",
+        "offline": "Checked-in metric data; offline navigation not verified",
+        "denied": "Not applicable: public aggregate indicators"
+      },
+      "synthetic_data": "Browser fixture blocks external requests and returns empty API collections; no user data",
+      "evidence": {
+        "baseline_sha": "8376a56891a25c0f73d2a28774cd0a4466c4a78d",
+        "implementation": "frontend/src/components/sections/RegionalHeroMetrics.tsx",
+        "test": "frontend/scripts/check-regional-metrics.mjs",
+        "unit_test": "frontend/src/lib/regional-hero-metrics.test.ts",
+        "report": "docs/research/REGIONAL-METRICS-2026-12-01.md"
       }
     }
   ]
