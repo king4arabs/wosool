@@ -1,3 +1,7 @@
+## Wosool board company labels — 2026-12-01
+
+- Simplified the shared board cards on the homepage and About pages to display each company brand once in both languages: CIPHER, RABEH, SEQUENCIVE, Torood, Salesfine and Core Vision. Removed redundant descriptions from the local board-card data and rendering. Existing member names, photos, order, links and layouts remain unchanged. No backend or deployment configuration changes.
+
 ## EO Riyadh at a Glance — continuous partner logo strip
 
 - Reused the existing rightward looping carousel engine for the event only, with eight approved logo assets, equal-sized one-row slots, original colors, compact icon-only pause control, touch/keyboard access and a static scrollable row for reduced-motion visitors. Removed the partnership enquiries and view-all text from this event section. Retained the existing API/fallback and administrator publication rules. Added a Chromium, Firefox and WebKit browser gate for Arabic/English at 320, 390, 768 and 1440px. No backend, migration, dependency or hosting configuration changes. Source changes only; CI, merge and live deployment require verification.
