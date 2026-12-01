@@ -8,7 +8,6 @@ type BoardMember = {
   name: string
   nameAr: string
   company: string
-  description: string
   website: string | null
   linkedIn: string | null
   photo: string | null
@@ -17,12 +16,12 @@ type BoardMember = {
 }
 
 const members: readonly BoardMember[] = [
-  { name: "Thamer Aldhafiri", nameAr: "ثامر الظفيري", company: "Cipher", description: "Cipher Company for Cybersecurity", website: "https://cipher.com.sa", linkedIn: "https://www.linkedin.com/in/thameraldhafiri", photo: "/wosool/board/thamer-aldhafiri.webp", photoSize: 460 },
-  { name: "Mohammed Alsolami", nameAr: "محمد السلمي", company: "RABEH", description: "Rabeh FinTech", website: "https://rabeh.sa", linkedIn: "https://www.linkedin.com/in/mohammedalsolami", photo: "/wosool/board/mohammed-alsolami.webp", photoSize: 512 },
-  { name: "Anas Alsahali", nameAr: "أنس السهلي", company: "SEQUENCIVE", description: "SEQUENCIVE", website: "https://sequencive.com", linkedIn: "https://www.linkedin.com/in/anas-alsahli", photo: "/wosool/board/anas-alsahali.webp", photoSize: 160 },
-  { name: "Faisal Almukles", nameAr: "فيصل المخلص", company: "Torood", description: "Torod Logistics", website: "https://torod.co", linkedIn: "https://www.linkedin.com/in/falmaklas", photo: "/wosool/board/faisal-almukles.webp", photoSize: 512 },
-  { name: "Rayan Alzamil", nameAr: "ريان الزامل", company: "Salesfine", description: "SalesFine FinTech", website: "https://salesfine.co", linkedIn: "https://www.linkedin.com/in/rayan-f-alzamil-425b52157", photo: "/wosool/board/rayan-alzamil.webp", photoSize: 512 },
-  { name: "Faisal Al-Abdulsalam", nameAr: "فيصل العبدالسلام", company: "Core Vision", description: "", website: "https://www.corevision.sa", linkedIn: "https://www.linkedin.com/in/faisal-al-abdulsalam", photo: "/wosool/board/faisal-al-abdulsalam.jpeg", photoSize: 1008, photoHeight: 1050 },
+  { name: "Thamer Aldhafiri", nameAr: "ثامر الظفيري", company: "CIPHER", website: "https://cipher.com.sa", linkedIn: "https://www.linkedin.com/in/thameraldhafiri", photo: "/wosool/board/thamer-aldhafiri.webp", photoSize: 460 },
+  { name: "Mohammed Alsolami", nameAr: "محمد السلمي", company: "RABEH", website: "https://rabeh.sa", linkedIn: "https://www.linkedin.com/in/mohammedalsolami", photo: "/wosool/board/mohammed-alsolami.webp", photoSize: 512 },
+  { name: "Anas Alsahali", nameAr: "أنس السهلي", company: "SEQUENCIVE", website: "https://sequencive.com", linkedIn: "https://www.linkedin.com/in/anas-alsahli", photo: "/wosool/board/anas-alsahali.webp", photoSize: 160 },
+  { name: "Faisal Almukles", nameAr: "فيصل المخلص", company: "Torood", website: "https://torod.co", linkedIn: "https://www.linkedin.com/in/falmaklas", photo: "/wosool/board/faisal-almukles.webp", photoSize: 512 },
+  { name: "Rayan Alzamil", nameAr: "ريان الزامل", company: "Salesfine", website: "https://salesfine.co", linkedIn: "https://www.linkedin.com/in/rayan-f-alzamil-425b52157", photo: "/wosool/board/rayan-alzamil.webp", photoSize: 512 },
+  { name: "Faisal Al-Abdulsalam", nameAr: "فيصل العبدالسلام", company: "Core Vision", website: "https://www.corevision.sa", linkedIn: "https://www.linkedin.com/in/faisal-al-abdulsalam", photo: "/wosool/board/faisal-al-abdulsalam.jpeg", photoSize: 1008, photoHeight: 1050 },
 ]
 
 export function WosoolBoard() {
@@ -48,7 +47,7 @@ export function WosoolBoard() {
               </div>
               <div className={styles.details}>
                 <h3>{ar ? member.nameAr : member.name}</h3>
-                <p>{member.company}{member.description && ` · ${member.description}`}</p>
+                <p>{member.company}</p>
               </div>
               <div className={styles.links}>
                 {member.website && <a href={member.website} target="_blank" rel="noopener noreferrer" aria-label={`${member.company} ${ar ? "موقع الشركة" : "website"}`}>{ar ? "موقع الشركة" : "Website"}</a>}
