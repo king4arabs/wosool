@@ -35,3 +35,15 @@ test("event cards, the events search and the detail page use the visitor's langu
   assert.match(detail, /eventTranslations\(event\.translations\)/)
   assert.doesNotMatch(detail, /\{event\.title\}/)
 })
+
+test("server-rendered event details keep the Arabic text, and the member events card uses it", async () => {
+  const { readPublicDetail } = await import("./public-detail")
+  const response = { data: { ...api, visibility: "public", status_flow: "published" } }
+  const request = (async () => new Response(JSON.stringify(response), { status: 200 })) as typeof fetch
+  const { item } = await readPublicDetail("events", "eo-riyadh-wow-2026", "https://api.example", request)
+  assert.deepEqual(item?.translations, { ar: { description: "قولف وعشاء.", location: "نادي الرياض للقولف، الرياض" } })
+  assert.equal(item?.title, "EO Riyadh WOW Event", "metadata keeps the stored title")
+  const dashboard = readFileSync(new URL("../app/dashboard/events/page.tsx", import.meta.url), "utf8")
+  assert.match(dashboard, /eventText\(event, locale\)/)
+  assert.doesNotMatch(dashboard, /\{event\.(title|description|location)\}/)
+})

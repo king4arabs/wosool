@@ -3,7 +3,7 @@ import type { Locale } from "./locale"
 /** Arabic text an administrator added to an event; each field falls back to the stored English text. */
 export type EventTranslations = { ar?: { title?: string | null; description?: string | null; location?: string | null } | null } | null
 
-type EventTextSource = { title: string; description?: string | null; location?: string | null; translations?: EventTranslations | [] }
+type EventTextSource = { title: string; description?: string | null; location?: string | null; translations?: unknown }
 
 /** Arabic translation from the API, keeping only non-empty text (the API sends `[]` when there is none). */
 export function eventTranslations(value: unknown): EventTranslations | undefined {

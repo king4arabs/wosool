@@ -6,6 +6,7 @@ import { api, ApiError } from "@/lib/api"
 import { useToast } from "@/components/ui/toast"
 import { useLocale } from "@/lib/locale"
 import { resolveDashboardLocale, type DashboardLocale } from "@/lib/dashboard-i18n"
+import { eventText } from "@/lib/event-text"
 import {
   EVENT_PERIODS,
   activeRegistrations,
@@ -69,6 +70,7 @@ function EventCard({
   const online = isOnline(event)
   const organiser = organiserLabel(locale, event.type)
   const confirmed = registration === "registered" || registration === "checked_in"
+  const text = eventText(event, locale)
 
   return (
     <article className="bg-white/95 backdrop-blur-sm border border-slate-200/80 rounded-2xl overflow-hidden transition-all hover:border-[#3B52D4]/20 hover:shadow-md" style={{ boxShadow: "0 2px 12px -2px rgba(59,82,212,0.06)" }}>
@@ -78,7 +80,7 @@ function EventCard({
           <DateBlock locale={locale} iso={event.starts_at} />
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-2 mb-1.5">
-              <h2 className="text-sm font-black text-slate-900 leading-snug break-words"><bdi>{event.title}</bdi></h2>
+              <h2 className="text-sm font-black text-slate-900 leading-snug break-words"><bdi>{text.title}</bdi></h2>
               {registration && (
                 <span className={["inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-extrabold", confirmed ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-800"].join(" ")}>
                   {confirmed ? <CheckCircle2 className="h-2.5 w-2.5" aria-hidden="true" /> : <Hourglass className="h-2.5 w-2.5" aria-hidden="true" />}
@@ -99,12 +101,12 @@ function EventCard({
               ))}
             </div>
 
-            {event.description && <p className="text-xs text-slate-500 leading-relaxed line-clamp-2 mb-2.5"><bdi>{event.description}</bdi></p>}
+            {text.description && <p className="text-xs text-slate-500 leading-relaxed line-clamp-2 mb-2.5"><bdi>{text.description}</bdi></p>}
 
             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 font-medium mb-4">
               <span className="flex items-center gap-1"><CalendarDays className="h-3 w-3" aria-hidden="true" />{eventDate(locale, event.starts_at)}</span>
               <span className="flex items-center gap-1"><Clock className="h-3 w-3" aria-hidden="true" /><bdi>{eventTime(locale, event.starts_at)}{event.ends_at && ` – ${eventTime(locale, event.ends_at)}`}</bdi> {copy.riyadhTime}</span>
-              {!online && event.location && <span className="flex items-center gap-1"><MapPin className="h-3 w-3" aria-hidden="true" /><bdi>{event.location}</bdi></span>}
+              {!online && text.location && <span className="flex items-center gap-1"><MapPin className="h-3 w-3" aria-hidden="true" /><bdi>{text.location}</bdi></span>}
               {event.max_attendees ? <span className="flex items-center gap-1"><Users className="h-3 w-3" aria-hidden="true" />{fill(copy.seats, { count: event.max_attendees })}</span> : null}
             </div>
 
