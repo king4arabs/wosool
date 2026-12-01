@@ -24,9 +24,11 @@ import november25Profiles from '../data/founder-spotlight-expansion-2026-11-25.j
 import november26Profiles from '../data/founder-spotlight-expansion-2026-11-26.json'
 import november27Profiles from '../data/founder-spotlight-expansion-2026-11-27.json'
 import november28Profiles from '../data/founder-spotlight-expansion-2026-11-28.json'
+import november29Profiles from '../data/founder-spotlight-expansion-2026-11-29.json'
+import november30Profiles from '../data/founder-spotlight-expansion-2026-11-30.json'
 
 const rank: Record<string, number> = { saudi: 0, gcc: 1, mena: 2, global: 3 }
-const sourceProfiles = [...historicalProfiles, ...additionalProfiles, ...discoveryProfiles, ...countryProfiles, ...novemberProfiles, ...november12Profiles, ...november13Profiles, ...november14Profiles, ...november15Profiles, ...november17Profiles, ...november18Profiles, ...november19Profiles, ...november20Profiles, ...november21Profiles, ...november22Profiles, ...november23Profiles, ...november24Profiles, ...november25Profiles, ...november26Profiles, ...november27Profiles, ...november28Profiles]
+const sourceProfiles = [...historicalProfiles, ...additionalProfiles, ...discoveryProfiles, ...countryProfiles, ...novemberProfiles, ...november12Profiles, ...november13Profiles, ...november14Profiles, ...november15Profiles, ...november17Profiles, ...november18Profiles, ...november19Profiles, ...november20Profiles, ...november21Profiles, ...november22Profiles, ...november23Profiles, ...november24Profiles, ...november25Profiles, ...november26Profiles, ...november27Profiles, ...november28Profiles, ...november29Profiles, ...november30Profiles]
   .sort((left, right) => (rank[left.region] ?? 4) - (rank[right.region] ?? 4))
 // Historical batches retain their membership when an existing profile receives new verification dates.
 // Cohort boundaries are source-linked, not array positions: editorial entries can be prepended.
@@ -106,13 +108,17 @@ test('frontend source snapshots and database import share the same reviewed reco
   assert.equal(november27Profiles.length, 3)
   assert.deepEqual(JSON.parse(readFileSync(new URL('../../../backend/resources/data/founder-directory-expansion-2026-11-28.json', import.meta.url), 'utf8')), november28Profiles)
   assert.equal(november28Profiles.length, 2)
+  assert.deepEqual(JSON.parse(readFileSync(new URL('../../../backend/resources/data/founder-directory-expansion-2026-11-29.json', import.meta.url), 'utf8')), november29Profiles)
+  assert.deepEqual(JSON.parse(readFileSync(new URL('../../../backend/resources/data/founder-directory-expansion-2026-11-30.json', import.meta.url), 'utf8')), november30Profiles)
+  assert.equal(november29Profiles.length, 1)
+  assert.equal(november30Profiles.length, 2)
   for (const profile of november27Profiles) assert.ok(profile.founder_socials.every(link => profile.source_urls.includes(link.url)))
   assert.equal(originalCountryCohort.length, 102)
   assert.equal(october30Additions.length, 8)
   assert.equal(new Set(originalCountryCohort.map(profile => profile.country_code)).size, 51)
   for (const code of new Set(originalCountryCohort.map(profile => profile.country_code))) assert.equal(originalCountryCohort.filter(profile => profile.country_code === code).length, 2, code)
-  assert.equal(new Set(sourceProfiles.map(profile => profile.company_key)).size, 237)
-  assert.equal(sourceProfiles.length, 445)
+  assert.equal(new Set(sourceProfiles.map(profile => profile.company_key)).size, 239)
+  assert.equal(sourceProfiles.length, 448)
   assert.equal(new Set(sourceProfiles.map(profile => profile.founder_name_en.toLowerCase())).size, sourceProfiles.length)
   assert.equal(new Set(sourceProfiles.map(profile => profile.slug)).size, sourceProfiles.length)
   assert.ok(sourceProfiles.every(profile => profile.source_urls.length > 0 && profile.reviewed_at))
@@ -477,4 +483,43 @@ test('26 November Saudi and UAE founder profiles retain sourced bilingual facts 
     assert.ok(!('member' in p) && !('user_id' in p) && !('email' in p))
     if (p.traction_source_url) assert.ok(p.source_urls.includes(p.traction_source_url))
   }
+})
+
+
+test('29 November Democrance founder is unique, source-linked and unclaimed', () => {
+  assert.deepEqual(JSON.parse(readFileSync(new URL('../../../backend/resources/data/founder-directory-expansion-2026-11-29.json', import.meta.url), 'utf8')), november29Profiles)
+  assert.equal(november29Profiles.length, 1)
+  const row = november29Profiles[0]
+  assert.equal(row.slug, 'michele-grosso-democrance')
+  assert.equal(row.logo_url, null)
+  assert.equal(row.portrait_url, null)
+  assert.ok(row.source_urls.includes(row.source_url) && row.source_urls.includes(row.traction_source_url))
+  assert.ok(row.founder_name_ar && row.founder_brief_ar && row.company_brief_ar)
+  assert.ok(!('member' in row) && !('user_id' in row) && !('email' in row))
+})
+
+test('Arabic.AI refresh keeps the existing founder identity and sourced facts', () => {
+  const rows = sourceProfiles.filter(p => p.slug === 'nour-al-hassan')
+  assert.equal(rows.length, 1)
+  assert.equal(rows[0].company_key, 'tarjama')
+  assert.equal(rows[0].website, 'https://arabic.ai/')
+  assert.equal(rows[0].role_en, 'Founder & CEO')
+  assert.equal(rows[0].logo_url, null)
+  assert.ok(rows[0].source_urls.includes('https://arabic.ai/company/'))
+})
+
+test('Mozn review keeps one founder identity and current official bilingual evidence', () => {
+  const rows = sourceProfiles.filter(p => p.slug === 'mohammed-alhussein')
+  assert.equal(rows.length, 1)
+  assert.equal(rows[0].company_key, 'mozn')
+  assert.equal(rows[0].role_en, 'Founder & CEO')
+  assert.equal(rows[0].role_ar, 'المؤسس والرئيس التنفيذي')
+  assert.equal(rows[0].website, 'https://www.mozn.ai/')
+  assert.equal(rows[0].source_url, 'https://www.mozn.ai/about')
+  assert.equal(rows[0].reviewed_at, '2026-12-01')
+  assert.ok(rows[0].source_urls.includes('https://www.mozn.ai/ar/about'))
+  assert.ok(rows[0].source_urls.includes('https://www.mozn.ai/humain-mozn-partnership'))
+  assert.ok(rows[0].source_urls.includes('https://www.mozn.ai/blog/mozn-raises-10-million-series-a-to-scale-saas-ai-across-mena'))
+  assert.equal(rows[0].founded_year, 2017)
+  assert.deepEqual(rows[0].founder_socials, [])
 })

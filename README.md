@@ -35,6 +35,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 - [Roadmap](ROADMAP.md): priorities and work not yet completed.
 - [Historical README updates](docs/history/README-UPDATES-2026-11-24.md): preserved editorial and engineering reports.
 - [Research and source evidence](docs/research/): dated founder, company and news verification.
+- [Latest Saudi founder review](docs/research/FOUNDER-REVIEW-2026-12-01.md): current official Mozn leadership and website evidence.
 - [Documentation update standard](docs/DOCUMENTATION-STANDARD.md): requirements for every material change.
 
 Use the linked records for dated figures and release evidence. Source catalog totals are not member counts or proof of production imports. Do not infer production deployment from a commit, merge or successful CI run.
@@ -134,7 +135,7 @@ The established Hostinger frontend configuration is **`frontend` root · Node 22
 | [Public founder directory](docs/PUBLIC-FOUNDER-DIRECTORY.md) · [Founder activation](docs/FOUNDER-ACTIVATION.md) | Published profiles, company relationships, invitations and activation |
 | [EOA operations](docs/EOA.md) | Accelerator applications, roles and program operations |
 | [Administration](docs/ADMIN-OPERATIONS.md) | CRM, PR, analytics and community approval workflows |
-| [Startup directory](docs/STARTUP-DIRECTORY.md) · [Research](docs/research/) | Source review, imports and publication evidence |
+| [Startup directory](docs/STARTUP-DIRECTORY.md) · [Research](docs/research/) · [Regional metrics](docs/REGIONAL-HERO-METRICS.md) | Source review, imports and publication evidence |
 | [Testing](TESTING.md) · [Deployment](DEPLOYMENT.md) | Validation, releases and operational checks |
 | [Project verification](docs/verification/PROJECT_MANAGER_PLAYBOOK.md) · [Database assurance](docs/verification/DATABASE-ASSURANCE-2026-11-28.md) | Feature-map evidence, scoped data operations and promotion gates |
 | [SEO operations](docs/SEO-OPERATIONS.md) | Search verification, sitemaps and social previews |

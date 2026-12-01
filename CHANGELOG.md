@@ -7,6 +7,16 @@
 - **Feature map:** added the public event display/search/detail journey with Arabic and English role/name selectors, repeatable steps and state coverage. The drift gate now rejects web journeys without those selectors or steps; the remaining public product is still unmapped.
 - **Verified locally:** `npm run verify` passes (frontend 478 tests, backend 423, content checks, lint, type-check, production build). QA crawl (every route, Arabic and English, 1366px and 390px, visitor and admin): 422 visits, 0 problems before and after the change. Local PHP is Ubuntu 8.3.6, below the repository's runtime floor, so Composer ran with the PHP platform check ignored; hosted CI on PHP 8.3–8.5 is the authoritative backend result.
 - **Needs a production migration** (`2026_12_01_120000_add_event_arabic_text`, additive) before the Arabic WOW text appears on wosool.org. Until it runs, the API omits Arabic text, admin saves skip the Arabic fields and search uses English only, so nothing breaks. No deployment, hosting or data change was made by this loop.
+## PR #312 merge reconciliation — 2026-12-01
+
+- Reconciled the November 30 candidate with latest main, which already contains its founder and news records. Retained the consolidated 448-founder / 239-company / 167-story catalog without duplicates. [Validation and limitations](docs/research/CONTENT-REFRESH-2026-11-30.md#merge-reconciliation--1-december-2026). No production import or deployment.
+
+## Regional metric source refresh — 2026-12-01
+
+- Updated GCC/MENA tracked counts and their observation dates; unchanged growth periods remain intact. Restored unavailable worldwide founder count instead of substituting ecosystems. Retained sourced MENA top-100 listed-company sales scope. Updated contract and isolated browser regressions. No deployment or automatic-merge promotion. [Evidence and data gaps](docs/research/REGIONAL-METRICS-2026-12-01.md).
+## Consolidated founder and startup news refresh — 2026-12-01
+
+- Reconciled the unmerged 29–30 November Democrance, NJD Games, Iliad and Trella additions against current main, refreshed the existing Nour Al Hassan / Arabic.AI (Tarjama) profile, and re-verified Dr. Mohammed Alhussein's Mozn role and active company website from current official English and Arabic pages without changing either identity key. Added the bilingual FedAI brief. Candidate: 448 founders, 239 companies and 167 news records; zero integrity problems and 293 founder reviews due. See [consolidated evidence](docs/research/CONTENT-REFRESH-2026-12-01.md) and [Mozn review](docs/research/FOUNDER-REVIEW-2026-12-01.md). Existing database records, membership, hosting and artwork files untouched; fresh exact-head CI and independent review required.
 
 ## EO Riyadh WOW venue change — 2026-11-30
 
