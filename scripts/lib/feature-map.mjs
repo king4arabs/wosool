@@ -5,6 +5,7 @@ const allowedStatuses = new Set([
   "unverified",
   "verified-source-and-isolated-test",
   "verified-source-pending-hosted-test",
+  "verified-source-and-ssr; client-interaction-unverified",
 ])
 
 export function validateFeatureMap(map, root) {
@@ -19,7 +20,10 @@ export function validateFeatureMap(map, root) {
     if (ids.has(feature?.id)) problems.push(`duplicate feature id: ${feature.id}`)
     ids.add(feature?.id)
     if (!allowedStatuses.has(feature?.status)) problems.push(`invalid status for ${feature?.id || "missing"}`)
-    if (!Array.isArray(feature?.states) || feature.states.length < 2) problems.push(`states missing for ${feature?.id || "missing"}`)
+    const states = feature?.states
+    if (!(Array.isArray(states) ? states.length >= 2 : states && typeof states === "object" && Object.keys(states).length >= 2)) {
+      problems.push(`states missing for ${feature?.id || "missing"}`)
+    }
     if (feature?.platforms?.includes("web")) {
       if (!Array.isArray(feature?.steps) || feature.steps.length < 2) problems.push(`steps missing for ${feature?.id || "missing"}`)
       if (!Array.isArray(feature?.selectors) || feature.selectors.length === 0) {

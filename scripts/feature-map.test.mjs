@@ -28,4 +28,8 @@ test("feature map drift gate rejects duplicate identities, missing evidence and 
   const webJourney = structuredClone(source)
   webJourney.features.find((feature) => feature.id === "EVENT-BILINGUAL-DISPLAY-001").selectors = []
   assert.match(validateFeatureMap(webJourney, root).join("\n"), /selectors missing/)
+
+  const regionalJourney = structuredClone(source)
+  delete regionalJourney.features.find((feature) => feature.id === "HOME-REGIONAL-METRICS-001").selectors[1].name.ar
+  assert.match(validateFeatureMap(regionalJourney, root).join("\n"), /selector name ar missing for HOME-REGIONAL-METRICS-001/)
 })
