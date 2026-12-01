@@ -486,6 +486,18 @@ test('26 November Saudi and UAE founder profiles retain sourced bilingual facts 
 })
 
 
+test('29 November Democrance founder is unique, source-linked and unclaimed', () => {
+  assert.deepEqual(JSON.parse(readFileSync(new URL('../../../backend/resources/data/founder-directory-expansion-2026-11-29.json', import.meta.url), 'utf8')), november29Profiles)
+  assert.equal(november29Profiles.length, 1)
+  const row = november29Profiles[0]
+  assert.equal(row.slug, 'michele-grosso-democrance')
+  assert.equal(row.logo_url, null)
+  assert.equal(row.portrait_url, null)
+  assert.ok(row.source_urls.includes(row.source_url) && row.source_urls.includes(row.traction_source_url))
+  assert.ok(row.founder_name_ar && row.founder_brief_ar && row.company_brief_ar)
+  assert.ok(!('member' in row) && !('user_id' in row) && !('email' in row))
+})
+
 test('Arabic.AI refresh keeps the existing founder identity and sourced facts', () => {
   const rows = sourceProfiles.filter(p => p.slug === 'nour-al-hassan')
   assert.equal(rows.length, 1)
