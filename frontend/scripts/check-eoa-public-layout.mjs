@@ -150,9 +150,15 @@ async function waitForReadyDocument(page, locale) {
   await page.waitForFunction(() => document.fonts.status === 'loaded', null, { timeout: 15000, polling: 100 })
 }
 
+async function openProgramDirectory(page) {
+  await page.locator('#eoa-ecosystem > summary').click()
+  await page.locator('#eoa-ecosystem input[type="checkbox"]').check()
+}
+
 async function waitForDirectory({ context, errors, label, locale, page }) {
   const firstCard = page.locator('[data-eoa-directory]:visible article').first()
   try {
+    await openProgramDirectory(page)
     await firstCard.waitFor()
     return page
   } catch {
@@ -165,6 +171,7 @@ async function waitForDirectory({ context, errors, label, locale, page }) {
     const recovered = await createCheckedPage(context, errors)
     await recovered.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 })
     await waitForReadyDocument(recovered, locale)
+    await openProgramDirectory(recovered)
     await recovered.locator('[data-eoa-directory]:visible article').first().waitFor({ timeout: 30000 })
     return recovered
   }
@@ -336,6 +343,7 @@ try {
           unavailable = true
           for (const path of ['eligibility', 'partners']) {
             await gotoAfterPrefetches(page, `${origin}/eoa/${path}`)
+            if (path === 'partners') await openProgramDirectory(page)
             await page.locator('.eoa-error').waitFor()
             await assertContained(page, '.eoa-error')
           }

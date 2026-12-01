@@ -4,7 +4,7 @@ import path from 'node:path'
 import test from 'node:test'
 import roster from '../data/partner-ecosystem.json'
 import { acceleratorPartnerLogos } from './partner-logos'
-import { eoaOrganizationIdentity, eoaOrganizationsForDiscovery, filterEoaOrganizations } from './eoa-partner-discovery'
+import { eoaFeaturedLogos, eoaOrganizationIdentity, eoaOrganizationsForDiscovery, filterEoaOrganizations } from './eoa-partner-discovery'
 
 test('the EOA carousel catalog contains every ecosystem logo and curated EOA logo', () => {
   const items = eoaOrganizationsForDiscovery()
@@ -59,4 +59,16 @@ test('public API directory records join the logo slider without inventing a conf
   }])
   assert.equal(withDirectory.length, original.length + 1)
   assert.ok(withDirectory.some(item => item.id === 921 && item.support_en === 'Services'))
+})
+
+test('homepage and partners page can render local logos before program data arrives', () => {
+  const fallback = eoaFeaturedLogos(null, false)
+  assert.equal(fallback.length, acceleratorPartnerLogos.length)
+  assert.ok(fallback.every(item => item.caption !== 'Program partner' && item.logo_path?.startsWith('/')))
+  const garage = { id: 99, name_ar: 'الكراج', name_en: 'The Garage', website: 'https://thegarage.sa/', logo_path: '' }
+  const logos = eoaFeaturedLogos({ partners: [garage] }, true)
+  assert.equal(logos.length, fallback.length)
+  const published = logos.find(item => item.id === 99)
+  assert.equal(published?.caption, 'شريك البرنامج')
+  assert.equal(published?.logo_path, '/partners/the-garage.png')
 })

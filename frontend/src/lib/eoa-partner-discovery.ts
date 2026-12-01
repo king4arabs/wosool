@@ -2,9 +2,10 @@ import organizations from '../data/partner-ecosystem.json'
 import { brandLogoSource } from './brand-logos'
 import { publicWebsite } from './community-display'
 import { eoaOrganizationLogo } from './eoa-organizations'
-import { acceleratorPartnerLogos, type PartnerLogo } from './partner-logos'
+import { acceleratorPartnerLogos, monshaatPartnerLogo, type PartnerLogo } from './partner-logos'
 import { normalizeSearch } from './faq-search'
-import type { EoaPartner, Organization } from './eoa'
+import { safeEoaWebsite } from './eoa-editorial'
+import type { EoaPartner, EoaProgram, Organization } from './eoa'
 
 export type EoaOrganizationCategory = 'government' | 'bank' | 'pif' | 'university' | 'vc' | 'listed' | 'additional'
 export type EoaOrganizationRegion = 'saudi' | 'gcc' | 'mena' | 'world'
@@ -26,6 +27,33 @@ export function eoaOrganizationIdentity(organization: Pick<PartnerLogo, 'id' | '
   return host === 'mcit.gov.sa' && /^\/code\/?$/.test(url.pathname)
     ? `${host}/code`
     : host
+}
+
+/** A directory logo can be featured without assigning it a program partnership. */
+export function eoaFeaturedLogos(program: Pick<EoaProgram, 'partners' | 'editorial'> | null, ar: boolean): PartnerLogo[] {
+  const featured = new Map<string, PartnerLogo>()
+  const add = (item: PartnerLogo, caption: string) => {
+    const key = eoaOrganizationIdentity(item)
+    const previous = featured.get(key)
+    featured.set(key, { ...item, logo_path: eoaOrganizationLogo(item) ?? previous?.logo_path, caption })
+  }
+  const chapterKey = 'eoriyadh.org'
+  const chapterLabel = ar ? 'فرع الرياض' : 'Riyadh chapter'
+  for (const item of acceleratorPartnerLogos) {
+    add(item, eoaOrganizationIdentity(item) === chapterKey ? chapterLabel : (ar ? 'جهة ريادية' : 'Ecosystem'))
+  }
+  for (const item of program?.partners ?? []) {
+    const key = eoaOrganizationIdentity(item)
+    const logo = key === eoaOrganizationIdentity(monshaatPartnerLogo) ? monshaatPartnerLogo : item
+    add(logo, key === chapterKey ? chapterLabel : (ar ? 'شريك البرنامج' : 'Program partner'))
+  }
+  const operator = program?.editorial?.operator
+  const website = safeEoaWebsite(operator?.website)
+  if (operator?.visible && website) {
+    const current = featured.get(eoaOrganizationIdentity({ id: 'operator', website }))
+    add({ ...current, id: current?.id ?? 'operator', website, name_ar: operator.name_ar, name_en: operator.name_en }, ar ? 'الشريك المشغّل' : 'Operating partner')
+  }
+  return [...featured.values()]
 }
 
 /**

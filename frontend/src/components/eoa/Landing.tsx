@@ -119,7 +119,7 @@ export function EoaLanding() {
         </div>
       </section>
 
-      <PartnerStrip partners={program?.partners} />
+      <PartnerStrip program={program} />
 
       {(ar ? program?.public_message_ar : program?.public_message_en) && <div className="eoa-container"><Notice>{ar ? program?.public_message_ar : program?.public_message_en}</Notice></div>}
 
