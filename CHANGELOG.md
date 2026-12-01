@@ -1,3 +1,7 @@
+## PR #312 merge reconciliation — 2026-12-01
+
+- Reconciled the November 30 candidate with latest main, which already contains its founder and news records. Retained the consolidated 448-founder / 239-company / 167-story catalog without duplicates. [Validation and limitations](docs/research/CONTENT-REFRESH-2026-11-30.md#merge-reconciliation--1-december-2026). No production import or deployment.
+
 ## Regional metric source refresh — 2026-12-01
 
 - Updated GCC/MENA tracked counts and their observation dates; unchanged growth periods remain intact. Restored unavailable worldwide founder count instead of substituting ecosystems. Retained sourced MENA top-100 listed-company sales scope. Updated contract and isolated browser regressions. No deployment or automatic-merge promotion. [Evidence and data gaps](docs/research/REGIONAL-METRICS-2026-12-01.md).
