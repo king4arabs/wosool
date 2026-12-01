@@ -2,19 +2,23 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { regionalHeroValues } from "./regional-hero-metrics"
 
-test("all four regions have four finite, populated hero metrics", () => {
+test("regions retain four metric slots; unavailable evidence remains null", () => {
   assert.equal(regionalHeroValues.length, 4)
-  for (const [region, metrics] of regionalHeroValues.entries()) {
-    assert.equal(metrics.length, 4, `region ${region} must have four cards`)
-    metrics.forEach((value, index) => {
-      assert.ok(Number.isFinite(value), `region ${region}, metric ${index} must be a number`)
-    })
-    assert.ok(metrics[0] > 0, `region ${region} must have a sourced founder/ecosystem count`)
-    assert.ok(metrics[1] > 0, `region ${region} must have a sourced company count`)
+  for (const metrics of regionalHeroValues) {
+    assert.equal(metrics.length, 4)
+    for (const value of metrics) assert.ok(value === null || Number.isFinite(value))
+    assert.ok(metrics[1] > 0)
   }
 })
 
-test("MENA sales and global ecosystem figures remain populated", () => {
-  assert.equal(regionalHeroValues[2][2], 12.2)
-  assert.equal(regionalHeroValues[3][0], 350)
+test("worldwide founders must not be substituted with ecosystem coverage", () => {
+  assert.equal(regionalHeroValues[3][0], null)
+  assert.equal(regionalHeroValues[3][1], 5500000)
+})
+
+test("December retrieval changes coverage counts without changing growth periods", () => {
+  assert.deepEqual(regionalHeroValues[0], [808, 762, 7, -39])
+  assert.deepEqual(regionalHeroValues[1], [2992, 2429, 3.6, -33.3])
+  assert.deepEqual(regionalHeroValues[2], [10465, 7790, 12.2, -33])
+  assert.deepEqual(regionalHeroValues[3], [null, 5500000, 65, -17])
 })

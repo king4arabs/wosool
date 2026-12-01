@@ -1,6 +1,25 @@
-## Founder and startup news refresh — 2026-11-30
+## PR #312 merge reconciliation — 2026-12-01
 
-- Added two Saudi NJD Games co-founders and bilingual briefs on NJD Games and Trella funding. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-11-30.md). Source candidate only; no production import or deployment.
+- Reconciled the November 30 candidate with latest main, which already contains its founder and news records. Retained the consolidated 448-founder / 239-company / 167-story catalog without duplicates. [Validation and limitations](docs/research/CONTENT-REFRESH-2026-11-30.md#merge-reconciliation--1-december-2026). No production import or deployment.
+
+## Regional metric source refresh — 2026-12-01
+
+- Updated GCC/MENA tracked counts and their observation dates; unchanged growth periods remain intact. Restored unavailable worldwide founder count instead of substituting ecosystems. Retained sourced MENA top-100 listed-company sales scope. Updated contract and isolated browser regressions. No deployment or automatic-merge promotion. [Evidence and data gaps](docs/research/REGIONAL-METRICS-2026-12-01.md).
+## Consolidated founder and startup news refresh — 2026-12-01
+
+- Reconciled the unmerged 29–30 November Democrance, NJD Games, Iliad and Trella additions against current main, refreshed the existing Nour Al Hassan / Arabic.AI (Tarjama) profile, and re-verified Dr. Mohammed Alhussein's Mozn role and active company website from current official English and Arabic pages without changing either identity key. Added the bilingual FedAI brief. Candidate: 448 founders, 239 companies and 167 news records; zero integrity problems and 293 founder reviews due. See [consolidated evidence](docs/research/CONTENT-REFRESH-2026-12-01.md) and [Mozn review](docs/research/FOUNDER-REVIEW-2026-12-01.md). Existing database records, membership, hosting and artwork files untouched; fresh exact-head CI and independent review required.
+
+## EO Riyadh WOW venue change — 2026-11-30
+
+- Changed the organizer-designated venue to Riyadh Golf Club (نادي الرياض للقولف) and renamed the 3–5 PM activity to Experience RGC / تجربة قولف, following the club's official spelling. Updated the event labels, maps and QR code, event listing, SEO/social metadata, weather section, calendar exports and future RSVP emails. Added a guarded database migration; existing registrations, approvals, date and hours remain unchanged. The existing sunset artwork is decorative, not a venue photograph. Previously delivered messages and the external Luma listing require separate organizer updates. CI, migration and production checks remain pending.
+
+## Contact page leads with Wosool topics; EOA browser gate explains logo failures — 2026-11-30
+
+- **Found (390px, Arabic and English):** the main `/contact` form opened with three EO Riyadh Accelerator topics ("EOA privacy", "EOA fees", "EOA coaching"), each with the same description ("Contact the Accelerator team"), above "General question". Visitors who are not applicants met an unexplained acronym first, and the three options could not be told apart without knowing the program.
+- **Changed:** Wosool topics now come first (General question stays the default) and the Accelerator topics are grouped last with their own descriptions that name the program in both languages (fees and payment, coaching sessions, application data). Category values and labels are unchanged, so the API, admin inbox filters, `/eoa/contact` and `?category=` links are unaffected. New test in `frontend/src/lib/contact-inbox.test.ts`; it fails on the old order.
+- **CI gate:** the last `main` run (#293 merge) failed in `check-eoa-public-layout.mjs` at `webkit/ar/1440px` partners: after the planned fresh-page recovery, a directory `<img>` disappeared when `BrandLogo` moved through its fallbacks, but the gate kept indexing the changing `<img>` collection until it timed out. The gate now scrolls the nine stable logo spaces and waits for each to settle as loaded artwork, framed reviewed artwork or a named text fallback. Pending, broken and empty spaces remain failures. Failure output retains page, image-request and server-log diagnostics.
+- **Regression fixture:** one Chromium English 390px case deliberately rejects The Garage's local artwork and requires the exact `The Garage` fallback. The settling helper's unit tests fail pending, broken and missing results and are part of `test:hosting`.
+- **Verified locally:** 12 hosting tests, 473 frontend tests, lint and type-check pass. The production build passes with 99 static pages. The Playwright CDN returned HTTP 403, so the full Chromium/Firefox/WebKit run remains required in hosted CI. No API, schema, data, dependency, production record, deployment or hosting setting changed.
 
 ## Footer no longer repeats the page's own task; EOA WebKit prefetch race — 2026-11-29
 

@@ -22,7 +22,7 @@ export function EoaLogo({
   const canvas = inverse ? { width: 6665, left: 1557, frame: 3515 } : { width: 6666, left: 1548, frame: 3534 }
   return (
     <span className={`eoa-logo ${styles.logo} ${className}`} data-inverse={inverse} style={{ aspectRatio: `${canvas.frame} / 1359` }}>
-      {failed === src ? <span className={styles.fallback}>EO Riyadh</span> : <Image
+      {failed === src ? <span className={styles.fallback} data-logo-fallback>EO Riyadh</span> : <Image
         src={src}
         alt="EO Riyadh"
         width={canvas.width}
