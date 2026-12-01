@@ -1,3 +1,7 @@
+## EO Riyadh at a Glance — 2026-12-01
+
+- Renamed EO Riyadh WOW Event to **EO Riyadh at a Glance** across public event pages, event listing, metadata, sharing links, calendar invitations, future RSVP emails and the canonical event database record. Preserved the existing URL, event date, venue, registration, ticket link and calendar UID. External Luma title and live deployment require separate verification.
+
 ## PR #312 merge reconciliation — 2026-12-01
 
 - Reconciled the November 30 candidate with latest main, which already contains its founder and news records. Retained the consolidated 448-founder / 239-company / 167-story catalog without duplicates. [Validation and limitations](docs/research/CONTENT-REFRESH-2026-11-30.md#merge-reconciliation--1-december-2026). No production import or deployment.

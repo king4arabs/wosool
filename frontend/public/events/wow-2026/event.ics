@@ -1,14 +1,14 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Wosool//EO Riyadh WOW//EN
+PRODID:-//Wosool//EO Riyadh at a Glance//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:eo-riyadh-wow-2026@wosool.org
-DTSTAMP:20261130T115000Z
-SEQUENCE:3
+DTSTAMP:20261201T090900Z
+SEQUENCE:4
 DTSTART:20261211T120000Z
 DTEND:20261211T200000Z
-SUMMARY:EO Riyadh WOW Event
+SUMMARY:EO Riyadh at a Glance
 LOCATION:Riyadh Golf Club\, Riyadh
 DESCRIPTION:Official program 5:30-8:30 PM Riyadh time. RSVP and organizer approval required.\nhttps://wosool.org/events/eo-riyadh-wow-2026
 URL:https://wosool.org/events/eo-riyadh-wow-2026

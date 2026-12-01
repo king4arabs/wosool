@@ -42,7 +42,7 @@ class SendWowRegistrationMail implements ShouldQueue
             }
 
             if ($this->kind !== 'ticket' || $record->ticket_email_sent_at) return;
-            $mail = new WosoolMail('wow-rsvp', 'أكمل حجز تذكرتك | EO Riyadh WOW', 'Complete your RSVP | EO Riyadh WOW', BilingualEmail::data(
+            $mail = new WosoolMail('wow-rsvp', 'أكمل حجز تذكرتك | EO Riyadh at a Glance', 'Complete your RSVP | EO Riyadh at a Glance', BilingualEmail::data(
                 ar: ['title' => 'أكمل حجز تذكرتك', 'lines' => [
                     'الجمعة 11 ديسمبر 2026، نادي الرياض للقولف، الرياض.',
                     'أكمل طلب الحضور في Luma بالبريد نفسه. الحضور بعد موافقة المنظمين.',
