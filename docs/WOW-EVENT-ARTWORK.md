@@ -40,3 +40,7 @@ The organizer changed the venue to [Riyadh Golf Club](https://riyadhgolf.com/), 
 ## Event rename — 1 December 2026
 
 The organizer renamed the event to **EO Riyadh at a Glance**. The existing canonical URL, event identity, calendar UID, ticket link and participant records are preserved. The updated display title is used on the public event and listing pages, metadata, sharing links, calendar summary and future ticket emails. A guarded database migration renames the former title without changing any approvals or registration data. Verify the deployed title and independently update the external Luma listing; previously delivered emails and downloaded calendars are not retroactively edited.
+
+## Rescheduled date — 1 December 2026
+
+The event now takes place Friday 18 December 2026 at Riyadh Golf Club, 3:00–11:00 PM Asia/Riyadh. The 5:30–8:30 PM official programme and published agenda remain unchanged. The existing event URL, registration records, approvals, Luma URL and ICS UID remain intact; the calendar sequence increases to 5. Verify the canonical event record has 12:00–20:00 UTC on 18 December, the public banner and registration closure use 23:00 Riyadh time on that date, and new email invitations show 18 December. Reconfirm local prayer slots for the new date. Deploy the backend migration and frontend together; update the independent Luma listing and inform existing attendees through the organizer's approved process. Prior emails and imported calendar copies cannot be edited retroactively. CI and production verification remain separate.

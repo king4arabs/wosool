@@ -51,7 +51,7 @@ export default function WowEventPage() {
  <p className="mt-3 text-base font-medium text-white sm:text-xl">{ar?"تواصل. اكتشف. ألهم. انطلق.":"Connect. Discover. Inspire. Grow."}</p>
  <dl className="mt-6 grid max-w-4xl gap-2 sm:grid-cols-3 sm:gap-3">
  {[
- {label:ar?"التاريخ":"Date",value:ar?"الجمعة 11 ديسمبر 2026":"Fri, Dec 11, 2026",Icon:CalendarDays},
+ {label:ar?"التاريخ":"Date",value:ar?"الجمعة 18 ديسمبر 2026":"Fri, Dec 18, 2026",Icon:CalendarDays},
  {label:ar?"الموقع":"Venue",value:ar?"نادي الرياض للقولف":"Riyadh Golf Club, Riyadh",Icon:MapPin},
  {label:ar?"الوقت":"Hours",value:ar?"٣:٠٠ عصراً – ١١:٠٠ مساءً":"3:00 PM – 11:00 PM",Icon:Clock}
  ].map(({label,value,Icon})=><div key={label} className="min-w-0 rounded-xl border border-white/25 bg-[#06132f]/80 p-3"><dt className="flex items-center gap-2 text-xs font-medium text-cyan-100"><Icon size={18} aria-hidden="true"/>{label}</dt><dd className="mt-1 text-sm font-bold leading-snug sm:text-base">{value}</dd></div>)}
@@ -92,12 +92,12 @@ export default function WowEventPage() {
  <div id="weather" className="scroll-mt-28"><WowWeather /></div>
  </div><aside className="min-w-0 lg:sticky lg:top-24"><WowRegistration /></aside></div>
  <section id="actions" className="mt-10 scroll-mt-28 rounded-3xl bg-[#101e50] p-5 text-white sm:p-8"><h2 className="text-2xl font-bold">{ar?"احفظ وشارك الفعالية":"Save & share the event"}</h2><div className="mt-4 flex min-w-0 gap-2 overflow-x-auto overscroll-x-contain pb-2 sm:gap-3" aria-label={ar?"اختصارات حفظ ومشاركة الفعالية":"Event save and share shortcuts"}>{[
- {label:"Google",description:"Google Calendar",Icon:CalendarPlus,href:"https://calendar.google.com/calendar/render?action=TEMPLATE&text=EO%20Riyadh%20at%20a%20Glance&dates=20261211T120000Z%2F20261211T200000Z&location=Riyadh%20Golf%20Club%2C%20Riyadh&details="+encodeURIComponent(eventUrl)},
+ {label:"Google",description:"Google Calendar",Icon:CalendarPlus,href:"https://calendar.google.com/calendar/render?action=TEMPLATE&text=EO%20Riyadh%20at%20a%20Glance&dates=20261218T120000Z%2F20261218T200000Z&location=Riyadh%20Golf%20Club%2C%20Riyadh&details="+encodeURIComponent(eventUrl)},
  {label:ar?"التقويم":"Calendar",description:ar?"تقويم Apple أو Outlook":"Apple or Outlook calendar",Icon:CalendarDays,href:"/events/wow-2026/event.ics"},
  {label:"WhatsApp",description:ar?"مشاركة عبر واتساب":"Share on WhatsApp",Icon:MessageCircle,href:"https://wa.me/?text="+encodeURIComponent("EO Riyadh at a Glance | "+eventUrl)},
  {label:"LinkedIn",description:ar?"مشاركة عبر LinkedIn":"Share on LinkedIn",Icon:Briefcase,href:"https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(eventUrl)},
  {label:"X",description:ar?"مشاركة عبر X":"Share on X",Icon:Share2,href:"https://twitter.com/intent/tweet?text="+encodeURIComponent("EO Riyadh at a Glance")+"&url="+encodeURIComponent(eventUrl)},
- {label:ar?"البريد":"Email",description:ar?"مشاركة الدعوة بالبريد الإلكتروني":"Share invitation by email",Icon:Mail,href:"mailto:?subject="+encodeURIComponent("EO Riyadh at a Glance")+"&body="+encodeURIComponent("Friday, December 11, 2026 | Riyadh Golf Club, Riyadh\n"+eventUrl)}
+ {label:ar?"البريد":"Email",description:ar?"مشاركة الدعوة بالبريد الإلكتروني":"Share invitation by email",Icon:Mail,href:"mailto:?subject="+encodeURIComponent("EO Riyadh at a Glance")+"&body="+encodeURIComponent("Friday, December 18, 2026 | Riyadh Golf Club, Riyadh\n"+eventUrl)}
  ].map(({label,description,Icon,href})=><a key={label} aria-label={label + " · " + description} title={description} className="flex min-h-16 min-w-[76px] flex-1 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-white/30 bg-white/10 px-2 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-cyan-300 sm:min-w-[90px]" href={href}><Icon size={21} aria-hidden="true"/><span>{label}</span></a>)}</div></section>
  <h2 className="mt-8 text-lg font-bold text-indigo-950">{ar?"مجتمعنا":"Our community"}</h2>
  <div className="mt-4 flex flex-wrap gap-4"><Link className="font-bold text-indigo-700 underline" href="/register">{ar?"التسجيل في وصول":"Join Wosool"}</Link><Link className="font-bold text-indigo-700 underline" href="/eoa/account">{ar?"حساب مسرّعة EO":"EO Accelerator account"}</Link><a className="font-bold text-indigo-700 underline" href="https://eonetwork.org/chapter/riyadh">EO Riyadh</a></div>

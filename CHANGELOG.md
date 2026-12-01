@@ -1,3 +1,7 @@
+## EO Riyadh at a Glance — date change to 18 December 2026
+
+- Rescheduled the event from Friday 11 December to Friday 18 December 2026. Retained Riyadh Golf Club, 3:00–11:00 PM Riyadh time, the official programme and agenda, existing event identity, Luma link and participant/approval records. Updated the public listing and hero, metadata, email sharing and future RSVP mail, Google/ICS calendar and registration cutoff. A guarded migration moves the existing canonical record's former start/end together. Added registration boundary and canonical-date regression tests. External Luma schedule, previous attendee notifications, local prayer slots, CI and production migration/deployment require separate verification.
+
 ## EO Riyadh at a Glance — 2026-12-01
 
 - Renamed EO Riyadh WOW Event to **EO Riyadh at a Glance** across public event pages, event listing, metadata, sharing links, calendar invitations, future RSVP emails and the canonical event database record. Preserved the existing URL, event date, venue, registration, ticket link and calendar UID. External Luma title and live deployment require separate verification.
