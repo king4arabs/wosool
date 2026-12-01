@@ -1,3 +1,7 @@
+## Public copy cleanup — 2026-12-01
+
+- Shortened Arabic and English copy in the FAQ, public API introduction, accelerator mentoring and example directory. The sitewide browser crawl now flags visible AI notes, standalone pause text and anti-scraping labels. Accessibility names and directory access controls are preserved. See [testing](TESTING.md).
+
 ## Accelerator partners and ecosystem directory — 2026-12-01
 
 - Displayed featured logos in full color after the accelerator homepage hero and at the top of the partners page, with bilingual relationship labels. Consolidated overlapping directories into one expandable, filterable list and retained program-published listings, official websites and partnership enquiries. Frontend only. See the [EOA guide](docs/EOA.md).

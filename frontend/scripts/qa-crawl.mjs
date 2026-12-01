@@ -20,6 +20,7 @@
  * Writes qa-report.json next to the working directory and exits 1 when anything fails.
  */
 import { chromium } from "playwright"
+import { publicCopyMarker } from "./public-copy.mjs"
 import { readdirSync, readFileSync, statSync, writeFileSync, existsSync } from "node:fs"
 import { join, relative, sep } from "node:path"
 import { createRequire } from "node:module"
@@ -70,7 +71,13 @@ if (process.env.QA_ADMIN_EMAIL) roles.push({ name: "admin", email: process.env.Q
 // Optional focus for a quick re-check: QA_ROLES=admin, QA_ROUTES=/admin,/news (prefix match).
 const ONLY_ROLES = process.env.QA_ROLES?.split(",").filter(Boolean)
 const ONLY_ROUTES = process.env.QA_ROUTES?.split(",").filter(Boolean)
-const all = [...routes(), ...DYNAMIC].filter(route => !ONLY_ROUTES || ONLY_ROUTES.some(prefix => route.startsWith(prefix)))
+const manifest = new URL("../.next/prerender-manifest.json", import.meta.url)
+const generatedPages = existsSync(manifest)
+  ? Object.entries(JSON.parse(readFileSync(manifest, "utf8")).routes)
+      .filter(([, entry]) => entry.srcRoute?.includes("["))
+      .map(([route]) => route)
+  : []
+const all = [...new Set([...routes(), ...generatedPages, ...DYNAMIC])].filter(route => !ONLY_ROUTES || ONLY_ROUTES.some(prefix => route.startsWith(prefix)))
 const browser = await chromium.launch(existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {})
 const failures = []
 let visits = 0
@@ -127,6 +134,8 @@ for (const role of roles.filter(role => !ONLY_ROLES || ONLY_ROLES.includes(role.
             return []
           }).slice(0, 3),
         }))
+        const copyIssue = publicCopyMarker(await page.locator("body").innerText())
+        if (copyIssue) problems.push(`Visible internal copy: ${copyIssue}`)
         if (check.crashed) problems.push("error boundary shown")
         if (check.overflow > 1) problems.push(`horizontal overflow ${check.overflow}px`)
         if (check.squashed.length) problems.push(`word broken across lines in a button or link: ${check.squashed.join(", ")}`)
