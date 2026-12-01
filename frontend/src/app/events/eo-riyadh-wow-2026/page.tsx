@@ -89,6 +89,7 @@ export default function WowEventPage() {
  </figure>)}</div></div>)}
  </div>
  <p className="mt-3 text-sm text-slate-600">{ar?"للجولف: بولو، بنطال طويل وحذاء مناسب للملعب.":"Golf: polo shirt, full-length trousers and suitable golf shoes."}</p>
+ <p className="mt-3 rounded-xl border border-indigo-100 bg-indigo-50 p-3 text-sm font-semibold leading-6 text-indigo-950">{ar?"يفضل ارتداء ملابس شتوية دافئة خلال الفترة المسائية.":"Warm winter clothing is recommended for the evening."}</p>
  <div id="weather" className="scroll-mt-28"><WowWeather /></div>
  </div><aside className="min-w-0 lg:sticky lg:top-24"><WowRegistration /></aside></div>
  <section id="actions" className="mt-10 scroll-mt-28 rounded-3xl bg-[#101e50] p-5 text-white sm:p-8"><h2 className="text-2xl font-bold">{ar?"احفظ وشارك الفعالية":"Save & share the event"}</h2><div className="mt-4 flex min-w-0 gap-2 overflow-x-auto overscroll-x-contain pb-2 sm:gap-3" aria-label={ar?"اختصارات حفظ ومشاركة الفعالية":"Event save and share shortcuts"}>{[
