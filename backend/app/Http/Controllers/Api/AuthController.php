@@ -89,6 +89,41 @@ class AuthController extends Controller
         return response()->json(['message' => __('messages.registration.code_sent'), 'user' => $this->formatUser($user)], 201);
     }
 
+    /**
+     * Compatibility registration endpoint used by the WOW 2026 landing page.
+     * Keep account creation governed by the canonical registration method and
+     * only add the external ticket destination expected by that page.
+     */
+    public function wowRegister(Request $request): JsonResponse
+    {
+        $response = $this->register($request);
+        $payload = $response->getData(true);
+
+        return response()->json(
+            [...$payload, 'ticket_url' => config('services.wow.luma_url')],
+            $response->getStatusCode(),
+        );
+    }
+
+    /**
+     * Finish the WOW registration flow for an already authenticated account.
+     */
+    public function wowRegistration(Request $request): JsonResponse
+    {
+        $request->validate([
+            'phone' => ['required', 'string', 'max:50'],
+            'company' => ['nullable', 'string', 'max:255'],
+            'eo_interest' => ['nullable', 'boolean'],
+            'eoa_interest' => ['nullable', 'boolean'],
+            'consent' => ['accepted'],
+        ]);
+
+        return response()->json([
+            'message' => 'Continue to ticket booking.',
+            'ticket_url' => config('services.wow.luma_url'),
+        ]);
+    }
+
     public function verifyRegistration(Request $request): JsonResponse
     {
         $data = $request->validate(['code' => ['required', 'string', 'regex:/^[0-9]{6}$/']]);

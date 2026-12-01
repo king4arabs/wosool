@@ -42,4 +42,8 @@ return [
         'request_timeout' => (int) env('OPENAI_REQUEST_TIMEOUT', 30),
     ],
 
+    'wow' => [
+        'luma_url' => env('WOW_LUMA_URL', 'https://luma.com/8fccrqkx'),
+    ],
+
 ];

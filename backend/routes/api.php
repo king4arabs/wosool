@@ -62,6 +62,11 @@ Route::prefix('v1')->group(function () {
     Route::get('/auth/csrf-cookie', [AuthController::class, 'csrf']);
     Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
     Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
+    // Compatibility endpoints for the deployed WOW 2026 landing page. The
+    // page predates the general event RSVP workflow but still uses the normal
+    // account/session registration flow.
+    Route::post('/auth/wow-register', [AuthController::class, 'wowRegister'])->middleware('throttle:5,1,wow-register');
+    Route::middleware('auth:sanctum')->post('/wow-registration', [AuthController::class, 'wowRegistration'])->middleware('throttle:10,1,wow-registration');
     Route::post('/auth/forgot-password', [PasswordController::class, 'forgot'])->middleware('throttle:5,1');
     Route::post('/auth/reset-password', [PasswordController::class, 'reset'])->middleware('throttle:5,1');
 

@@ -51,6 +51,33 @@ class AuthEndpointsTest extends TestCase
         \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\RegistrationOtpMail::class);
     }
 
+    public function test_wow_registration_returns_the_ticket_url(): void
+    {
+        $response = $this->postJson('/api/v1/auth/wow-register', [
+            'name' => 'WOW Guest',
+            'email' => 'wow@example.com',
+            'password' => 'Password1',
+            'password_confirmation' => 'Password1',
+            'consent' => true,
+            'account_consent' => true,
+            'phone' => '+966500000000',
+        ]);
+
+        $response->assertCreated()
+            ->assertJsonPath('ticket_url', 'https://luma.com/8fccrqkx')
+            ->assertJsonStructure(['user' => ['id', 'email'], 'ticket_url']);
+    }
+
+    public function test_authenticated_wow_registration_returns_the_ticket_url(): void
+    {
+        $user = User::factory()->create(['email' => 'wow-member@example.com', 'password' => 'Password1']);
+
+        $this->actingAs($user)->postJson('/api/v1/wow-registration', [
+            'phone' => '+966500000000',
+            'consent' => true,
+        ])->assertOk()->assertJsonPath('ticket_url', 'https://luma.com/8fccrqkx');
+    }
+
     public function test_registration_requires_the_invitation_for_the_approved_email(): void
     {
         Application::create([
