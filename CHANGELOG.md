@@ -1,3 +1,7 @@
+## Consolidated founder and startup news refresh — 2026-12-01
+
+- Reconciled the unmerged 29–30 November Democrance, NJD Games, Iliad and Trella additions against current main, refreshed the existing Nour Al Hassan / Arabic.AI (Tarjama) profile without changing its identity key, and added the bilingual FedAI brief. 448 founders, 239 companies and 167 news records in the candidate. See [editorial evidence](docs/research/CONTENT-REFRESH-2026-12-01.md). Existing database records, membership, hosting and artwork files untouched; CI and independent review pending.
+
 ## EO Riyadh WOW venue change — 2026-11-30
 
 - Changed the organizer-designated venue to Riyadh Golf Club (نادي الرياض للقولف) and renamed the 3–5 PM activity to Experience RGC / تجربة قولف, following the club's official spelling. Updated the event labels, maps and QR code, event listing, SEO/social metadata, weather section, calendar exports and future RSVP emails. Added a guarded database migration; existing registrations, approvals, date and hours remain unchanged. The existing sunset artwork is decorative, not a venue photograph. Previously delivered messages and the external Luma listing require separate organizer updates. CI, migration and production checks remain pending.
