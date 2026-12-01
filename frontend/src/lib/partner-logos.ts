@@ -7,6 +7,7 @@ export type PartnerLogo = {
   name_en: string
   website?: string
   logo_path?: string
+  caption?: string
 }
 
 // Owner-requested display list (2026-10-11). Shown whenever the public API has no
