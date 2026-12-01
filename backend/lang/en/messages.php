@@ -21,6 +21,7 @@ return [
         'resend_wait' => 'Wait one minute before requesting another code.',
         'mail_unavailable' => 'We cannot send verification emails right now. Please try again later.',
         'send_failed' => 'We could not send your code. Please try again.',
+        'event_verification_required' => 'Verify your email before registering for an event. We sent a verification code to your inbox.',
         'application_locked' => 'Your application is already under review or approved.',
         'upload_session' => 'Sign in again to upload images.',
         'upload_locked' => 'Images can no longer be changed here once your application is sent. After approval, update them from your profile settings.',

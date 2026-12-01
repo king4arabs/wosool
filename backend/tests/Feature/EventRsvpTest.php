@@ -6,6 +6,7 @@ use App\Models\Event;
 use App\Models\User;
 use Database\Seeders\RoleAndPermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class EventRsvpTest extends TestCase
@@ -16,6 +17,7 @@ class EventRsvpTest extends TestCase
     {
         parent::setUp();
         $this->seed(RoleAndPermissionSeeder::class);
+        Mail::fake();
     }
 
     private function makeEvent(array $attrs = []): Event
@@ -53,6 +55,24 @@ class EventRsvpTest extends TestCase
             'user_id' => $user->id,
             'status' => 'approved',
         ]);
+    }
+
+    public function test_unverified_member_receives_a_verification_code_instead_of_an_rsvp(): void
+    {
+        $user = User::factory()->unverified()->member()->create();
+        $event = $this->makeEvent();
+
+        $this->actingAs($user)
+            ->postJson("/api/v1/member/events/{$event->slug}/rsvp", ['attendance_type' => 'in_person'])
+            ->assertForbidden()
+            ->assertJsonPath('reason', 'email_unverified')
+            ->assertJsonPath('verification_sent', true);
+
+        $this->assertDatabaseMissing('event_rsvps', [
+            'event_id' => $event->id,
+            'user_id' => $user->id,
+        ]);
+        Mail::assertSent(\App\Mail\RegistrationOtpMail::class);
     }
 
     public function test_past_event_rejects_registration_even_if_status_is_upcoming(): void

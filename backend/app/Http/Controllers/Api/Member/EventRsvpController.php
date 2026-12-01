@@ -7,6 +7,7 @@ use App\Http\Resources\EventResource;
 use App\Models\AnalyticsEvent;
 use App\Models\Event;
 use App\Models\User;
+use App\Services\RegistrationOtp;
 use App\Services\ChatRoomService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -106,6 +107,20 @@ class EventRsvpController extends Controller
     {
         $event = Event::where('slug', $slug)->firstOrFail();
         $user = $request->user();
+
+        // Event participation requires a verified address. Legacy member
+        // accounts can reach this endpoint without the onboarding gate, so
+        // issue the verification code here before allowing an RSVP.
+        if (! $user->hasVerifiedEmail()) {
+            app(RegistrationOtp::class)->send($user);
+
+            return response()->json([
+                'message' => __('messages.registration.event_verification_required'),
+                'reason' => 'email_unverified',
+                'verification_sent' => true,
+            ], 403);
+        }
+
         $payload = $request->validate([
             'attendance_type' => ['required', 'in:in_person,online,hybrid'],
             'reason_to_attend' => ['nullable', 'string', 'max:2000'],
