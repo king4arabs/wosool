@@ -1,6 +1,53 @@
-## Founder and startup news refresh — 2026-11-29
+## Regional metric source refresh — 2026-12-01
 
-- Added Democrance founder and two bilingual news briefs on its acquisition and Iliad Partners' final fund close. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-11-29.md). Candidate only; no production import or deployment.
+- Updated GCC/MENA tracked counts and their observation dates; unchanged growth periods remain intact. Restored unavailable worldwide founder count instead of substituting ecosystems. Retained sourced MENA top-100 listed-company sales scope. Updated contract and isolated browser regressions. No deployment or automatic-merge promotion. [Evidence and data gaps](docs/research/REGIONAL-METRICS-2026-12-01.md).
+## Consolidated founder and startup news refresh — 2026-12-01
+
+- Reconciled the unmerged 29–30 November Democrance, NJD Games, Iliad and Trella additions against current main, refreshed the existing Nour Al Hassan / Arabic.AI (Tarjama) profile, and re-verified Dr. Mohammed Alhussein's Mozn role and active company website from current official English and Arabic pages without changing either identity key. Added the bilingual FedAI brief. Candidate: 448 founders, 239 companies and 167 news records; zero integrity problems and 293 founder reviews due. See [consolidated evidence](docs/research/CONTENT-REFRESH-2026-12-01.md) and [Mozn review](docs/research/FOUNDER-REVIEW-2026-12-01.md). Existing database records, membership, hosting and artwork files untouched; fresh exact-head CI and independent review required.
+
+## EO Riyadh WOW venue change — 2026-11-30
+
+- Changed the organizer-designated venue to Riyadh Golf Club (نادي الرياض للقولف) and renamed the 3–5 PM activity to Experience RGC / تجربة قولف, following the club's official spelling. Updated the event labels, maps and QR code, event listing, SEO/social metadata, weather section, calendar exports and future RSVP emails. Added a guarded database migration; existing registrations, approvals, date and hours remain unchanged. The existing sunset artwork is decorative, not a venue photograph. Previously delivered messages and the external Luma listing require separate organizer updates. CI, migration and production checks remain pending.
+
+## Contact page leads with Wosool topics; EOA browser gate explains logo failures — 2026-11-30
+
+- **Found (390px, Arabic and English):** the main `/contact` form opened with three EO Riyadh Accelerator topics ("EOA privacy", "EOA fees", "EOA coaching"), each with the same description ("Contact the Accelerator team"), above "General question". Visitors who are not applicants met an unexplained acronym first, and the three options could not be told apart without knowing the program.
+- **Changed:** Wosool topics now come first (General question stays the default) and the Accelerator topics are grouped last with their own descriptions that name the program in both languages (fees and payment, coaching sessions, application data). Category values and labels are unchanged, so the API, admin inbox filters, `/eoa/contact` and `?category=` links are unaffected. New test in `frontend/src/lib/contact-inbox.test.ts`; it fails on the old order.
+- **CI gate:** the last `main` run (#293 merge) failed in `check-eoa-public-layout.mjs` at `webkit/ar/1440px` partners: after the planned fresh-page recovery, a directory `<img>` disappeared when `BrandLogo` moved through its fallbacks, but the gate kept indexing the changing `<img>` collection until it timed out. The gate now scrolls the nine stable logo spaces and waits for each to settle as loaded artwork, framed reviewed artwork or a named text fallback. Pending, broken and empty spaces remain failures. Failure output retains page, image-request and server-log diagnostics.
+- **Regression fixture:** one Chromium English 390px case deliberately rejects The Garage's local artwork and requires the exact `The Garage` fallback. The settling helper's unit tests fail pending, broken and missing results and are part of `test:hosting`.
+- **Verified locally:** 12 hosting tests, 473 frontend tests, lint and type-check pass. The production build passes with 99 static pages. The Playwright CDN returned HTTP 403, so the full Chromium/Firefox/WebKit run remains required in hosted CI. No API, schema, data, dependency, production record, deployment or hosting setting changed.
+
+## Footer no longer repeats the page's own task; EOA WebKit prefetch race — 2026-11-29
+
+- **Found (390px, Arabic and English):** the footer's "Join Wosool" invitation, which links to `/apply`, appeared on the signup and sign-in pages themselves (`/register`, `/login`, password recovery, email verification, onboarding, founder activation). On `/newsletter`, where a subscriber confirms or unsubscribes, a second "subscribe" box sat directly under the unsubscribe button.
+- **Changed:** a new `footerPromotions(pathname)` helper in `frontend/src/lib/navigation.ts` hides the invitation on those account-entry routes (EOA pages already hid it) and hides the footer newsletter box on `/newsletter` only. Every other page, and the newsletter box on the account pages, is unchanged. Two new tests in `navigation.test.ts`; the wiring test fails on the old footer.
+- `check-newsletter.mjs` took its footer preview screenshot on `/newsletter`; it now asserts that page has no footer signup and takes the preview on `/`.
+- **CI gate:** PR #293's last `frontend` run failed once at `webkit/en/320px` with `Fetch API cannot load …/eoa/eligibility?_rsc=… due to access control checks`: WebKit reports an RSC prefetch cancelled by the next scripted `page.goto` as an uncaught page error. `check-eoa-public-layout.mjs` now lets in-flight `_rsc` requests finish (up to 5 s) before each navigation. The script-error assertion is unchanged.
+- **Verified locally:** `npm run verify` passes; full QA crawl 422 visits / 0 problems before the change and a focused 40-visit crawl after it. WebKit is not installed in this sandbox, so the browser gate itself is a CI result. No API, data, dependency, deployment or hosting change.
+
+## Company stage shows as words in Arabic and English — 2026-11-28
+
+- **Found:** founder cards, founder profiles, the `/founders` stage filter and the member profile/company stage pickers printed the stored stage as-is. The profile form saves codes (`seed`, `series-a`) and the company form saves English labels (`Seed`, `Series A`), so Arabic pages showed English and English pages could show lowercase codes such as `seed`.
+- **Changed:** these views now use the existing `programStageLabel` helper (already used for programs and member matches), with `exited` added. Stored values, filter values, API and data are unchanged; Arabic text a member typed is shown as written. Moved the partner-logo `eslint-disable` comment onto its own line so lint is warning-free.
+- **Verified locally:** new label and wiring tests in `frontend/src/lib/program-labels.test.ts`; `npm run verify` and the QA crawl results are recorded in the PR. No API, schema, migration, dependency, deployment or hosting change.
+
+## Transactional email plain-text part is readable and links to wosool.org — 2026-11-27
+
+- **Found:** rendering the `text/plain` part of the shared bilingual email (`mail/bilingual.blade.php`, used by every `WosoolMail` and notification) showed four problems. It opened with `Wosool: https://api.wosool.org` (Laravel's default text header prints `APP_URL`, the API host). Detail rows ran together (`QuestionHow do I price…`). The copy-the-link fallback had no space before the URL and the action label had no link next to it. The footer was Laravel's `© Wosool. All rights reserved.` instead of the HTML footer.
+- **Fixed:** the button, detail rows and link fallback are now `mail::wosool-*` components with `html/` and `text/` versions. Plain text shows `Label: value` rows and the action label followed by its URL, and drops the "if the button does not work" line. New text header and footer mirror the HTML ones: brand, `FRONTEND_URL`, the sender address and the bilingual "if you did not request this" line. The HTML part is byte-for-byte unchanged (compared before and after for a detail-row email and a code email). The newsletter has its own text template and is not affected.
+- **Test:** `TransactionalEmailTest::test_plain_text_part_is_readable_and_links_to_the_public_site` sends a `WosoolMail` and a notification through the array mailer with `APP_URL=https://api.wosool.org`. It checks the text part for the public-site header, no API host, `Label: value` rows, labelled links, the footer and no HTML entities, and that the HTML part keeps its button, fallback and detail table. It fails on the old templates.
+- No API, schema, data, dependency, deployment or hosting change.
+
+## Newsletter plain-text part matches each email and no longer shows HTML entities — 2026-11-26
+
+- **Found:** the plain-text part of newsletter emails (`mail/newsletter-text.blade.php`), which text-only clients and some previews show, escaped values as HTML, so a story such as "Founders & funds: Ali's raise" arrived as `Founders &amp; funds: Ali&#039;s raise`. The monthly digest also opened with the welcome line ("Welcome to Wosool: monthly news…"), and the main link had no label.
+- **Fixed:** the text part now uses the same heading and intro as the HTML part for confirm, welcome and digest emails in Arabic and English, prints values without HTML escaping (it is sent as `text/plain`), labels the main link ("Confirm subscription:" / "Explore the Wosool community:") and adds the "Key updates" heading. HTML part, subjects, headers, unsubscribe handling and sending logic are unchanged.
+- **Tests:** new `NewsletterTest::test_plain_text_part_matches_each_kind_and_does_not_contain_html_entities` (fails on the old template) checks all six kind/language combinations for raw `&`, apostrophes and quotes, the correct heading only, the labelled action link and the unsubscribe link outside confirmation emails.
+
+## Email header logo shows in Gmail and Outlook — 2026-11-25
+
+- **Found:** the shared transactional email header used the official horizontal logo as an SVG. Gmail and Outlook do not display SVG images, so recipients saw alt text instead of the logo.
+- **Changed:** the same artwork is served as `frontend/public/wosool-logo-eo.png` (480×108, transparent, 2× the 240px display width) and used by the shared header. New test: the header image is a PNG/JPEG that exists in `frontend/public`, at least 2× display width, with proportional `width`/`height` (fails on the SVG header). Rendered at 390px and 1366px: logo at 240px, no horizontal overflow. No API, data, deployment or hosting change.
 
 ## Database assurance and scoped fixture corrections — 2026-11-28
 

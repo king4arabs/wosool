@@ -2245,14 +2245,17 @@
   },
   {
     "company_key": "tarjama",
-    "company": "Tarjama",
-    "website": "https://tarjama.com/",
-    "reviewed_at": "2026-11-12",
+    "company": "Arabic.AI (Tarjama)",
+    "website": "https://arabic.ai/",
+    "reviewed_at": "2026-12-01",
     "source_url": "https://tarjama.com/",
     "asset_kind": "icon",
-    "src": "/company-logos/tarjama.svg",
-    "tone": "light",
-    "status": "existing-local-asset"
+    "src": null,
+    "tone": null,
+    "status": "unresolved",
+    "source_page": "https://arabic.ai/company/newsroom/",
+    "reason": "Rebrand confirmed. Original Arabic.AI artwork reuse terms and asset not validated; use current company-name fallback. Existing Tarjama artwork remains in the repository for the separate language-services brand.",
+    "legacy_src": "/company-logos/tarjama.svg"
   },
   {
     "company_key": "tawajah",
@@ -2622,5 +2625,16 @@
     "reviewed_at": "2026-11-29",
     "status": "unresolved",
     "reason": "Official brand confirmed; reusable original artwork permission not established. Retain readable company-name fallback."
+  },
+  {
+    "company_key": "njd-games",
+    "company": "NJD Games",
+    "website": "https://www.njdgames.com/",
+    "source_page": "https://www.njdgames.com/",
+    "src": null,
+    "tone": null,
+    "reviewed_at": "2026-11-30",
+    "status": "unresolved",
+    "reason": "Original artwork reuse permission not established; retain readable company-name fallback."
   }
 ]

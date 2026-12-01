@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { publicJourney, safeRedirect, workspacePath } from './navigation'
+import { footerPromotions, publicJourney, safeRedirect, workspacePath } from './navigation'
 
 test('authentication only redirects to local application routes', () => {
   assert.equal(
@@ -78,4 +79,23 @@ test('all Accelerator accounts return to the canonical workspace without grantin
 test('pending community registrations resume onboarding until admin activation', () => {
   for (const registration_step of ['verify', 'profile', 'review']) assert.equal(workspacePath({ registration_step }), '/onboarding')
   assert.equal(workspacePath({ registration_step: 'active' }), '/dashboard')
+})
+
+test('the footer does not repeat the page\'s own task', () => {
+  for (const path of ['/apply', '/register', '/login', '/forgot-password', '/reset-password', '/verify-email', '/onboarding', '/activate-founder', '/Register/', '/reset-password/abc']) {
+    assert.equal(footerPromotions(path).invitation, false, `${path} must not invite the visitor to join again`)
+    assert.equal(footerPromotions(path).newsletter, true, `${path} keeps the newsletter signup`)
+  }
+  assert.deepEqual(footerPromotions('/newsletter'), { invitation: true, newsletter: false })
+  assert.deepEqual(footerPromotions('/newsletter/'), { invitation: true, newsletter: false })
+  for (const path of ['/', '/founders', '/news', '/contact', '/registered-companies', '/login-help']) {
+    assert.deepEqual(footerPromotions(path), { invitation: true, newsletter: true }, path)
+  }
+  assert.deepEqual(footerPromotions('/eoa/apply'), { invitation: false, newsletter: true })
+})
+
+test('the footer gates both promotions through footerPromotions', () => {
+  const footer = readFileSync(new URL('../components/layout/Footer.tsx', import.meta.url), 'utf8')
+  assert.match(footer, /\{promotions\.newsletter && <NewsletterSignup \/>\}/)
+  assert.match(footer, /\{promotions\.invitation && \(/)
 })

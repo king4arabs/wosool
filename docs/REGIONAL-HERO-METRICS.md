@@ -1,6 +1,10 @@
 # Regional hero indicators
 
-## Current evidence review — 1 November 2026
+## Current review
+
+See [1 December 2026 evidence and verification](research/REGIONAL-METRICS-2026-12-01.md) for the current values and gaps. It supersedes the snapshot below, including the now-sourced MENA listed-company sales benchmark.
+
+## Historical evidence review — 1 November 2026
 
 Component: `frontend/src/components/sections/RegionalHeroMetrics.tsx`.
 Four cards show founder counts, company counts, revenue growth and **funding-deal-count growth**. Regions overlap and must never be summed. Each populated card preserves source, period and population scope. Counts below are database coverage, not censuses of active businesses or unique regional founders. Review dates must not appear as editorial badges in the public interface; observation dates for dynamic counts are reference periods.
