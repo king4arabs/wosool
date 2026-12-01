@@ -1,3 +1,11 @@
+## EO Riyadh at a Glance — eight aligned partner logos
+
+- Added PICNIC, AXN Events and Riyadh Golf Club from the organizer-supplied original JPEGs as cropped transparent, antialiased PNGs. The eight requested partner logos share a single responsive row with equal-width tracks, centered contain sizing, consistent height and gaps, original proportions and contrast-aware surfaces. Narrow screens scroll horizontally without wrapping; desktop fits all eight when space permits. Retained existing administrator publication controls and added a separate additive migration for the three logos. Updated regression tests and documentation. Source changes verified; CI, database migration, merge and live rendering remain pending.
+
+## EO Riyadh at a Glance — partner logos — 2026-12-01
+
+- Added the organizer-requested LAMARKA, Misk Foundation, CODE by MCIT, The Garage and Monsha’at event partner roster using existing reviewed local artwork and organization websites. A guarded, additive migration preserves existing partners and administrator publication choices; the public strip continues to use published API records only. Reused BrandLogo framing, original colors and navy contrast for the white LAMARKA wordmark. Added migration and public-visibility regression coverage. No new sponsorship terms or relationship evidence are asserted. CI, migration and production rendering remain to be verified.
+
 ## EO Riyadh at a Glance — date change to 18 December 2026
 
 - Rescheduled the event from Friday 11 December to Friday 18 December 2026. Retained Riyadh Golf Club, 3:00–11:00 PM Riyadh time, the official programme and agenda, existing event identity, Luma link and participant/approval records. Updated the public listing and hero, metadata, email sharing and future RSVP mail, Google/ICS calendar and registration cutoff. A guarded migration moves the existing canonical record's former start/end together. Updated the weather section with a preliminary long-range outlook (approximately 20°C high and 9°C low), and added warm evening clothing advice to the weather, dress code and future RSVP emails. Added registration boundary and canonical-date regression tests. External Luma schedule, previous attendee notifications, local prayer slots, CI and production migration/deployment require separate verification.
