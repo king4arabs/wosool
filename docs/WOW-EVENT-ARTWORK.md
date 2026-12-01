@@ -1,4 +1,4 @@
-# EO Riyadh WOW 2026 — artwork and release verification
+# EO Riyadh at a Glance — artwork and release verification
 
 The [event page](https://wosool.org/events/eo-riyadh-wow-2026) uses the organizer-provided golf sunset design and generated dress-code reference, not documentary photographs of the venue or actual attendees.
 
@@ -36,3 +36,7 @@ The organizer-supplied schedule includes Asr at 2:45 PM, the 3–5 PM golf tourn
 ## Venue relocation — 30 November 2026
 
 The organizer changed the venue to [Riyadh Golf Club](https://riyadhgolf.com/), Riyadh. The 3–5 PM activity is now [Experience RGC](https://riyadhgolf.com/experience-rgc) / تجربة قولف; first-come-first-served remains. Verify the new local QR code and directions, metadata, calendar location, emails and migrated database record. Existing decorative golf artwork is not a photograph of the new venue. No event time, membership or approval changes. Update the independent Luma listing and notify previously registered attendees through the organizer's approved process; previously delivered emails and downloaded calendar files cannot be silently changed.
+
+## Event rename — 1 December 2026
+
+The organizer renamed the event to **EO Riyadh at a Glance**. The existing canonical URL, event identity, calendar UID, ticket link and participant records are preserved. The updated display title is used on the public event and listing pages, metadata, sharing links, calendar summary and future ticket emails. A guarded database migration renames the former title without changing any approvals or registration data. Verify the deployed title and independently update the external Luma listing; previously delivered emails and downloaded calendars are not retroactively edited.
