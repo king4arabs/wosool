@@ -39,7 +39,7 @@ class EventArabicTextTest extends TestCase
     public function test_the_wow_event_has_arabic_description_and_venue(): void
     {
         $this->getJson('/api/v1/events/eo-riyadh-wow-2026')->assertOk()
-            ->assertJsonPath('data.title', 'EO Riyadh WOW Event')
+            ->assertJsonPath('data.title', 'EO Riyadh at a Glance')
             ->assertJsonPath('data.translations.ar.location', 'نادي الرياض للقولف، الرياض')
             ->assertJsonPath('data.translations.ar.description', 'قولف وحوارات ريادية وتواصل وعشاء مع EO الرياض ومسرّعة EO الرياض.')
             ->assertJsonMissingPath('data.translations.ar.title');
