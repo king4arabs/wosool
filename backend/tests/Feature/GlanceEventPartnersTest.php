@@ -14,7 +14,7 @@ class GlanceEventPartnersTest extends TestCase
     {
         $partners = $this->getJson('/api/v1/events/eo-riyadh-wow-2026')
             ->assertOk()->json('data.sponsor_partner_blocks');
-        $this->assertSame(['LAMARKA', 'Misk Foundation', 'CODE by MCIT', 'The Garage', 'Monsha’at'], array_column($partners, 'name'));
+        $this->assertSame(['LAMARKA', 'Misk Foundation', 'CODE by MCIT', 'The Garage', 'Monsha’at', 'PICNIC', 'AXN Events', 'Riyadh Golf Club'], array_column($partners, 'name'));
         foreach ($partners as $partner) {
             $this->assertStringStartsWith('https://wosool.org/', $partner['logo_url']);
             $this->assertStringStartsWith('https://', $partner['cta_link']);
@@ -30,12 +30,15 @@ class GlanceEventPartnersTest extends TestCase
         ];
         $event->update(['sponsor_partner_blocks' => $existing]);
         $migration = require database_path('migrations/2026_12_01_191000_add_glance_event_partners.php');
+        $additional = require database_path('migrations/2026_12_01_191500_add_glance_event_supplied_logos.php');
         $migration->up();
+        $additional->up();
         $migration->up();
+        $additional->up();
         $partners = $event->fresh()->sponsor_partner_blocks;
-        $this->assertCount(6, $partners);
+        $this->assertCount(9, $partners);
         $this->assertSame($existing, array_slice($partners, 0, 2));
-        $this->assertSame(['Existing partner', 'LAMARKA', 'CODE by MCIT', 'The Garage', 'Monsha’at'], array_column(
+        $this->assertSame(['Existing partner', 'LAMARKA', 'CODE by MCIT', 'The Garage', 'Monsha’at', 'PICNIC', 'AXN Events', 'Riyadh Golf Club'], array_column(
             $this->getJson('/api/v1/events/eo-riyadh-wow-2026')->assertOk()->json('data.sponsor_partner_blocks'), 'name'
         ));
     }

@@ -8,7 +8,12 @@ import { brandLogoSource } from "@/lib/brand-logos"
 import { acceleratorPartnerLogos } from "@/lib/partner-logos"
 
 type Partner = {name:string;logo_url:string;cta_link?:string|null}
-const reviewedPaths = new Set(acceleratorPartnerLogos.flatMap(p => p.logo_path ? [p.logo_path] : []))
+const reviewedPaths = new Set([
+ ...acceleratorPartnerLogos.flatMap(p => p.logo_path ? [p.logo_path] : []),
+ "/events/wow-2026/partners/picnic.png",
+ "/events/wow-2026/partners/axn-events.png",
+ "/events/wow-2026/partners/riyadh-golf-club.png",
+])
 
 function reviewedEventLogo(url: string): string | undefined {
  const source = brandLogoSource(url.startsWith("https://wosool.org/") ? url.slice("https://wosool.org".length) : url)
@@ -29,10 +34,10 @@ export function EventPartners({slug,showEmpty=false}:{slug:string;showEmpty?:boo
  return <section id="partners" aria-labelledby="event-partners-title" className="mt-4 scroll-mt-28 border-t border-slate-200 bg-white px-4 py-8 sm:px-6 sm:py-10">
  <div className="mx-auto max-w-6xl">
  <h2 id="event-partners-title" className="text-center text-2xl font-extrabold text-indigo-950">{ar?"شركاؤنا":"Our Partners"}</h2>
- {partners.length?<div className="mt-5 flex min-w-0 items-center gap-2">
+ {partners.length?<div dir="ltr" className="mt-5 flex min-w-0 items-center gap-1.5 sm:gap-2">
  <button type="button" aria-label={ar?"السابق":"Previous logos"} onClick={()=>rail.current?.scrollBy({left:-240,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200"><ChevronLeft aria-hidden="true"/></button>
- <div ref={rail} dir="ltr" tabIndex={0} aria-label={ar?"شعارات الشركاء":"Partner logos"} className="flex min-w-0 flex-1 snap-x gap-3 overflow-x-auto py-3 sm:gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">
- {partners.map((p,i)=><div key={p.name+"-"+i} className="first:ml-auto last:mr-auto flex h-24 w-36 shrink-0 snap-center items-center justify-center rounded-xl border border-slate-200 bg-white p-2 sm:h-28 sm:w-44 sm:p-3">
+ <div ref={rail} dir="ltr" tabIndex={0} aria-label={ar?"شعارات الشركاء":"Partner logos"} className="grid min-w-0 flex-1 grid-flow-col grid-rows-1 auto-cols-[minmax(116px,1fr)] items-center snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain py-3 sm:gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">
+ {partners.map((p,i)=><div key={p.name+"-"+i} className="flex h-20 min-w-0 snap-center items-center justify-center rounded-xl border border-slate-200 bg-white p-2 sm:h-24 sm:p-2">
  {p.cta_link?.startsWith("https://")?<a href={p.cta_link} target="_blank" rel="noopener noreferrer" aria-label={p.name} className="flex h-full w-full items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600"><PartnerLogo partner={p}/></a>:<PartnerLogo partner={p}/>}
  </div>)}
  </div>

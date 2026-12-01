@@ -1,3 +1,7 @@
+## EO Riyadh at a Glance — eight aligned partner logos
+
+- Added PICNIC, AXN Events and Riyadh Golf Club from the organizer-supplied original JPEGs as cropped transparent, antialiased PNGs. The eight requested partner logos share a single responsive row with equal-width tracks, centered contain sizing, consistent height and gaps, original proportions and contrast-aware surfaces. Narrow screens scroll horizontally without wrapping; desktop fits all eight when space permits. Retained existing administrator publication controls and added a separate additive migration for the three logos. Updated regression tests and documentation. Source changes verified; CI, database migration, merge and live rendering remain pending.
+
 ## EO Riyadh at a Glance — partner logos — 2026-12-01
 
 - Added the organizer-requested LAMARKA, Misk Foundation, CODE by MCIT, The Garage and Monsha’at event partner roster using existing reviewed local artwork and organization websites. A guarded, additive migration preserves existing partners and administrator publication choices; the public strip continues to use published API records only. Reused BrandLogo framing, original colors and navy contrast for the white LAMARKA wordmark. Added migration and public-visibility regression coverage. No new sponsorship terms or relationship evidence are asserted. CI, migration and production rendering remain to be verified.
