@@ -6,8 +6,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { BrandLogo } from "@/components/ui/BrandLogo"
 import { brandLogoSource } from "@/lib/brand-logos"
 import { acceleratorPartnerLogos } from "@/lib/partner-logos"
+import { eventPartnersForDisplay, type EventPartner as Partner, type EventPartnerRoster } from "@/lib/event-partner-roster"
 
-type Partner = {name:string;logo_url:string;cta_link?:string|null}
 const reviewedPaths = new Set([
  ...acceleratorPartnerLogos.flatMap(p => p.logo_path ? [p.logo_path] : []),
  "/events/wow-2026/partners/picnic.png",
@@ -19,15 +19,16 @@ function reviewedEventLogo(url: string): string | undefined {
  const source = brandLogoSource(url.startsWith("https://wosool.org/") ? url.slice("https://wosool.org".length) : url)
  return source && reviewedPaths.has(source) ? source : undefined
 }
-export function EventPartners({slug,showEmpty=false}:{slug:string;showEmpty?:boolean}) {
+export function EventPartners({slug,showEmpty=false,fallbackPartners=[]}:{slug:string;showEmpty?:boolean;fallbackPartners?:Partner[]}) {
  const {locale}=useLocale()
  const ar=locale==="ar"
- const [partners,setPartners]=useState<Partner[]>([])
+ const [response,setResponse]=useState<{slug:string;roster:EventPartnerRoster}|null>(null)
+ const partners=eventPartnersForDisplay(response?.slug===slug?response.roster:null,fallbackPartners)
  const rail=useRef<HTMLDivElement>(null)
  useEffect(()=>{
   let active=true
   const controller=new AbortController()
-  api.get<{data:{sponsor_partner_blocks?:Partner[]}}>(`/events/${encodeURIComponent(slug)}`,{signal:controller.signal,cache:"no-store"}).then(r=>{if(active)setPartners((r.data.sponsor_partner_blocks??[]).filter(p=>p.name&&p.logo_url?.startsWith("https://")))}).catch(()=>{if(active)setPartners([])})
+  api.get<{data:EventPartnerRoster}>(`/events/${encodeURIComponent(slug)}`,{signal:controller.signal,cache:"no-store"}).then(r=>{if(active&&r?.data)setResponse({slug,roster:r.data})}).catch(()=>{ /* Retain the approved fallback or last successful response. */ })
   return()=>{active=false;controller.abort()}
  },[slug])
  if(!partners.length&&!showEmpty)return null

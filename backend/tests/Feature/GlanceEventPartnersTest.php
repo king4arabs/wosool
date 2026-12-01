@@ -42,4 +42,18 @@ class GlanceEventPartnersTest extends TestCase
             $this->getJson('/api/v1/events/eo-riyadh-wow-2026')->assertOk()->json('data.sponsor_partner_blocks'), 'name'
         ));
     }
+
+    public function test_public_api_distinguishes_unconfigured_and_intentionally_empty_rosters(): void
+    {
+        $event = Event::where('slug', 'eo-riyadh-wow-2026')->firstOrFail();
+        $event->update(['sponsor_partner_blocks' => null]);
+        $this->getJson('/api/v1/events/eo-riyadh-wow-2026')->assertOk()
+            ->assertJsonPath('data.partner_roster_configured', false)
+            ->assertJsonPath('data.sponsor_partner_blocks', []);
+        $event->update(['sponsor_partner_blocks' => []]);
+        $this->getJson('/api/v1/events/eo-riyadh-wow-2026')->assertOk()
+            ->assertJsonPath('data.partner_roster_configured', true)
+            ->assertJsonPath('data.sponsor_partner_blocks', []);
+    }
+
 }
