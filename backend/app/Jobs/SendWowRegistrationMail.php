@@ -45,6 +45,7 @@ class SendWowRegistrationMail implements ShouldQueue
             $mail = new WosoolMail('wow-rsvp', 'أكمل حجز تذكرتك | EO Riyadh at a Glance', 'Complete your RSVP | EO Riyadh at a Glance', BilingualEmail::data(
                 ar: ['title' => 'أكمل حجز تذكرتك', 'lines' => [
                     'الجمعة 18 ديسمبر 2026، نادي الرياض للقولف، الرياض.',
+                    'يفضل ارتداء ملابس شتوية دافئة خلال الفترة المسائية.',
                     'أكمل طلب الحضور في Luma بالبريد نفسه. الحضور بعد موافقة المنظمين.',
                     'لتفعيل عضوية وصول، أكّد بريدك وأكمل طلب العضوية عبر https://wosool.org/onboarding.',
                     ...($record->eoa_interest ? ['تابع اهتمامك بمسرّعة EOA عبر https://wosool.org/eoa/account.'] : []),
@@ -52,6 +53,7 @@ class SendWowRegistrationMail implements ShouldQueue
                 ]],
                 en: ['title' => 'Complete your RSVP', 'lines' => [
                     'Friday, December 18, 2026 | Riyadh Golf Club, Riyadh.',
+                    'Warm winter clothing is recommended for the evening.',
                     'Use the same email on Luma. Admission requires organizer approval.',
                     'To activate Wosool membership, verify your email and complete your application at https://wosool.org/onboarding.',
                     ...($record->eoa_interest ? ['Follow up on EOA interest at https://wosool.org/eoa/account.'] : []),
