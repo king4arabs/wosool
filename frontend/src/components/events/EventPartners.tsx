@@ -3,8 +3,17 @@ import { useEffect, useRef, useState } from "react"
 import { api } from "@/lib/api"
 import { useLocale } from "@/lib/locale"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { BrandLogo } from "@/components/ui/BrandLogo"
+import { brandLogoSource } from "@/lib/brand-logos"
+import { acceleratorPartnerLogos } from "@/lib/partner-logos"
 
 type Partner = {name:string;logo_url:string;cta_link?:string|null}
+const reviewedPaths = new Set(acceleratorPartnerLogos.flatMap(p => p.logo_path ? [p.logo_path] : []))
+
+function reviewedEventLogo(url: string): string | undefined {
+ const source = brandLogoSource(url.startsWith("https://wosool.org/") ? url.slice("https://wosool.org".length) : url)
+ return source && reviewedPaths.has(source) ? source : undefined
+}
 export function EventPartners({slug,showEmpty=false}:{slug:string;showEmpty?:boolean}) {
  const {locale}=useLocale()
  const ar=locale==="ar"
@@ -22,9 +31,9 @@ export function EventPartners({slug,showEmpty=false}:{slug:string;showEmpty?:boo
  <h2 id="event-partners-title" className="text-center text-2xl font-extrabold text-indigo-950">{ar?"شركاؤنا":"Our Partners"}</h2>
  {partners.length?<div className="mt-5 flex min-w-0 items-center gap-2">
  <button type="button" aria-label={ar?"السابق":"Previous logos"} onClick={()=>rail.current?.scrollBy({left:-240,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200"><ChevronLeft aria-hidden="true"/></button>
- <div ref={rail} dir="ltr" tabIndex={0} aria-label={ar?"شعارات الشركاء":"Partner logos"} className="flex min-w-0 flex-1 snap-x gap-4 overflow-x-auto py-3">
- {partners.map((p,i)=><div key={p.name+"-"+i} className="flex h-24 w-36 shrink-0 snap-center items-center justify-center rounded-xl border border-slate-100 bg-white p-4 sm:w-44">
- {p.cta_link?.startsWith("https://")?<a href={p.cta_link} target="_blank" rel="noopener noreferrer" className="flex h-full w-full items-center justify-center"><PartnerLogo partner={p}/></a>:<PartnerLogo partner={p}/>}
+ <div ref={rail} dir="ltr" tabIndex={0} aria-label={ar?"شعارات الشركاء":"Partner logos"} className="flex min-w-0 flex-1 snap-x gap-3 overflow-x-auto py-3 sm:gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">
+ {partners.map((p,i)=><div key={p.name+"-"+i} className="first:ml-auto last:mr-auto flex h-24 w-36 shrink-0 snap-center items-center justify-center rounded-xl border border-slate-200 bg-white p-2 sm:h-28 sm:w-44 sm:p-3">
+ {p.cta_link?.startsWith("https://")?<a href={p.cta_link} target="_blank" rel="noopener noreferrer" aria-label={p.name} className="flex h-full w-full items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600"><PartnerLogo partner={p}/></a>:<PartnerLogo partner={p}/>}
  </div>)}
  </div>
  <button type="button" aria-label={ar?"التالي":"Next logos"} onClick={()=>rail.current?.scrollBy({left:240,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200"><ChevronRight aria-hidden="true"/></button>
@@ -33,6 +42,8 @@ export function EventPartners({slug,showEmpty=false}:{slug:string;showEmpty?:boo
 }
 function PartnerLogo({partner}:{partner:Partner}){
  const [failed,setFailed]=useState(false)
+ const local = reviewedEventLogo(partner.logo_url)
+ if(local) return <BrandLogo src={local} name={partner.name} loading="eager" />
  if(failed) return <span className="text-center text-sm font-semibold">{partner.name}</span>
  // Partner logos are external URLs entered by administrators; next/image would need every host allowlisted.
  // eslint-disable-next-line @next/next/no-img-element
