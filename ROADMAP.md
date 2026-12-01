@@ -99,6 +99,8 @@ The same-day 1.2.1 follow-up handles the live database's string-valued founding 
 
 ## Roadmap Framing
 
+1 December Mozn founder-review checkpoint: current official English and Arabic leadership pages re-verify Dr. Mohammed Alhussein as Founder & CEO, and Mozn's official HUMAIN page confirms its current enterprise-AI scope. The candidate uses the active `mozn.ai` website and keeps published customer/investment activity separate from earned revenue. Next: pass fresh exact-head CI and independent review, continue Saudi-first stale reviews without advancing unverified dates, restore the deployed OpenAPI route and serving revisions, then use only the existing additive import process when separately authorized. Source publication is not deployment or production import.
+
 17 October API checkpoint: news list/detail now have field-level OpenAPI schemas and real-response Laravel contract tests. The schema/document change requires frontend deployment; it adds no backend runtime behavior or database import. Next contract slice: founder/company/scorecard serialization, then the revenue-evidenced startup directory. Hosting revision/import validation remains external; the public founder API still reports 29 visible records. Track the inherited, currently unpatched dev-only `braces` advisory in the lint dependency chain separately from the clean production dependency audit.
 
 Wosool should mature through **sequenced execution**, not uncontrolled feature expansion. The roadmap is organized to first strengthen delivery foundations, then unlock real product workflows, then scale regionally with production discipline.
