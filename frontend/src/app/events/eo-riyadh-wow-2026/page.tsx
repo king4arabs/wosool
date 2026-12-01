@@ -4,6 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { CalendarDays, CalendarPlus, MessageCircle, Mail, Share2, Briefcase, MapPin, Clock, ArrowUpRight } from "lucide-react"
 import { EventPartners } from "@/components/events/EventPartners"
+import { glanceEventPartners } from "@/lib/event-partner-roster"
 import { WowWeather } from "@/components/events/WowWeather"
 import { WowRegistration } from "@/components/events/WowRegistration"
 import { EoaLogo } from "@/components/eoa/Logo"
@@ -103,5 +104,5 @@ export default function WowEventPage() {
  <h2 className="mt-8 text-lg font-bold text-indigo-950">{ar?"مجتمعنا":"Our community"}</h2>
  <div className="mt-4 flex flex-wrap gap-4"><Link className="font-bold text-indigo-700 underline" href="/register">{ar?"التسجيل في وصول":"Join Wosool"}</Link><Link className="font-bold text-indigo-700 underline" href="/eoa/account">{ar?"حساب مسرّعة EO":"EO Accelerator account"}</Link><a className="font-bold text-indigo-700 underline" href="https://eonetwork.org/chapter/riyadh">EO Riyadh</a></div>
  <p className="mt-3 text-sm"><a className="font-medium text-indigo-700 underline" href="mailto:info@wosool.org">info@wosool.org</a></p>
- </section><EventPartners slug="eo-riyadh-wow-2026" showEmpty /></div></PublicLayout>
+ </section><EventPartners slug="eo-riyadh-wow-2026" showEmpty fallbackPartners={glanceEventPartners} /></div></PublicLayout>
 }

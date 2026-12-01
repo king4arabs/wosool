@@ -1,3 +1,7 @@
+## EO Riyadh at a Glance — reliable partner visibility — 2026-12-01
+
+- The event’s `#partners` section now renders the eight organizer-requested local logos immediately, including during API failure or an unconfigured legacy response. Configured administrator rosters (including deliberate empty lists) and successful nonempty published lists take precedence. Fallback is scoped to the public event page only; no new relationship claims, registration changes, or database migration. Added frontend roster tests and backend configured-roster regression coverage. Production endpoints could not be inspected; CI and live release verification remain outstanding. See [event release guide](docs/WOW-EVENT-ARTWORK.md).
+
 ## EO Riyadh at a Glance — eight aligned partner logos
 
 - Added PICNIC, AXN Events and Riyadh Golf Club from the organizer-supplied original JPEGs as cropped transparent, antialiased PNGs. The eight requested partner logos share a single responsive row with equal-width tracks, centered contain sizing, consistent height and gaps, original proportions and contrast-aware surfaces. Narrow screens scroll horizontally without wrapping; desktop fits all eight when space permits. Retained existing administrator publication controls and added a separate additive migration for the three logos. Updated regression tests and documentation. Source changes verified; CI, database migration, merge and live rendering remain pending.
