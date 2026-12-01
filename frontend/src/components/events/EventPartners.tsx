@@ -1,9 +1,9 @@
 "use client"
-import { useEffect, useRef, useState } from "react"
+
+import { useEffect, useState } from "react"
 import { api } from "@/lib/api"
 import { useLocale } from "@/lib/locale"
-import { ChevronLeft, ChevronRight } from "lucide-react"
-import { BrandLogo } from "@/components/ui/BrandLogo"
+import { PartnerCarousel } from "@/components/eoa/PartnerCarousel"
 import { brandLogoSource } from "@/lib/brand-logos"
 import { acceleratorPartnerLogos } from "@/lib/partner-logos"
 import { eventPartnersForDisplay, type EventPartner as Partner, type EventPartnerRoster } from "@/lib/event-partner-roster"
@@ -19,12 +19,12 @@ function reviewedEventLogo(url: string): string | undefined {
  const source = brandLogoSource(url.startsWith("https://wosool.org/") ? url.slice("https://wosool.org".length) : url)
  return source && reviewedPaths.has(source) ? source : undefined
 }
+
 export function EventPartners({slug,showEmpty=false,fallbackPartners=[]}:{slug:string;showEmpty?:boolean;fallbackPartners?:Partner[]}) {
  const {locale}=useLocale()
  const ar=locale==="ar"
  const [response,setResponse]=useState<{slug:string;roster:EventPartnerRoster}|null>(null)
  const partners=eventPartnersForDisplay(response?.slug===slug?response.roster:null,fallbackPartners)
- const rail=useRef<HTMLDivElement>(null)
  useEffect(()=>{
   let active=true
   const controller=new AbortController()
@@ -32,26 +32,12 @@ export function EventPartners({slug,showEmpty=false,fallbackPartners=[]}:{slug:s
   return()=>{active=false;controller.abort()}
  },[slug])
  if(!partners.length&&!showEmpty)return null
- return <section id="partners" aria-labelledby="event-partners-title" className="mt-4 scroll-mt-28 border-t border-slate-200 bg-white px-4 py-8 sm:px-6 sm:py-10">
- <div className="mx-auto max-w-6xl">
- <h2 id="event-partners-title" className="text-center text-2xl font-extrabold text-indigo-950">{ar?"شركاؤنا":"Our Partners"}</h2>
- {partners.length?<div dir="ltr" className="mt-5 flex min-w-0 items-center gap-1.5 sm:gap-2">
- <button type="button" aria-label={ar?"السابق":"Previous logos"} onClick={()=>rail.current?.scrollBy({left:-240,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200"><ChevronLeft aria-hidden="true"/></button>
- <div ref={rail} dir="ltr" tabIndex={0} aria-label={ar?"شعارات الشركاء":"Partner logos"} className="grid min-w-0 flex-1 grid-flow-col grid-rows-1 auto-cols-[minmax(116px,1fr)] items-center snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain py-3 sm:gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">
- {partners.map((p,i)=><div key={p.name+"-"+i} className="flex h-20 min-w-0 snap-center items-center justify-center rounded-xl border border-slate-200 bg-white p-2 sm:h-24 sm:p-2">
- {p.cta_link?.startsWith("https://")?<a href={p.cta_link} target="_blank" rel="noopener noreferrer" aria-label={p.name} className="flex h-full w-full items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600"><PartnerLogo partner={p}/></a>:<PartnerLogo partner={p}/>}
- </div>)}
- </div>
- <button type="button" aria-label={ar?"التالي":"Next logos"} onClick={()=>rail.current?.scrollBy({left:240,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200"><ChevronRight aria-hidden="true"/></button>
- </div>:<div className="mt-4 text-center"><a href="mailto:info@wosool.org" className="inline-flex min-h-11 items-center rounded-xl border border-indigo-200 px-4 py-2 text-sm font-semibold text-indigo-900">{ar?"استفسارات الشراكة":"Partnership enquiries"}</a></div>}
- </div></section>
-}
-function PartnerLogo({partner}:{partner:Partner}){
- const [failed,setFailed]=useState(false)
- const local = reviewedEventLogo(partner.logo_url)
- if(local) return <BrandLogo src={local} name={partner.name} loading="eager" />
- if(failed) return <span className="text-center text-sm font-semibold">{partner.name}</span>
- // Partner logos are external URLs entered by administrators; next/image would need every host allowlisted.
- // eslint-disable-next-line @next/next/no-img-element
- return <img src={partner.logo_url} alt={partner.name} loading="lazy" referrerPolicy="no-referrer" className="max-h-full max-w-full object-contain" onError={()=>setFailed(true)}/>
+ const logos=partners.map(partner=>({
+  id:partner.logo_url,
+  name_ar:partner.name,
+  name_en:partner.name,
+  logo_path:reviewedEventLogo(partner.logo_url) ?? partner.logo_url,
+  website:partner.cta_link?.startsWith("https://") ? partner.cta_link : undefined,
+ }))
+ return <PartnerCarousel partners={logos} ar={ar} includeEo={false} heading={ar?"شركاؤنا":"Our Partners"} headingId="event-partners-title" sectionId="partners" logoStripOnly />
 }

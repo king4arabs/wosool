@@ -96,6 +96,9 @@ jobs:
           if-no-files-found: ignore
       - name: Install Firefox and WebKit for EOA responsive checks
         run: npx playwright install --with-deps firefox webkit
+      - name: Verify the event's continuous partner logo strip across browsers
+        timeout-minutes: 10
+        run: node scripts/check-event-partner-strip.mjs
       - name: Verify EOA partners and eligibility across browsers and screen sizes
         timeout-minutes: 20
         run: node scripts/check-eoa-public-layout.mjs

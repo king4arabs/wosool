@@ -1,3 +1,7 @@
+## EO Riyadh at a Glance — continuous partner logo strip
+
+- Reused the existing rightward looping carousel engine for the event only, with eight approved logo assets, equal-sized one-row slots, original colors, compact icon-only pause control, touch/keyboard access and a static scrollable row for reduced-motion visitors. Removed the partnership enquiries and view-all text from this event section. Retained the existing API/fallback and administrator publication rules. Added a Chromium, Firefox and WebKit browser gate for Arabic/English at 320, 390, 768 and 1440px. No backend, migration, dependency or hosting configuration changes. Source changes only; CI, merge and live deployment require verification.
+
 ## EO Riyadh at a Glance — reliable partner visibility — 2026-12-01
 
 - The event’s `#partners` section now renders the eight organizer-requested local logos immediately, including during API failure or an unconfigured legacy response. Configured administrator rosters (including deliberate empty lists) and successful nonempty published lists take precedence. Fallback is scoped to the public event page only; no new relationship claims, registration changes, or database migration. Added frontend roster tests and backend configured-roster regression coverage. Production endpoints could not be inspected; CI and live release verification remain outstanding. See [event release guide](docs/WOW-EVENT-ARTWORK.md).
