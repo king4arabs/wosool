@@ -80,6 +80,8 @@ export interface Event {
   isPublic: boolean
   tags: string[]
   createdAt?: string
+  /** Arabic title, description and location; show through `eventText`. */
+  translations?: import("@/lib/event-text").EventTranslations
 }
 
 export interface Program {

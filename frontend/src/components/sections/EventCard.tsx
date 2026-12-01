@@ -6,6 +6,7 @@ import { MapPin, Video, ArrowLeft, ArrowRight } from "lucide-react"
 import { useLocale } from "@/lib/locale"
 import { canRegisterForEvent, isPastEvent } from "@/lib/event-time"
 import { dateLocale } from "@/lib/date-locale"
+import { eventText } from "@/lib/event-text"
 
 interface EventCardProps {
   event: Event
@@ -28,6 +29,7 @@ export function EventCard({ event, now }: EventCardProps) {
   const intlLocale = dateLocale(locale === "ar", "en-US")
   const d = formatEventDate(event.date, intlLocale)
   const ArrowIcon = direction === "rtl" ? ArrowLeft : ArrowRight
+  const text = eventText(event, locale)
 
   const copy = {
     ar: { virtual: "عن بُعد", inPerson: "حضوري", membersOnly: "أعضاء فقط",
@@ -59,13 +61,13 @@ export function EventCard({ event, now }: EventCardProps) {
           </div>
 
           <div className="flex-1 min-w-0">
-            <h3 className="mb-2 text-base font-extrabold leading-7 text-slate-900"><Link href={`/events/${encodeURIComponent(event.slug)}`} className="hover:text-[#3B52D4]">{event.title}</Link></h3>
+            <h3 className="mb-2 text-base font-extrabold leading-7 text-slate-900"><Link href={`/events/${encodeURIComponent(event.slug)}`} className="hover:text-[#3B52D4]">{text.title}</Link></h3>
             <time dateTime={event.date} className="text-xs text-slate-600 font-medium">{d.year} · {d.time}</time>
           </div>
         </div>
 
         {/* Description */}
-        <p className="text-sm leading-7 text-slate-600 line-clamp-3 flex-1">{event.description}</p>
+        <p className="text-sm leading-7 text-slate-600 line-clamp-3 flex-1">{text.description}</p>
 
         {/* Tags row */}
         <div className="flex flex-wrap gap-1.5">
@@ -100,15 +102,15 @@ export function EventCard({ event, now }: EventCardProps) {
             ? <Video className="mt-1 h-4 w-4 shrink-0" />
             : <MapPin className="mt-1 h-4 w-4 shrink-0" />
           }
-          <span className="break-words">{event.location}</span>
+          <span className="break-words">{text.location}</span>
         </div>
       </div>
 
       <div className="mt-auto flex flex-wrap gap-2 px-5 pb-5">
         <Link href={`/events/${encodeURIComponent(event.slug)}`} className="flex min-h-12 flex-1 items-center justify-between gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-[#3B52D4] transition-colors hover:border-indigo-300 hover:bg-indigo-50">
-          {copy.details}<span className="sr-only">: {event.title}</span><ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {copy.details}<span className="sr-only">: {text.title}</span><ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
         </Link>
-        {isOpen && <a href={event.registrationUrl!} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#3B52D4] px-4 py-3 text-sm font-bold text-white hover:bg-[#2E44C8]">{copy.rsvp}<span className="sr-only">: {event.title}</span></a>}
+        {isOpen && <a href={event.registrationUrl!} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#3B52D4] px-4 py-3 text-sm font-bold text-white hover:bg-[#2E44C8]">{copy.rsvp}<span className="sr-only">: {text.title}</span></a>}
       </div>
     </article>
   )

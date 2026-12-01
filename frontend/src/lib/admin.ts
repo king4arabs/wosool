@@ -127,6 +127,8 @@ export interface AdminEvent {
   organizer_reference_id?: number | null
   status: "draft" | "upcoming" | "live" | "completed" | "cancelled" | "pending_approval" | "hidden"
   status_flow?: "draft" | "pending_review" | "published" | "registration_closed" | "live_now" | "completed" | "cancelled" | "archived"
+  /** Arabic public text (`translations.ar`); the title, description and location above are English. */
+  translations?: unknown
   targeting_rules?: Record<string, unknown> | null
   invites?: Record<string, unknown> | null
   featured_attendees?: Array<Record<string, unknown>> | null

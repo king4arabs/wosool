@@ -49,6 +49,7 @@ const fieldOrder: EventFormField[] = [
   "status", "status_flow", "visibility", "organizer_type", "organizer_name", "tags",
   "max_attendees", "capacity_limit",
   "short_description", "description", "full_description",
+  "title_ar", "description_ar", "location_ar",
   "targeting_rules", "ai_settings", "rsvp_settings",
 ]
 
@@ -184,13 +185,14 @@ export default function AdminEventsPage() {
     </div>
   )
 
-  const text = (name: TextField, label: string, options: { required?: boolean; hint?: string; wide?: boolean; ltr?: boolean; type?: string; inputMode?: "numeric" | "url" } = {}) =>
+  const text = (name: TextField, label: string, options: { required?: boolean; hint?: string; wide?: boolean; ltr?: boolean; rtl?: boolean; type?: string; inputMode?: "numeric" | "url" } = {}) =>
     field(name, label, (
       <Input
         id={eventFieldId(name)}
         type={options.type}
         inputMode={options.inputMode}
-        dir={options.ltr ? "ltr" : undefined}
+        dir={options.ltr ? "ltr" : options.rtl ? "rtl" : undefined}
+        lang={options.rtl ? "ar" : undefined}
         value={form[name]}
         onChange={(e) => update(name, e.target.value)}
         required={options.required}
@@ -199,11 +201,12 @@ export default function AdminEventsPage() {
       />
     ), options)
 
-  const longText = (name: TextField, label: string, options: { hint?: string; ltr?: boolean } = {}) =>
+  const longText = (name: TextField, label: string, options: { hint?: string; ltr?: boolean; rtl?: boolean } = {}) =>
     field(name, label, (
       <Textarea
         id={eventFieldId(name)}
-        dir={options.ltr ? "ltr" : undefined}
+        dir={options.ltr ? "ltr" : options.rtl ? "rtl" : undefined}
+        lang={options.rtl ? "ar" : undefined}
         className={options.ltr ? "font-mono text-xs" : undefined}
         value={form[name]}
         onChange={(e) => update(name, e.target.value)}
@@ -424,6 +427,13 @@ export default function AdminEventsPage() {
                 {longText("short_description", copy.shortDescription, { hint: copy.shortDescriptionHint })}
                 {longText("description", copy.description)}
                 {longText("full_description", copy.fullDescription)}
+              </>
+            ))}
+            {section(copy.sectionArabic, (
+              <>
+                {text("title_ar", copy.titleAr, { rtl: true, hint: copy.sectionArabicHint })}
+                {text("location_ar", copy.locationAr, { rtl: true })}
+                {longText("description_ar", copy.descriptionAr, { rtl: true })}
               </>
             ))}
             {section(copy.sectionAdvanced, (
