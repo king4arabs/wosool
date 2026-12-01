@@ -13,7 +13,7 @@
 
 Wosool is an Arabic/English founders platform connecting Saudi Arabia, the GCC, MENA and the world. It brings founder and company profiles, events, news, introductions and community services together, with a dedicated EO Riyadh Accelerator experience.
 
-**Project version:** 0.6.0 (root package and [version register](VERSION.md)). **Documentation revision:** 30 November 2026. Source versions, CI and serving deployment revisions are separate.
+**Project version:** 0.6.0 (root package and [version register](VERSION.md)). **Documentation revision:** 1 December 2026. Source versions, CI and serving deployment revisions are separate.
 
 ## Platform
 
@@ -111,6 +111,7 @@ Run these commands from the repository root:
 | `npm run type-check` | Validate TypeScript |
 | `npm test` | Run frontend and backend tests |
 | `npm run content:check` | Validate source catalogs and snapshot consistency |
+| `npm run content:test` | Check catalog parity and Feature Map drift, including mapped web-journey steps and selectors |
 | `npm run verify` | Run the complete verification pipeline, including builds |
 | `npm run smoke:production` | Check live website/API health and critical route availability |
 

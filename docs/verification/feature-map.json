@@ -3,7 +3,7 @@
   "project": "wosool",
   "repository": "king4arabs/wosool",
   "trust_stage": "local-observed-partial",
-  "scope_note": "Only verified database-operation entry points are mapped in this first slice. Public bilingual journey acceptance and cloud eval promotion remain unverified.",
+  "scope_note": "The first database-operation slice and the Arabic/English public event-display journey are mapped. The rest of the public product and cloud eval promotion remain unverified.",
   "features": [
     {
       "id": "DB-READINESS-ADMIN-001",
@@ -43,6 +43,50 @@
       "evidence": {
         "implementation": "backend/app/Services/ScopedAgentDataCorrection.php",
         "test": "backend/tests/Feature/ScopedAgentDataCorrectionTest.php"
+      }
+    },
+    {
+      "id": "EVENT-BILINGUAL-DISPLAY-001",
+      "status": "verified-source-pending-hosted-test",
+      "description": "A visitor can load, search and open public events in Arabic or English; Arabic title, description and venue fields fall back independently to the stored English text.",
+      "platforms": ["web"],
+      "locales": ["ar", "en"],
+      "role": "visitor",
+      "requirements": ["A public event API response", "Optional translations.ar title, description and location fields"],
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/events",
+        "source": "frontend/src/app/events/page.tsx"
+      },
+      "steps": [
+        "Open /events in the selected locale",
+        "Search using a visible Arabic or English event term",
+        "Open the matching event detail link",
+        "Confirm the title, description and venue use the selected locale with field-level English fallback"
+      ],
+      "selectors": [
+        {
+          "role": "searchbox",
+          "name": {
+            "ar": "ابحث عن لقاء",
+            "en": "Find a community event"
+          }
+        },
+        {
+          "role": "link",
+          "name": {
+            "ar": "عرض التفاصيل: <event title>",
+            "en": "View details: <event title>"
+          }
+        }
+      ],
+      "keyboard": "Tab reaches the search box and matching event links; Enter opens the selected event.",
+      "states": ["loading", "error", "empty", "english_fallback", "arabic_display", "filtered", "detail"],
+      "synthetic_data": "An isolated public event fixture with English canonical text and partial Arabic translations",
+      "evidence": {
+        "implementation": "frontend/src/lib/event-text.ts",
+        "test": "frontend/src/lib/event-text.test.ts"
       }
     }
   ]

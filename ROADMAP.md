@@ -99,6 +99,8 @@ The same-day 1.2.1 follow-up handles the live database's string-valued founding 
 
 ## Roadmap Framing
 
+1 December event-localization checkpoint: the current candidate adds optional administrator-managed Arabic event text and uses it on public and member event cards, search and details with field-level English fallback. The mapped public journey now carries Arabic/English role-name selectors, repeatable steps and a deterministic drift failure. Next: rerun the exact-head hosted matrix after the map update, obtain independent review and the required two-model 10/10 holdout evidence, then rehearse the additive migration with backup/rollback proof before any separately approved production release. Source publication is not deployment or production migration.
+
 17 October API checkpoint: news list/detail now have field-level OpenAPI schemas and real-response Laravel contract tests. The schema/document change requires frontend deployment; it adds no backend runtime behavior or database import. Next contract slice: founder/company/scorecard serialization, then the revenue-evidenced startup directory. Hosting revision/import validation remains external; the public founder API still reports 29 visible records. Track the inherited, currently unpatched dev-only `braces` advisory in the lint dependency chain separately from the clean production dependency audit.
 
 Wosool should mature through **sequenced execution**, not uncontrolled feature expansion. The roadmap is organized to first strengthen delivery foundations, then unlock real product workflows, then scale regionally with production discipline.

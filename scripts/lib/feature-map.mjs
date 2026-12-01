@@ -20,6 +20,21 @@ export function validateFeatureMap(map, root) {
     ids.add(feature?.id)
     if (!allowedStatuses.has(feature?.status)) problems.push(`invalid status for ${feature?.id || "missing"}`)
     if (!Array.isArray(feature?.states) || feature.states.length < 2) problems.push(`states missing for ${feature?.id || "missing"}`)
+    if (feature?.platforms?.includes("web")) {
+      if (!Array.isArray(feature?.steps) || feature.steps.length < 2) problems.push(`steps missing for ${feature?.id || "missing"}`)
+      if (!Array.isArray(feature?.selectors) || feature.selectors.length === 0) {
+        problems.push(`selectors missing for ${feature?.id || "missing"}`)
+      } else {
+        for (const selector of feature.selectors) {
+          if (typeof selector?.role !== "string" || !selector.role) problems.push(`selector role missing for ${feature?.id || "missing"}`)
+          for (const locale of feature.locales || []) {
+            if (typeof selector?.name?.[locale] !== "string" || !selector.name[locale]) {
+              problems.push(`selector name ${locale} missing for ${feature?.id || "missing"}`)
+            }
+          }
+        }
+      }
+    }
 
     for (const [label, relative] of Object.entries({
       entry_source: feature?.entry_point?.source,
