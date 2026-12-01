@@ -95,7 +95,7 @@ async function directoryState(page) {
 }
 
 async function directoryLogoSpaces(page) {
-  const evaluation = page.locator('[data-eoa-directory] [data-brand-logo]').evaluateAll(elements => elements.map(element => ({
+  const evaluation = page.locator('[data-eoa-directory]:visible [data-brand-logo]').evaluateAll(elements => elements.map(element => ({
     images: [...element.querySelectorAll('img')].map(image => ({ complete: image.complete, naturalWidth: image.naturalWidth })),
     framed: Boolean(element.querySelector('svg[role="img"]')),
     fallback: Boolean(element.querySelector('[data-logo-fallback]')),
@@ -107,7 +107,7 @@ async function directoryLogoSpaces(page) {
 }
 
 async function waitForSettledDirectoryLogos(page, expected) {
-  const spaces = page.locator('[data-eoa-directory] [data-brand-logo]')
+  const spaces = page.locator('[data-eoa-directory]:visible [data-brand-logo]')
   for (let index = 0; index < expected; index++) {
     await spaces.nth(index).evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }))
   }
@@ -151,8 +151,8 @@ async function waitForReadyDocument(page, locale) {
 }
 
 async function openProgramDirectory(page) {
-  await page.locator('#eoa-ecosystem > summary').click()
-  await page.locator('#eoa-ecosystem input[type="checkbox"]').check()
+  await page.locator('#eoa-ecosystem:visible > summary').click()
+  await page.locator('#eoa-ecosystem:visible input[type="checkbox"]').check()
 }
 
 async function waitForDirectory({ context, errors, label, locale, page }) {
@@ -280,14 +280,14 @@ try {
           await assertContained(page, '[data-program-leaders] h2, [data-program-leaders] p, [data-program-leaders] a')
         } else {
           page = await waitForDirectory({ context, errors, label: viewportLabel, locale, page })
-          assert.equal(await page.locator('[data-eoa-directory] [data-brand-logo]').count(), organizations.length, 'Every organization has a logo space')
+          assert.equal(await page.locator('[data-eoa-directory]:visible [data-brand-logo]').count(), organizations.length, 'Every organization has a logo space')
           try {
             await waitForSettledDirectoryLogos(page, organizations.length)
           } catch (error) {
             await failWithDirectoryDiagnostics(page, viewportLabel, error)
           }
           if (engine === 'chromium' && locale === 'en' && width === 390) {
-            const garage = page.locator('[data-eoa-directory] article').filter({ has: page.getByRole('heading', { name: 'The Garage', exact: true }) })
+            const garage = page.locator('[data-eoa-directory]:visible article').filter({ has: page.getByRole('heading', { name: 'The Garage', exact: true }) })
             await garage.locator('[data-logo-fallback]').getByText('The Garage', { exact: true }).waitFor()
           }
           await assertRows(page.locator('[data-eoa-directory]:visible article'))
