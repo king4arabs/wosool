@@ -38,6 +38,23 @@ try {
         return region && region.scrollLeft > 0
       }, viewport)
       assert.equal(await page.locator(primary + ' [role="listitem"]').count(), 8)
+      await page.waitForFunction(selector => {
+        const group = document.querySelector(selector)
+        const images = [...group.querySelectorAll('img, svg[role="img"]')]
+        return images.length === 8 && images.every(image =>
+          image.tagName.toLowerCase() === "svg" ? Boolean(image.querySelector("image")?.getAttribute("href"))
+            : image.complete && image.naturalWidth > 0)
+      }, primary)
+      const sources = await page.locator(primary).evaluate(group =>
+        [...group.querySelectorAll('img, svg[role="img"] image')].map(image =>
+          image.tagName.toLowerCase() === "img" ? image.currentSrc : image.getAttribute("href")))
+      assert.equal(new Set(sources).size, 8)
+      assert.ok(sources.every(source => new URL(source, origin).origin === origin))
+      for (const source of sources) {
+        const asset = await context.request.get(new URL(source, origin).href)
+        assert.ok(asset.ok() && asset.headers()["content-type"]?.startsWith("image/"), engine + ": logo asset " + source)
+        await asset.dispose()
+      }
       const layout = await page.locator(primary).evaluate(group => {
         const boxes = [...group.children].map(child => child.getBoundingClientRect())
         const region = group.closest('[role="region"]')
