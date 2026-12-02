@@ -4,6 +4,12 @@
 - **Changed:** `ws` is overridden to 8.23.1 for npm (`frontend/package.json`) and pnpm (`frontend/pnpm-workspace.yaml`, root `pnpm-workspace.yaml`). All three lockfiles were regenerated; only `ws` changed. The Hostinger packaging baseline is unchanged. Details and rollback are in the [dependency audit](docs/DEPENDENCY_AUDIT.md).
 - **Verified locally:** clean `npm ci` with 0 production vulnerabilities, a clean frontend-only `pnpm install --frozen-lockfile` (pnpm 11.24.0), `test:hosting` 12/12, the one-worker release build, and `smoke:hosting` (`/health`, `/`, `/eoa` and 52 JS/CSS assets). Not deployed.
 
+## CI: event partner strip check waits for the streamed page — 2026-12-02
+
+- **Found:** `frontend/scripts/check-event-partner-strip.mjs` (added in #322) had never run in hosted CI, because every `main` run since then stopped at the earlier feature-map test. Once that was fixed it failed every time: it found 16 logos instead of 8. The page was correct. The check counted the strip twice while React's hidden streamed copy (`<div hidden id="S:0">`) was still in the DOM next to the visible page. That copy is hidden from visitors and screen readers.
+- **Changed:** the check now waits until exactly one partner strip remains and it is not inside a hidden container, then measures as before. No product code changed.
+- **Verified locally (Chromium):** the strip check (8 cases, run twice) and the other 15 frontend browser checks pass on this branch, including axe at 224 page visits with 0 failures. Firefox and WebKit run only in hosted CI.
+
 ## EO Riyadh at a Glance — Arabic programme times — 2026-12-02
 
 - **Found (nightly loop, Arabic page at 390px):** the programme on `/events/eo-riyadh-wow-2026` showed English times ("3:00 PM", "9:00–11:00 PM") on the Arabic page, left-aligned against right-aligned Arabic labels, while the hero above already used Arabic times.
