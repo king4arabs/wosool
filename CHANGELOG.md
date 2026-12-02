@@ -13,6 +13,7 @@
 - **Found (hosted cross-browser check, first run since #324):** in WebKit at 320px in Arabic, taps on the "Only listings from the program team" checkbox in the `/eoa/partners` directory reached the surrounding `<details>` panel instead of the checkbox. The checkbox was a 13px native control in a flex row with no fixed size, which WebKit can squeeze next to a long label.
 - **Changed:** the checkbox now uses the style of the other EOA checkboxes: 18px, no shrinking, brand accent colour. The label stays clickable. Frontend CSS only.
 - **Verified locally (Chromium):** EOA layout and partner-ecosystem browser checks pass, and axe reports 224 visits with 0 failures. WebKit could not be installed in the sandbox, so hosted CI is the WebKit result.
+- **Check robustness:** with the tap fixed, WebKit at 320px waited forever for one lazily loaded directory logo (`the-garage.png`) that the check had scrolled past in one go. While waiting, the EOA layout check now brings any still-pending logo back into view, as a visitor would. The requirements are unchanged: all logos must load or show their fallback.
 
 ## CI: event partner strip check waits for the streamed page — 2026-12-02
 

@@ -116,6 +116,13 @@ async function waitForSettledDirectoryLogos(page, expected) {
     const snapshot = await directoryLogoSpaces(page)
     last = settledDirectoryLogoState(snapshot, expected)
     if (last.ready) return last
+    // Logos load lazily. WebKit can skip one that the loop above scrolled past at once, so
+    // bring each still-pending logo back into view while waiting, as a visitor would.
+    if (waited % 500 === 0) {
+      for (const index of last.pending) {
+        await spaces.nth(index).evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' })).catch(() => {})
+      }
+    }
     await new Promise(resolve => setTimeout(resolve, 100))
   }
   throw new Error(`Directory logo spaces did not settle: ${JSON.stringify(last)}`)
