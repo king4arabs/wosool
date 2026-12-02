@@ -47,7 +47,7 @@ try {
         })
         await page.goto(origin + path, { waitUntil: "domcontentloaded" })
         await eventually(() => page.evaluate(value => document.documentElement.lang === value, locale))
-        const selector = path === "/founders" ? '#founder-directory a[href^="/founders/"]' : path === "/news" ? "article" : "#profile-news article"
+        const selector = path === "/founders" ? '#founder-directory a[href^="/founders/"]' : path === "/news" ? 'section[aria-labelledby="stories-title"] article' : "#profile-news article"
         if (path === "/founders") {
           // Next may briefly retain a hidden prerender tree during hydration.
           await page.getByText(locale === "ar" ? "جارٍ تحميل الملفات العامة…" : "Loading public profiles…", { exact: true }).filter({ visible: true }).first().waitFor()

@@ -6,6 +6,7 @@ import { Search } from "lucide-react"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { CollectionStatus } from "@/components/sections/CollectionStatus"
 import { NewsCard } from "@/components/sections/NewsCard"
+import { WeeklyNewsBriefing } from "@/components/sections/WeeklyNewsBriefing"
 import { PageHero } from "@/components/sections/PageHero"
 import { usePublicCollection } from "@/lib/use-public-collection"
 import { mapNewsItem, type ApiNewsItem } from "@/lib/content-api"
@@ -65,6 +66,8 @@ function Newsroom({ params }: { params: SearchParamsLike }) {
       eyebrow={ar ? "غرفة أخبار وصول" : "The Wosool newsroom"}
       title={ar ? "أخبار الشركات الناشئة" : "Startup news"}
     />
+
+    {!query.trim() && <WeeklyNewsBriefing arabic={ar} />}
 
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="stories-title" data-visit-ready={Boolean(visitSeed)}>
       <h2 id="stories-title" className="text-2xl font-bold text-[var(--text-strong)]">{ar ? "اكتشف آخر الأخبار" : "Explore the latest"}</h2>

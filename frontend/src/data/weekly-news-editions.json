@@ -1,0 +1,55 @@
+[
+  {
+    "publishedOn": "2026-12-02",
+    "stories": [
+      {
+        "title": {
+          "en": "Madinah opens applications for its first entrepreneurship and innovation award",
+          "ar": "بدء التقديم على أول دورة لجائزة الريادة والإبداع في المدينة المنورة"
+        },
+        "update": {
+          "en": "Teams can apply from 1 to 31 December. The entrepreneurship track is for operating businesses with a product or service on the market. The innovation track is for solutions already put into practice in the Madinah region.",
+          "ar": "يستمر التقديم من 1 إلى 31 ديسمبر. يستهدف مسار ريادة الأعمال المنشآت القائمة التي طرحت منتجًا أو خدمة في السوق، ويستهدف مسار الابتكار الحلول التي دخلت حيّز التطبيق وتخدم منطقة المدينة المنورة."
+        },
+        "insight": {
+          "en": "Choose the track that fits your evidence. A business can show repeat sales, while an innovation team can show how a pilot changed the experience of residents or visitors.",
+          "ar": "اختر المسار الذي تستطيع إثبات أثر مشروعك فيه. يمكن للمنشأة توثيق مبيعات متكررة، ولفريق الابتكار عرض ما تحسّن في تجربة السكان أو الزوار بعد تجربة الحل ميدانيًا."
+        },
+        "sourceName": "واس · Saudi Press Agency",
+        "sourceUrl": "https://spa.gov.sa/ar/N2737803?type=news&uuid=N2737803"
+      },
+      {
+        "title": {
+          "en": "KAUST and Riyadh Chamber plan AI training around business needs",
+          "ar": "كاوست وغرفة الرياض تخططان لتدريب في الذكاء الاصطناعي يلبي احتياجات المنشآت"
+        },
+        "update": {
+          "en": "On 1 December, KAUST announced an agreement with Riyadh Chamber to design training in AI, innovation and entrepreneurship. The Chamber will identify skills its members need and help businesses access the programmes.",
+          "ar": "أعلنت كاوست في 1 ديسمبر اتفاقًا مع غرفة الرياض لتصميم برامج تدريبية في الذكاء الاصطناعي والابتكار وريادة الأعمال. وستعمل الغرفة على تحديد المهارات التي تحتاجها منشآت القطاع الخاص وتيسير وصول أعضائها إلى البرامج."
+        },
+        "insight": {
+          "en": "Give the Chamber a specific use case. For example, tell it how long your team spends classifying customer requests and what you would want staff to learn to automate.",
+          "ar": "عند مشاركة احتياجك التدريبي مع الغرفة، اذكر مهمة محددة. بيّن مثلًا الوقت الذي يقضيه فريقك في تصنيف طلبات العملاء، وأي جزء منها ترغب في أن يتعلّم الفريق أتمتته."
+        },
+        "sourceName": "KAUST",
+        "sourceUrl": "https://www.kaust.edu.sa/en/news/kaust-and-riyadh-chamber-sign-agreement-to-develop-saudi-talent-in-ai-innovation-and-entrepreneurship"
+      },
+      {
+        "title": {
+          "en": "Dubai fintech Ziina raises $52 million in Series B funding",
+          "ar": "«زينة» الإماراتية تجمع 52 مليون دولار في جولة التمويل الثانية"
+        },
+        "update": {
+          "en": "Ziina announced the round on 30 November. Since its Series A in 2024, the company says its annual recurring revenue has grown 18-fold and its payment volume 17-fold.",
+          "ar": "أعلنت «زينة» الجولة في 30 نوفمبر. وبحسب الشركة، تضاعفت إيراداتها السنوية المتكررة 18 مرة، وارتفع حجم المدفوعات إلى 17 ضعفًا منذ جولتها التمويلية الأولى في 2024."
+        },
+        "insight": {
+          "en": "In a payments pitch, show transaction volume and revenue separately over the same period. This lets investors see both customer activity and how much income that activity generates.",
+          "ar": "عند عرض مشروع مدفوعات على مستثمر، اعرض حجم العمليات والإيرادات كلًّا على حدة وللفترة نفسها. بذلك يتضح حجم استخدام العملاء للخدمة والدخل الذي يولّده هذا الاستخدام."
+        },
+        "sourceName": "Ziina / PR Newswire",
+        "sourceUrl": "https://www.prnewswire.com/news-releases/ziina-raises-52-million-series-b-from-us-investors-after-18x-revenue-growth-302952557.html"
+      }
+    ]
+  }
+]

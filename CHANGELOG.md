@@ -1,3 +1,7 @@
+## Weekly newsroom briefing — 2026-12-02
+
+- Published the inaugural Arabic and English briefing to the frontend catalog with three sourced stories and a practical takeaway for each. The weekly section on `/news` supports an edition archive. The existing daily news task prepares subsequent editions on Sundays in Riyadh. See the [newsroom publication guide](docs/WEEKLY-NEWSROOM.md).
+
 ## Event imagery and Wosool brand colors — 2026-12-02
 
 - Redesigned the bilingual events index with the EO Riyadh golf-sunset invitation, illustrated agenda cards and community event covers. Conference cards use event or organizer artwork and host-city photographs. Calendar markers and activity labels share the Wosool brand palette. See the [calendar guide](docs/FOUNDER-CALENDAR-2026-10-12.md).
