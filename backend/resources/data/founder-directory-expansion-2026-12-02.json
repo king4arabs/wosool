@@ -1,0 +1,43 @@
+[
+  {
+    "reviewed_at": "2026-12-02",
+    "portrait_url": null,
+    "logo_url": null,
+    "founder_socials": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/rod-macgregor"
+      }
+    ],
+    "founded_year": 2009,
+    "region": "gcc",
+    "company_key": "glasspoint",
+    "company_name_en": "GlassPoint",
+    "company_name_ar": "غلاس بوينت",
+    "company_brief_en": "Industrial heat technology company combining concentrated solar thermal energy and thermal storage to supply process heat. Its Middle East expansion includes a project under development with Ma’aden in Saudi Arabia.",
+    "company_brief_ar": "شركة تقنيات للحرارة الصناعية تجمع الطاقة الشمسية الحرارية المركزة وتخزين الحرارة لتلبية احتياجات المصانع. ويشمل توسعها في الشرق الأوسط مشروعاً قيد التطوير مع معادن في السعودية.",
+    "country_en": "United Arab Emirates",
+    "country_ar": "الإمارات العربية المتحدة",
+    "country_code": "AE",
+    "sector_en": "Climate technology · Industrial energy",
+    "sector_ar": "تقنيات المناخ · الطاقة الصناعية",
+    "website": "https://www.glasspoint.com/",
+    "source_url": "https://www.glasspoint.com/leadership",
+    "source_urls": [
+      "https://www.glasspoint.com/leadership",
+      "https://www.glasspoint.com/press-release-glasspoint-adds-24m-to-funding-round",
+      "https://www.alcircle.com/news/interview/we-already-have-an-mou-with-maaden-to-deploy-this-technology-at-their-alumina-refinery-and-expect-to-attract-more-aluminium-producers-as-we-build-capa-106913",
+      "https://www.sharikatmubasher.com/news/article/21587978/glasspoint-secures-24mn-to-accelerate-expansions-in-saudi-arabia-middle-east"
+    ],
+    "traction_en": "GlassPoint announced $24 million in additional investment on 17 November 2026, bringing its reported 2026 funding to $44 million. Its Ma’aden Solar I project targets 500 MWth of continuous thermal output; this is designed capacity, not operating output.",
+    "traction_ar": "أعلنت الشركة في 17 نوفمبر 2026 استثماراً إضافياً بقيمة 24 مليون دولار، ليبلغ التمويل المعلن في 2026 نحو 44 مليون دولار. ويستهدف مشروع معادن سولار 1 قدرة حرارية مستمرة تبلغ 500 ميغاواط حراري، وهي قدرة تصميمية وليست إنتاجاً فعلياً.",
+    "traction_source_url": "https://www.glasspoint.com/press-release-glasspoint-adds-24m-to-funding-round",
+    "slug": "rod-macgregor-glasspoint",
+    "founder_name_en": "Rod MacGregor",
+    "founder_name_ar": "رود ماكغريغور",
+    "role_en": "Founder, President & CEO",
+    "role_ar": "المؤسس والرئيس والرئيس التنفيذي",
+    "founder_brief_en": "Founded GlassPoint in 2009 and serves as its president and CEO, leading the development of industrial solar heat technology and its expansion in the Gulf.",
+    "founder_brief_ar": "أسس غلاس بوينت عام 2009 ويشغل منصب الرئيس والرئيس التنفيذي، ويقود تطوير تقنيات الحرارة الشمسية الصناعية وتوسعها في الخليج."
+  }
+]
