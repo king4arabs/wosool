@@ -7123,5 +7123,89 @@
         ]
       }
     }
+  },
+  {
+    "imageUrl": "",
+    "imageCredit": "",
+    "author": "Wosool news desk",
+    "id": "sourced-ziina-series-b-november-2026",
+    "slug": "ziina-series-b-november-2026",
+    "title": "Ziina raises $52 million to expand financial services",
+    "excerpt": "The Dubai fintech plans to build new account, credit and remittance products.",
+    "content": "Ziina announced a $52 million Series B on 30 November 2026, co-led by Altos Ventures and Spice Expeditions. The company plans to broaden its payments platform into accounts, business credit, investments and international remittances. It reported more than $2 billion in annualized payment volume and over one million annual users. Payment volume is not revenue; the planned services are not treated as launched.",
+    "category": "Funding",
+    "region": "gcc",
+    "sourceUrl": "https://www.prnewswire.com/news-releases/ziina-raises-52-million-series-b-from-us-investors-after-18x-revenue-growth-302952557.html",
+    "sourceName": "Ziina via PR Newswire (30 November 2026)",
+    "companies": [
+      "Ziina"
+    ],
+    "publishedAt": "2026-11-30",
+    "tags": [
+      "UAE",
+      "Fintech",
+      "Series B"
+    ],
+    "keyFacts": [
+      "$52 million Series B",
+      "Altos Ventures and Spice Expeditions co-led",
+      "Over $2 billion in reported annualized payment volume"
+    ],
+    "translations": {
+      "ar": {
+        "title": "زينة تجمع 52 مليون دولار لتوسيع خدماتها المالية",
+        "excerpt": "تخطط شركة التقنية المالية في دبي لتطوير خدمات الحسابات والائتمان والتحويلات.",
+        "body": [
+          "أعلنت زينة في 30 نوفمبر 2026 جمع 52 مليون دولار في جولة تمويل من الفئة ب بقيادة مشتركة من ألتوس فنتشرز وسبايس إكسبيديشنز. وتخطط لتوسيع منصة المدفوعات لتشمل الحسابات وائتمان الشركات والاستثمارات والتحويلات الدولية. وأفادت بأن الحجم السنوي المحسوب لمدفوعاتها يتجاوز ملياري دولار وأن عدد مستخدميها سنوياً يتجاوز مليوناً. ولا يمثل حجم المدفوعات إيرادات الشركة، كما أن الخدمات المخطط لها ليست إطلاقاً فعلياً."
+        ],
+        "keyFacts": [
+          "52 مليون دولار في جولة الفئة ب",
+          "قيادة مشتركة من ألتوس فنتشرز وسبايس إكسبيديشنز",
+          "أكثر من ملياري دولار حجم المدفوعات السنوي المحسوب بحسب الشركة"
+        ]
+      }
+    }
+  },
+  {
+    "imageUrl": "",
+    "imageCredit": "",
+    "author": "Wosool news desk",
+    "id": "sourced-glasspoint-gulf-investment-november-2026",
+    "slug": "glasspoint-gulf-investment-november-2026",
+    "title": "GlassPoint adds $24 million for Gulf industrial heat expansion",
+    "excerpt": "The new investment supports regional operations and solar heat projects, including in Saudi Arabia.",
+    "content": "GlassPoint announced $24 million in additional funding on 17 November 2026, led by New Investment Solutions with participation from MITO Tech Ventures. Its announced 2026 funding total reached $44 million. The company is developing Ma’aden Solar I at Ras Al Khair, designed for 500 MWth of continuous industrial heat. That figure describes planned capacity rather than an operating milestone.",
+    "category": "Funding",
+    "region": "saudi",
+    "sourceUrl": "https://www.glasspoint.com/press-release-glasspoint-adds-24m-to-funding-round",
+    "sourceName": "GlassPoint (17 November 2026)",
+    "companies": [
+      "GlassPoint"
+    ],
+    "publishedAt": "2026-11-17",
+    "tags": [
+      "Saudi Arabia",
+      "Climate technology",
+      "Industrial energy"
+    ],
+    "keyFacts": [
+      "$24 million additional investment",
+      "$44 million total announced funding in 2026",
+      "500 MWth planned continuous output at Ma’aden Solar I"
+    ],
+    "translations": {
+      "ar": {
+        "title": "غلاس بوينت تضيف 24 مليون دولار لتمويل التوسع في الخليج",
+        "excerpt": "يدعم الاستثمار الجديد العمليات الإقليمية ومشروعات الحرارة الشمسية ومنها مشاريع في السعودية.",
+        "body": [
+          "أعلنت غلاس بوينت في 17 نوفمبر 2026 تمويلاً إضافياً بقيمة 24 مليون دولار بقيادة نيو إنفستمنت سوليوشنز ومشاركة ميتو تك فنتشرز. وبلغ إجمالي التمويل المعلن خلال 2026 نحو 44 مليون دولار. وتطور الشركة مشروع معادن سولار 1 في رأس الخير المصمم لتوفير 500 ميغاواط حراري من الحرارة الصناعية المستمرة. ويمثل الرقم قدرة مخططاً لها وليس إنجازاً تشغيلياً."
+        ],
+        "keyFacts": [
+          "24 مليون دولار استثمار إضافي",
+          "44 مليون دولار إجمالي التمويل المعلن في 2026",
+          "500 ميغاواط حراري قدرة مستمرة مخططة لمشروع معادن سولار 1"
+        ]
+      }
+    }
   }
 ]

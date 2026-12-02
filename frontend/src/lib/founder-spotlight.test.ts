@@ -26,9 +26,10 @@ import november27Profiles from '../data/founder-spotlight-expansion-2026-11-27.j
 import november28Profiles from '../data/founder-spotlight-expansion-2026-11-28.json'
 import november29Profiles from '../data/founder-spotlight-expansion-2026-11-29.json'
 import november30Profiles from '../data/founder-spotlight-expansion-2026-11-30.json'
+import december02Profiles from '../data/founder-spotlight-expansion-2026-12-02.json'
 
 const rank: Record<string, number> = { saudi: 0, gcc: 1, mena: 2, global: 3 }
-const sourceProfiles = [...historicalProfiles, ...additionalProfiles, ...discoveryProfiles, ...countryProfiles, ...novemberProfiles, ...november12Profiles, ...november13Profiles, ...november14Profiles, ...november15Profiles, ...november17Profiles, ...november18Profiles, ...november19Profiles, ...november20Profiles, ...november21Profiles, ...november22Profiles, ...november23Profiles, ...november24Profiles, ...november25Profiles, ...november26Profiles, ...november27Profiles, ...november28Profiles, ...november29Profiles, ...november30Profiles]
+const sourceProfiles = [...historicalProfiles, ...additionalProfiles, ...discoveryProfiles, ...countryProfiles, ...novemberProfiles, ...november12Profiles, ...november13Profiles, ...november14Profiles, ...november15Profiles, ...november17Profiles, ...november18Profiles, ...november19Profiles, ...november20Profiles, ...november21Profiles, ...november22Profiles, ...november23Profiles, ...november24Profiles, ...november25Profiles, ...november26Profiles, ...november27Profiles, ...november28Profiles, ...november29Profiles, ...november30Profiles, ...december02Profiles]
   .sort((left, right) => (rank[left.region] ?? 4) - (rank[right.region] ?? 4))
 // Historical batches retain their membership when an existing profile receives new verification dates.
 // Cohort boundaries are source-linked, not array positions: editorial entries can be prepended.
@@ -117,8 +118,8 @@ test('frontend source snapshots and database import share the same reviewed reco
   assert.equal(october30Additions.length, 8)
   assert.equal(new Set(originalCountryCohort.map(profile => profile.country_code)).size, 51)
   for (const code of new Set(originalCountryCohort.map(profile => profile.country_code))) assert.equal(originalCountryCohort.filter(profile => profile.country_code === code).length, 2, code)
-  assert.equal(new Set(sourceProfiles.map(profile => profile.company_key)).size, 239)
-  assert.equal(sourceProfiles.length, 448)
+  assert.equal(new Set(sourceProfiles.map(profile => profile.company_key)).size, 240)
+  assert.equal(sourceProfiles.length, 449)
   assert.equal(new Set(sourceProfiles.map(profile => profile.founder_name_en.toLowerCase())).size, sourceProfiles.length)
   assert.equal(new Set(sourceProfiles.map(profile => profile.slug)).size, sourceProfiles.length)
   assert.ok(sourceProfiles.every(profile => profile.source_urls.length > 0 && profile.reviewed_at))
@@ -522,4 +523,15 @@ test('Mozn review keeps one founder identity and current official bilingual evid
   assert.ok(rows[0].source_urls.includes('https://www.mozn.ai/blog/mozn-raises-10-million-series-a-to-scale-saas-ai-across-mena'))
   assert.equal(rows[0].founded_year, 2017)
   assert.deepEqual(rows[0].founder_socials, [])
+})
+
+
+test('December 2 founder refresh preserves identities and mirrors new GlassPoint profile', () => {
+  assert.deepEqual(JSON.parse(readFileSync(new URL('../../../backend/resources/data/founder-directory-expansion-2026-12-02.json', import.meta.url), 'utf8')), december02Profiles)
+  assert.equal(december02Profiles.length, 1)
+  assert.equal(december02Profiles[0].slug, 'rod-macgregor-glasspoint')
+  const ziina = additionalProfiles.filter(row => row.company_key === 'ziina')
+  assert.equal(ziina.length, 3)
+  assert.equal(ziina.find(row => row.slug === 'faisal-toukan')?.role_en, 'Co-founder & CEO')
+  assert.ok(ziina.every(row => row.reviewed_at === '2026-12-02' && row.logo_url === '/company-logos/ziina.png'))
 })

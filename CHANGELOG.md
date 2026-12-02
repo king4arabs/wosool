@@ -1,3 +1,7 @@
+## Founder and startup news refresh — 2026-12-02
+
+- Added GlassPoint founder Rod MacGregor, refreshed three existing Ziina founder profiles, and added two bilingual funding briefs with original source dates. Candidate totals: 449 founders, 240 companies, 169 news briefs. Preserved existing artwork and identity keys; see [editorial evidence](docs/research/CONTENT-REFRESH-2026-12-02.md). No migration, import, hosting or membership change. Hosted CI and independent review pending.
+
 ## Security: patch `ws` in the frontend dependency tree — 2026-12-02
 
 - **Found:** the frontend CI audit gate (`npm audit --omit=dev --audit-level=high`) started failing on every branch because of [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr), a memory-exhaustion DoS in `ws` < 8.23.0, reached through `laravel-echo` → `socket.io-client` → `engine.io-client` (which still pins `ws ~8.21.0`).
