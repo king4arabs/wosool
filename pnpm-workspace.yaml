@@ -4,6 +4,8 @@ packages:
 
 overrides:
   picomatch: file:backend/vendor-node/picomatch-v4
+  # GHSA-37g9-w4hg-h9qr: engine.io-client pins ws ~8.21; 8.23.0+ is patched.
+  ws: 8.23.1
 
 # Explicit, non-interactive approval for required native toolchain installers.
 allowBuilds:

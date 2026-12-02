@@ -1,3 +1,9 @@
+## Security: patch `ws` in the frontend dependency tree — 2026-12-02
+
+- **Found:** the frontend CI audit gate (`npm audit --omit=dev --audit-level=high`) started failing on every branch because of [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr), a memory-exhaustion DoS in `ws` < 8.23.0, reached through `laravel-echo` → `socket.io-client` → `engine.io-client` (which still pins `ws ~8.21.0`).
+- **Changed:** `ws` is overridden to 8.23.1 for npm (`frontend/package.json`) and pnpm (`frontend/pnpm-workspace.yaml`, root `pnpm-workspace.yaml`). All three lockfiles were regenerated; only `ws` changed. The Hostinger packaging baseline is unchanged. Details and rollback are in the [dependency audit](docs/DEPENDENCY_AUDIT.md).
+- **Verified locally:** clean `npm ci` with 0 production vulnerabilities, a clean frontend-only `pnpm install --frozen-lockfile` (pnpm 11.24.0), `test:hosting` 12/12, the one-worker release build, and `smoke:hosting` (`/health`, `/`, `/eoa` and 52 JS/CSS assets). Not deployed.
+
 ## EO Riyadh at a Glance — Arabic programme times — 2026-12-02
 
 - **Found (nightly loop, Arabic page at 390px):** the programme on `/events/eo-riyadh-wow-2026` showed English times ("3:00 PM", "9:00–11:00 PM") on the Arabic page, left-aligned against right-aligned Arabic labels, while the hero above already used Arabic times.

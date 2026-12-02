@@ -1,3 +1,7 @@
+overrides:
+  # GHSA-37g9-w4hg-h9qr: engine.io-client pins ws ~8.21; 8.23.0+ is patched.
+  ws: 8.23.1
+
 allowBuilds:
   esbuild: true
   unrs-resolver: true
