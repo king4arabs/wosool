@@ -5,6 +5,7 @@ import Image from "next/image"
 import { CalendarDays, ExternalLink } from "lucide-react"
 import weeklyNewsEditions from "@/data/weekly-news-editions.json"
 import { dateLocale } from "@/lib/date-locale"
+import { NewsGrid } from "./NewsGrid"
 import styles from "./WeeklyNewsBriefing.module.css"
 
 const sourceArtwork: Record<string, string> = {
@@ -41,7 +42,7 @@ export function WeeklyNewsBriefing({ arabic }: { arabic: boolean }) {
             </label>
           )}
         </header>
-        <div className={styles.grid}>
+        <NewsGrid>
           {edition.stories.map((story) => (
             <article key={story.sourceUrl} className={styles.story}>
               <h3>{story.title[language]}</h3>
@@ -59,7 +60,7 @@ export function WeeklyNewsBriefing({ arabic }: { arabic: boolean }) {
               </div>
             </article>
           ))}
-        </div>
+        </NewsGrid>
       </div>
     </section>
   )

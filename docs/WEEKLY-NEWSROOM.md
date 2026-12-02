@@ -4,6 +4,8 @@ The Arabic and English [weekly briefing](https://wosool.org/news#weekly-briefing
 
 ## Publication
 
+The daily feed places its featured story in the same grid as the other stories. A page of 12 forms four rows of three on desktop, six rows of two on tablets and a single column on phones. When searches or the final page return fewer stories, the opening row absorbs any remainder so the closing rows match. Results retain their reading order in Arabic and English. The browser check in `frontend/scripts/check-news-discovery.mjs` covers pagination, search and row alignment.
+
 The existing Wosool daily news and founders task prepares the weekly edition on Sundays, based on the Riyadh date. The inaugural edition was prepared on Wednesday, 2 December 2026. The first scheduled Sunday is 6 December. The monthly subscriber email has its own publication schedule.
 
 1. Review the past seven days of published news, issuer announcements and official opportunities, starting with Saudi Arabia and then the GCC and MENA. Use dates from the original source, and distinguish applications opening from awards made or funds received.

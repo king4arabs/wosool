@@ -118,8 +118,8 @@ test('frontend source snapshots and database import share the same reviewed reco
   assert.equal(october30Additions.length, 8)
   assert.equal(new Set(originalCountryCohort.map(profile => profile.country_code)).size, 51)
   for (const code of new Set(originalCountryCohort.map(profile => profile.country_code))) assert.equal(originalCountryCohort.filter(profile => profile.country_code === code).length, 2, code)
-  assert.equal(new Set(sourceProfiles.map(profile => profile.company_key)).size, 249)
-  assert.equal(sourceProfiles.length, 465)
+  assert.equal(new Set(sourceProfiles.map(profile => profile.company_key)).size, 257)
+  assert.equal(sourceProfiles.length, 476)
   assert.equal(new Set(sourceProfiles.map(profile => profile.founder_name_en.toLowerCase())).size, sourceProfiles.length)
   assert.equal(new Set(sourceProfiles.map(profile => profile.slug)).size, sourceProfiles.length)
   assert.ok(sourceProfiles.every(profile => profile.source_urls.length > 0 && profile.reviewed_at))
@@ -528,19 +528,23 @@ test('Mozn review keeps one founder identity and current official bilingual evid
 
 test('December 2 founder refresh mirrors Saudi technology and GlassPoint profiles and preserves Ziina identities', () => {
   assert.deepEqual(JSON.parse(readFileSync(new URL('../../../backend/resources/data/founder-directory-expansion-2026-12-02.json', import.meta.url), 'utf8')), december02Profiles)
-  assert.equal(december02Profiles.length, 17)
+  assert.equal(december02Profiles.length, 28)
   const saudi = december02Profiles.filter(profile => profile.country_code === 'SA')
-  assert.equal(saudi.length, 16)
-  assert.equal(new Set(saudi.map(profile => profile.company_key)).size, 9)
+  assert.equal(saudi.length, 25)
+  assert.equal(new Set(saudi.map(profile => profile.company_key)).size, 15)
+  const regional = december02Profiles.filter(profile => profile.company_key !== 'glasspoint')
+  assert.equal(regional.length, 27)
+  assert.equal(new Set(regional.map(profile => profile.company_key)).size, 17)
   for (const locale of ['ar', 'en'] as const) {
     const spotlights = getFounderSpotlights(locale)
-    for (const row of saudi) {
+    for (const row of regional) {
       const profile = spotlights.find(item => item.slug === row.slug)!
       assert.equal(profile.name, row[`founder_name_${locale}`])
       assert.equal(profile.activationStatus, 'unclaimed')
       assert.equal(profile.canCommunicate, false)
       assert.equal(profile.isVerified, false)
       assert.equal(profile.primaryCompany!.website, row.website)
+      assert.ok(row.logo_url)
       assert.equal(row.logo_url, reviewedCompanyLogo(row.website))
       assert.equal(profile.primaryCompany!.logoUrl, row.logo_url)
     }

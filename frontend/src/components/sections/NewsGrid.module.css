@@ -1,0 +1,30 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.grid > article { container: news-card / inline-size; }
+
+@media (min-width: 40rem) and (max-width: 63.999rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .grid:has(> :first-child:nth-last-child(3)) { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 64rem) {
+  /* Six tracks allow pairs and trios to fill the same width. */
+  .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .grid > * { grid-column: span 2; }
+  .grid[data-desktop-columns="2"] > * { grid-column: span 3; }
+  .grid[data-opening-count="1"] > :first-child { grid-column: 1 / -1; }
+  .grid[data-opening-count="2"] > :nth-child(-n + 2) { grid-column: span 3; }
+}
+
+.cardLayout { display: grid; height: 100%; grid-template-rows: auto 1fr; }
+@container news-card (min-width: 37rem) {
+  .cardLayout {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    grid-template-rows: auto;
+  }
+  .cardMedia { aspect-ratio: auto; height: 100%; min-height: 12rem; }
+}

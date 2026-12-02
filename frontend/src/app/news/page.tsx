@@ -6,6 +6,7 @@ import { BookOpen, Newspaper, Search } from "lucide-react"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { CollectionStatus } from "@/components/sections/CollectionStatus"
 import { NewsCard } from "@/components/sections/NewsCard"
+import { NewsGrid } from "@/components/sections/NewsGrid"
 import { WeeklyNewsBriefing } from "@/components/sections/WeeklyNewsBriefing"
 import styles from "./Newsroom.module.css"
 import { usePublicCollection } from "@/lib/use-public-collection"
@@ -56,9 +57,7 @@ function Newsroom({ params }: { params: SearchParamsLike }) {
     return newsVisitPageOrder(rows, visitSeed, PAGE_SIZE)
   }, [items, query, locale, visitSeed])
 
-  const showLead = !query && filtered.length > 0
-  const lead = showLead ? filtered[0] : undefined
-  const rest = showLead ? filtered.slice(1) : filtered
+  const showLead = !query.trim()
 
   return <div dir={direction} lang={locale} className="min-h-screen bg-[var(--page-bg)]">
     <header className={styles.masthead}>
@@ -94,8 +93,9 @@ function Newsroom({ params }: { params: SearchParamsLike }) {
 
       {collection.error && <div role="status" className="mb-6 rounded-xl border border-[var(--border-soft)] bg-[var(--surface)] p-4 text-sm text-[var(--text-muted)]"><p>{collection.snapshotAllowed ? ar ? "تعذر تحديث الأخبار الآن. يمكنك متابعة قراءة الأخبار المتاحة." : "News could not be refreshed. You can still read the available stories." : ar ? "تعذر تحميل الأخبار. يرجى إعادة المحاولة." : "News could not be loaded. Please try again."}</p><button onClick={collection.retry} className="mt-2 min-h-11 font-bold text-[var(--link)]">{ar ? "إعادة المحاولة" : "Try again"}</button></div>}
 
-      {lead && <div className="mb-8"><NewsCard item={lead} variant="lead" /></div>}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{rest.map(item => <NewsCard key={item.sourceUrl || item.slug} item={item} />)}</div>
+      <NewsGrid>
+        {filtered.map((item, index) => <NewsCard key={item.sourceUrl || item.slug} item={item} variant={showLead && index === 0 ? "lead" : "default"} />)}
+      </NewsGrid>
       {!collection.loading && !collection.error && !filtered.length && <div className="rounded-2xl border border-[var(--border-soft)] bg-[var(--surface)] p-10 text-center"><p>{ar ? "لا توجد أخبار مطابقة. جرّب بحثاً آخر." : "No matching stories. Try a different search."}</p><button onClick={() => router.replace(pathname, { scroll: false })} className="mt-4 min-h-11 font-bold text-[var(--link)]">{ar ? "مسح البحث" : "Clear search"}</button></div>}
       {!collection.error && <CollectionStatus {...collection} empty={false} />}
     </section>

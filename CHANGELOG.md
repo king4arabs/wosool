@@ -1,3 +1,8 @@
+## More Saudi and UAE founders and balanced newsroom cards — 2026-12-02
+
+- Added 11 bilingual founder profiles across eight companies, including Tameed, Nqoodlet, Edama Organic Solutions and Takalam. The research catalog now covers 476 founders across 257 companies. The [research record](docs/research/SAUDI-FOUNDER-DIRECTORY-2026-12-02.md) lists the people, sources and production import steps.
+- Balanced the closing rows of the Arabic and English [newsroom](docs/WEEKLY-NEWSROOM.md). A full page of 12 stories has four rows of three on desktop and six rows of two on tablets. Search results and additional pages keep every story visible.
+
 ## Saudi technology founders — 2026-12-02
 
 - Added 16 sourced, bilingual profiles across nine Saudi technology companies and nine official company logos. The founder catalog now contains 465 founders and 249 companies. See the [founding sources and import notes](docs/research/SAUDI-FOUNDER-DIRECTORY-2026-12-02.md).

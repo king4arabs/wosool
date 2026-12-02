@@ -9,7 +9,6 @@
 .date, .editionPicker { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .5rem; color: var(--brand-dark-blue); font-size: .875rem; font-weight: 700; }
 .date { padding: .45rem .8rem; border: 1px solid var(--brand-light-blue); border-radius: 99rem; background: var(--brand-blue-soft); }
 .editionPicker select { max-width: 100%; min-height: 2.75rem; border: 1px solid var(--border); border-radius: var(--radius-control); padding-inline: .65rem; color: var(--text); background: var(--surface); }
-.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .story {
   --ink: var(--brand-dark-blue);
   --accent: var(--brand-blue);

@@ -14,9 +14,24 @@ The [founder directory catalog](../../backend/resources/data/founder-directory-e
 | Mirai Solar | Michael Salvador | [Company, founder interview or institutional profile](https://miraisolar.com/) |
 | SARsatX | Ahmed Alzubairi | [Company, founder interview or institutional profile](https://www.dah.edu.sa/en/research/conferences/Documents/CCTS%202025%20Booklet.pdf#page=20) |
 
+## Additional founders in Saudi Arabia and the UAE
+
+The second batch adds 11 founders at eight companies across financial technology, logistics, enterprise software, healthcare, e-commerce, startup acceleration and recycling. Omniful operates from Saudi Arabia and the UAE. Its single Saudi catalog record references both locations. The Mumzworld addition is co-founder Leena Khalil. Her Mumzworld co-founder Mona Ataya already has a directory profile for Bayt.com.
+
+| Company | People added | Source |
+| --- | --- | --- |
+| Blossom Accelerator | Emon Shakoor | [Founding role](https://blossom.sa/people/) |
+| Edama Organic Solutions | Sabrina Vettori | [Founding role](https://www.kaust.edu.sa/en/news/edama-opens-new-waste-recycling-facility) |
+| Mumzworld | Leena Khalil | [Founding role](https://www.wamda.com/wamda-investments/mumzworld) |
+| Takalam | Khawla Hammad | [Founding role](https://amchamabudhabi.org/khawla-hammad-bio/) |
+| Tameed | Mohamed Alomayyer, Mohamad Alshaikh | [Founding role](https://www.ta3meed.com/en/about) |
+| Nqoodlet | Mohamed Milyani, Yara Ghouth | [Founding role](https://nqoodlet.com/en/about/) |
+| Aymakan | Abdullah Aladdad | [Founding role](https://www.waed.com/en/newsletter/Wa_ed-Newsletter-Q1-2021.pdf#page=34) |
+| Omniful | Mostafa Abolnasr, Alankrit Nishad | [Founding role](https://docs.omniful.ai/partners/omniful-company-profile.pdf#page=22) |
+
 ## Identity and release
 
-All nine company marks are served locally. [Artwork sources and contrast settings](../COMPANY-LOGO-AUDIT-2026-11-12.json) accompany the files.
+All 17 company marks are served locally. [Artwork sources and contrast settings](../COMPANY-LOGO-AUDIT-2026-11-12.json) accompany the files.
 
 The existing catalog importer creates researched, unclaimed profiles. Account activation, administrator verification, existing editorial changes and deletion records follow the established directory workflow. The catalog contains no personal email addresses or phone numbers. Company websites and the cited founder sources are public.
 
@@ -26,7 +41,7 @@ Before import, the public proxy and API each returned HTTP 200 with an empty lis
 
 ### Local checks
 
-- `node --test scripts/content-review.test.mjs` passed 12 tests. The registered catalog contains 465 distinct founders and 249 distinct companies.
+- `node --test scripts/content-review.test.mjs` passed 12 tests. The registered catalog contains 476 distinct founders and 257 distinct companies.
 - `cd frontend && node --import tsx --test src/lib/founder-spotlight.test.ts` passed 28 tests, including bilingual unclaimed profiles, exact mirrors and uniqueness.
 - `cd frontend && npm run type-check` passed.
 - The PHP test environment was unavailable locally. The existing importer regression includes the updated source totals and checks repeated imports and editor preservation.

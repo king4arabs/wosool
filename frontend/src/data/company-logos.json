@@ -1264,5 +1264,53 @@
     "website": "https://falconviz.com/",
     "src": "/company-logos/falconviz.webp",
     "tone": "dark"
+  },
+  {
+    "company_key": "tameed",
+    "website": "https://www.ta3meed.com/",
+    "src": "/company-logos/tameed.svg",
+    "tone": "dark"
+  },
+  {
+    "company_key": "nqoodlet",
+    "website": "https://nqoodlet.com/",
+    "src": "/company-logos/nqoodlet.webp",
+    "tone": "light"
+  },
+  {
+    "company_key": "aymakan",
+    "website": "https://aymakan.com/",
+    "src": "/company-logos/aymakan.svg",
+    "tone": "light"
+  },
+  {
+    "company_key": "omniful",
+    "website": "https://www.omniful.ai/",
+    "src": "/company-logos/omniful.svg",
+    "tone": "light"
+  },
+  {
+    "company_key": "blossom-accelerator",
+    "website": "https://blossom.sa/",
+    "src": "/company-logos/blossom-accelerator.webp",
+    "tone": "light"
+  },
+  {
+    "company_key": "edama-organic-solutions",
+    "website": "https://www.edamasolutions.com/",
+    "src": "/company-logos/edama-organic-solutions.webp",
+    "tone": "light"
+  },
+  {
+    "company_key": "mumzworld",
+    "website": "https://www.mumzworld.com/en",
+    "src": "/company-logos/mumzworld.svg",
+    "tone": "light"
+  },
+  {
+    "company_key": "takalam",
+    "website": "https://takalamhere.com/",
+    "src": "/company-logos/takalam.svg",
+    "tone": "dark"
   }
 ]

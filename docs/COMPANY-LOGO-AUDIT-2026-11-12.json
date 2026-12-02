@@ -2755,5 +2755,101 @@
     "source_page": "https://falconviz.com/",
     "asset_kind": "logo",
     "status": "local-asset"
+  },
+  {
+    "company_key": "tameed",
+    "website": "https://www.ta3meed.com/",
+    "src": "/company-logos/tameed.svg",
+    "tone": "dark",
+    "company": "Tameed",
+    "reviewed_at": "2026-12-02",
+    "source_url": "https://cdn.prod.website-files.com/6506c1d067ca1ac9e35e732e/6a9eb9248b19b77e9a27ab00_Tameed%20Logo.svg",
+    "source_page": "https://www.ta3meed.com/en/about",
+    "asset_kind": "logo",
+    "status": "local-asset"
+  },
+  {
+    "company_key": "nqoodlet",
+    "website": "https://nqoodlet.com/",
+    "src": "/company-logos/nqoodlet.webp",
+    "tone": "light",
+    "company": "Nqoodlet",
+    "reviewed_at": "2026-12-02",
+    "source_url": "https://nqoodlet.com/en/about/",
+    "source_page": "https://nqoodlet.com/en/about/",
+    "asset_kind": "icon",
+    "status": "local-asset"
+  },
+  {
+    "company_key": "aymakan",
+    "website": "https://aymakan.com/",
+    "src": "/company-logos/aymakan.svg",
+    "tone": "light",
+    "company": "Aymakan",
+    "reviewed_at": "2026-12-02",
+    "source_url": "https://aymakan.com/",
+    "source_page": "https://aymakan.com/",
+    "asset_kind": "logo",
+    "status": "local-asset"
+  },
+  {
+    "company_key": "omniful",
+    "website": "https://www.omniful.ai/",
+    "src": "/company-logos/omniful.svg",
+    "tone": "light",
+    "company": "Omniful",
+    "reviewed_at": "2026-12-02",
+    "source_url": "https://www.omniful.ai/",
+    "source_page": "https://www.omniful.ai/",
+    "asset_kind": "logo",
+    "status": "local-asset"
+  },
+  {
+    "company_key": "blossom-accelerator",
+    "website": "https://blossom.sa/",
+    "src": "/company-logos/blossom-accelerator.webp",
+    "tone": "light",
+    "company": "Blossom Accelerator",
+    "reviewed_at": "2026-12-02",
+    "source_url": "https://blossom.sa/wp-content/uploads/2024/09/bloosom-logo1.png.webp",
+    "source_page": "https://blossom.sa/",
+    "asset_kind": "logo",
+    "status": "local-asset"
+  },
+  {
+    "company_key": "edama-organic-solutions",
+    "website": "https://www.edamasolutions.com/",
+    "src": "/company-logos/edama-organic-solutions.webp",
+    "tone": "light",
+    "company": "Edama Organic Solutions",
+    "reviewed_at": "2026-12-02",
+    "source_url": "https://www.edamasolutions.com/en/edama-logo.png",
+    "source_page": "https://www.edamasolutions.com/en/index.html",
+    "asset_kind": "logo",
+    "status": "local-asset"
+  },
+  {
+    "company_key": "mumzworld",
+    "website": "https://www.mumzworld.com/en",
+    "src": "/company-logos/mumzworld.svg",
+    "tone": "light",
+    "company": "Mumzworld",
+    "reviewed_at": "2026-12-02",
+    "source_url": "https://www.mumzworld.com/assets/images/newMumzLogoENIcon.svg",
+    "source_page": "https://www.mumzworld.com/en",
+    "asset_kind": "logo",
+    "status": "local-asset"
+  },
+  {
+    "company_key": "takalam",
+    "website": "https://takalamhere.com/",
+    "src": "/company-logos/takalam.svg",
+    "tone": "dark",
+    "company": "Takalam",
+    "reviewed_at": "2026-12-02",
+    "source_url": "https://takalamhere.com/image/logo/takalam-logo-en.svg",
+    "source_page": "https://takalamhere.com/",
+    "asset_kind": "logo",
+    "status": "local-asset"
   }
 ]
