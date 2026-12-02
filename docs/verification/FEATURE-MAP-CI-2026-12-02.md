@@ -12,7 +12,7 @@ The exact `main` baseline `6b908de361a6d272a08bdc1dfc210c9592542f6b` failed CI r
 - Require web journeys to keep repeatable steps and bilingual role/name selectors. Negative regressions remove an Arabic name and empty a state expectation to prove the drift gate fails.
 - Pin transitive `ws` to patched 8.23.1 in the npm and both pnpm workspaces, with all three lockfiles synchronized. The established Hostinger tracing, hoisting, build-worker and `@swc/helpers` baseline remains unchanged.
 
-This changes verification metadata and its deterministic validator only. It does not change public rendering, API/schema behavior, database data, permissions, hosting configuration or deployment.
+These changes are confined to verification metadata, its deterministic validator and dependency resolution. They do not change public rendering, API/schema behavior, database data, permissions, hosting configuration or deployment.
 
 ## Verification and promotion boundaries
 
