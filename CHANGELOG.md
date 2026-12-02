@@ -1,3 +1,8 @@
+## Main CI repair — 2026-12-02
+
+- Repaired the failing regional-metrics Feature Map gate on exact `main` baseline `6b908de361a6d272a08bdc1dfc210c9592542f6b`. The validator now accepts documented state expectations, requires repeatable steps and bilingual role/name selectors for web journeys, and has negative regressions for missing Arabic names and empty expectations. Preserved the pending hosted-client-test trust boundary.
+- Pinned transitive production `ws` to patched 8.23.1 after `GHSA-37g9-w4hg-h9qr` made the next audit step fail; synchronized npm and both pnpm workspaces/lockfiles without changing the Hostinger runtime baseline. [Verification evidence](docs/verification/FEATURE-MAP-CI-2026-12-02.md). No public UI, API, database, hosting or production data changed.
+
 ## EO Riyadh leadership portrait — 2026-12-02
 
 - Updated [Abdulaziz Alothaim’s leadership portrait](docs/EOA-LEADERSHIP-2026-10-12.md) with the owner-supplied photograph.

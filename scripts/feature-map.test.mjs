@@ -24,4 +24,12 @@ test("feature map drift gate rejects duplicate identities, missing evidence and 
   const drift = structuredClone(source)
   drift.features[1].entry_point.value = "wosool:missing-command"
   assert.match(validateFeatureMap(drift, root).join("\n"), /entry point drift/)
+
+  const regionalJourney = structuredClone(source)
+  delete regionalJourney.features.find((feature) => feature.id === "HOME-REGIONAL-METRICS-001").selectors[1].name.ar
+  assert.match(validateFeatureMap(regionalJourney, root).join("\n"), /selector name ar missing for HOME-REGIONAL-METRICS-001/)
+
+  const undocumentedState = structuredClone(source)
+  undocumentedState.features.find((feature) => feature.id === "HOME-REGIONAL-METRICS-001").states.success = ""
+  assert.match(validateFeatureMap(undocumentedState, root).join("\n"), /states missing for HOME-REGIONAL-METRICS-001/)
 })
