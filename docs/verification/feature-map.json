@@ -69,7 +69,7 @@
     },
     {
       "id": "HOME-REGIONAL-METRICS-001",
-      "status": "verified-source-and-ssr; client-interaction-unverified",
+      "status": "verified-source-pending-hosted-test",
       "description": "A public visitor selects Saudi Arabia, GCC, MENA or World to read scoped founder/company counts and growth evidence; unsupported founders display an accessible unavailable dash.",
       "platforms": [
         "web"
@@ -88,28 +88,43 @@
         "value": "/",
         "source": "frontend/src/app/page.tsx"
       },
-      "selectors": {
-        "panel": {
+      "selectors": [
+        {
           "role": "complementary",
-          "name": [
-            "Ecosystem indicators",
-            "مؤشرات المنظومة"
-          ]
+          "name": {
+            "en": "Ecosystem indicators",
+            "ar": "مؤشرات المنظومة"
+          }
         },
-        "regions": {
+        {
           "role": "button",
-          "name": [
-            "Saudi Arabia",
-            "GCC",
-            "MENA",
-            "World",
-            "السعودية",
-            "الخليج",
-            "الشرق الأوسط وشمال أفريقيا",
-            "العالم"
-          ]
+          "name": {
+            "en": "Saudi Arabia",
+            "ar": "السعودية"
+          }
+        },
+        {
+          "role": "button",
+          "name": {
+            "en": "GCC",
+            "ar": "الخليج"
+          }
+        },
+        {
+          "role": "button",
+          "name": {
+            "en": "MENA",
+            "ar": "الشرق الأوسط وشمال أفريقيا"
+          }
+        },
+        {
+          "role": "button",
+          "name": {
+            "en": "World",
+            "ar": "العالم"
+          }
         }
-      },
+      ],
       "steps": [
         "Open /",
         "Select a regional button by name",
