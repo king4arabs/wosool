@@ -12,25 +12,6 @@
 
 - Added GlassPoint founder Rod MacGregor, refreshed three existing Ziina founder profiles, and added two bilingual funding briefs with original source dates. Candidate totals: 449 founders, 240 companies, 169 news briefs. Preserved existing artwork and identity keys; see [editorial evidence](docs/research/CONTENT-REFRESH-2026-12-02.md). No migration, import, hosting or membership change. Hosted CI and independent review pending.
 
-## Security: patch `ws` in the frontend dependency tree — 2026-12-02
-
-- **Found:** the frontend CI audit gate (`npm audit --omit=dev --audit-level=high`) started failing on every branch because of [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr), a memory-exhaustion DoS in `ws` < 8.23.0, reached through `laravel-echo` → `socket.io-client` → `engine.io-client` (which still pins `ws ~8.21.0`).
-- **Changed:** `ws` is overridden to 8.23.1 for npm (`frontend/package.json`) and pnpm (`frontend/pnpm-workspace.yaml`, root `pnpm-workspace.yaml`). All three lockfiles were regenerated; only `ws` changed. The Hostinger packaging baseline is unchanged. Details and rollback are in the [dependency audit](docs/DEPENDENCY_AUDIT.md).
-- **Verified locally:** clean `npm ci` with 0 production vulnerabilities, a clean frontend-only `pnpm install --frozen-lockfile` (pnpm 11.24.0), `test:hosting` 12/12, the one-worker release build, and `smoke:hosting` (`/health`, `/`, `/eoa` and 52 JS/CSS assets). Not deployed.
-
-## EOA directory filter checkbox keeps its size on small screens — 2026-12-02
-
-- **Found (hosted cross-browser check, first run since #324):** in WebKit at 320px in Arabic, taps on the "Only listings from the program team" checkbox in the `/eoa/partners` directory reached the surrounding `<details>` panel instead of the checkbox. The checkbox was a 13px native control in a flex row with no fixed size, which WebKit can squeeze next to a long label.
-- **Changed:** the checkbox now uses the style of the other EOA checkboxes: 18px, no shrinking, brand accent colour. The label stays clickable. Frontend CSS only.
-- **Verified locally (Chromium):** EOA layout and partner-ecosystem browser checks pass, and axe reports 224 visits with 0 failures. WebKit could not be installed in the sandbox, so hosted CI is the WebKit result.
-- **Check robustness:** with the tap fixed, WebKit at 320px waited forever for one lazily loaded directory logo (`the-garage.png`) that the check had scrolled past in one go. While waiting, the EOA layout check now brings any still-pending logo back into view, as a visitor would. The requirements are unchanged: all logos must load or show their fallback.
-
-## CI: event partner strip check waits for the streamed page — 2026-12-02
-
-- **Found:** `frontend/scripts/check-event-partner-strip.mjs` (added in #322) had never run in hosted CI, because every `main` run since then stopped at the earlier feature-map test. Once that was fixed it failed every time: it found 16 logos instead of 8. The page was correct. The check counted the strip twice while React's hidden streamed copy (`<div hidden id="S:0">`) was still in the DOM next to the visible page. That copy is hidden from visitors and screen readers.
-- **Changed:** the check now waits until exactly one partner strip remains and it is not inside a hidden container, then measures as before. No product code changed.
-- **Verified locally (Chromium):** the strip check (8 cases, run twice) and the other 15 frontend browser checks pass on this branch, including axe at 224 page visits with 0 failures. Firefox and WebKit run only in hosted CI.
-
 ## EO Riyadh at a Glance — Arabic programme times — 2026-12-02
 
 - **Found (nightly loop, Arabic page at 390px):** the programme on `/events/eo-riyadh-wow-2026` showed English times ("3:00 PM", "9:00–11:00 PM") on the Arabic page, left-aligned against right-aligned Arabic labels, while the hero above already used Arabic times.
