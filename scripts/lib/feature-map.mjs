@@ -7,6 +7,8 @@ const allowedStatuses = new Set([
   "verified-source-pending-hosted-test",
 ])
 
+const requiredWebLocales = ["en", "ar"]
+
 function hasDocumentedStates(states) {
   if (Array.isArray(states)) {
     return states.length >= 2 && states.every((state) => typeof state === "string" && state.trim() !== "")
@@ -38,7 +40,13 @@ export function validateFeatureMap(map, root) {
     if (!hasDocumentedStates(feature?.states)) problems.push(`states missing for ${feature?.id || "missing"}`)
 
     if (feature?.platforms?.includes("web")) {
-      if (!Array.isArray(feature?.steps) || feature.steps.length < 2) problems.push(`steps missing for ${feature?.id || "missing"}`)
+      if (
+        !Array.isArray(feature?.steps) ||
+        feature.steps.length < 2 ||
+        !feature.steps.every((step) => typeof step === "string" && step.trim() !== "")
+      ) {
+        problems.push(`steps missing for ${feature?.id || "missing"}`)
+      }
       if (!Array.isArray(feature?.selectors) || feature.selectors.length === 0) {
         problems.push(`selectors missing for ${feature?.id || "missing"}`)
       } else {
@@ -46,7 +54,7 @@ export function validateFeatureMap(map, root) {
           if (typeof selector?.role !== "string" || selector.role.trim() === "") {
             problems.push(`selector role missing for ${feature?.id || "missing"}`)
           }
-          for (const locale of feature.locales || []) {
+          for (const locale of requiredWebLocales) {
             if (typeof selector?.name?.[locale] !== "string" || selector.name[locale].trim() === "") {
               problems.push(`selector name ${locale} missing for ${feature?.id || "missing"}`)
             }
