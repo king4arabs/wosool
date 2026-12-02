@@ -5,8 +5,25 @@ const allowedStatuses = new Set([
   "unverified",
   "verified-source-and-isolated-test",
   "verified-source-pending-hosted-test",
-  "verified-source-and-ssr; client-interaction-unverified",
 ])
+
+const requiredWebLocales = ["en", "ar"]
+
+function hasDocumentedStates(states) {
+  if (Array.isArray(states)) {
+    return states.length >= 2 && states.every((state) => typeof state === "string" && state.trim() !== "")
+  }
+
+  return Boolean(
+    states &&
+      typeof states === "object" &&
+      !Array.isArray(states) &&
+      Object.keys(states).length >= 2 &&
+      Object.entries(states).every(
+        ([state, expectation]) => state.trim() !== "" && typeof expectation === "string" && expectation.trim() !== "",
+      ),
+  )
+}
 
 export function validateFeatureMap(map, root) {
   const problems = []
@@ -20,19 +37,25 @@ export function validateFeatureMap(map, root) {
     if (ids.has(feature?.id)) problems.push(`duplicate feature id: ${feature.id}`)
     ids.add(feature?.id)
     if (!allowedStatuses.has(feature?.status)) problems.push(`invalid status for ${feature?.id || "missing"}`)
-    const states = feature?.states
-    if (!(Array.isArray(states) ? states.length >= 2 : states && typeof states === "object" && Object.keys(states).length >= 2)) {
-      problems.push(`states missing for ${feature?.id || "missing"}`)
-    }
+    if (!hasDocumentedStates(feature?.states)) problems.push(`states missing for ${feature?.id || "missing"}`)
+
     if (feature?.platforms?.includes("web")) {
-      if (!Array.isArray(feature?.steps) || feature.steps.length < 2) problems.push(`steps missing for ${feature?.id || "missing"}`)
+      if (
+        !Array.isArray(feature?.steps) ||
+        feature.steps.length < 2 ||
+        !feature.steps.every((step) => typeof step === "string" && step.trim() !== "")
+      ) {
+        problems.push(`steps missing for ${feature?.id || "missing"}`)
+      }
       if (!Array.isArray(feature?.selectors) || feature.selectors.length === 0) {
         problems.push(`selectors missing for ${feature?.id || "missing"}`)
       } else {
         for (const selector of feature.selectors) {
-          if (typeof selector?.role !== "string" || !selector.role) problems.push(`selector role missing for ${feature?.id || "missing"}`)
-          for (const locale of feature.locales || []) {
-            if (typeof selector?.name?.[locale] !== "string" || !selector.name[locale]) {
+          if (typeof selector?.role !== "string" || selector.role.trim() === "") {
+            problems.push(`selector role missing for ${feature?.id || "missing"}`)
+          }
+          for (const locale of requiredWebLocales) {
+            if (typeof selector?.name?.[locale] !== "string" || selector.name[locale].trim() === "") {
               problems.push(`selector name ${locale} missing for ${feature?.id || "missing"}`)
             }
           }

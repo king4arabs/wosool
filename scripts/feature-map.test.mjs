@@ -32,4 +32,21 @@ test("feature map drift gate rejects duplicate identities, missing evidence and 
   const regionalJourney = structuredClone(source)
   delete regionalJourney.features.find((feature) => feature.id === "HOME-REGIONAL-METRICS-001").selectors[1].name.ar
   assert.match(validateFeatureMap(regionalJourney, root).join("\n"), /selector name ar missing for HOME-REGIONAL-METRICS-001/)
+
+  const missingLocaleMetadata = structuredClone(source)
+  const missingLocaleFeature = missingLocaleMetadata.features.find((feature) => feature.id === "HOME-REGIONAL-METRICS-001")
+  delete missingLocaleFeature.locales
+  delete missingLocaleFeature.selectors[0].name.en
+  assert.match(
+    validateFeatureMap(missingLocaleMetadata, root).join("\n"),
+    /selector name en missing for HOME-REGIONAL-METRICS-001/,
+  )
+
+  const emptySteps = structuredClone(source)
+  emptySteps.features.find((feature) => feature.id === "HOME-REGIONAL-METRICS-001").steps = ["", null]
+  assert.match(validateFeatureMap(emptySteps, root).join("\n"), /steps missing for HOME-REGIONAL-METRICS-001/)
+
+  const undocumentedState = structuredClone(source)
+  undocumentedState.features.find((feature) => feature.id === "HOME-REGIONAL-METRICS-001").states.success = ""
+  assert.match(validateFeatureMap(undocumentedState, root).join("\n"), /states missing for HOME-REGIONAL-METRICS-001/)
 })

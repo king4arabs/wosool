@@ -1,3 +1,13 @@
+## Main CI repair — 2026-12-02
+
+- Repaired the failing regional-metrics Feature Map gate on exact `main` baseline `6b908de361a6d272a08bdc1dfc210c9592542f6b`. The validator now accepts documented state expectations, requires at least two non-empty string steps and Arabic/English role-name selectors for every web journey independently of optional locale metadata, and has negative regressions for empty steps, missing localized names and empty expectations. Preserved the pending hosted-client-test trust boundary.
+- Pinned transitive production `ws` to patched 8.23.1 after `GHSA-37g9-w4hg-h9qr` made the next audit step fail; synchronized npm and both pnpm workspaces/lockfiles without changing the Hostinger runtime baseline. [Verification evidence](docs/verification/FEATURE-MAP-CI-2026-12-02.md). No public UI, API, database, hosting or production data changed.
+- After those gates cleared, hosted CI exposed a streamed-page synchronization defect in the event partner-strip test. It now waits for the single visible strip instead of counting React's hidden duplicate. The next WebKit check found that the Arabic 320px EOA directory checkbox could shrink below a reliable tap target; it is now fixed at 18px, and the layout check revisits any still-pending lazy logo while preserving the loaded-artwork-or-name-fallback requirement.
+
+## EO Riyadh leadership portrait — 2026-12-02
+
+- Updated [Abdulaziz Alothaim’s leadership portrait](docs/EOA-LEADERSHIP-2026-10-12.md) with the owner-supplied photograph.
+
 ## Founder and startup news refresh — 2026-12-02
 
 - Added GlassPoint founder Rod MacGregor, refreshed three existing Ziina founder profiles, and added two bilingual funding briefs with original source dates. Candidate totals: 449 founders, 240 companies, 169 news briefs. Preserved existing artwork and identity keys; see [editorial evidence](docs/research/CONTENT-REFRESH-2026-12-02.md). No migration, import, hosting or membership change. Hosted CI and independent review pending.

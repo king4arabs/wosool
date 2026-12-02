@@ -113,7 +113,7 @@
     },
     {
       "id": "HOME-REGIONAL-METRICS-001",
-      "status": "verified-source-and-ssr; client-interaction-unverified",
+      "status": "verified-source-pending-hosted-test",
       "description": "A public visitor selects Saudi Arabia, GCC, MENA or World to read scoped founder/company counts and growth evidence; unsupported founders display an accessible unavailable dash.",
       "platforms": [
         "web"
