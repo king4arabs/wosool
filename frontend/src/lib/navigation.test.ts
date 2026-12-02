@@ -69,6 +69,10 @@ test('all Accelerator accounts return to the canonical workspace without grantin
     '/admin',
   )
   assert.equal(
+    workspacePath({ roles: ['admin'], registration_step: 'verify' }),
+    '/admin',
+  )
+  assert.equal(
     safeRedirect('//evil.test', workspacePath({ roles: ['eoa_applicant'] })),
     '/dashboard/eoa',
   )
