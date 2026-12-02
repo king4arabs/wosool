@@ -114,6 +114,10 @@ export interface ApiEvent {
   starts_at: string
   ends_at?: string | null
   location?: string | null
+  city?: string | null
+  cover_image_url?: string | null
+  image_url?: string | null
+  gallery_images?: string[] | null
   type?: string | null
   format?: string | null
   max_attendees?: number | null
@@ -277,7 +281,9 @@ export function mapEvent(event: ApiEvent): Event {
     description: event.description ?? "",
     date: event.starts_at,
     endDate: event.ends_at ?? undefined,
-    location: event.location ?? "",
+    location: event.location?.trim() || event.city?.trim() || "",
+    city: event.city?.trim() || undefined,
+    imageUrl: event.cover_image_url?.trim() || event.image_url?.trim() || event.gallery_images?.find((url) => typeof url === "string" && url.trim())?.trim(),
     type: event.type ?? "",
     isVirtual: event.format === "virtual",
     maxAttendees: event.max_attendees ?? undefined,

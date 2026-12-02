@@ -61,3 +61,14 @@ test("end instant and timezone offsets agree at the exact boundary", () => {
   assert.equal(eventLocalInput("2026-10-12T15:00:00Z", "Asia/Riyadh"), "2026-10-12T18:00")
   assert.equal(eventLocalInput("2026-10-12T15:00:00Z", "Asia/Dubai"), "2026-10-12T19:00")
 })
+
+test("published events retain the preferred cover, legacy image or gallery photograph and city", () => {
+  const record = { id: 1, title: "Coffee", slug: "coffee", starts_at: "2026-12-18T18:00:00Z", is_public: true, city: "Riyadh" }
+  const images = { image_url: "/legacy.jpg", gallery_images: ["", "/coffee.jpg"] }
+  assert.equal(mapEvent({ ...record, ...images, cover_image_url: "/cover.jpg" }).imageUrl, "/cover.jpg")
+  assert.equal(mapEvent({ ...record, ...images, cover_image_url: " " }).imageUrl, "/legacy.jpg")
+  assert.equal(mapEvent({ ...record, gallery_images: images.gallery_images }).imageUrl, "/coffee.jpg")
+  assert.equal(mapEvent(record).imageUrl, undefined)
+  assert.equal(mapEvent(record).location, "Riyadh")
+  assert.equal(mapEvent({ ...record, location: "The Garage" }).city, "Riyadh")
+})
