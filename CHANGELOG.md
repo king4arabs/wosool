@@ -4,6 +4,12 @@
 - **Changed:** `ws` is overridden to 8.23.1 for npm (`frontend/package.json`) and pnpm (`frontend/pnpm-workspace.yaml`, root `pnpm-workspace.yaml`). All three lockfiles were regenerated; only `ws` changed. The Hostinger packaging baseline is unchanged. Details and rollback are in the [dependency audit](docs/DEPENDENCY_AUDIT.md).
 - **Verified locally:** clean `npm ci` with 0 production vulnerabilities, a clean frontend-only `pnpm install --frozen-lockfile` (pnpm 11.24.0), `test:hosting` 12/12, the one-worker release build, and `smoke:hosting` (`/health`, `/`, `/eoa` and 52 JS/CSS assets). Not deployed.
 
+## EOA directory filter checkbox keeps its size on small screens — 2026-12-02
+
+- **Found (hosted cross-browser check, first run since #324):** in WebKit at 320px in Arabic, taps on the "Only listings from the program team" checkbox in the `/eoa/partners` directory reached the surrounding `<details>` panel instead of the checkbox. The checkbox was a 13px native control in a flex row with no fixed size, which WebKit can squeeze next to a long label.
+- **Changed:** the checkbox now uses the style of the other EOA checkboxes: 18px, no shrinking, brand accent colour. The label stays clickable. Frontend CSS only.
+- **Verified locally (Chromium):** EOA layout and partner-ecosystem browser checks pass, and axe reports 224 visits with 0 failures. WebKit could not be installed in the sandbox, so hosted CI is the WebKit result.
+
 ## CI: event partner strip check waits for the streamed page — 2026-12-02
 
 - **Found:** `frontend/scripts/check-event-partner-strip.mjs` (added in #322) had never run in hosted CI, because every `main` run since then stopped at the earlier feature-map test. Once that was fixed it failed every time: it found 16 logos instead of 8. The page was correct. The check counted the strip twice while React's hidden streamed copy (`<div hidden id="S:0">`) was still in the DOM next to the visible page. That copy is hidden from visitors and screen readers.

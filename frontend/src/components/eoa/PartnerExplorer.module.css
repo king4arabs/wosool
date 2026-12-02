@@ -4,6 +4,7 @@
 .search,.field select { display:flex; align-items:center; gap:8px; width:100%; min-width:0; min-height:44px; padding-inline:12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); font-size:1rem; }
 .search input { width:100%; min-width:0; background:transparent; border:0; font-size:1rem; }
 .publishedOnly,.resultsHead { display:flex; align-items:center; gap:8px; min-height:44px; font-size:.875rem; }
+.publishedOnly input { width:18px; height:18px; margin:0; flex-shrink:0; accent-color:var(--action-bg); }
 .resultsHead { justify-content:space-between; margin-bottom:8px; color:var(--text-muted); }
 .resultsHead button { display:flex; align-items:center; gap:6px; min-height:44px; color:var(--link); cursor:pointer; }
 .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
