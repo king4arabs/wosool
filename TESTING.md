@@ -68,3 +68,7 @@ Frontend regressions cover one-time CSRF renewal, no automatic replay of failed 
 ## Hosting artifact checks
 
 `npm --prefix frontend run test:hosting` verifies invalid release settings are rejected by the actual build entry point, Next.js environment precedence and expansion, and missing/redirected/HTML/empty assets are rejected. `npm --prefix frontend run smoke:hosting` starts the built application through its package start command and checks `/health`, `/`, `/eoa`, and every linked Next.js script/stylesheet. The isolated pnpm CI job runs the same checks using a clean frontend-only archive. The backend matrix also compiles configuration, route and view caches after its test suite.
+
+### Public copy
+
+The bilingual browser crawl (`cd frontend && npm run qa:crawl`) checks visible page text for internal AI/editorial notes and standalone pause or anti-scraping labels. Icon-only controls retain their accessible names. Signed-in pages require the existing QA account configuration. The matcher has coverage in `src/lib/public-presentation.test.ts`.

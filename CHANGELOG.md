@@ -1,3 +1,35 @@
+## Public copy cleanup — 2026-12-01
+
+- Shortened Arabic and English copy in the FAQ, public API introduction, accelerator mentoring and example directory. The sitewide browser crawl now flags visible AI notes, standalone pause text and anti-scraping labels. Accessibility names and directory access controls are preserved. See [testing](TESTING.md).
+
+## Accelerator partners and ecosystem directory — 2026-12-01
+
+- Displayed featured logos in full color after the accelerator homepage hero and at the top of the partners page, with bilingual relationship labels. Consolidated overlapping directories into one expandable, filterable list and retained program-published listings, official websites and partnership enquiries. Frontend only. See the [EOA guide](docs/EOA.md).
+
+## Wosool board company labels — 2026-12-01
+
+- Simplified the shared board cards on the homepage and About pages to display each company brand once in both languages: CIPHER, RABEH, SEQUENCIVE, Torood, Salesfine and Core Vision. Removed redundant descriptions from the local board-card data and rendering. Existing member names, photos, order, links and layouts remain unchanged. No backend or deployment configuration changes.
+
+## EO Riyadh at a Glance — continuous partner logo strip
+
+- Reused the existing rightward looping carousel engine for the event only, with eight approved logo assets, equal-sized one-row slots, original colors, compact icon-only pause control, touch/keyboard access and a static scrollable row for reduced-motion visitors. Removed the partnership enquiries and view-all text from this event section. Retained the existing API/fallback and administrator publication rules. Added a Chromium, Firefox and WebKit browser gate for Arabic/English at 320, 390, 768 and 1440px. No backend, migration, dependency or hosting configuration changes. Source changes only; CI, merge and live deployment require verification.
+
+## EO Riyadh at a Glance — reliable partner visibility — 2026-12-01
+
+- The event’s `#partners` section now renders the eight organizer-requested local logos immediately, including during API failure or an unconfigured legacy response. Configured administrator rosters (including deliberate empty lists) and successful nonempty published lists take precedence. Fallback is scoped to the public event page only; no new relationship claims, registration changes, or database migration. Added frontend roster tests and backend configured-roster regression coverage. Production endpoints could not be inspected; CI and live release verification remain outstanding. See [event release guide](docs/WOW-EVENT-ARTWORK.md).
+
+## EO Riyadh at a Glance — eight aligned partner logos
+
+- Added PICNIC, AXN Events and Riyadh Golf Club from the organizer-supplied original JPEGs as cropped transparent, antialiased PNGs. The eight requested partner logos share a single responsive row with equal-width tracks, centered contain sizing, consistent height and gaps, original proportions and contrast-aware surfaces. Narrow screens scroll horizontally without wrapping; desktop fits all eight when space permits. Retained existing administrator publication controls and added a separate additive migration for the three logos. Updated regression tests and documentation. Source changes verified; CI, database migration, merge and live rendering remain pending.
+
+## EO Riyadh at a Glance — partner logos — 2026-12-01
+
+- Added the organizer-requested LAMARKA, Misk Foundation, CODE by MCIT, The Garage and Monsha’at event partner roster using existing reviewed local artwork and organization websites. A guarded, additive migration preserves existing partners and administrator publication choices; the public strip continues to use published API records only. Reused BrandLogo framing, original colors and navy contrast for the white LAMARKA wordmark. Added migration and public-visibility regression coverage. No new sponsorship terms or relationship evidence are asserted. CI, migration and production rendering remain to be verified.
+
+## EO Riyadh at a Glance — date change to 18 December 2026
+
+- Rescheduled the event from Friday 11 December to Friday 18 December 2026. Retained Riyadh Golf Club, 3:00–11:00 PM Riyadh time, the official programme and agenda, existing event identity, Luma link and participant/approval records. Updated the public listing and hero, metadata, email sharing and future RSVP mail, Google/ICS calendar and registration cutoff. A guarded migration moves the existing canonical record's former start/end together. Updated the weather section with a preliminary long-range outlook (approximately 20°C high and 9°C low), and added warm evening clothing advice to the weather, dress code and future RSVP emails. Added registration boundary and canonical-date regression tests. External Luma schedule, previous attendee notifications, local prayer slots, CI and production migration/deployment require separate verification.
+
 ## EO Riyadh at a Glance — 2026-12-01
 
 - Renamed EO Riyadh WOW Event to **EO Riyadh at a Glance** across public event pages, event listing, metadata, sharing links, calendar invitations, future RSVP emails and the canonical event database record. Preserved the existing URL, event date, venue, registration, ticket link and calendar UID. External Luma title and live deployment require separate verification.

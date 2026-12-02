@@ -2,6 +2,17 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 
+import { publicCopyMarker } from '../../scripts/public-copy.mjs'
+
+test('public pages flag standalone pause, anti-scraping and internal editorial labels in both languages', () => {
+  for (const text of ['توقيف مؤقت', 'إيقاف مُؤقّت', 'Anti scrapping', 'Anti-scraping', 'AI note: rewrite this', 'ملاحظة الذكاء الاصطناعي: مسودة']) {
+    assert.ok(publicCopyMarker(text))
+  }
+  for (const text of ['AI tools for founders', 'How anti-scraping works', 'Pause background video', 'Internal notes']) {
+    assert.equal(publicCopyMarker(text), null)
+  }
+})
+
 const read = (relative: string) => readFileSync(new URL(relative, import.meta.url), 'utf8')
 
 test('public pages omit internal editorial notes while keeping useful source links and permissions', () => {

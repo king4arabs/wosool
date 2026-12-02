@@ -26,7 +26,7 @@ const pageCopy = {
     badge: "دليل روّاد الأعمال",
     title: "روّاد أعمال من السعودية إلى العالم",
     description:
-      "ملفات تعريفية خيالية لروّاد أعمال من السعودية والخليج والعالم العربي والأسواق العالمية، عبر عشرين قطاعًا ابتكاريًا. جميع الملفات والشخصيات خيالية بالكامل.",
+      "ملفات خيالية لروّاد أعمال في عشرين قطاعًا من السعودية والخليج والعالم.",
     featuredEyebrow: "ملفات مميزة",
     featuredTitle: "روّاد مختارون هذا الشهر",
     directoryEyebrow: "الدليل الكامل",
@@ -52,7 +52,7 @@ const pageCopy = {
     badge: "Entrepreneurs Directory",
     title: "Entrepreneurs from Saudi Arabia to the World",
     description:
-      "Fictional entrepreneur profiles spanning Saudi Arabia, the GCC, Arab markets, and global innovation ecosystems across twenty sectors. All profiles and people are entirely fictional.",
+      "Explore fictional founder profiles across twenty sectors in Saudi Arabia, the Gulf and beyond.",
     featuredEyebrow: "Featured profiles",
     featuredTitle: "Featured entrepreneurs this month",
     directoryEyebrow: "Full directory",

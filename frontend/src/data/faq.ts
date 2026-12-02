@@ -234,19 +234,19 @@ export const FAQS: FaqItem[] = [
   // Content — news briefs, founder spotlight sourcing, activation invitations
   {
     id: "news-sources", category: "content",
-    q: { ar: "من أين تأتي الأخبار؟", en: "Where does the news come from?" },
+    q: { ar: "أين أقرأ الخبر الأصلي؟", en: "Where can I read the original story?" },
     a: {
-      ar: ["كل خبر ملخص قصير يكتبه فريق وصول عن مصدر منشور ومسمّى، مع تاريخ النشر الأصلي ورابط المصدر. لا نعيد نشر المقالات كاملة."],
-      en: ["Each story is a short brief written by the Wosool team from a named, published source, with the original publication date and a source link. We don't republish full articles."],
+      ar: ["افتح الخبر واضغط على رابط المصدر لقراءته لدى الناشر."],
+      en: ["Open the story and follow its source link to read it on the publisher’s website."],
     },
     link: { href: "/news", ar: "الأخبار", en: "News" },
   },
   {
     id: "founder-profile-sources", category: "content",
-    q: { ar: "كيف تُعدّ ملفات المؤسسين المميزين؟", en: "How are the featured founder profiles put together?" },
+    q: { ar: "أين أجد معلومات عن شركة المؤسس؟", en: "Where can I learn about a founder’s company?" },
     a: {
-      ar: ["من مصادر منشورة فقط، مثل الإعلانات الرسمية والتغطيات الصحفية، مع رابط لكل مصدر. نركز على شركات قائمة لها عمليات فعلية، ونبدأ بالسعودية ثم الخليج ثم العالم."],
-      en: ["From published sources only, such as official announcements and press coverage, with a link to each source. We focus on operating companies, starting with Saudi Arabia, then the Gulf, then the rest of the world."],
+      ar: ["افتح ملف المؤسس من الدليل للاطلاع على نبذة الشركة وموقعها الإلكتروني عند توفره."],
+      en: ["Open a founder’s profile in the directory to find the company overview and its website when available."],
     },
     link: { href: "/founders", ar: "دليل المؤسسين", en: "Founder directory" },
   },

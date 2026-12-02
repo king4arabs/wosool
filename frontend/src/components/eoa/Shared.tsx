@@ -12,10 +12,10 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useAuth } from '@/lib/auth'
 import { api } from '@/lib/api'
-import type { EoaPartner, EoaProgram } from '@/lib/eoa'
+import type { EoaProgram } from '@/lib/eoa'
 import { useLocale } from '@/lib/locale'
 import { PartnerCarousel } from './PartnerCarousel'
-import { acceleratorPartnersToDisplay } from '@/lib/partner-logos'
+import { eoaFeaturedLogos } from '@/lib/eoa-partner-discovery'
 
 export function useEoaProgram() {
   const [program, setProgram] = useState<EoaProgram | null>(null)
@@ -92,9 +92,20 @@ export function Field({
   )
 }
 
-export function PartnerStrip({ partners }: { partners?: EoaPartner[] }) {
+export function PartnerStrip({ program, directoryPage = false }: { program: EoaProgram | null; directoryPage?: boolean }) {
   const { locale } = useLocale()
-  return <PartnerCarousel partners={acceleratorPartnersToDisplay(partners)} ar={locale === 'ar'} />
+  const ar = locale === 'ar'
+  return <PartnerCarousel
+    partners={eoaFeaturedLogos(program, ar)}
+    ar={ar}
+    includeEo={false}
+    sectionId="eoa-logo-slider"
+    heading={ar ? 'الشركاء والجهات الريادية' : 'Partners & ecosystem'}
+    allLabel={ar ? 'عرض الشعارات' : 'View logos'}
+    action={directoryPage
+      ? <Link href="/eoa/contact">{ar ? 'تواصل للشراكة' : 'Partnership enquiries'}</Link>
+      : <Link href="/eoa/partners">{ar ? 'دليل الجهات' : 'Explore the directory'}</Link>}
+  />
 }
 
 export function EoaNav() {

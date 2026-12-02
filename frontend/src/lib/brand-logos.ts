@@ -39,7 +39,7 @@ export function reviewedCompanyLogo(website?: string) {
 /** Original white wordmarks need the existing themed dark header for contrast. */
 export function brandLogoNeedsDarkSurface(src?: string, website?: string) {
   const source = brandLogoSource(src) || reviewedCompanyLogo(website)
-  return ['/startup-directory/rasan-logo.png', '/partners/lamarka.png'].includes(source ?? '') || darkCompanyLogos.has(source ?? '')
+  return ['/startup-directory/rasan-logo.png', '/partners/lamarka.png', '/events/wow-2026/partners/axn-events.png'].includes(source ?? '') || darkCompanyLogos.has(source ?? '')
 }
 
 /** Ignore transparent padding; give predominantly pale artwork a dark surface. */

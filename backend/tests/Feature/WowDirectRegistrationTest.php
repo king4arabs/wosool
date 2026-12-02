@@ -93,4 +93,32 @@ class WowDirectRegistrationTest extends TestCase
         $this->assertNotNull(DB::table('wow_event_registrations')->where('user_id', $user->id)->value('ticket_email_sent_at'));
         $this->assertFalse($user->fresh()->hasVerifiedEmail());
     }
+
+    public function test_canonical_event_has_rescheduled_date_and_unchanged_hours(): void
+    {
+        $this->assertDatabaseHas('events', [
+            'slug' => 'eo-riyadh-wow-2026',
+            'title' => 'EO Riyadh at a Glance',
+            'starts_at' => '2026-12-18 12:00:00',
+            'ends_at' => '2026-12-18 20:00:00',
+        ]);
+    }
+
+    public function test_registration_remains_open_after_original_date(): void
+    {
+        Queue::fake();
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-12T12:00:00+03:00'));
+        $this->postJson('/api/v1/auth/wow-register', $this->signup())
+            ->assertCreated()->assertJsonPath('ticket_url', 'https://luma.com/8fccrqkx');
+    }
+
+    public function test_registration_closes_at_11pm_on_rescheduled_date(): void
+    {
+        Queue::fake();
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-18T23:00:00+03:00'));
+        $this->postJson('/api/v1/auth/wow-register', $this->signup())->assertStatus(410);
+        $this->assertDatabaseMissing('users', ['email' => 'wow-guest@example.test']);
+        Queue::assertNothingPushed();
+    }
+
 }
