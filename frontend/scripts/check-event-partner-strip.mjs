@@ -32,6 +32,12 @@ try {
       const page = await context.newPage()
       await page.goto(url, { waitUntil: "domcontentloaded" })
       await page.waitForFunction(value => document.documentElement.lang === value, locale)
+      // Until React swaps in the streamed page, a hidden copy (<div hidden id="S:0">) duplicates
+      // the strip. Measure only once exactly one strip remains and it is not inside that copy.
+      await page.waitForFunction(selector => {
+        const strips = document.querySelectorAll(selector)
+        return strips.length === 1 && !strips[0].closest("[hidden]")
+      }, section)
       await page.locator(primary + ' [role="listitem"]').nth(7).waitFor()
       await page.waitForFunction(selector => {
         const region = document.querySelector(selector)
