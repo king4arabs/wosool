@@ -1,3 +1,9 @@
+## EO Riyadh at a Glance — Arabic programme times — 2026-12-02
+
+- **Found (nightly loop, Arabic page at 390px):** the programme on `/events/eo-riyadh-wow-2026` showed English times ("3:00 PM", "9:00–11:00 PM") on the Arabic page, left-aligned against right-aligned Arabic labels, while the hero above already used Arabic times.
+- **Changed:** the agenda moved unchanged into `frontend/src/lib/glance-agenda.ts`, and each slot now has an Arabic time in the hero's format (for example "٣:٠٠ عصراً", "٩:٠٠–١١:٠٠ مساءً"). These times are marked as Arabic and run right to left on Arabic pages. English times, slot order, labels, colours and the event data are unchanged. Frontend only.
+- **Tests:** `glance-agenda.test.ts` checks that each Arabic time has the same clock values as the English time, uses no Latin letters or digits, and that slots stay in order within 3:00–11:00 PM.
+
 ## Public copy cleanup — 2026-12-01
 
 - Shortened Arabic and English copy in the FAQ, public API introduction, accelerator mentoring and example directory. The sitewide browser crawl now flags visible AI notes, standalone pause text and anti-scraping labels. Accessibility names and directory access controls are preserved. See [testing](TESTING.md).
