@@ -1,3 +1,7 @@
+## EO Riyadh leadership portrait — 2026-12-02
+
+- Updated [Abdulaziz Alothaim’s leadership portrait](docs/EOA-LEADERSHIP-2026-10-12.md) with the owner-supplied photograph.
+
 ## Founder and startup news refresh — 2026-12-02
 
 - Added GlassPoint founder Rod MacGregor, refreshed three existing Ziina founder profiles, and added two bilingual funding briefs with original source dates. Candidate totals: 449 founders, 240 companies, 169 news briefs. Preserved existing artwork and identity keys; see [editorial evidence](docs/research/CONTENT-REFRESH-2026-12-02.md). No migration, import, hosting or membership change. Hosted CI and independent review pending.
