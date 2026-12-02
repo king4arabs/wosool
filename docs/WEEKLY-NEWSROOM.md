@@ -1,6 +1,6 @@
 # Wosool weekly newsroom
 
-The Arabic and English [weekly briefing](https://wosool.org/news#weekly-briefing) pairs short updates with a practical implication for founders and a direct source. The current edition appears above the searchable daily newsroom. Older editions are available in the edition selector.
+The Arabic and English [weekly briefing](https://wosool.org/news#weekly-briefing) pairs short updates with a practical implication for founders and a direct source. The current edition appears above the searchable daily newsroom. Older editions are available in the edition selector. The skyline masthead links directly to the briefing and daily feed. Each weekly card groups the update with its founder takeaway and source. Daily search covers the feed, and its featured story and pagination follow the existing visit order.
 
 ## Publication
 

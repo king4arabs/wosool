@@ -1,3 +1,11 @@
+## Saudi technology founders — 2026-12-02
+
+- Added 16 sourced, bilingual profiles across nine Saudi technology companies and nine official company logos. The founder catalog now contains 465 founders and 249 companies. See the [founding sources and import notes](docs/research/SAUDI-FOUNDER-DIRECTORY-2026-12-02.md).
+
+## Newsroom presentation — 2026-12-02
+
+- Reorganized the news page around direct navigation to the weekly briefing and daily feed. Added a Riyadh skyline masthead, color-coded bilingual briefing cards, publisher marks and a featured-story layout. The [newsroom guide](docs/WEEKLY-NEWSROOM.md) describes the weekly edition and daily search.
+
 ## Weekly newsroom briefing — 2026-12-02
 
 - Published the inaugural Arabic and English briefing to the frontend catalog with three sourced stories and a practical takeaway for each. The weekly section on `/news` supports an edition archive. The existing daily news task prepares subsequent editions on Sundays in Riyadh. See the [newsroom publication guide](docs/WEEKLY-NEWSROOM.md).

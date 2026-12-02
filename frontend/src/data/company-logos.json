@@ -1210,5 +1210,59 @@
     "website": "https://www.trukker.com/",
     "src": "/company-logos/trukker.webp",
     "tone": "dark"
+  },
+  {
+    "company_key": "uvera",
+    "website": "https://www.uvera.co/",
+    "src": "/company-logos/uvera.webp",
+    "tone": "light"
+  },
+  {
+    "company_key": "terraxy",
+    "website": "https://terraxy.com/",
+    "src": "/company-logos/terraxy.webp",
+    "tone": "dark"
+  },
+  {
+    "company_key": "polymeron",
+    "website": "https://polymeron.com/",
+    "src": "/company-logos/polymeron.webp",
+    "tone": "light"
+  },
+  {
+    "company_key": "wayakit",
+    "website": "https://sa.wayakit.com/",
+    "src": "/company-logos/wayakit.webp",
+    "tone": "light"
+  },
+  {
+    "company_key": "mirai-solar",
+    "website": "https://miraisolar.com/",
+    "src": "/company-logos/mirai-solar.webp",
+    "tone": "dark"
+  },
+  {
+    "company_key": "sarsatx",
+    "website": "https://sarsatx.com/",
+    "src": "/company-logos/sarsatx.svg",
+    "tone": "dark"
+  },
+  {
+    "company_key": "iyris",
+    "website": "https://iyris.com/",
+    "src": "/company-logos/iyris.webp",
+    "tone": "dark"
+  },
+  {
+    "company_key": "sadeem",
+    "website": "https://sadeemwss.com/",
+    "src": "/company-logos/sadeem.svg",
+    "tone": "light"
+  },
+  {
+    "company_key": "falconviz",
+    "website": "https://falconviz.com/",
+    "src": "/company-logos/falconviz.webp",
+    "tone": "dark"
   }
 ]

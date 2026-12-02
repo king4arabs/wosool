@@ -2,12 +2,12 @@
 
 import { Suspense, useCallback, useDeferredValue, useMemo, useState, useSyncExternalStore } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { Search } from "lucide-react"
+import { BookOpen, Newspaper, Search } from "lucide-react"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { CollectionStatus } from "@/components/sections/CollectionStatus"
 import { NewsCard } from "@/components/sections/NewsCard"
 import { WeeklyNewsBriefing } from "@/components/sections/WeeklyNewsBriefing"
-import { PageHero } from "@/components/sections/PageHero"
+import styles from "./Newsroom.module.css"
 import { usePublicCollection } from "@/lib/use-public-collection"
 import { mapNewsItem, type ApiNewsItem } from "@/lib/content-api"
 import { mergeNews, curatedNews } from "@/lib/news-feed"
@@ -61,20 +61,29 @@ function Newsroom({ params }: { params: SearchParamsLike }) {
   const rest = showLead ? filtered.slice(1) : filtered
 
   return <div dir={direction} lang={locale} className="min-h-screen bg-[var(--page-bg)]">
-    <PageHero
-      tone="dark"
-      eyebrow={ar ? "غرفة أخبار وصول" : "The Wosool newsroom"}
-      title={ar ? "أخبار الشركات الناشئة" : "Startup news"}
-    />
+    <header className={styles.masthead}>
+      <div aria-hidden="true" className={styles.skyline} />
+      <div className={styles.mastheadInner}>
+        <p className={styles.eyebrow}>{ar ? "غرفة أخبار وصول" : "The Wosool newsroom"}</p>
+        <h1>{ar ? "أخبار الشركات الناشئة" : "Startup news"}</h1>
+        <nav className={styles.heroLinks} aria-label={ar ? "أقسام الأخبار" : "Newsroom sections"}>
+          {!query.trim() && <a href="#weekly-briefing"><BookOpen size={17} aria-hidden="true" />{ar ? "الموجز الأسبوعي" : "Weekly briefing"}</a>}
+          <a href="#latest-news"><Newspaper size={17} aria-hidden="true" />{ar ? "آخر الأخبار" : "Latest news"}</a>
+        </nav>
+      </div>
+    </header>
 
     {!query.trim() && <WeeklyNewsBriefing arabic={ar} />}
 
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="stories-title" data-visit-ready={Boolean(visitSeed)}>
-      <h2 id="stories-title" className="text-2xl font-bold text-[var(--text-strong)]">{ar ? "اكتشف آخر الأخبار" : "Explore the latest"}</h2>
-
-      <div className="mb-8 mt-6 max-w-2xl">
-        <label className="block text-sm font-semibold text-[var(--text)]">{ar ? "ابحث عن خبر أو شركة أو مستثمر" : "Search stories, companies or investors"}<div className="relative mt-2"><Search size={18} className="absolute start-4 top-4 text-[var(--text-muted)]" aria-hidden="true" /><input type="search" value={query} onChange={event => setParams({ q: event.target.value || null })} className="min-h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] pe-4 ps-11" placeholder={ar ? "تابي، تمويل، ماغنيت…" : "Tabby, funding, MAGNiTT…"} /></div></label>
-      </div>
+    <section id="latest-news" className={styles.feed} aria-labelledby="stories-title" data-visit-ready={Boolean(visitSeed)}>
+      <header className={styles.feedHeader}>
+        <h2 id="stories-title">{ar ? "اكتشف آخر الأخبار" : "Explore the latest"}</h2>
+        <label className={styles.searchLabel}>{ar ? "ابحث في الأخبار اليومية عن خبر أو شركة أو مستثمر" : "Search daily stories, companies or investors"}
+          <span className={styles.searchField}><Search size={19} aria-hidden="true" />
+            <input type="search" value={query} onChange={event => setParams({ q: event.target.value || null })} placeholder={ar ? "تابي، تمويل، ماغنيت…" : "Tabby, funding, MAGNiTT…"} />
+          </span>
+        </label>
+      </header>
 
       <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
         {collection.loading ? "" : filtered.length ? (ar ? "تتوفر أخبار مطابقة للبحث." : "Matching news stories are available.") : (ar ? "لا توجد أخبار مطابقة. جرّب بحثًا آخر." : "No matching stories. Try a different search.")}
