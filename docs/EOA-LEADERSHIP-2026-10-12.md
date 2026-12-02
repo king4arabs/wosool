@@ -33,4 +33,8 @@ Passed TypeScript, targeted ESLint, all 57 frontend tests, and the production we
 
 Removed the redundant program-lead sentence in both languages. Seven higher-resolution portraits come from the named member cards on https://www.eoriyadh.org/board-member; source URLs are recorded in `frontend/src/data/eoa-board-portraits.json`. Verified delivered dimensions are 750×750 except Yasir (719×719). Mohammed uses the existing owner-supplied 512×512 Wosool portrait, including in the program-lead panel. No generated facial detail or retouching. The external images fall back to the original local poster crops if unavailable; custom editorial portrait paths remain untouched. Current board roles still come from the existing roster, not the older source website.
 
-The subsequent [portrait and copy refresh](research/FOUNDER-COPY-PORTRAITS-2026-10-28.md) adds original portraits for Faisal Alqarni (3937×3937) and Mazin Alrukayani (800×800), after the owner confirmed Mazin's Labayh identity. Abdulaziz Alothaim still retains the 130×130 supplied crop: the verified RAAF employee-card image is only 100×100. Do not describe his portrait as upgraded.
+The subsequent [portrait and copy refresh](research/FOUNDER-COPY-PORTRAITS-2026-10-28.md) adds original portraits for Faisal Alqarni (3937×3937) and Mazin Alrukayani (800×800), after the owner confirmed Mazin's Labayh identity.
+
+## Abdulaziz Alothaim portrait — 2 December 2026
+
+The leadership card uses the owner-supplied 256 × 283 px JPEG. The preferred portrait preserves the original pixels and uses the existing poster crop as its fallback.
