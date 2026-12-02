@@ -2636,5 +2636,16 @@
     "reviewed_at": "2026-11-30",
     "status": "unresolved",
     "reason": "Original artwork reuse permission not established; retain readable company-name fallback."
+  },
+  {
+    "company_key": "glasspoint",
+    "company": "GlassPoint",
+    "website": "https://www.glasspoint.com/",
+    "source_page": "https://www.glasspoint.com/leadership",
+    "src": null,
+    "tone": null,
+    "reviewed_at": "2026-12-02",
+    "status": "unresolved",
+    "reason": "Official identity verified; artwork reuse permission and contrast not verified. Retain readable company-name fallback."
   }
 ]

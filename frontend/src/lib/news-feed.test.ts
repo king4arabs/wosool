@@ -410,3 +410,16 @@ test('Arabic.AI FedAI story preserves the official date and bilingual facts', ()
   assert.equal(item.translations?.ar.keyFacts?.length, 3)
   assert.ok(newsFounders(item).some(p => p.slug === 'nour-al-hassan'))
 })
+
+
+test('GlassPoint and Ziina funding preserve source dates and related founder links', () => {
+  for (const [slug, day, company] of [['ziina-series-b-november-2026', '2026-11-30', 'Ziina'], ['glasspoint-gulf-investment-november-2026', '2026-11-17', 'GlassPoint']]) {
+    const row = curatedNews.find(item => item.slug === slug)!
+    assert.ok(row, slug)
+    assert.equal(row.publishedAt, day)
+    assert.equal(row.keyFacts?.length, 3)
+    assert.equal(row.translations?.ar.keyFacts?.length, 3)
+    assert.ok(newsFounders(row).some(p => p.company_name_en === company))
+    assert.equal(row.imageUrl, '')
+  }
+})
