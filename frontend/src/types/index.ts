@@ -71,6 +71,7 @@ export interface Event {
   date: string
   endDate?: string
   location: string
+  city?: string
   type: string
   isVirtual: boolean
   registrationUrl?: string

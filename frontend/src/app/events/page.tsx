@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { CalendarDays, Search, ArrowUpRight, Users } from "lucide-react"
-import { PageHero, heroPrimary, heroSecondary } from "@/components/sections/PageHero"
+import Image from "next/image"
+import styles from "./EventsHero.module.css"
+import { CalendarDays, Search, ArrowUpRight, Users, MapPin } from "lucide-react"
+import { heroPrimary, heroSecondary } from "@/components/sections/PageHero"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { FounderCalendar } from "@/components/events/FounderCalendar"
 import { EventCard } from "@/components/sections/EventCard"
@@ -33,19 +35,41 @@ export default function EventsPage() {
   )
   const hasFilters = activeTab !== 0 || Boolean(query.trim())
 
+  const showGlance = now < Date.parse("2026-12-18T23:00:00+03:00")
+
   return (
     <PublicLayout>
-      <PageHero
-        eyebrow={ar ? "لقاءات وصول" : "WOSOOL EVENTS"}
-        title={ar ? "لقاؤك القادم يبدأ هنا." : "Find your next connection."}
-        description={ar ? "تعلّم مع المؤسسين، واكتشف مؤتمرات وفرصًا توسّع أعمالك." : "Learn with fellow founders. Discover conferences and conversations that move your business forward."}
-        actions={<>
-          <a href="#founder-calendar" className={heroPrimary}><CalendarDays size={18} aria-hidden="true" />{ar ? "استكشف التقويم" : "Explore the calendar"}</a>
-          <a href="#community-events" className={heroSecondary}><Users size={18} aria-hidden="true" />{ar ? "فعاليات المجتمع" : "Community events"}</a>
-        </>}
-      />
-
-      {now < Date.parse("2026-12-18T23:00:00+03:00") && <section className="bg-[#101e50] px-5 py-8 text-white"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5"><div><p className="text-sm font-bold text-cyan-200">{ar ? "18 ديسمبر 2026 · نادي الرياض للقولف" : "18 DEC 2026 · RIYADH GOLF CLUB"}</p><h2 className="mt-2 text-2xl font-extrabold">EO Riyadh at a Glance</h2><p className="mt-2">{ar ? "التسجيل المسبق والموافقة مطلوبان للحضور" : "Advance registration and approval required"}</p></div><Link href="/events/eo-riyadh-wow-2026" className="inline-flex min-h-12 items-center rounded-xl bg-white px-5 py-3 font-bold text-indigo-950">{ar ? "تفاصيل الفعالية والتسجيل" : "Event details & RSVP"}</Link></div></section>}
+      <header className={styles.masthead}>
+        <div className={styles.spread}>
+          <div className={styles.intro}>
+            <p className={styles.eyebrow}>{ar ? "لقاءات وصول" : "Wosool events"}</p>
+            <h1 className={styles.headline}>{ar ? <>لقاؤك القادم <span>يبدأ هنا.</span></> : <>Find your next <span>connection.</span></>}</h1>
+            <p className={styles.description}>{ar ? "تعلّم مع المؤسسين، واكتشف مؤتمرات وفرصًا توسّع أعمالك." : "Learn with fellow founders. Discover conferences and conversations that move your business forward."}</p>
+            <div className={styles.actions}>
+              <a href="#founder-calendar" className={heroPrimary}><CalendarDays size={18} aria-hidden="true" />{ar ? "استكشف التقويم" : "Explore the calendar"}</a>
+              <a href="#community-events" className={heroSecondary}><Users size={18} aria-hidden="true" />{ar ? "فعاليات المجتمع" : "Community events"}</a>
+            </div>
+          </div>
+          {showGlance ? (
+            <section aria-labelledby="featured-event-title" className={styles.feature}>
+              <Image src="/events/wow-2026/hero-golf-sunset.jpg" alt="" fill preload unoptimized sizes="(min-width: 850px) 50vw, 100vw" className={styles.picture} />
+              <time className={styles.date} dateTime="2026-12-18" aria-label={ar ? "18 ديسمبر 2026" : "18 December 2026"}>
+                <strong>{ar ? "١٨" : "18"}</strong><span>{ar ? "ديسمبر" : "Dec"}</span>
+              </time>
+              <div className={styles.caption}>
+                <p className={styles.venue}><MapPin size={16} aria-hidden="true" />{ar ? "نادي الرياض للقولف" : "Riyadh Golf Club"}</p>
+                <h2 id="featured-event-title" dir="ltr">EO Riyadh at a Glance</h2>
+                <p className={styles.approval}>{ar ? "التسجيل المسبق والموافقة مطلوبان للحضور" : "Advance registration and approval required"}</p>
+                <Link className={styles.rsvp} href="/events/eo-riyadh-wow-2026">{ar ? "تفاصيل الفعالية والتسجيل" : "Event details & RSVP"}</Link>
+              </div>
+            </section>
+          ) : (
+            <div className={styles.city}>
+              <Image src="/eoa/riyadh-hero.webp" alt="" fill preload unoptimized sizes="(min-width: 850px) 50vw, 100vw" className={styles.picture} />
+            </div>
+          )}
+        </div>
+      </header>
 
       <FounderCalendar events={calendarEvents} now={now} loading={upcoming.loading || past.loading} error={upcoming.error || past.error} retry={() => { upcoming.retry(); past.retry() }} />
 

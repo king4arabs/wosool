@@ -2,7 +2,8 @@
 
 import Link from "next/link"
 import type { Event } from "@/types"
-import { MapPin, Video, ArrowLeft, ArrowRight } from "lucide-react"
+import { Clock, MapPin, Video, ArrowLeft, ArrowRight } from "lucide-react"
+import { EventArtwork } from "@/components/events/EventArtwork"
 import { useLocale } from "@/lib/locale"
 import { canRegisterForEvent, isPastEvent } from "@/lib/event-time"
 import { dateLocale } from "@/lib/date-locale"
@@ -31,84 +32,53 @@ export function EventCard({ event, now }: EventCardProps) {
 
   const copy = {
     ar: { virtual: "عن بُعد", inPerson: "حضوري", membersOnly: "أعضاء فقط",
-          limited: `${event.maxAttendees ?? 0} مقعد`, rsvp: "سجّل حضورك", details: "عرض التفاصيل" },
+          past: "فعالية سابقة", rsvp: "سجّل حضورك", details: "عرض التفاصيل" },
     en: { virtual: "Virtual", inPerson: "In-person", membersOnly: "Members only",
-          limited: `${event.maxAttendees ?? 0} seats`, rsvp: "RSVP", details: "View details" },
+          past: "Past event", rsvp: "RSVP", details: "View details" },
     fr: { virtual: "En ligne", inPerson: "Présentiel", membersOnly: "Membres seulement",
-          limited: `${event.maxAttendees ?? 0} places`, rsvp: "RSVP", details: "Voir les détails" },
+          past: "Événement passé", rsvp: "RSVP", details: "Voir les détails" },
   }[locale]
 
   const isPast = isPastEvent(event, now)
   const isOpen = canRegisterForEvent(event, now) && !!event.registrationUrl && /^https?:\/\//.test(event.registrationUrl)
 
+  const href = `/events/${encodeURIComponent(event.slug)}`
+  const FormatIcon = event.isVirtual ? Video : MapPin
+
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:border-indigo-200 hover:shadow-md">
-      {/* Top accent */}
-      <div className="h-0.5 w-full bg-gradient-to-r from-[#3B52D4]/60 to-transparent" />
+    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+      <div className="relative isolate">
+        <EventArtwork event={event} />
+        <time dateTime={event.date} className="absolute start-4 top-4 z-10 flex min-w-14 flex-col overflow-hidden rounded-lg bg-white text-center text-(--brand-navy) shadow-md">
+          <span className="sr-only">{d.full}</span>
+          <span aria-hidden="true" className="bg-(--brand-blue) px-2 py-1 text-xs font-bold uppercase leading-4 text-white">{d.month}</span>
+          <span aria-hidden="true" className="px-2 py-1.5 text-2xl font-extrabold leading-none tabular-nums">{d.day}</span>
+        </time>
+      </div>
 
-      <div className="flex flex-col flex-1 p-5 gap-4">
-        {/* Date block + title */}
-        <div className="flex gap-3 items-start">
-          <div
-            className="flex flex-col items-center justify-center rounded-xl shrink-0 h-14 w-14 border"
-            style={{ background: "#EEF1FF", borderColor: "#E4E7F0" }}
-          >
-            <span className="sr-only">{d.full}</span>
-            <span aria-hidden="true" className="text-xs font-extrabold uppercase tracking-widest text-[#3B52D4]">{d.month}</span>
-            <span aria-hidden="true" className="text-xl font-black text-slate-900 leading-none">{d.day}</span>
-          </div>
-
-          <div className="flex-1 min-w-0">
-            <h3 className="mb-2 text-base font-extrabold leading-7 text-slate-900"><Link href={`/events/${encodeURIComponent(event.slug)}`} className="hover:text-[#3B52D4]">{event.title}</Link></h3>
-            <time dateTime={event.date} className="text-xs text-slate-600 font-medium">{d.year} · {d.time}</time>
-          </div>
-        </div>
-
-        {/* Description */}
-        <p className="text-sm leading-7 text-slate-600 line-clamp-3 flex-1">{event.description}</p>
-
-        {/* Tags row */}
-        <div className="flex flex-wrap gap-1.5">
-          {isPast && <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600">{locale === "ar" ? "فعالية سابقة" : "Past event"}</span>}
-          <span
-            className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border"
-            style={
-              event.isVirtual
-                ? { background: "#EFF6FF", color: "#1d4ed8", borderColor: "#BFDBFE" }
-                : { background: "#F0FDF4", color: "#166534", borderColor: "#BBF7D0" }
-            }
-          >
-            {event.isVirtual
-              ? <Video className="h-2.5 w-2.5" />
-              : <MapPin className="h-2.5 w-2.5" />
-            }
-            {event.isVirtual ? copy.virtual : copy.inPerson}
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 ${event.isVirtual ? "bg-(--warning-bg) text-(--brand-dark-yellow)" : "bg-(--success-bg) text-(--brand-dark-green)"}`}>
+            <FormatIcon size={14} aria-hidden="true" />{event.isVirtual ? copy.virtual : copy.inPerson}
           </span>
-
-          {!event.isPublic && (
-            <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#EEF1FF] text-[#3B52D4] border border-[#E4E7F0]">
-              {copy.membersOnly}
-            </span>
-          )}
-
-
+          {isPast && <span className="text-slate-600">{copy.past}</span>}
+          {!event.isPublic && <span className="rounded-full bg-(--brand-blue-soft) px-3 py-1 text-(--brand-dark-blue)">{copy.membersOnly}</span>}
         </div>
-
-        {/* Location */}
-        <div className="flex items-start gap-2 text-sm leading-6 text-slate-600">
-          {event.isVirtual
-            ? <Video className="mt-1 h-4 w-4 shrink-0" />
-            : <MapPin className="mt-1 h-4 w-4 shrink-0" />
-          }
-          <span className="break-words">{event.location}</span>
+        <h3 className="break-words text-xl font-extrabold leading-snug text-(--brand-navy)">
+          <Link href={href} className="rounded-sm hover:text-(--link) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">{event.title}</Link>
+        </h3>
+        {event.description && <p className="line-clamp-3 text-sm leading-7 text-slate-600">{event.description}</p>}
+        <div className="mt-auto space-y-1.5 border-t border-slate-100 pt-3 text-sm leading-6 text-slate-700">
+          <p className="flex items-start gap-2"><Clock size={16} className="mt-1 shrink-0 text-(--link)" aria-hidden="true" /><span>{d.year} · {d.time}</span></p>
+          {event.location && <p className="flex items-start gap-2"><FormatIcon size={16} className="mt-1 shrink-0 text-(--link)" aria-hidden="true" /><span className="min-w-0 break-words">{event.location}</span></p>}
         </div>
       </div>
 
-      <div className="mt-auto flex flex-wrap gap-2 px-5 pb-5">
-        <Link href={`/events/${encodeURIComponent(event.slug)}`} className="flex min-h-12 flex-1 items-center justify-between gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-[#3B52D4] transition-colors hover:border-indigo-300 hover:bg-indigo-50">
+      <div className="flex flex-wrap gap-2 px-5 pb-5">
+        <Link href={href} className="flex min-h-12 flex-1 items-center justify-between gap-3 rounded-xl bg-(--brand-blue-soft) px-4 py-3 text-sm font-bold text-(--brand-dark-blue) hover:bg-(--brand-blue) hover:text-white">
           {copy.details}<span className="sr-only">: {event.title}</span><ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
         </Link>
-        {isOpen && <a href={event.registrationUrl!} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#3B52D4] px-4 py-3 text-sm font-bold text-white hover:bg-[#2E44C8]">{copy.rsvp}<span className="sr-only">: {event.title}</span></a>}
+        {isOpen && <a href={event.registrationUrl!} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-(--action-bg) px-4 py-3 text-sm font-bold text-white hover:bg-(--action-hover)">{copy.rsvp}<span className="sr-only">: {event.title}</span></a>}
       </div>
     </article>
   )

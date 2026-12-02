@@ -40,6 +40,14 @@ A separate category includes New Year’s Day, International Women’s Day, Eart
 - [Princeton religious calendar](https://religion.princeton.edu/2026-2027-religious-holidays): Western Easter on 28 March 2027.
 - United Nations: [Women’s Day](https://www.un.org/en/observances/womens-day), [Earth Day](https://www.un.org/en/observances/earth-day/background), [MSME Day](https://www.un.org/en/observances/micro-small-medium-businesses-day).
 
+## Event artwork
+
+The featured EO Riyadh invitation uses the organizer’s golf-sunset artwork until the event ends. The monthly agenda, selected-day list and community event cards use published cover images, event or organizer artwork and photographs matched to the listed city. Wosool’s palette identifies activity types in the cards, calendar and legend. Online sessions and activities with an unconfirmed venue use program artwork or a category illustration.
+
+To update a community cover, use the event’s cover image field. Existing records with a legacy photo or a gallery photo can use that artwork as well. For curated conferences, maintain the [event and city associations](../frontend/src/data/event-destinations.ts) and the [photographer credits and licenses](EVENT-CITY-PHOTOGRAPHY.md).
+
+The December 2026 catalog contains 96 conference listings across 38 destinations. Local verification on 2 December covered `pnpm run lint`, `pnpm run type-check`, `pnpm test` (493 passing tests) and `pnpm run build` with the production public origins. The calendar browser suite passed in Arabic and English at 320, 390, 768 and 1366 CSS pixels. Additional Chromium checks decoded all 96 conference covers in both languages, checked cover failure and event expiry, and exercised search, period switching and API retry. Production rollout is verified separately.
+
 ## Maintenance
 
 - `frontend/src/data/founder-calendar.ts`: bilingual curriculum, track descriptions, planning bounds, Ramadan boundaries and Friday anchor.

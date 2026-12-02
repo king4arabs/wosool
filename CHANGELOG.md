@@ -1,3 +1,8 @@
+## Event imagery and Wosool brand colors — 2026-12-02
+
+- Redesigned the bilingual events index with the EO Riyadh golf-sunset invitation, illustrated agenda cards and community event covers. Conference cards use event or organizer artwork and host-city photographs. Calendar markers and activity labels share the Wosool brand palette. See the [calendar guide](docs/FOUNDER-CALENDAR-2026-10-12.md).
+- Existing event records can use cover, legacy and gallery images through the public API. The public RSVP and approval flows continue to use the existing event routes. This frontend change requires a rebuild and has no schema migration.
+
 ## Main CI repair — 2026-12-02
 
 - Repaired the failing regional-metrics Feature Map gate on exact `main` baseline `6b908de361a6d272a08bdc1dfc210c9592542f6b`. The validator now accepts documented state expectations, requires at least two non-empty string steps and Arabic/English role-name selectors for every web journey independently of optional locale metadata, and has negative regressions for empty steps, missing localized names and empty expectations. Preserved the pending hosted-client-test trust boundary.
