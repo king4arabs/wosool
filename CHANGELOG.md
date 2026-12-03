@@ -1,3 +1,7 @@
+## Arabic source lines on news pages — 2026-12-03
+
+- Arabic news cards, story pages and weekly briefing cards no longer show English attribution text such as "Sooner press release via Zawya (25 November 2026)". They now read "بيان صحفي من Sooner عبر Zawya (25 نوفمبر 2026)". Publisher and company names stay as published, and English pages are unchanged. The wording is applied when the page renders (`frontend/src/lib/news-source.ts`), so catalog and API records need no new fields, import or migration. Arabic search also matches the Arabic wording. Tests cover every catalog source line. See the [newsroom guide](docs/WEEKLY-NEWSROOM.md). Frontend only; CI, merge and deployment are pending.
+
 ## More Saudi and UAE founders and balanced newsroom cards — 2026-12-02
 
 - Added 11 bilingual founder profiles across eight companies, including Tameed, Nqoodlet, Edama Organic Solutions and Takalam. The research catalog now covers 476 founders across 257 companies. The [research record](docs/research/SAUDI-FOUNDER-DIRECTORY-2026-12-02.md) lists the people, sources and production import steps.

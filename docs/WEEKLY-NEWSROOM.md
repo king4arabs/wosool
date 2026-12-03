@@ -14,3 +14,7 @@ The existing Wosool daily news and founders task prepares the weekly edition on 
 4. Run the weekly-edition test and frontend checks. Publish through the existing Wosool frontend release path and verify the displayed date, links and Arabic/English copy on the public page. The briefing is shipped with the frontend and can be published independently of the daily feed's database import.
 
 The initial edition covers the Madinah Entrepreneurship and Innovation Award, KAUST’s agreement with Riyadh Chamber and Ziina’s funding announcement. Each item links directly to its source.
+
+## Source lines in Arabic
+
+Write each story's `sourceName` once, in English, using the usual forms: `Publisher`, `Company press release via Publisher (25 November 2026)` or `Publisher (company announcement)`. Arabic pages translate the connecting words ("press release", "via", "announcement", "citing" and similar) and the date, and keep publisher and company names as written. `frontend/src/lib/news-source.test.ts` fails if any catalog source line would still show English attribution words on an Arabic page; unfamiliar formats are shown unchanged, so extend the phrase list in `frontend/src/lib/news-source.ts` when you add a new one.
