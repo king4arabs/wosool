@@ -1,6 +1,7 @@
 ## Arabic source lines on news pages — 2026-12-03
 
 - Arabic news cards, story pages and weekly briefing cards no longer show English attribution text such as "Sooner press release via Zawya (25 November 2026)". They now read "بيان صحفي من Sooner عبر Zawya (25 نوفمبر 2026)". Publisher and company names stay as published, and English pages are unchanged. The wording is applied when the page renders (`frontend/src/lib/news-source.ts`), so catalog and API records need no new fields, import or migration. Arabic search also matches the Arabic wording. Tests cover every catalog source line. See the [newsroom guide](docs/WEEKLY-NEWSROOM.md). Frontend only; CI, merge and deployment are pending.
+- Fixed an intermittent hosted-CI failure in the newsletter browser check (`frontend/scripts/check-newsletter.mjs`), seen on `main` at `5319853` and on this branch. The homepage hero video downloads gradually while it plays, so under 4x CPU throttling the homepage took about 20.5 seconds to reach network idle, close to the 30-second navigation timeout. The check now skips video requests and shows the poster image. Under the same throttling the homepage reaches network idle in about 2 seconds. `check-home-hero` still checks the video. Test-only change.
 
 ## More Saudi and UAE founders and balanced newsroom cards — 2026-12-02
 
