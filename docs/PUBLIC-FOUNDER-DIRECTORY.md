@@ -20,3 +20,5 @@ Release the API using the existing backend process, apply the index migration th
 Rollback: deploy the prior application revisions through the existing process. If necessary, reverse the isolated index migration after checking migration order; its down method drops only the index. Do not roll back the permanent UUID migration or delete directory records.
 
 The frontend public-copy/accessibility check visits public pages in both languages at mobile and desktop sizes, with representative dynamic routes. Admin-only research notes remain available to editors; evidence, credits, eligibility and recovery instructions stay available to visitors.
+
+The 3 December 2026 catalog adds [Ahmed Bukhamseen](https://www.wamda.com/2020/03/quant-secures-pre-series-investment) and [Taiba Al-Humaidhi](https://taibaalhumaidhi.com/sections/experience/floward/) as unclaimed bilingual profiles.
