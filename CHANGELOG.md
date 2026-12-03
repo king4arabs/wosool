@@ -1,3 +1,20 @@
+## More Saudi and UAE founders and balanced newsroom cards — 2026-12-02
+
+- Added 11 bilingual founder profiles across eight companies, including Tameed, Nqoodlet, Edama Organic Solutions and Takalam. The research catalog now covers 476 founders across 257 companies. The [research record](docs/research/SAUDI-FOUNDER-DIRECTORY-2026-12-02.md) lists the people, sources and production import steps.
+- Balanced the closing rows of the Arabic and English [newsroom](docs/WEEKLY-NEWSROOM.md). A full page of 12 stories has four rows of three on desktop and six rows of two on tablets. Search results and additional pages keep every story visible.
+
+## Saudi technology founders — 2026-12-02
+
+- Added 16 sourced, bilingual profiles across nine Saudi technology companies and nine official company logos. The founder catalog now contains 465 founders and 249 companies. See the [founding sources and import notes](docs/research/SAUDI-FOUNDER-DIRECTORY-2026-12-02.md).
+
+## Newsroom presentation — 2026-12-02
+
+- Reorganized the news page around direct navigation to the weekly briefing and daily feed. Added a Riyadh skyline masthead, color-coded bilingual briefing cards, publisher marks and a featured-story layout. The [newsroom guide](docs/WEEKLY-NEWSROOM.md) describes the weekly edition and daily search.
+
+## Weekly newsroom briefing — 2026-12-02
+
+- Published the inaugural Arabic and English briefing to the frontend catalog with three sourced stories and a practical takeaway for each. The weekly section on `/news` supports an edition archive. The existing daily news task prepares subsequent editions on Sundays in Riyadh. See the [newsroom publication guide](docs/WEEKLY-NEWSROOM.md).
+
 ## Event imagery and Wosool brand colors — 2026-12-02
 
 - Redesigned the bilingual events index with the EO Riyadh golf-sunset invitation, illustrated agenda cards and community event covers. Conference cards use event or organizer artwork and host-city photographs. Calendar markers and activity labels share the Wosool brand palette. See the [calendar guide](docs/FOUNDER-CALENDAR-2026-10-12.md).

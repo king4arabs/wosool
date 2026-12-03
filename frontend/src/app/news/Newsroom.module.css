@@ -1,0 +1,100 @@
+.masthead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--on-dark);
+  background: linear-gradient(115deg, var(--brand-navy) 12%, var(--brand-dark-blue) 71%, var(--brand-blue));
+}
+.skyline {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 48%;
+  border-start-start-radius: 8rem 100%;
+  background: linear-gradient(20deg, rgb(12 12 49 / 30%), transparent 65%), url("/eoa/riyadh-hero.webp") center 58% / cover;
+  filter: brightness(1.5);
+  box-shadow: -10px 0 0 var(--brand-blue), -15px 0 0 var(--brand-green);
+}
+:global([dir="rtl"]) .skyline {
+  box-shadow: 10px 0 0 var(--brand-blue), 15px 0 0 var(--brand-green);
+}
+.mastheadInner, .feed {
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 1.5rem);
+}
+.mastheadInner { padding-block: clamp(2rem, 4.8vw, 4.5rem); }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--on-dark);
+  font-size: .875rem;
+  font-weight: 750;
+}
+.eyebrow::before { content: ""; width: 2.2rem; height: .18rem; background: var(--brand-yellow); }
+.masthead h1 {
+  max-width: 53%;
+  margin-block: .65rem 1.25rem;
+  color: white;
+  font-size: clamp(2.65rem, 5.8vw, 5rem);
+  font-weight: 850;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.heroLinks { display: flex; flex-wrap: wrap; gap: .6rem; }
+.heroLinks a {
+  display: inline-flex;
+  gap: .55rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: var(--radius-control);
+  color: white;
+  font-weight: 700;
+  background: var(--brand-navy-2);
+}
+.heroLinks a:first-child { background: var(--brand-light-yellow); border-color: var(--brand-light-yellow); color: var(--brand-navy); }
+.heroLinks a:hover { background: white; border-color: white; color: var(--brand-dark-blue); }
+.heroLinks a:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.feed { scroll-margin-block-start: 7rem; padding-block: clamp(2rem, 4vw, 4rem); }
+.feedHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.55rem;
+}
+.feedHeader h2 { font-size: clamp(1.75rem, 3.4vw, 2.7rem); line-height: 1.25; font-weight: 850; color: var(--brand-navy); }
+.searchLabel { width: min(100%, 26rem); max-width: 100%; color: var(--text); font-size: .875rem; font-weight: 700; }
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-block-start: .35rem;
+  min-height: 3rem;
+  padding-inline: .9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--brand-dark-blue);
+}
+.searchField:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.searchField svg { flex: none; }
+.searchField input { width: 100%; min-width: 0; padding-block: .55rem; outline: none; font-size: 1rem; font-weight: 450; color: var(--text); }
+@media (max-width: 44rem) {
+  .skyline {
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    background: linear-gradient(to right, rgb(12 12 49 / 98%), rgb(12 12 49 / 74%) 53%, rgb(12 12 49 / 44%)), url("/eoa/riyadh-hero.webp") center 48% / cover;
+    filter: none;
+  }
+  :global([dir="rtl"]) .skyline { box-shadow: none; background-image: linear-gradient(to left, rgb(12 12 49 / 98%), rgb(12 12 49 / 74%) 53%, rgb(12 12 49 / 44%)), url("/eoa/riyadh-hero.webp"); }
+  .masthead h1 { max-width: 100%; }
+  .searchLabel { width: 100%; }
+}
