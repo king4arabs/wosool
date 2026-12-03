@@ -1,3 +1,7 @@
+## Founder directory — 2026-12-03
+
+- Added bilingual profiles for Quant co-founder Ahmed Bukhamseen and Floward co-founder Taiba Al-Humaidhi to the catalog and importer. See the [directory guide](docs/PUBLIC-FOUNDER-DIRECTORY.md).
+
 ## EO Riyadh board profiles — 2026-12-03
 
 - Updated company links for three members on both board surfaces. See the [board link register](docs/research/EO-BOARD-LINKS-2026-11-12.md).
