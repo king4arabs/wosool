@@ -57,6 +57,10 @@ function BoardCard({ member, ar, index, count, slide }: { member: EoaBoardMember
     </div>
     <div role="group" className={styles.links} aria-label={ar ? `روابط ${name}` : `${name} links`}>
       {companyUrl && <a className={styles.labeledLink} href={companyUrl} target="_blank" rel="noopener noreferrer" aria-label={ar ? `موقع شركة ${name} (نافذة جديدة)` : `${name} company website (opens in a new tab)`} title={company || (ar ? 'موقع الشركة' : 'Company website')}><Globe2 size={18} aria-hidden="true" /><span>{ar ? 'موقع الشركة' : 'Company website'}</span></a>}
+      {member.slug === 'abdulaziz-alothaim' && companyUrl === 'https://kafaa-invest.com/' && <>
+        <a className={styles.labeledLink} href="https://othaim.sa/" target="_blank" rel="noopener noreferrer">{ar ? 'العثيم القابضة' : 'Al Othaim Holding'}</a>
+        <a className={styles.labeledLink} href="https://kafaa-invest.com/about/" target="_blank" rel="noopener noreferrer">{ar ? 'عن كفاءة' : 'About Kafaa'}</a>
+      </>}
       {socials.map(([kind, label, value]) => {
         const url = boardExternalUrl(value)
         return url ? <a key={kind} className={kind === 'linkedin' ? styles.labeledLink : undefined} href={url} target="_blank" rel="noopener noreferrer" aria-label={ar ? `${name} على ${label} (نافذة جديدة)` : `${name} on ${label} (opens in a new tab)`} title={label}><SocialIcon kind={kind} />{kind === 'linkedin' && <span>LinkedIn</span>}</a> : null

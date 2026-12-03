@@ -34,3 +34,7 @@ The official government site timed out during this review; the existing locally 
 ## Release boundary
 
 Both board surfaces share the same visibility rules. API-provided links and admin edits take precedence. No private profile data is retrieved, no account permissions are changed, and no invitations are sent. Source merge, Hostinger deployment and live API editing remain separate operations.
+
+## December 3 company update
+
+The owner supplied Healing Village for Abdelrahman Al Kuhaymi and Labayh for Mazin Alrukayani. Abdulaziz Alothaim’s primary company is Kafaa Invest, whose About page lists him as chairman. His card also links to Al Othaim Holding and the Kafaa About page. Existing API records receive the primary company updates through the December 3 data migration.

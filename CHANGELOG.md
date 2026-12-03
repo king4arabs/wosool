@@ -1,3 +1,7 @@
+## EO Riyadh board profiles — 2026-12-03
+
+- Updated company links for three members on both board surfaces. See the [board link register](docs/research/EO-BOARD-LINKS-2026-11-12.md).
+
 ## More Saudi and UAE founders and balanced newsroom cards — 2026-12-02
 
 - Added 11 bilingual founder profiles across eight companies, including Tameed, Nqoodlet, Edama Organic Solutions and Takalam. The research catalog now covers 476 founders across 257 companies. The [research record](docs/research/SAUDI-FOUNDER-DIRECTORY-2026-12-02.md) lists the people, sources and production import steps.
