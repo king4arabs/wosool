@@ -55,7 +55,9 @@ class DataReadinessTest extends TestCase
     {
         $operator = $this->administrator();
         config(['data_operations.operator_user_id' => (string) $operator->getKey()]);
-        DB::shouldReceive('table')->with('users')->once()->andThrow(new \RuntimeException('internal test diagnostic'));
+        // A partial mock keeps the real manager for framework teardown, which
+        // disconnects every resolved connection from Laravel 13.43 onwards.
+        DB::partialMock()->shouldReceive('table')->with('users')->once()->andThrow(new \RuntimeException('internal test diagnostic'));
 
         $this->actingAs($operator)->getJson(self::ENDPOINT)
             ->assertServiceUnavailable()->assertExactJson(['status' => 'unavailable']);

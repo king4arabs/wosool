@@ -1,3 +1,8 @@
+## Laravel security patch — 2026-12-04
+
+- `main` CI has failed `composer audit` on PHP 8.3, 8.4 and 8.5 since 3 December, when advisory [GHSA-cq3g-fj94-c8p3](https://github.com/advisories/GHSA-cq3g-fj94-c8p3) (CVE-2026-142611, "empty array key validation bypass", medium) was published for `laravel/framework` below 13.43.0. The backend lock now pins `laravel/framework` 13.43.0, the smallest patched release. Its only constraint change is a conflict with `laravel/horizon` below 5.47.0, which Wosool does not use. No other package changed.
+- Laravel 13.43 disconnects every database connection when a test ends. `DataReadinessTest` replaced the whole database manager with a mock, so teardown failed. The test now uses a partial mock and still checks that database errors are not returned. Dependency and test change only: no UI, API, schema or hosting change. The patched framework reaches production only after a release.
+
 ## Arabic source lines on news pages — 2026-12-03
 
 - Arabic news cards, story pages and weekly briefing cards no longer show English attribution text such as "Sooner press release via Zawya (25 November 2026)". They now read "بيان صحفي من Sooner عبر Zawya (25 نوفمبر 2026)". Publisher and company names stay as published, and English pages are unchanged. The wording is applied when the page renders (`frontend/src/lib/news-source.ts`), so catalog and API records need no new fields, import or migration. Arabic search also matches the Arabic wording. Tests cover every catalog source line. See the [newsroom guide](docs/WEEKLY-NEWSROOM.md). Frontend only; CI, merge and deployment are pending.
