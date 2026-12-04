@@ -1,7 +1,7 @@
 ## Laravel validation security patch — 2026-12-04
 
 - Updated the backend lock from `laravel/framework` 13.42.0 to the immutable 13.44.1 release, the first Laravel 13 version that clears both `GHSA-cq3g-fj94-c8p3` (empty array-key wildcard validation bypass) and high-severity `GHSA-c25c-x5r7-2v5m` (resource exhaustion from extreme numeric exponents). No other installed package changes.
-- Exact-base CI run 957 failed the audit on the wildcard advisory; the numeric advisory is separately established by Laravel's official notice. Historical candidate head `a6b63e6` / tree `79f987a` passed all six run-962 jobs, with clean install, strict validation, a zero-advisory audit and 423 tests / 3,985 assertions on each hosted PHP 8.3, 8.4 and 8.5 job. Final-head PR Checks, independent approval and the project evaluation gates remain required before merge. Source dependency update only: no application code, API/schema, database data, privilege, deployment or hosting change. [Dependency evidence](docs/DEPENDENCY_AUDIT.md).
+- Historical base `348139b` run 957 emitted the wildcard advisory. Current-base `e183d20` run 964 emitted 14 Laravel advisories, including both validation findings. Historical candidate head `a6b63e6` / tree `79f987a` passed all six run-962 jobs, with clean install, strict validation, a zero-advisory audit and 423 tests / 3,985 assertions on each hosted PHP 8.3, 8.4 and 8.5 job. Final-head PR Checks, independent approval and the project evaluation gates remain required before merge. Source dependency update only: no application code, API/schema, database data, privilege, deployment or hosting change. [Dependency evidence](docs/DEPENDENCY_AUDIT.md).
 
 ## Founder and startup news refresh — 2026-12-04
 
