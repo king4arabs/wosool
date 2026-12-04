@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "khalid-shah-nitx",
+    "founder_name_en": "Khalid Shah",
+    "founder_name_ar": "خالد شاه",
+    "role_en": "Co-founder",
+    "role_ar": "شريك مؤسس",
+    "founder_brief_en": "Co-founded Nitx, which helps advertisers and media owners manage campaigns across digital channels.",
+    "founder_brief_ar": "شارك في تأسيس نتكس التي تساعد المعلنين ومالكي الوسائط على إدارة الحملات عبر القنوات الرقمية.",
+    "company_name_en": "Nitx",
+    "company_name_ar": "نتكس",
+    "company_brief_en": "An advertising platform linking brands and media owners, with tools for digital screens, campaign analytics and AI-assisted content creation.",
+    "company_brief_ar": "منصة إعلانية تربط العلامات التجارية بمالكي الوسائط، وتوفر أدوات للشاشات الرقمية وتحليل الحملات وإنشاء المحتوى بالذكاء الاصطناعي.",
+    "country_en": "Saudi Arabia",
+    "country_ar": "السعودية",
+    "country_code": "SA",
+    "sector_en": "Advertising technology",
+    "sector_ar": "تقنية الإعلان",
+    "website": "https://nitx.io/",
+    "portrait_url": null,
+    "logo_url": "/company-logos/nitx.svg",
+    "founder_socials": [
+      {
+        "label": "LinkedIn",
+        "url": "https://sa.linkedin.com/in/khalid--shah/ar"
+      }
+    ],
+    "source_url": "https://www.wamda.com/en/2026/12/saudi-arabia-nitx-secures-4-million-seed-round",
+    "reviewed_at": "2026-12-04",
+    "company_key": "nitx",
+    "source_urls": [
+      "https://www.wamda.com/en/2026/12/saudi-arabia-nitx-secures-4-million-seed-round",
+      "https://www.sharikatmubasher.com/media-hub/news/21590288/saudi-adtech-platform-nitx-secures-sar-15-mn-in-seed-funding?lang=en",
+      "https://nitx.io/en",
+      "https://sa.linkedin.com/in/khalid--shah/ar"
+    ],
+    "region": "saudi",
+    "founded_year": 2022,
+    "traction_en": "Announced a SAR 15 million ($4 million) seed round in November 2026.",
+    "traction_ar": "أعلنت جولة تمويل تأسيسية بقيمة 15 مليون ريال (4 ملايين دولار) في نوفمبر 2026.",
+    "traction_source_url": "https://www.wamda.com/en/2026/12/saudi-arabia-nitx-secures-4-million-seed-round"
+  },
+  {
+    "slug": "louai-djaffer-talenteo",
+    "founder_name_en": "Louai Djaffer",
+    "founder_name_ar": "لؤي جعفر",
+    "role_en": "Co-founder & CEO",
+    "role_ar": "شريك مؤسس ورئيس تنفيذي",
+    "founder_brief_en": "Co-founded Talenteo and leads its development of HR and payroll software for growing African businesses.",
+    "founder_brief_ar": "شارك في تأسيس تالنتيو ويقود تطوير برمجيات الموارد البشرية والرواتب للشركات الأفريقية النامية.",
+    "company_name_en": "Talenteo",
+    "company_name_ar": "تالنتيو",
+    "company_brief_en": "Cloud software for HR administration, payroll and workforce management, serving businesses in Algeria and Tunisia.",
+    "company_brief_ar": "برمجيات سحابية لإدارة الموارد البشرية والرواتب والقوى العاملة تخدم الشركات في الجزائر وتونس.",
+    "country_en": "Algeria",
+    "country_ar": "الجزائر",
+    "country_code": "DZ",
+    "sector_en": "HR technology",
+    "sector_ar": "تقنية الموارد البشرية",
+    "website": "https://talenteo.com/",
+    "portrait_url": null,
+    "logo_url": null,
+    "founder_socials": [
+      {
+        "label": "LinkedIn",
+        "url": "https://dz.linkedin.com/in/louai"
+      }
+    ],
+    "source_url": "https://www.madica.vc/portfolio/talenteo",
+    "reviewed_at": "2026-12-04",
+    "company_key": "talenteo",
+    "source_urls": [
+      "https://www.madica.vc/portfolio/talenteo",
+      "https://talenteo.com/",
+      "https://www.wamda.com/en/2025/06/algerian-startup-talenteo-raises-figure-round-backed-216-capital",
+      "https://tustex.com/communiques-de-presse/talenteo-leve-un-nouveau-tour-a-six-chiffres-pour-accelerer-la-digitalisation-rh-en-afrique",
+      "https://managers.tn/2026/12/01/talenteo-leve-de-nouveaux-fonds-pour-accelerer-son-expansion-en-afrique/",
+      "https://dz.linkedin.com/in/louai"
+    ],
+    "region": "mena",
+    "founded_year": 2022,
+    "traction_en": "The CEO reported cumulative funding exceeding $1 million on 1 December 2026.",
+    "traction_ar": "أفاد الرئيس التنفيذي في 1 ديسمبر 2026 بأن إجمالي التمويل التراكمي تجاوز مليون دولار.",
+    "traction_source_url": "https://managers.tn/2026/12/01/talenteo-leve-de-nouveaux-fonds-pour-accelerer-son-expansion-en-afrique/"
+  }
+]

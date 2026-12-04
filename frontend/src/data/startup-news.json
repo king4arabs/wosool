@@ -7132,7 +7132,7 @@
     "slug": "ziina-series-b-november-2026",
     "title": "Ziina raises $52 million to expand financial services",
     "excerpt": "The Dubai fintech plans to build new account, credit and remittance products.",
-    "content": "Ziina announced a $52 million Series B on 30 November 2026, co-led by Altos Ventures and Spice Expeditions. The company plans to broaden its payments platform into accounts, business credit, investments and international remittances. It reported more than $2 billion in annualized payment volume and over one million annual users. Payment volume is not revenue; the planned services are not treated as launched.",
+    "content": "Ziina announced a $52 million Series B on 30 November 2026, co-led by Altos Ventures and Spice Expeditions. The company plans to broaden its payments platform into accounts, business credit, investments and international remittances. It reported more than $2 billion in annualized payment volume and over one million annual users. Payment volume measures transactions processed, not company revenue.",
     "category": "Funding",
     "region": "gcc",
     "sourceUrl": "https://www.prnewswire.com/news-releases/ziina-raises-52-million-series-b-from-us-investors-after-18x-revenue-growth-302952557.html",
@@ -7156,7 +7156,7 @@
         "title": "زينة تجمع 52 مليون دولار لتوسيع خدماتها المالية",
         "excerpt": "تخطط شركة التقنية المالية في دبي لتطوير خدمات الحسابات والائتمان والتحويلات.",
         "body": [
-          "أعلنت زينة في 30 نوفمبر 2026 جمع 52 مليون دولار في جولة تمويل من الفئة ب بقيادة مشتركة من ألتوس فنتشرز وسبايس إكسبيديشنز. وتخطط لتوسيع منصة المدفوعات لتشمل الحسابات وائتمان الشركات والاستثمارات والتحويلات الدولية. وأفادت بأن الحجم السنوي المحسوب لمدفوعاتها يتجاوز ملياري دولار وأن عدد مستخدميها سنوياً يتجاوز مليوناً. ولا يمثل حجم المدفوعات إيرادات الشركة، كما أن الخدمات المخطط لها ليست إطلاقاً فعلياً."
+          "أعلنت زينة في 30 نوفمبر 2026 جمع 52 مليون دولار في جولة تمويل من الفئة ب بقيادة مشتركة من ألتوس فنتشرز وسبايس إكسبيديشنز. وتخطط لتوسيع منصة المدفوعات لتشمل الحسابات وائتمان الشركات والاستثمارات والتحويلات الدولية. وأفادت بأن الحجم السنوي المحسوب لمدفوعاتها يتجاوز ملياري دولار وأن عدد مستخدميها سنوياً يتجاوز مليوناً. ويمثل حجم المدفوعات قيمة العمليات التي عالجتها المنصة، وليس إيرادات الشركة."
         ],
         "keyFacts": [
           "52 مليون دولار في جولة الفئة ب",
@@ -7204,6 +7204,92 @@
           "24 مليون دولار استثمار إضافي",
           "44 مليون دولار إجمالي التمويل المعلن في 2026",
           "500 ميغاواط حراري قدرة مستمرة مخططة لمشروع معادن سولار 1"
+        ]
+      }
+    }
+  },
+  {
+    "imageUrl": "",
+    "imageCredit": "",
+    "author": "Wosool news desk",
+    "category": "Funding",
+    "id": "sourced-nitx-seed-november-2026",
+    "slug": "nitx-seed-november-2026",
+    "title": "Saudi adtech Nitx raises SAR 15 million in seed financing",
+    "excerpt": "Rua Growth Fund and Next Ventures co-led the investment to develop the Riyadh startup’s AI advertising tools.",
+    "content": "Nitx announced a SAR 15 million ($4 million) seed round on 30 November 2026, reported in a company press release published by Wamda on 2 December. Rua Growth Fund and Next Ventures co-led the round. The Riyadh company, founded by Mohammed Al Saad and Khalid Shah, connects advertisers with media owners and provides tools for campaign management, digital signage and AI-assisted content. The funding will support product development and operating expansion.",
+    "region": "saudi",
+    "sourceUrl": "https://www.wamda.com/en/2026/12/saudi-arabia-nitx-secures-4-million-seed-round",
+    "sourceName": "Nitx press release via Wamda (2 December 2026)",
+    "companies": [
+      "Nitx"
+    ],
+    "publishedAt": "2026-12-02",
+    "tags": [
+      "Saudi Arabia",
+      "Advertising technology",
+      "AI",
+      "Seed"
+    ],
+    "keyFacts": [
+      "SAR 15 million ($4 million) seed round",
+      "Co-led by Rua Growth Fund and Next Ventures",
+      "Investment targets AI advertising tools and expansion"
+    ],
+    "translations": {
+      "ar": {
+        "title": "نتكس السعودية تجمع 15 مليون ريال في جولة تمويل تأسيسية",
+        "excerpt": "قاد صندوق رؤى للنمو ونيكست فنتشرز الجولة لدعم تطوير أدوات الإعلان بالذكاء الاصطناعي.",
+        "body": [
+          "أعلنت نتكس في 30 نوفمبر 2026 جولة تمويل تأسيسية بقيمة 15 مليون ريال (4 ملايين دولار)، وفق بيان الشركة المنشور عبر ومضة في 2 ديسمبر. وقاد الجولة صندوق رؤى للنمو ونيكست فنتشرز. وتربط الشركة التي أسسها محمد السعد وخالد شاه في الرياض المعلنين بمالكي الوسائط، وتقدم أدوات لإدارة الحملات والشاشات الرقمية وإنشاء المحتوى بالذكاء الاصطناعي. وسيُستخدم التمويل لتطوير المنتجات وتوسيع العمليات."
+        ],
+        "keyFacts": [
+          "15 مليون ريال (4 ملايين دولار) في جولة تأسيسية",
+          "قيادة مشتركة من رؤى للنمو ونيكست فنتشرز",
+          "التمويل يستهدف تطوير أدوات الإعلان والتوسع"
+        ]
+      }
+    }
+  },
+  {
+    "imageUrl": "",
+    "imageCredit": "",
+    "author": "Wosool news desk",
+    "category": "Funding",
+    "id": "sourced-talenteo-seed-extension-december-2026",
+    "slug": "talenteo-seed-extension-december-2026",
+    "title": "Algerian HR software startup Talenteo extends seed funding",
+    "excerpt": "The company plans to strengthen its AI capabilities and expand into additional Francophone African markets.",
+    "content": "A Talenteo announcement published on 1 December 2026 described a new six-figure dollar seed extension involving Madica, FrontEnd Ventures, 216 Capital and angel investors. The company did not disclose the exact amount. Its CEO told Managers that cumulative funding now exceeds $1 million. The HR and payroll software business plans to invest in its team, AI capabilities and expansion into new French-speaking African markets from early 2027.",
+    "region": "mena",
+    "sourceUrl": "https://tustex.com/communiques-de-presse/talenteo-leve-un-nouveau-tour-a-six-chiffres-pour-accelerer-la-digitalisation-rh-en-afrique",
+    "sourceName": "Talenteo press release via Tustex (1 December 2026)",
+    "companies": [
+      "Talenteo"
+    ],
+    "publishedAt": "2026-12-01",
+    "tags": [
+      "Algeria",
+      "HR technology",
+      "Seed",
+      "Africa"
+    ],
+    "keyFacts": [
+      "Additional six-figure dollar seed financing; exact amount undisclosed",
+      "Cumulative funding exceeds $1 million, according to the CEO",
+      "New market entry planned from early 2027"
+    ],
+    "translations": {
+      "ar": {
+        "title": "تالنتيو الجزائرية توسّع جولتها التمويلية التأسيسية",
+        "excerpt": "تخطط الشركة لتعزيز تقنيات الذكاء الاصطناعي ودخول أسواق أفريقية جديدة ناطقة بالفرنسية.",
+        "body": [
+          "أعلنت تالنتيو في بيان نُشر في 1 ديسمبر 2026 عن تمويل تأسيسي إضافي بمبلغ من ستة أرقام بالدولار، بمشاركة ماديكا وفرونت إند فنتشرز و216 كابيتال ومستثمرين ملائكيين، دون الكشف عن القيمة الدقيقة. وأكد رئيسها التنفيذي لمجلة مانجرز أن إجمالي التمويل التراكمي تجاوز مليون دولار. وتعتزم الشركة المتخصصة في برمجيات الموارد البشرية والرواتب تطوير فريقها وقدراتها في الذكاء الاصطناعي والتوسع إلى أسواق أفريقية جديدة ناطقة بالفرنسية اعتباراً من مطلع 2027."
+        ],
+        "keyFacts": [
+          "تمويل تأسيسي إضافي من ستة أرقام بالدولار دون إعلان القيمة الدقيقة",
+          "تجاوز التمويل التراكمي مليون دولار بحسب الرئيس التنفيذي",
+          "دخول أسواق جديدة مستهدف اعتباراً من مطلع 2027"
         ]
       }
     }

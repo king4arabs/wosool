@@ -1,3 +1,7 @@
+## Founder and startup news refresh — 2026-12-04
+
+- Added Khalid Shah (Nitx) and Louai Djaffer (Talenteo), refreshed the existing Nitx CEO profile and published two bilingual funding briefs to the candidate catalogs. Corrected public Ziina copy in both mirrors. Candidate totals: 480 founders, 259 companies, 171 news. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-12-04.md). Hosted CI and independent review pending; no production import or deployment.
+
 ## Founder directory — 2026-12-03
 
 - Added bilingual profiles for Quant co-founder Ahmed Bukhamseen and Floward co-founder Taiba Al-Humaidhi to the catalog and importer. See the [directory guide](docs/PUBLIC-FOUNDER-DIRECTORY.md).

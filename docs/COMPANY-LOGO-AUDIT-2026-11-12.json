@@ -2851,5 +2851,16 @@
     "source_page": "https://takalamhere.com/",
     "asset_kind": "logo",
     "status": "local-asset"
+  },
+  {
+    "company_key": "talenteo",
+    "company": "Talenteo",
+    "website": "https://talenteo.com/",
+    "source_page": "https://www.madica.vc/portfolio/talenteo",
+    "src": null,
+    "tone": null,
+    "reviewed_at": "2026-12-04",
+    "status": "unresolved",
+    "reason": "Official company and investor identity confirmed; artwork reuse permission and contrast not verified. Retain company-name fallback."
   }
 ]
