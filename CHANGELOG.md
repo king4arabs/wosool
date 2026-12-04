@@ -1,3 +1,8 @@
+## Laravel validation security patch — 2026-12-04
+
+- Updated the backend lock from `laravel/framework` 13.42.0 to the immutable 13.44.1 release, the first Laravel 13 version that clears both `GHSA-cq3g-fj94-c8p3` (empty array-key wildcard validation bypass) and high-severity `GHSA-c25c-x5r7-2v5m` (resource exhaustion from extreme numeric exponents). No other installed package changes.
+- Kept the data-readiness refusal test compatible with the framework's connection teardown by partially mocking only its failing query path. Local Composer is unavailable; clean install, unsuppressed audit and all backend tests remain required on hosted PHP 8.3, 8.4 and 8.5 before merge. Source update only: no API/schema, database data, privilege, deployment or hosting change. [Dependency evidence](docs/DEPENDENCY_AUDIT.md).
+
 ## Founder directory — 2026-12-03
 
 - Added bilingual profiles for Quant co-founder Ahmed Bukhamseen and Floward co-founder Taiba Al-Humaidhi to the catalog and importer. See the [directory guide](docs/PUBLIC-FOUNDER-DIRECTORY.md).

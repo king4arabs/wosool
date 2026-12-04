@@ -1,6 +1,6 @@
 # Dependency audit
 
-Last reviewed: **23 October 2026**. Exact package versions are recorded in the committed npm, pnpm and Composer lockfiles; manifest ranges are not an installed-version inventory.
+Last reviewed: **4 December 2026**. Exact package versions are recorded in the committed npm, pnpm and Composer lockfiles; manifest ranges are not an installed-version inventory.
 
 | Scope | Result | Evidence |
 | --- | --- | --- |
@@ -8,6 +8,15 @@ Last reviewed: **23 October 2026**. Exact package versions are recorded in the c
 | Frontend including development tools | 5 high-severity dependency entries, all tracing to one advisory | Full `npm audit --json` on 23 October 2026 |
 | Backend PHP dependencies | No reported advisories | `composer audit` passed on PHP 8.3.36, 8.4.27 and 8.5.12 in PR #93 CI |
 | Backend asset-build dependencies | Audit passed | `npm audit --audit-level=high` in PR #93 CI |
+
+## Patched backend validation advisories: Laravel (4 December 2026)
+
+- [`GHSA-cq3g-fj94-c8p3`](https://github.com/laravel/framework/security/advisories/GHSA-cq3g-fj94-c8p3) (moderate): wildcard rules can skip an array element whose key is an empty string. Laravel 13 releases before 13.43.0 are affected.
+- [`GHSA-c25c-x5r7-2v5m`](https://github.com/laravel/framework/security/advisories/GHSA-c25c-x5r7-2v5m) (high, CVSS 7.5): extreme exponent input can exhaust resources in `multiple_of` and field-to-field numeric comparison rules. Laravel 13 releases before 13.44.1 are affected.
+
+The backend lock moves only `laravel/framework` from 13.42.0 to the official immutable 13.44.1 tag (`8a8c4a84852869e13190d89f9da873cd9a70f14c`), the first Laravel 13 release that fixes both advisories. The lock records the release's new conflict with `laravel/horizon <5.47.0`; Horizon is not installed. The framework development constraint for `jasonmccreary/double` is metadata from the upstream package and does not add that package to Wosool's installed runtime.
+
+Laravel's current test teardown enumerates resolved database connections. `DataReadinessTest` therefore retains the real database manager and partially mocks only the `table('users')` query that must fail without exposing its diagnostic. Local Composer is unavailable in this environment, so clean installation, `composer validate --strict`, the unsuppressed audit and all tests on PHP 8.3, 8.4 and 8.5 are hosted gates. Rollback is a normal revert of the lock/test commit; no data rollback is required. The production API is not patched until the reviewed backend revision is deployed with the established release process and `APP_REVISION` is verified.
 
 ## Patched production advisory: `ws` (2 December 2026)
 

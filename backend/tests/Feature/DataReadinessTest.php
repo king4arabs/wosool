@@ -55,7 +55,9 @@ class DataReadinessTest extends TestCase
     {
         $operator = $this->administrator();
         config(['data_operations.operator_user_id' => (string) $operator->getKey()]);
-        DB::shouldReceive('table')->with('users')->once()->andThrow(new \RuntimeException('internal test diagnostic'));
+        // Preserve the real connection registry required by framework teardown
+        // while replacing only the query path exercised by this failure case.
+        DB::partialMock()->shouldReceive('table')->with('users')->once()->andThrow(new \RuntimeException('internal test diagnostic'));
 
         $this->actingAs($operator)->getJson(self::ENDPOINT)
             ->assertServiceUnavailable()->assertExactJson(['status' => 'unavailable']);
