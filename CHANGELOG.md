@@ -1,7 +1,7 @@
 ## Laravel validation security patch — 2026-12-04
 
 - Updated the backend lock from `laravel/framework` 13.42.0 to the immutable 13.44.1 release, the first Laravel 13 version that clears both `GHSA-cq3g-fj94-c8p3` (empty array-key wildcard validation bypass) and high-severity `GHSA-c25c-x5r7-2v5m` (resource exhaustion from extreme numeric exponents). No other installed package changes.
-- Local Composer is unavailable; clean install, unsuppressed audit and all backend tests remain required on hosted PHP 8.3, 8.4 and 8.5 before merge. Source dependency update only: no application code, API/schema, database data, privilege, deployment or hosting change. [Dependency evidence](docs/DEPENDENCY_AUDIT.md).
+- Exact-base CI run 957 failed the audit on the wildcard advisory; the numeric advisory is separately established by Laravel's official notice. Exact-tree CI run 962 passed all six jobs, with clean install, strict validation, a zero-advisory audit and 423 tests / 3,985 assertions on each hosted PHP 8.3, 8.4 and 8.5 job. Independent approval and the project evaluation gates remain required before merge. Source dependency update only: no application code, API/schema, database data, privilege, deployment or hosting change. [Dependency evidence](docs/DEPENDENCY_AUDIT.md).
 
 ## Founder directory — 2026-12-03
 
