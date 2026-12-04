@@ -28,9 +28,10 @@ import november29Profiles from '../data/founder-spotlight-expansion-2026-11-29.j
 import november30Profiles from '../data/founder-spotlight-expansion-2026-11-30.json'
 import december02Profiles from '../data/founder-spotlight-expansion-2026-12-02.json'
 import december03Profiles from '../data/founder-spotlight-expansion-2026-12-03.json'
+import december04Profiles from '../data/founder-spotlight-expansion-2026-12-04.json'
 
 const rank: Record<string, number> = { saudi: 0, gcc: 1, mena: 2, global: 3 }
-const sourceProfiles = [...historicalProfiles, ...additionalProfiles, ...discoveryProfiles, ...countryProfiles, ...novemberProfiles, ...november12Profiles, ...november13Profiles, ...november14Profiles, ...november15Profiles, ...november17Profiles, ...november18Profiles, ...november19Profiles, ...november20Profiles, ...november21Profiles, ...november22Profiles, ...november23Profiles, ...november24Profiles, ...november25Profiles, ...november26Profiles, ...november27Profiles, ...november28Profiles, ...november29Profiles, ...november30Profiles, ...december02Profiles, ...december03Profiles]
+const sourceProfiles = [...historicalProfiles, ...additionalProfiles, ...discoveryProfiles, ...countryProfiles, ...novemberProfiles, ...november12Profiles, ...november13Profiles, ...november14Profiles, ...november15Profiles, ...november17Profiles, ...november18Profiles, ...november19Profiles, ...november20Profiles, ...november21Profiles, ...november22Profiles, ...november23Profiles, ...november24Profiles, ...november25Profiles, ...november26Profiles, ...november27Profiles, ...november28Profiles, ...november29Profiles, ...november30Profiles, ...december02Profiles, ...december03Profiles, ...december04Profiles]
   .sort((left, right) => (rank[left.region] ?? 4) - (rank[right.region] ?? 4))
 // Historical batches retain their membership when an existing profile receives new verification dates.
 // Cohort boundaries are source-linked, not array positions: editorial entries can be prepended.
@@ -119,8 +120,8 @@ test('frontend source snapshots and database import share the same reviewed reco
   assert.equal(october30Additions.length, 8)
   assert.equal(new Set(originalCountryCohort.map(profile => profile.country_code)).size, 51)
   for (const code of new Set(originalCountryCohort.map(profile => profile.country_code))) assert.equal(originalCountryCohort.filter(profile => profile.country_code === code).length, 2, code)
-  assert.equal(new Set(sourceProfiles.map(profile => profile.company_key)).size, 258)
-  assert.equal(sourceProfiles.length, 478)
+  assert.equal(new Set(sourceProfiles.map(profile => profile.company_key)).size, 259)
+  assert.equal(sourceProfiles.length, 480)
   assert.equal(new Set(sourceProfiles.map(profile => profile.founder_name_en.toLowerCase())).size, sourceProfiles.length)
   assert.equal(new Set(sourceProfiles.map(profile => profile.slug)).size, sourceProfiles.length)
   assert.ok(sourceProfiles.every(profile => profile.source_urls.length > 0 && profile.reviewed_at))
@@ -555,4 +556,15 @@ test('December 2 founder refresh mirrors Saudi technology and GlassPoint profile
   assert.equal(ziina.length, 3)
   assert.equal(ziina.find(row => row.slug === 'faisal-toukan')?.role_en, 'Co-founder & CEO')
   assert.ok(ziina.every(row => row.reviewed_at === '2026-12-02' && row.logo_url === '/company-logos/ziina.png'))
+})
+
+
+test('December 4 profiles preserve Nitx identity and verified Talenteo links', () => {
+  assert.equal(december04Profiles.length, 2)
+  assert.equal(sourceProfiles.filter(p => p.company_key === 'nitx').length, 2)
+  assert.equal(sourceProfiles.find(p => p.slug === 'mohammed-al-saad')?.role_en, 'Co-founder & CEO')
+  for (const p of december04Profiles) {
+    assert.ok(p.source_urls.includes(p.source_url) && p.source_urls.includes(p.traction_source_url))
+    assert.ok(p.founder_socials.every(link => p.source_urls.includes(link.url)))
+  }
 })
