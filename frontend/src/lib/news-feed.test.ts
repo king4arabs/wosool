@@ -423,3 +423,16 @@ test('GlassPoint and Ziina funding preserve source dates and related founder lin
     assert.equal(row.imageUrl, '')
   }
 })
+
+
+test('December 4 briefs preserve source publication dates and bilingual facts', () => {
+  for (const [slug, date, company] of [['nitx-seed-november-2026', '2026-12-02', 'Nitx'], ['talenteo-seed-extension-december-2026', '2026-12-01', 'Talenteo']] as const) {
+    const row = curatedNews.find(n => n.slug === slug)!
+    assert.equal(row.publishedAt, date)
+    assert.ok(safeNewsUrl(row.sourceUrl))
+    assert.equal(row.keyFacts?.length, 3)
+    assert.equal(row.translations?.ar.keyFacts?.length, 3)
+    assert.ok(newsFounders(row).some(p => p.company_name_en === company))
+  }
+  assert.ok(!curatedNews.find(n => n.slug === 'ziina-series-b-november-2026')!.content.includes('not treated as launched'))
+})
