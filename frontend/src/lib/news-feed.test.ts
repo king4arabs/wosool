@@ -436,3 +436,16 @@ test('December 4 briefs preserve source publication dates and bilingual facts', 
   }
   assert.ok(!curatedNews.find(n => n.slug === 'ziina-series-b-november-2026')!.content.includes('not treated as launched'))
 })
+
+
+test('December 5 news retains source dates and bilingual facts without fabricated imagery', () => {
+  for (const [slug, date] of [['spark-horizon-sama-license-november-2026', '2026-11-30'], ['shorooq-x2-ventures-qatar-mou-december-2026', '2026-12-01'], ['reme-d-africa-business-heroes-prize-december-2026', '2026-12-03']] as const) {
+    const row = curatedNews.find(n => n.slug === slug)!
+    assert.equal(row.publishedAt, date)
+    assert.ok(safeNewsUrl(row.sourceUrl))
+    assert.equal(row.keyFacts?.length, 3)
+    assert.equal(row.translations?.ar.keyFacts?.length, 3)
+    assert.equal(row.imageUrl, '')
+  }
+  assert.ok(newsFounders(curatedNews.find(n => n.slug === 'reme-d-africa-business-heroes-prize-december-2026')!).some(p => p.slug === 'salma-tammam-reme-d'))
+})

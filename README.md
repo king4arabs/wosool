@@ -13,7 +13,7 @@
 
 Wosool is an Arabic/English founders platform connecting Saudi Arabia, the GCC, MENA and the world. It brings founder and company profiles, events, news, introductions and community services together, with a dedicated EO Riyadh Accelerator experience.
 
-**Project version:** 0.6.0 (root package and [version register](VERSION.md)). **Documentation revision:** 4 December 2026. Source versions, CI and serving deployment revisions are separate.
+**Project version:** 0.6.0 (root package and [version register](VERSION.md)). **Documentation revision:** 5 December 2026. Source versions, CI and serving deployment revisions are separate.
 
 ## Platform
 
@@ -41,6 +41,8 @@ Account identity, community membership, Accelerator admission, event attendance 
 Use the linked records for dated figures and release evidence. Source catalog totals are not member counts or proof of production imports. Do not infer production deployment from a commit, merge or successful CI run.
 
 The EOA browser gate validates each organization card by its stable public result: loaded artwork, framed reviewed artwork, or a readable organization-name fallback. Pending, broken and empty logo spaces remain failures; one isolated fixture deliberately rejects a local logo so the fallback path cannot regress silently.
+
+The standalone frontend artifact gate also starts the production build and requires `/api/openapi.json` to serve OpenAPI 3.1.0 contract 1.9.0 with all ten public GET operation IDs. This protects the deployable artifact; it does not prove that Hostinger activated it. The 5 December production check still receives HTTP 404 from the live OpenAPI URL and reports no serving revisions.
 
 ## Architecture
 

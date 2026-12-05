@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process'
 import { setTimeout as delay } from 'node:timers/promises'
 import { checkPageAssets } from './hosting-assets.mjs'
+import { assertHostingOpenApiResponse } from './hosting-openapi.mjs'
 
 const port = Number.parseInt(process.env.HOSTING_SMOKE_PORT || '18082', 10)
 if (!Number.isInteger(port) || port < 1024 || port > 65535) {
@@ -90,7 +91,8 @@ try {
   const acceleratorHtml = await accelerator.text()
   if (!/Accelerator|مسرّعة|مسرعة/.test(acceleratorHtml)) throw new Error('/eoa did not contain accelerator content')
   const eoaAssets = await checkPageAssets(acceleratorHtml, origin)
-  console.log(`Hosting runtime smoke: /health, / and /eoa passed; ${homeAssets + eoaAssets} script/stylesheet references served correctly`)
+  await assertHostingOpenApiResponse(await request('/api/openapi.json', 'application/json'))
+  console.log(`Hosting runtime smoke: /health, /, /eoa and /api/openapi.json passed; ${homeAssets + eoaAssets} script/stylesheet references served correctly`)
 } catch (error) {
   const message = error instanceof Error ? error.message : 'Runtime smoke failed'
   console.error(message)

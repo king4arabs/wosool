@@ -1,7 +1,15 @@
+## Founder and startup news refresh — 2026-12-05
+
+- Added Salma Tammam (Reme-D) and three bilingual news briefs covering Saudi licensing, Qatar investment cooperation and the Africa's Business Heroes prize. Candidate totals: 481 founders, 260 companies, 174 news. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-12-05.md). Source integrity checks performed; hosted CI, independent review and production release remain separate.
+
+## Frontend artifact OpenAPI gate — 2026-12-05
+
+- Extended the standalone Hostinger runtime smoke check to require `/api/openapi.json`, exact JSON media type, OpenAPI 3.1.0, contract 1.9.0 and all ten documented public GET operation IDs from the built Next.js artifact. The live pre-change production check reproduced HTTP 404 for the contract and a separate same-origin founder lookup timeout, passing 17/19 probes. Source verification does not deploy or identify either serving revision. [Verification evidence](docs/verification/OPENAPI-ARTIFACT-GATE-2026-12-05.md).
+
 ## Laravel validation security patch — 2026-12-04
 
 - Updated the backend lock from `laravel/framework` 13.42.0 to the immutable 13.44.1 release, the first Laravel 13 version that clears both `GHSA-cq3g-fj94-c8p3` (empty array-key wildcard validation bypass) and high-severity `GHSA-c25c-x5r7-2v5m` (resource exhaustion from extreme numeric exponents). No other installed package changes.
-- Historical base `348139b` run 957 emitted the wildcard advisory. Current-base `e183d20` run 964 emitted 14 Laravel advisories, including both validation findings. Historical candidate head `a6b63e6` / tree `79f987a` passed all six run-962 jobs, with clean install, strict validation, a zero-advisory audit and 423 tests / 3,985 assertions on each hosted PHP 8.3, 8.4 and 8.5 job. Final-head PR Checks, independent approval and the project evaluation gates remain required before merge. Source dependency update only: no application code, API/schema, database data, privilege, deployment or hosting change. [Dependency evidence](docs/DEPENDENCY_AUDIT.md).
+- Historical base `348139b` run 957 emitted the wildcard advisory. Base `e183d20` run 964 emitted 14 Laravel advisories, including both validation findings. Historical candidate head `a6b63e6` / tree `79f987a` passed all six run-962 jobs, with clean install, strict validation, a zero-advisory audit and 423 tests / 3,985 assertions on each hosted PHP 8.3, 8.4 and 8.5 job. Final-head PR Checks, independent approval and the project evaluation gates remain required before merge. Source dependency update only: no application code, API/schema, database data, privilege, deployment or hosting change beyond the base. [Dependency evidence](docs/DEPENDENCY_AUDIT.md).
 
 ## Founder and startup news refresh — 2026-12-04
 
