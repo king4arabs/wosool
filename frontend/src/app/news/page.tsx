@@ -13,6 +13,7 @@ import { usePublicCollection } from "@/lib/use-public-collection"
 import { mapNewsItem, type ApiNewsItem } from "@/lib/content-api"
 import { mergeNews, curatedNews } from "@/lib/news-feed"
 import { createNewsVisitStore, newsVisitPageOrder } from "@/lib/news-discovery"
+import { localizeNewsSource } from "@/lib/news-source"
 import { getLocalizedNewsContent } from "@/lib/news-content"
 import { useLocale } from "@/lib/locale"
 
@@ -51,7 +52,7 @@ function Newsroom({ params }: { params: SearchParamsLike }) {
     const rows = items.filter(item => {
       if (!needle) return true
       const localized = getLocalizedNewsContent(item, locale)
-      return [localized.title, localized.excerpt, item.title, item.excerpt, item.translations?.ar.title, item.translations?.ar.excerpt, item.sourceName, ...(item.companies ?? []), ...(item.tags ?? [])]
+      return [localized.title, localized.excerpt, item.title, item.excerpt, item.translations?.ar.title, item.translations?.ar.excerpt, item.sourceName, localizeNewsSource(item.sourceName, "ar"), ...(item.companies ?? []), ...(item.tags ?? [])]
         .join(" ").toLocaleLowerCase().includes(needle)
     })
     return newsVisitPageOrder(rows, visitSeed, PAGE_SIZE)

@@ -16,3 +16,7 @@ The existing Wosool daily news and founders task prepares the weekly edition on 
 The initial edition covers the Madinah Entrepreneurship and Innovation Award, KAUST’s agreement with Riyadh Chamber and Ziina’s funding announcement. Each item links directly to its source.
 
 Check Jawlah (https://jawlah.co/) and Zero to One (https://zto.sa/), including the business newsletter archive (https://www.newsletter.zto.sa/archive), on every daily refresh. Compare publication dates and underlying events with the existing catalog before adding bilingual coverage.
+
+## Source lines in Arabic
+
+Write each story's `sourceName` once, in English, using the usual forms: `Publisher`, `Company press release via Publisher (25 November 2026)` or `Publisher (company announcement)`. Arabic pages translate the connecting words ("press release", "via", "announcement", "citing" and similar) and the date, and keep publisher and company names as written. `frontend/src/lib/news-source.test.ts` fails if any catalog source line would still show English attribution words on an Arabic page; unfamiliar formats are shown unchanged, so extend the phrase list in `frontend/src/lib/news-source.ts` when you add a new one.

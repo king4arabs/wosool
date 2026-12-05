@@ -17,6 +17,7 @@ import { canRegisterForEvent } from "@/lib/event-time"
 import { useEventNow } from "@/lib/use-event-now"
 import { useAuth } from "@/lib/auth"
 import { useLocale } from "@/lib/locale"
+import { eventTranslations } from "@/lib/event-text"
 import {
   canOpenRsvp,
   eventSignInHref,
@@ -55,6 +56,7 @@ type EventResourceItem = {
 }
 
 type EventDetails = {
+  translations?: unknown
   status?: string | null
   status_flow?: string | null
   registration_deadline?: string | null
@@ -255,14 +257,17 @@ function EventDetailPageContent({ initialRecord }: { initialRecord?: EventDetail
     )
   }
 
-  const description = event.full_description || event.description || event.short_description
-  const summary = event.short_description || event.description
+  // Arabic text, when an administrator added it, replaces the English title, description and venue.
+  const arabic = ar ? eventTranslations(event.translations)?.ar : undefined
+  const title = arabic?.title || event.title
+  const description = arabic?.description || event.full_description || event.description || event.short_description
+  const summary = arabic?.description || event.short_description || event.description
   const formatKey = event.format || event.mode || ""
   const formatLabel = FORMAT_LABELS[formatKey]?.[locale] ?? formatKey
   const typeLabel = eventTypeLabel(event.type, locale)
-  const place = event.location && event.location.toLowerCase() !== "online"
+  const place = arabic?.location || (event.location && event.location.toLowerCase() !== "online"
     ? event.location
-    : [event.city, event.country].filter(Boolean).join(ar ? "، " : ", ")
+    : [event.city, event.country].filter(Boolean).join(ar ? "، " : ", "))
   const when = formatEventDateTime(event.starts_at, locale, event.ends_at)
   const showRegistration = Boolean(event.requires_rsvp || event.rsvp_required)
 
@@ -276,7 +281,7 @@ function EventDetailPageContent({ initialRecord }: { initialRecord?: EventDetail
             {formatLabel ? <Badge variant="secondary">{formatLabel}</Badge> : null}
             {event.category ? <Badge variant="secondary">{event.category}</Badge> : null}
           </div>
-          <h1 dir="auto" className="max-w-4xl text-balance text-3xl font-extrabold leading-snug text-slate-900 sm:text-4xl">{event.title}</h1>
+          <h1 dir="auto" className="max-w-4xl text-balance text-3xl font-extrabold leading-snug text-slate-900 sm:text-4xl">{title}</h1>
           {summary ? <p dir="auto" className="max-w-3xl text-base leading-8 text-slate-600">{summary}</p> : null}
           <dl className="grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-2">
             <div>

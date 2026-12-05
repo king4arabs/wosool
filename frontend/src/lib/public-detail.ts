@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { pageMetadata } from "./seo"
+import { eventTranslations, type EventTranslations } from "./event-text"
 
 export type DetailKind = "events" | "programs" | "ecosystem"
 export type PublicDetail = {
@@ -12,6 +13,8 @@ export type PublicDetail = {
   program_type?: string; duration?: string; language?: string; city_region?: string;
   objective?: string; who_it_is_for?: string; expected_outcomes?: string;
   application_deadline?: string; is_open?: boolean;
+  /** Arabic event text (filled fields only); metadata keeps using the fields above. */
+  translations?: EventTranslations;
 }
 export type DetailResult = { item: PublicDetail | null; missing: boolean }
 
@@ -41,6 +44,10 @@ export async function readPublicDetail(kind: DetailKind, slug: string, apiUrl: s
     const textFields = ["description", "short_description", "full_description", "ends_at", "location", "city", "country", "type", "category", "mode", "format", "status", "status_flow", "visibility", "registration_deadline", "program_type", "duration", "language", "city_region", "objective", "who_it_is_for", "expected_outcomes", "application_deadline"] as const
     for (const key of textFields) if (typeof data[key] === "string") item[key] = data[key].slice(0, 20000)
     for (const key of ["requires_rsvp", "rsvp_required", "is_open"] as const) if (typeof data[key] === "boolean") item[key] = data[key]
+    if (kind === "events") {
+      const arabic = eventTranslations(data.translations)?.ar
+      if (arabic) item.translations = { ar: Object.fromEntries(Object.entries(arabic).map(([key, value]) => [key, String(value).slice(0, 20000)])) }
+    }
     if (kind === "ecosystem") item.description = plainText(data.description_ar || data.description_en, 1000)
     return { item, missing: false }
   } catch { return { item: null, missing: false } }

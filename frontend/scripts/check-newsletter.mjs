@@ -17,6 +17,10 @@ try {
     await ctx.route('**/*',route=>{
       const url=new URL(route.request().url())
       if(url.origin!==origin)return route.abort()
+      // The homepage hero video streams for as long as it plays (about 20s for the desktop file on a
+      // throttled CPU), which can hold off networkidle past the 30s goto timeout. This check is about
+      // the signup form, so skip the video and let the poster show; check-home-hero covers the video.
+      if(/\.(webm|mp4)$/.test(url.pathname))return route.abort()
       if(!url.pathname.startsWith('/api/'))return route.continue()
       if(url.pathname.includes('/newsletter/'))requests.push({path:url.pathname,body:route.request().postDataJSON()})
       if(url.pathname.endsWith('/newsletter/subscribe') && failSignup) return route.fulfill({status:failSignup,json:{message:'The route v1/newsletter/subscribe could not be found.'}})

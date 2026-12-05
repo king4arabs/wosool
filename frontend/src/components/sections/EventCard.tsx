@@ -7,6 +7,7 @@ import { EventArtwork } from "@/components/events/EventArtwork"
 import { useLocale } from "@/lib/locale"
 import { canRegisterForEvent, isPastEvent } from "@/lib/event-time"
 import { dateLocale } from "@/lib/date-locale"
+import { eventText } from "@/lib/event-text"
 
 interface EventCardProps {
   event: Event
@@ -28,6 +29,7 @@ export function EventCard({ event, now }: EventCardProps) {
   const { locale, direction } = useLocale()
   const intlLocale = dateLocale(locale === "ar", "en-US")
   const d = formatEventDate(event.date, intlLocale)
+  const text = eventText(event, locale)
   const ArrowIcon = direction === "rtl" ? ArrowLeft : ArrowRight
 
   const copy = {
@@ -65,20 +67,20 @@ export function EventCard({ event, now }: EventCardProps) {
           {!event.isPublic && <span className="rounded-full bg-(--brand-blue-soft) px-3 py-1 text-(--brand-dark-blue)">{copy.membersOnly}</span>}
         </div>
         <h3 className="break-words text-xl font-extrabold leading-snug text-(--brand-navy)">
-          <Link href={href} className="rounded-sm hover:text-(--link) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">{event.title}</Link>
+          <Link href={href} className="rounded-sm hover:text-(--link) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"><bdi>{text.title}</bdi></Link>
         </h3>
-        {event.description && <p className="line-clamp-3 text-sm leading-7 text-slate-600">{event.description}</p>}
+        {text.description && <p className="line-clamp-3 text-sm leading-7 text-slate-600"><bdi>{text.description}</bdi></p>}
         <div className="mt-auto space-y-1.5 border-t border-slate-100 pt-3 text-sm leading-6 text-slate-700">
           <p className="flex items-start gap-2"><Clock size={16} className="mt-1 shrink-0 text-(--link)" aria-hidden="true" /><span>{d.year} · {d.time}</span></p>
-          {event.location && <p className="flex items-start gap-2"><FormatIcon size={16} className="mt-1 shrink-0 text-(--link)" aria-hidden="true" /><span className="min-w-0 break-words">{event.location}</span></p>}
+          {text.location && <p className="flex items-start gap-2"><FormatIcon size={16} className="mt-1 shrink-0 text-(--link)" aria-hidden="true" /><bdi className="min-w-0 break-words">{text.location}</bdi></p>}
         </div>
       </div>
 
       <div className="flex flex-wrap gap-2 px-5 pb-5">
         <Link href={href} className="flex min-h-12 flex-1 items-center justify-between gap-3 rounded-xl bg-(--brand-blue-soft) px-4 py-3 text-sm font-bold text-(--brand-dark-blue) hover:bg-(--brand-blue) hover:text-white">
-          {copy.details}<span className="sr-only">: {event.title}</span><ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {copy.details}<span className="sr-only">: {text.title}</span><ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
         </Link>
-        {isOpen && <a href={event.registrationUrl!} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-(--action-bg) px-4 py-3 text-sm font-bold text-white hover:bg-(--action-hover)">{copy.rsvp}<span className="sr-only">: {event.title}</span></a>}
+        {isOpen && <a href={event.registrationUrl!} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-(--action-bg) px-4 py-3 text-sm font-bold text-white hover:bg-(--action-hover)">{copy.rsvp}<span className="sr-only">: {text.title}</span></a>}
       </div>
     </article>
   )

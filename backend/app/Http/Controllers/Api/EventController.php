@@ -50,6 +50,11 @@ class EventController extends Controller
                     ->orWhere('description', 'like', "%{$q}%")
                     ->orWhere('short_description', 'like', "%{$q}%")
                     ->orWhere('category', 'like', "%{$q}%");
+                // Arabic text exists once the additive events.translations migration has run.
+                if (Schema::hasColumn('events', 'translations')) {
+                    $builder->orWhere('translations->ar->title', 'like', "%{$q}%")
+                        ->orWhere('translations->ar->description', 'like', "%{$q}%");
+                }
             });
         }
 

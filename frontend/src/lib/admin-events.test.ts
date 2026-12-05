@@ -151,3 +151,17 @@ test("the page follows the admin's language, labels every field and uses logical
   assert.match(page, /role="search"/)
   assert.doesNotMatch(page, /<h1/)
 })
+
+test("Arabic text round-trips through the editor as translations.ar and clears when emptied", () => {
+  const form = toEventForm({ id: 1, title: "Dinner", slug: "dinner", location: "Riyadh", starts_at: "2026-12-11T15:00:00+00:00", timezone: "Asia/Riyadh", status: "upcoming", is_public: true, requires_rsvp: true, translations: { ar: { title: "عشاء", location: "الرياض" } } } as AdminEvent)
+  assert.equal(form.title_ar, "عشاء")
+  assert.equal(form.location_ar, "الرياض")
+  assert.equal(form.description_ar, "")
+  const payload = eventPayload({ ...form, description_ar: " لقاء للمؤسسين " })
+  assert.deepEqual(payload.translations, { ar: { title: "عشاء", description: "لقاء للمؤسسين", location: "الرياض" } })
+  assert.equal("title_ar" in payload, false, "form-only keys are not sent to the API")
+  assert.deepEqual(eventPayload(emptyEventForm).translations, { ar: { title: null, description: null, location: null } })
+  assert.deepEqual(eventFieldErrors({ "translations.ar.title": ["Too long."], "translations.ar": ["Unknown key."] }, "x"), { title_ar: "Too long." })
+  for (const rule of ["'translations.ar.title'", "'translations.ar.description'", "'translations.ar.location'"]) assert.ok(backend.includes(rule), rule)
+  assert.match(page, /text\("title_ar", copy\.titleAr, \{ rtl: true/)
+})

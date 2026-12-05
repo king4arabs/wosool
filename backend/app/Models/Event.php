@@ -25,13 +25,14 @@ class Event extends Model
         'allow_guest_registration', 'requires_approval', 'auto_approve_trusted_members',
         'targeting_rules', 'invites', 'featured_attendees', 'sponsor_partner_blocks',
         'ai_settings', 'rsvp_settings', 'discussion_thread_id', 'post_event_recap',
-        'status_flow',
+        'status_flow', 'translations',
     ];
 
     protected $casts = [
         'starts_at' => 'datetime',
         'ends_at' => 'datetime',
         'tags' => 'array',
+        'translations' => 'array',
         'gallery_images' => 'array',
         'targeting_rules' => 'array',
         'invites' => 'array',

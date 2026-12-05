@@ -5,6 +5,7 @@ import Image from "next/image"
 import { CalendarDays, ExternalLink } from "lucide-react"
 import weeklyNewsEditions from "@/data/weekly-news-editions.json"
 import { dateLocale } from "@/lib/date-locale"
+import { localizeNewsSource } from "@/lib/news-source"
 import { NewsGrid } from "./NewsGrid"
 import styles from "./WeeklyNewsBriefing.module.css"
 
@@ -54,7 +55,7 @@ export function WeeklyNewsBriefing({ arabic }: { arabic: boolean }) {
                 </div>
                 <a href={story.sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.source}>
                   {sourceArtwork[story.sourceName] && <Image src={sourceArtwork[story.sourceName]} alt="" width={35} height={26} unoptimized className={styles.sourceMark} />}
-                  <span>{arabic ? "المصدر" : "Source"} · <bdi>{story.sourceName}</bdi></span>
+                  <span>{arabic ? "المصدر" : "Source"} · <bdi>{localizeNewsSource(story.sourceName, arabic ? "ar" : "en")}</bdi></span>
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
               </div>
