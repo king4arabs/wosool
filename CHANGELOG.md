@@ -2,6 +2,10 @@
 
 - Added Salma Tammam (Reme-D) and three bilingual news briefs covering Saudi licensing, Qatar investment cooperation and the Africa's Business Heroes prize. Candidate totals: 481 founders, 260 companies, 174 news. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-12-05.md). Source integrity checks performed; hosted CI, independent review and production release remain separate.
 
+## Frontend artifact OpenAPI gate — 2026-12-05
+
+- Extended the standalone Hostinger runtime smoke check to require `/api/openapi.json`, exact JSON media type, OpenAPI 3.1.0, contract 1.9.0 and all ten documented public GET operation IDs from the built Next.js artifact. The live pre-change production check reproduced HTTP 404 for the contract and a separate same-origin founder lookup timeout, passing 17/19 probes. Source verification does not deploy or identify either serving revision. [Verification evidence](docs/verification/OPENAPI-ARTIFACT-GATE-2026-12-05.md).
+
 ## Founder and startup news refresh — 2026-12-04
 
 - Added Khalid Shah (Nitx) and Louai Djaffer (Talenteo), refreshed the existing Nitx CEO profile and published two bilingual funding briefs to the candidate catalogs. Corrected public Ziina copy in both mirrors. Candidate totals: 480 founders, 259 companies, 171 news. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-12-04.md). Hosted CI and independent review pending; no production import or deployment.
