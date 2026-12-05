@@ -2862,5 +2862,16 @@
     "reviewed_at": "2026-12-04",
     "status": "unresolved",
     "reason": "Official company and investor identity confirmed; artwork reuse permission and contrast not verified. Retain company-name fallback."
+  },
+  {
+    "company_key": "reme-d",
+    "company": "Reme-D",
+    "website": "https://reme-d-inc.com/",
+    "source_page": "https://reme-d-inc.com/",
+    "src": null,
+    "tone": null,
+    "reviewed_at": "2026-12-05",
+    "status": "unresolved",
+    "reason": "Company identity verified; artwork reuse permission and contrast not established. Retain name fallback."
   }
 ]

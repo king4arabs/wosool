@@ -24,6 +24,7 @@ import november30Profiles from '../data/founder-spotlight-expansion-2026-11-30.j
 import december02Profiles from '../data/founder-spotlight-expansion-2026-12-02.json'
 import december03Profiles from '../data/founder-spotlight-expansion-2026-12-03.json'
 import december04Profiles from '../data/founder-spotlight-expansion-2026-12-04.json'
+import december05Profiles from '../data/founder-spotlight-expansion-2026-12-05.json'
 import type { Founder, NewsItem } from '../types'
 import { companyMatches } from './news-feed'
 import { isDirectoryRecordVisible } from './directory-geography'
@@ -35,7 +36,7 @@ export type FounderSpotlight = Founder & {
 
 /** Curated editorial datasets do not establish registered or verified membership. */
 const priority: Record<string, number> = { saudi: 0, gcc: 1, mena: 2, global: 3 }
-const profiles = [...historicalProfiles, ...additionalProfiles, ...discoveryProfiles, ...countryProfiles, ...novemberProfiles, ...november12Profiles, ...november13Profiles, ...november14Profiles, ...november15Profiles, ...november17Profiles, ...november18Profiles, ...november19Profiles, ...november20Profiles, ...november21Profiles, ...november22Profiles, ...november23Profiles, ...november24Profiles, ...november25Profiles, ...november26Profiles, ...november27Profiles, ...november28Profiles, ...november29Profiles, ...november30Profiles, ...december02Profiles, ...december03Profiles, ...december04Profiles]
+const profiles = [...historicalProfiles, ...additionalProfiles, ...discoveryProfiles, ...countryProfiles, ...novemberProfiles, ...november12Profiles, ...november13Profiles, ...november14Profiles, ...november15Profiles, ...november17Profiles, ...november18Profiles, ...november19Profiles, ...november20Profiles, ...november21Profiles, ...november22Profiles, ...november23Profiles, ...november24Profiles, ...november25Profiles, ...november26Profiles, ...november27Profiles, ...november28Profiles, ...november29Profiles, ...november30Profiles, ...december02Profiles, ...december03Profiles, ...december04Profiles, ...december05Profiles]
   .filter(profile => isDirectoryRecordVisible({ country_code: profile.country_code, location: profile.country_en }))
   .sort((left, right) => (priority[left.region] ?? 4) - (priority[right.region] ?? 4))
 
