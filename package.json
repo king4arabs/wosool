@@ -17,7 +17,7 @@
     "hostinger:build": "npm --prefix frontend run build",
     "preflight:frontend": "npm --prefix frontend run preflight:production",
     "smoke:production": "node scripts/production-smoke.mjs",
-    "test:production-ops": "node --test frontend/scripts/hosting-preflight.test.mjs frontend/scripts/hosting-assets.test.mjs scripts/production-smoke.test.mjs",
+    "test:production-ops": "node --test frontend/scripts/hosting-preflight.test.mjs frontend/scripts/hosting-assets.test.mjs frontend/scripts/hosting-openapi.test.mjs scripts/production-smoke.test.mjs",
     "hostinger:start": "npm --prefix frontend run start -- --hostname 0.0.0.0",
     "lint": "npm --prefix frontend run lint",
     "type-check": "npm --prefix frontend run type-check",

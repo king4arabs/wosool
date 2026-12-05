@@ -12,6 +12,14 @@
 - Arabic news cards, story pages and weekly briefing cards no longer show English attribution text such as "Sooner press release via Zawya (25 November 2026)". They now read "بيان صحفي من Sooner عبر Zawya (25 نوفمبر 2026)". Publisher and company names stay as published, and English pages are unchanged. The wording is applied when the page renders (`frontend/src/lib/news-source.ts`), so catalog and API records need no new fields, import or migration. Arabic search also matches the Arabic wording. Tests cover every catalog source line. See the [newsroom guide](docs/WEEKLY-NEWSROOM.md). Frontend only; CI, merge and deployment are pending.
 - Fixed an intermittent hosted-CI failure in the newsletter browser check (`frontend/scripts/check-newsletter.mjs`), seen on `main` at `5319853` and on this branch. The homepage hero video downloads gradually while it plays, so under 4x CPU throttling the homepage took about 20.5 seconds to reach network idle, close to the 30-second navigation timeout. The check now skips video requests and shows the poster image. Under the same throttling the homepage reaches network idle in about 2 seconds. `check-home-hero` still checks the video. Test-only change.
 
+## Founder and startup news refresh — 2026-12-05
+
+- Added Salma Tammam (Reme-D) and three bilingual news briefs covering Saudi licensing, Qatar investment cooperation and the Africa's Business Heroes prize. Candidate totals: 481 founders, 260 companies, 174 news. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-12-05.md). Source integrity checks performed; hosted CI, independent review and production release remain separate.
+
+## Frontend artifact OpenAPI gate — 2026-12-05
+
+- Extended the standalone Hostinger runtime smoke check to require `/api/openapi.json`, exact JSON media type, OpenAPI 3.1.0, contract 1.9.0 and all ten documented public GET operation IDs from the built Next.js artifact. The live pre-change production check reproduced HTTP 404 for the contract and a separate same-origin founder lookup timeout, passing 17/19 probes. Source verification does not deploy or identify either serving revision. [Verification evidence](docs/verification/OPENAPI-ARTIFACT-GATE-2026-12-05.md).
+
 ## Founder and startup news refresh — 2026-12-04
 
 - Added Khalid Shah (Nitx) and Louai Djaffer (Talenteo), refreshed the existing Nitx CEO profile and published two bilingual funding briefs to the candidate catalogs. Corrected public Ziina copy in both mirrors. Candidate totals: 480 founders, 259 companies, 171 news. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-12-04.md). Hosted CI and independent review pending; no production import or deployment.
