@@ -1,3 +1,7 @@
+## Founder and startup news refresh — 2026-12-05
+
+- Added Salma Tammam (Reme-D) and three bilingual news briefs covering Saudi licensing, Qatar investment cooperation and the Africa's Business Heroes prize. Candidate totals: 481 founders, 260 companies, 174 news. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-12-05.md). Source integrity checks performed; hosted CI, independent review and production release remain separate.
+
 ## Founder and startup news refresh — 2026-12-04
 
 - Added Khalid Shah (Nitx) and Louai Djaffer (Talenteo), refreshed the existing Nitx CEO profile and published two bilingual funding briefs to the candidate catalogs. Corrected public Ziina copy in both mirrors. Candidate totals: 480 founders, 259 companies, 171 news. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-12-04.md). Hosted CI and independent review pending; no production import or deployment.

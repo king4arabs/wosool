@@ -7293,5 +7293,134 @@
         ]
       }
     }
+  },
+  {
+    "imageUrl": "",
+    "imageCredit": "",
+    "author": "Wosool news desk",
+    "id": "sourced-spark-horizon-sama-license-november-2026",
+    "slug": "spark-horizon-sama-license-november-2026",
+    "title": "SAMA licenses Spark Horizon for consumer microfinance and BNPL",
+    "excerpt": "The November 30 decision expands the number of licensed Saudi finance companies to 81.",
+    "content": "The Saudi Press Agency reported on 30 November that the Saudi Central Bank had licensed Spark Horizon to offer consumer microfinance and buy now, pay later services. The decision brings the total number of SAMA-licensed finance companies to 81. The license announcement did not disclose a commercial launch date, customer numbers or financing raised.",
+    "category": "Regulation",
+    "region": "saudi",
+    "sourceUrl": "https://www.spa.gov.sa/en/N2739710",
+    "sourceName": "Saudi Press Agency",
+    "companies": [
+      "Spark Horizon"
+    ],
+    "publishedAt": "2026-11-30",
+    "tags": [
+      "Saudi Arabia",
+      "SAMA",
+      "BNPL",
+      "Microfinance"
+    ],
+    "keyFacts": [
+      "License announced 30 November 2026",
+      "Consumer microfinance and BNPL activities",
+      "81 licensed finance companies in Saudi Arabia"
+    ],
+    "translations": {
+      "ar": {
+        "title": "البنك المركزي السعودي يرخص لشركة سبارك هورايزون للتمويل المصغر والدفع الآجل",
+        "excerpt": "يرتفع عدد شركات التمويل المرخصة في السعودية إلى 81 شركة بعد قرار 30 نوفمبر.",
+        "body": [
+          "أفادت وكالة الأنباء السعودية في 30 نوفمبر بأن البنك المركزي السعودي منح شركة سبارك هورايزون ترخيصاً لمزاولة التمويل الاستهلاكي المصغر وخدمات الشراء الآن والدفع لاحقاً. وارتفع بذلك عدد شركات التمويل المرخصة من البنك المركزي إلى 81 شركة. ولم يتضمن الإعلان موعد بدء التشغيل التجاري أو أعداد العملاء أو قيمة تمويل استثماري."
+        ],
+        "keyFacts": [
+          "إعلان الترخيص في 30 نوفمبر 2026",
+          "التمويل الاستهلاكي المصغر والشراء الآن والدفع لاحقاً",
+          "81 شركة تمويل مرخصة في السعودية"
+        ]
+      }
+    }
+  },
+  {
+    "imageUrl": "",
+    "imageCredit": "",
+    "author": "Wosool news desk",
+    "id": "sourced-shorooq-x2-ventures-qatar-mou-december-2026",
+    "slug": "shorooq-x2-ventures-qatar-mou-december-2026",
+    "title": "Shorooq and X2 Ventures sign Qatar investment cooperation MoU",
+    "excerpt": "The December 1 agreement outlines cooperation and knowledge exchange across the investment ecosystem.",
+    "content": "Shorooq and Doha-based X2 Ventures announced a memorandum of understanding on 1 December to explore investment and business opportunities in Qatar. The parties plan to combine local institutional relationships with regional investment expertise and explore knowledge exchange. The announcement did not identify a committed fund size or completed startup investments.",
+    "category": "Ecosystem",
+    "region": "gcc",
+    "sourceUrl": "https://www.shorooq.com/perspectives/shorooq-and-x2-ventures-sign-mou-to-explore-investment-and-ecosystem-opportunities-in-qatar",
+    "sourceName": "Shorooq",
+    "companies": [
+      "Shorooq",
+      "X2 Ventures"
+    ],
+    "publishedAt": "2026-12-01",
+    "tags": [
+      "Qatar",
+      "Venture capital",
+      "MoU"
+    ],
+    "keyFacts": [
+      "MoU announced 1 December 2026",
+      "Collaboration and knowledge exchange are planned",
+      "No fund commitment or completed deal announced"
+    ],
+    "translations": {
+      "ar": {
+        "title": "شروق وإكس 2 فنتشرز توقعان مذكرة تفاهم للتعاون الاستثماري في قطر",
+        "excerpt": "اتفاق 1 ديسمبر يضع إطاراً للتعاون وتبادل المعرفة في منظومة الاستثمار.",
+        "body": [
+          "أعلنت شروق وإكس 2 فنتشرز، التي تتخذ من الدوحة مقراً لها، في 1 ديسمبر توقيع مذكرة تفاهم لاستكشاف فرص الاستثمار والأعمال في قطر. ويستهدف الطرفان الاستفادة من العلاقات المؤسسية المحلية والخبرة الاستثمارية الإقليمية واستكشاف فرص تبادل المعرفة. ولم يتضمن الإعلان قيمة صندوق ملتزم بها أو صفقات استثمارية منجزة."
+        ],
+        "keyFacts": [
+          "إعلان المذكرة في 1 ديسمبر 2026",
+          "التعاون وتبادل المعرفة ضمن الخطط",
+          "لم يُعلن التزام رأسمالي أو صفقة منجزة"
+        ]
+      }
+    }
+  },
+  {
+    "imageUrl": "",
+    "imageCredit": "",
+    "author": "Wosool news desk",
+    "id": "sourced-reme-d-africa-business-heroes-prize-december-2026",
+    "slug": "reme-d-africa-business-heroes-prize-december-2026",
+    "title": "Egyptian diagnostics founder Salma Tammam wins $300,000 Africa's Business Heroes prize",
+    "excerpt": "The Reme-D founder took first place at the Kigali finale on 2 December.",
+    "content": "StartupNews Africa reported on 3 December that Salma Tammam, founder and CEO of Egyptian diagnostics company Reme-D, won the $300,000 grand prize at the Africa's Business Heroes finale in Kigali on 2 December. The company develops molecular diagnostic kits for settings with limited laboratory infrastructure. The competition selected ten finalists from more than 24,000 applicants. The award is a grant prize, not a disclosed equity investment or sales figure.",
+    "category": "Ecosystem",
+    "region": "mena",
+    "sourceUrl": "https://startupnews.africa/2026/12/03/africas-business-heroes-2026-reme-d-wins/",
+    "sourceName": "StartupNews Africa",
+    "companies": [
+      "Reme-D"
+    ],
+    "publishedAt": "2026-12-03",
+    "tags": [
+      "Egypt",
+      "HealthTech",
+      "Diagnostics",
+      "Africa's Business Heroes"
+    ],
+    "keyFacts": [
+      "Grand prize: $300,000",
+      "Finale held 2 December in Kigali",
+      "More than 24,000 applicants; ten finalists"
+    ],
+    "translations": {
+      "ar": {
+        "title": "المصرية سلمى تمام تفوز بجائزة أبطال الأعمال في أفريقيا بقيمة 300 ألف دولار",
+        "excerpt": "مؤسسة ريمي دي تحصد المركز الأول في نهائي كيغالي يوم 2 ديسمبر.",
+        "body": [
+          "أفاد موقع ستارت أب نيوز أفريقيا في 3 ديسمبر بفوز سلمى تمام، مؤسسة شركة ريمي دي المصرية للتشخيص ورئيستها التنفيذية، بالجائزة الكبرى البالغة 300 ألف دولار في نهائي مسابقة أبطال الأعمال في أفريقيا الذي أقيم في كيغالي يوم 2 ديسمبر. وتطور الشركة مجموعات تشخيص جزيئي ملائمة للمنشآت محدودة الإمكانات المختبرية. واختير عشرة متأهلين للنهائي من أكثر من 24 ألف متقدم. والجائزة منحة وليست جولة استثمار في الأسهم أو إيرادات مبيعات."
+        ],
+        "keyFacts": [
+          "الجائزة الكبرى: 300 ألف دولار",
+          "النهائي في 2 ديسمبر في كيغالي",
+          "أكثر من 24 ألف متقدم وعشرة متأهلين للنهائي"
+        ]
+      }
+    }
   }
 ]
