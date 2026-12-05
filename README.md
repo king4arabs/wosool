@@ -137,7 +137,7 @@ The established Hostinger frontend configuration is **`frontend` root · Node 22
 | [EOA operations](docs/EOA.md) | Accelerator applications, roles and program operations |
 | [Administration](docs/ADMIN-OPERATIONS.md) | CRM, PR, analytics and community approval workflows |
 | [Startup directory](docs/STARTUP-DIRECTORY.md) · [Research](docs/research/) · [Regional metrics](docs/REGIONAL-HERO-METRICS.md) | Source review, imports and publication evidence |
-| [Testing](TESTING.md) · [Deployment](DEPLOYMENT.md) | Validation, releases and operational checks |
+| [Testing](TESTING.md) · [Dependency audit](docs/DEPENDENCY_AUDIT.md) · [Deployment](DEPLOYMENT.md) | Validation, dependency security, releases and operational checks |
 | [Project verification](docs/verification/PROJECT_MANAGER_PLAYBOOK.md) · [Feature Map CI evidence](docs/verification/FEATURE-MAP-CI-2026-12-02.md) · [Database assurance](docs/verification/DATABASE-ASSURANCE-2026-11-28.md) | Feature-map evidence, scoped data operations and promotion gates |
 | [SEO operations](docs/SEO-OPERATIONS.md) | Search verification, sitemaps and social previews |
 | [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) | Release history and planned work |

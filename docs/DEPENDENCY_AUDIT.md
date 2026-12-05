@@ -1,13 +1,24 @@
 # Dependency audit
 
-Last reviewed: **23 October 2026**. Exact package versions are recorded in the committed npm, pnpm and Composer lockfiles; manifest ranges are not an installed-version inventory.
+Last reviewed: **4 December 2026**. Exact package versions are recorded in the committed npm, pnpm and Composer lockfiles; manifest ranges are not an installed-version inventory.
 
 | Scope | Result | Evidence |
 | --- | --- | --- |
 | Frontend production dependencies | No reported vulnerabilities | `npm audit --omit=dev --audit-level=high` passed in PR #93 CI |
 | Frontend including development tools | 5 high-severity dependency entries, all tracing to one advisory | Full `npm audit --json` on 23 October 2026 |
-| Backend PHP dependencies | No reported advisories | `composer audit` passed on PHP 8.3.36, 8.4.27 and 8.5.12 in PR #93 CI |
+| Backend PHP dependencies | No reported advisories in the verified package tree | `composer audit` passed in all three backend jobs in historical [candidate CI run 962](https://github.com/king4arabs/wosool/actions/runs/47273006239); final-head status is bound by [PR #332 Checks](https://github.com/king4arabs/wosool/pull/332/checks) |
 | Backend asset-build dependencies | Audit passed | `npm audit --audit-level=high` in PR #93 CI |
+
+## Patched backend validation advisories: Laravel (4 December 2026)
+
+- [`GHSA-cq3g-fj94-c8p3`](https://github.com/laravel/framework/security/advisories/GHSA-cq3g-fj94-c8p3) (moderate): wildcard rules can skip an array element whose key is an empty string. Laravel 13 releases before 13.43.0 are affected.
+- [`GHSA-c25c-x5r7-2v5m`](https://github.com/laravel/framework/security/advisories/GHSA-c25c-x5r7-2v5m) (high, CVSS 7.5): extreme exponent input can exhaust resources in `multiple_of` and field-to-field numeric comparison rules. Laravel 13 releases before 13.44.1 are affected.
+
+The backend lock moves only `laravel/framework` from 13.42.0 to the official immutable 13.44.1 tag (`8a8c4a84852869e13190d89f9da873cd9a70f14c`), the first Laravel 13 release that fixes both advisories. The lock records the release's new conflict with `laravel/horizon <5.47.0`; Horizon is not installed. The framework development constraint for `jasonmccreary/double` is metadata from the upstream package and does not add that package to Wosool's installed runtime.
+
+Historical-base [CI run 957](https://github.com/king4arabs/wosool/actions/runs/47165439999) tested `348139b`, failed the unsuppressed audit in all three backend jobs and emitted `GHSA-cq3g-fj94-c8p3`. Earlier-base [CI run 964](https://github.com/king4arabs/wosool/actions/runs/47277490755) tested `e183d20`; every backend job reported 14 Laravel advisories, including both target findings. Historical [candidate CI run 962](https://github.com/king4arabs/wosool/actions/runs/47273006239) checked a synthetic merge of base `348139b` and head `a6b63e6` with tree `79f987a`. All six jobs passed. Each PHP 8.3, 8.4 and 8.5 job completed a clean install, `composer validate --strict`, an audit with no advisories and 423 tests / 3,985 assertions. Because recording a later run creates another documentation head, the binding final-head result is the latest conclusive [PR #332 Checks run](https://github.com/king4arabs/wosool/pull/332/checks); its merge tree and parents must be verified before promotion.
+
+Composer was unavailable in the original candidate workspace, so the hosted evidence above is authoritative for that candidate. Rollback is a normal revert of the lock/documentation commit; no data rollback is required. The production API is not patched until the independently approved backend revision is deployed with the established release process and `APP_REVISION` is verified.
 
 ## Patched production advisory: `ws` (2 December 2026)
 
