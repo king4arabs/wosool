@@ -51,11 +51,11 @@ export function SponsorCard({ sponsor }: SponsorCardProps) {
         </div>
 
         <div className="flex items-center justify-between mb-2">
-          <h3 className="font-semibold text-[#0A1628]">{sponsor.name}</h3>
+          <h3 className="font-semibold text-[#0A1628]"><bdi>{sponsor.name}</bdi></h3>
           <Badge variant={tierVariant[sponsor.tier]}>{tierLabel}</Badge>
         </div>
 
-        <p className="text-sm text-gray-600 line-clamp-2 mb-3">{sponsor.description}</p>
+        <p className="text-sm text-gray-600 line-clamp-2 mb-3"><bdi>{sponsor.description}</bdi></p>
 
         {sponsor.website && (
           <a

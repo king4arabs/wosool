@@ -72,3 +72,7 @@ Frontend regressions cover one-time CSRF renewal, no automatic replay of failed 
 ### Public copy
 
 The bilingual browser crawl (`cd frontend && npm run qa:crawl`) checks visible page text for internal AI/editorial notes and standalone pause or anti-scraping labels. Icon-only controls retain their accessible names. Signed-in pages require the existing QA account configuration. The matcher has coverage in `src/lib/public-presentation.test.ts`.
+
+### English record text on Arabic pages
+
+Programs, sponsors and events are often entered in English only. On an Arabic page that text inherits right-to-left direction, which moves punctuation and leading numbers to the wrong end ("6 weekly workshops" renders as "weekly workshops 6"). Card components wrap record text in `<bdi>` so the text takes its own direction while the card keeps the page's alignment. `src/lib/record-text-direction.test.ts` checks `ProgramCard`, `SponsorCard` and `EventCard`; extend it when another card prints record text. Detail pages that use `dir="auto"` on whole paragraphs are also correct.

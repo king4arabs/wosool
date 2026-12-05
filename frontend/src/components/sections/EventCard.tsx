@@ -67,12 +67,12 @@ export function EventCard({ event, now }: EventCardProps) {
           {!event.isPublic && <span className="rounded-full bg-(--brand-blue-soft) px-3 py-1 text-(--brand-dark-blue)">{copy.membersOnly}</span>}
         </div>
         <h3 className="break-words text-xl font-extrabold leading-snug text-(--brand-navy)">
-          <Link href={href} className="rounded-sm hover:text-(--link) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">{text.title}</Link>
+          <Link href={href} className="rounded-sm hover:text-(--link) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"><bdi>{text.title}</bdi></Link>
         </h3>
-        {text.description && <p className="line-clamp-3 text-sm leading-7 text-slate-600">{text.description}</p>}
+        {text.description && <p className="line-clamp-3 text-sm leading-7 text-slate-600"><bdi>{text.description}</bdi></p>}
         <div className="mt-auto space-y-1.5 border-t border-slate-100 pt-3 text-sm leading-6 text-slate-700">
           <p className="flex items-start gap-2"><Clock size={16} className="mt-1 shrink-0 text-(--link)" aria-hidden="true" /><span>{d.year} · {d.time}</span></p>
-          {text.location && <p className="flex items-start gap-2"><FormatIcon size={16} className="mt-1 shrink-0 text-(--link)" aria-hidden="true" /><span className="min-w-0 break-words">{text.location}</span></p>}
+          {text.location && <p className="flex items-start gap-2"><FormatIcon size={16} className="mt-1 shrink-0 text-(--link)" aria-hidden="true" /><bdi className="min-w-0 break-words">{text.location}</bdi></p>}
         </div>
       </div>
 

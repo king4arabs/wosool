@@ -1,3 +1,7 @@
+## English program, sponsor and event text on Arabic pages — 2026-12-05
+
+- On Arabic pages, program, sponsor and event cards printed English text with right-to-left direction, so full stops and leading numbers landed at the wrong end of the line. For example, a program benefit read "weekly workshops 6" and a description started ".growth metrics". The cards now wrap record text in `<bdi>`, so English reads correctly while the cards keep their right-to-left alignment. Arabic text and English pages look the same as before. A new test (`frontend/src/lib/record-text-direction.test.ts`) fails if a card prints record text without the wrapper. See [testing](TESTING.md). Frontend only; no API, data or schema change. CI, merge and deployment are pending.
+
 ## Laravel security patch — 2026-12-04
 
 - `main` CI has failed `composer audit` on PHP 8.3, 8.4 and 8.5 since 3 December. Two `laravel/framework` advisories apply: [GHSA-cq3g-fj94-c8p3](https://github.com/advisories/GHSA-cq3g-fj94-c8p3) (CVE-2026-142611, empty array key validation bypass, medium, fixed in 13.43.0) and [GHSA-c25c-x5r7-2v5m](https://github.com/advisories/GHSA-c25c-x5r7-2v5m) (CVE-2026-142610, numeric validation can exhaust resources with an extreme exponent, high, published 4 December, fixed in 13.44.1). The backend lock now pins `laravel/framework` 13.44.1, the smallest release that fixes both. Its only runtime constraint change is a conflict with `laravel/horizon` below 5.47.0, which Wosool does not use. No other package changed.

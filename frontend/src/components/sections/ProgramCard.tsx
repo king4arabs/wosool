@@ -75,12 +75,12 @@ export function ProgramCard({ program }: ProgramCardProps) {
                 {program.isOpen ? copy.open : copy.closed}
               </span>
             </div>
-            <h3 className="text-sm font-black text-slate-900 leading-snug">{program.name}</h3>
+            <h3 className="text-sm font-black text-slate-900 leading-snug"><bdi>{program.name}</bdi></h3>
           </div>
         </div>
 
         {/* Description */}
-        <p className="text-xs text-slate-500 leading-relaxed line-clamp-3 flex-1">{program.description}</p>
+        <p className="text-xs text-slate-500 leading-relaxed line-clamp-3 flex-1"><bdi>{program.description}</bdi></p>
 
         {/* Stage tags */}
         <div className="flex flex-wrap gap-1.5">
@@ -97,7 +97,7 @@ export function ProgramCard({ program }: ProgramCardProps) {
         {/* Duration */}
         <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
           <Clock className="h-3 w-3 shrink-0" />
-          <span>{program.duration}</span>
+          <bdi>{program.duration}</bdi>
         </div>
 
         {/* Benefits */}
@@ -108,7 +108,7 @@ export function ProgramCard({ program }: ProgramCardProps) {
                 className="h-3.5 w-3.5 shrink-0 mt-px"
                 style={{ color: cat.color }}
               />
-              <span className="leading-snug">{benefit}</span>
+              <bdi className="leading-snug">{benefit}</bdi>
             </li>
           ))}
         </ul>
