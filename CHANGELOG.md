@@ -1,3 +1,7 @@
+## Regional newsroom sources — 2026-12-05
+
+- Added bilingual briefs on Saudi technology growth and Egyptian participation in Visa’s African accelerator. Added both publishers to the [newsroom guide](docs/WEEKLY-NEWSROOM.md).
+
 ## Founder and startup news refresh — 2026-12-05
 
 - Added Salma Tammam (Reme-D) and three bilingual news briefs covering Saudi licensing, Qatar investment cooperation and the Africa's Business Heroes prize. Candidate totals: 481 founders, 260 companies, 174 news. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-12-05.md). Source integrity checks performed; hosted CI, independent review and production release remain separate.

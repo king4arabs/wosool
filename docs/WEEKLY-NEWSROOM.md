@@ -14,3 +14,5 @@ The existing Wosool daily news and founders task prepares the weekly edition on 
 4. Run the weekly-edition test and frontend checks. Publish through the existing Wosool frontend release path and verify the displayed date, links and Arabic/English copy on the public page. The briefing is shipped with the frontend and can be published independently of the daily feed's database import.
 
 The initial edition covers the Madinah Entrepreneurship and Innovation Award, KAUST’s agreement with Riyadh Chamber and Ziina’s funding announcement. Each item links directly to its source.
+
+Check Jawlah (https://jawlah.co/) and Zero to One (https://zto.sa/), including the business newsletter archive (https://www.newsletter.zto.sa/archive), on every daily refresh. Compare publication dates and underlying events with the existing catalog before adding bilingual coverage.
