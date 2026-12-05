@@ -3,6 +3,84 @@
     "imageUrl": "",
     "imageCredit": "",
     "author": "Wosool news desk",
+    "id": "sourced-egypt-visa-africa-demo-day-december-2026",
+    "slug": "egypt-visa-africa-demo-day-december-2026",
+    "title": "Three Egyptian startups take part in Visa’s Africa fintech demo day",
+    "excerpt": "Egypt accounted for three of the 21 startups at the Cape Town event.",
+    "content": "Jawlah reported that three Egyptian startups joined the closing event of Visa’s African fintech accelerator in Cape Town. For Egyptian fintech founders exploring African markets, the cohort offers a concrete example of a regional route to present their products beyond Egypt.",
+    "category": "Ecosystem",
+    "region": "mena",
+    "sourceUrl": "https://jawlah.co/69029",
+    "sourceName": "Jawlah",
+    "companies": [
+      "Visa"
+    ],
+    "publishedAt": "2026-12-03",
+    "tags": [
+      "Egypt",
+      "Fintech",
+      "Accelerators"
+    ],
+    "keyFacts": [
+      "3 Egyptian participants",
+      "21 startups at the Cape Town event"
+    ],
+    "translations": {
+      "ar": {
+        "title": "ثلاث شركات مصرية تشارك في اليوم الختامي لمسرّعة فيزا الإفريقية",
+        "excerpt": "مثّلت مصر ثلاث شركات من أصل 21 شركة ناشئة شاركت في كيب تاون.",
+        "body": [
+          "بحسب جولة، عرضت الشركات المصرية أعمالها ضمن البرنامج الإفريقي لتسريع التقنية المالية. وتُظهر هذه المشاركة للمؤسسين المصريين مساراً لعرض منتجاتهم خارج السوق المحلية."
+        ],
+        "keyFacts": [
+          "3 شركات مصرية",
+          "21 شركة ناشئة شاركت في كيب تاون"
+        ]
+      }
+    }
+  },
+  {
+    "imageUrl": "",
+    "imageCredit": "",
+    "author": "Wosool news desk",
+    "id": "sourced-saudi-technology-market-growth-november-2026",
+    "slug": "saudi-technology-market-growth-november-2026",
+    "title": "Saudi technology market grows about 9.4% in 2026, minister reports",
+    "excerpt": "The communications sector grew 3.9%, while the National Technology Development Program supported more than 1,500 companies.",
+    "content": "Zero to One reported figures from Saudi communications minister Abdullah Alswaha. The growth rates describe different markets. A founder benchmarking a telecom business against the broader technology figure would be using a baseline more than twice the sector’s reported growth rate.",
+    "category": "Ecosystem",
+    "region": "saudi",
+    "sourceUrl": "https://www.newsletter.zto.sa/p/f46",
+    "sourceName": "Zero to One",
+    "companies": [],
+    "publishedAt": "2026-11-30",
+    "tags": [
+      "Saudi Arabia",
+      "Technology",
+      "Telecommunications"
+    ],
+    "keyFacts": [
+      "Technology market growth of approximately 9.4%",
+      "Communications sector growth of 3.9%"
+    ],
+    "translations": {
+      "ar": {
+        "title": "وزير الاتصالات يعلن نمو سوق التقنية السعودية بنحو 9.4% في 2026",
+        "excerpt": "نما قطاع الاتصالات بنسبة 3.9%، ودعم البرنامج الوطني لتنمية تقنية المعلومات أكثر من 1,500 شركة.",
+        "body": [
+          "نقلت نشرة صفر لواحد الأرقام عن وزير الاتصالات عبدالله السواحة. وللمؤسس الذي يقارن أداء شركته بالسوق، فإن استخدام معدل نمو سوق التقنية الأوسع معياراً لشركة اتصالات يرفع خط المقارنة إلى أكثر من ضعف معدل نمو القطاع."
+        ],
+        "keyFacts": [
+          "نمو سوق التقنية بنحو 9.4%",
+          "نمو قطاع الاتصالات بنسبة 3.9%"
+        ]
+      }
+    }
+  },
+  {
+    "imageUrl": "",
+    "imageCredit": "",
+    "author": "Wosool news desk",
     "id": "sourced-barq-tenpay-china-mou-november-2026",
     "slug": "barq-tenpay-global-weixin-mou-november-2026",
     "title": "Saudi fintech Barq and TenPay Global sign China remittance and QR-payment MoU",

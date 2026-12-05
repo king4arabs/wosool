@@ -1,3 +1,7 @@
+## Regional newsroom sources — 2026-12-05
+
+- Added bilingual briefs on Saudi technology growth and Egyptian participation in Visa’s African accelerator. Added both publishers to the [newsroom guide](docs/WEEKLY-NEWSROOM.md).
+
 ## English program, sponsor and event text on Arabic pages — 2026-12-05
 
 - On Arabic pages, program, sponsor and event cards printed English text with right-to-left direction, so full stops and leading numbers landed at the wrong end of the line. For example, a program benefit read "weekly workshops 6" and a description started ".growth metrics". The cards now wrap record text in `<bdi>`, so English reads correctly while the cards keep their right-to-left alignment. Arabic text and English pages look the same as before. A new test (`frontend/src/lib/record-text-direction.test.ts`) fails if a card prints record text without the wrapper. See [testing](TESTING.md). Frontend only; no API, data or schema change. CI, merge and deployment are pending.
@@ -11,7 +15,6 @@
 
 - Arabic news cards, story pages and weekly briefing cards no longer show English attribution text such as "Sooner press release via Zawya (25 November 2026)". They now read "بيان صحفي من Sooner عبر Zawya (25 نوفمبر 2026)". Publisher and company names stay as published, and English pages are unchanged. The wording is applied when the page renders (`frontend/src/lib/news-source.ts`), so catalog and API records need no new fields, import or migration. Arabic search also matches the Arabic wording. Tests cover every catalog source line. See the [newsroom guide](docs/WEEKLY-NEWSROOM.md). Frontend only; CI, merge and deployment are pending.
 - Fixed an intermittent hosted-CI failure in the newsletter browser check (`frontend/scripts/check-newsletter.mjs`), seen on `main` at `5319853` and on this branch. The homepage hero video downloads gradually while it plays, so under 4x CPU throttling the homepage took about 20.5 seconds to reach network idle, close to the 30-second navigation timeout. The check now skips video requests and shows the poster image. Under the same throttling the homepage reaches network idle in about 2 seconds. `check-home-hero` still checks the video. Test-only change.
-
 ## Founder and startup news refresh — 2026-12-05
 
 - Added Salma Tammam (Reme-D) and three bilingual news briefs covering Saudi licensing, Qatar investment cooperation and the Africa's Business Heroes prize. Candidate totals: 481 founders, 260 companies, 174 news. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-12-05.md). Source integrity checks performed; hosted CI, independent review and production release remain separate.
@@ -19,6 +22,11 @@
 ## Frontend artifact OpenAPI gate — 2026-12-05
 
 - Extended the standalone Hostinger runtime smoke check to require `/api/openapi.json`, exact JSON media type, OpenAPI 3.1.0, contract 1.9.0 and all ten documented public GET operation IDs from the built Next.js artifact. The live pre-change production check reproduced HTTP 404 for the contract and a separate same-origin founder lookup timeout, passing 17/19 probes. Source verification does not deploy or identify either serving revision. [Verification evidence](docs/verification/OPENAPI-ARTIFACT-GATE-2026-12-05.md).
+
+## Laravel validation security patch — 2026-12-04
+
+- Updated the backend lock from `laravel/framework` 13.42.0 to the immutable 13.44.1 release, the first Laravel 13 version that clears both `GHSA-cq3g-fj94-c8p3` (empty array-key wildcard validation bypass) and high-severity `GHSA-c25c-x5r7-2v5m` (resource exhaustion from extreme numeric exponents). No other installed package changes.
+- Historical base `348139b` run 957 emitted the wildcard advisory. Base `e183d20` run 964 emitted 14 Laravel advisories, including both validation findings. Historical candidate head `a6b63e6` / tree `79f987a` passed all six run-962 jobs, with clean install, strict validation, a zero-advisory audit and 423 tests / 3,985 assertions on each hosted PHP 8.3, 8.4 and 8.5 job. Final-head PR Checks, independent approval and the project evaluation gates remain required before merge. Source dependency update only: no application code, API/schema, database data, privilege, deployment or hosting change beyond the base. [Dependency evidence](docs/DEPENDENCY_AUDIT.md).
 
 ## Founder and startup news refresh — 2026-12-04
 
