@@ -10,21 +10,10 @@ import { WowRegistration } from "@/components/events/WowRegistration"
 import { EoaLogo } from "@/components/eoa/Logo"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { useLocale } from "@/lib/locale"
+import { glanceAgenda as agenda, type AgendaTone } from "@/lib/glance-agenda"
 
 const eventUrl = "https://wosool.org/events/eo-riyadh-wow-2026"
 const map = "https://www.google.com/maps/search/?api=1&query=Riyadh+Golf+Club%2C+Riyadh%2C+Saudi+Arabia"
-type AgendaTone = "regular" | "golf" | "maghrib" | "formal" | "isha" | "main" | "dinner"
-
-const agenda: {time: string; en: string; ar: string; tone: AgendaTone; detailEn?: string; detailAr?: string}[] = [
- {time:"3:00 PM",en:"Reception and open time",ar:"استقبال ووقت مفتوح",tone:"regular"},
- {time:"3:00–5:00 PM",en:"Experience RGC",ar:"تجربة قولف",tone:"golf",detailEn:"First come, first served",detailAr:"الأولوية حسب أسبقية الحضور"},
- {time:"5:00 PM",en:"Maghrib prayer break",ar:"استراحة صلاة المغرب",tone:"maghrib"},
- {time:"5:30 PM",en:"Formal opening, introducing EO, and panel discussion",ar:"الافتتاح الرسمي والتعريف بـ EO وجلسة حوارية",tone:"formal"},
- {time:"6:30 PM",en:"Isha prayer break",ar:"استراحة صلاة العشاء",tone:"isha"},
- {time:"7:00 PM",en:"Learning event with special guests",ar:"لقاء تعليمي مع ضيوف مميزين",tone:"main"},
- {time:"8:00 PM",en:"Dinner and networking",ar:"العشاء والتواصل",tone:"dinner"},
- {time:"9:00–11:00 PM",en:"Open networking and activities",ar:"لقاءات وأنشطة مفتوحة",tone:"regular"},
-]
 
 const agendaStyles: Record<AgendaTone, {row:string; time:string; label:string}> = {
  regular: {row:"bg-white border-s-slate-200",time:"text-indigo-800",label:"text-slate-800"},
@@ -73,7 +62,7 @@ export default function WowEventPage() {
  <ol aria-labelledby="agenda" className="mt-4 divide-y divide-slate-200/70 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">{agenda.map((item)=>{
   const style=agendaStyles[item.tone]
   return <li key={item.time} className={`grid min-w-0 gap-1 border-s-4 px-3 py-3.5 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-3 sm:px-4 ${style.row}`}>
-   <span dir="ltr" className={`text-start text-sm font-bold tabular-nums ${style.time}`}>{item.time}</span>
+   <span lang={ar?"ar":"en"} dir={ar?"rtl":"ltr"} className={`text-start text-sm font-bold tabular-nums ${style.time}`}>{ar?item.timeAr:item.time}</span>
    <div className="min-w-0"><span className={`block break-words text-sm leading-6 ${style.label}`}>{ar?item.ar:item.en}</span>{item.detailEn&&<span className="mt-0.5 block text-xs font-semibold text-emerald-900">{ar?item.detailAr:item.detailEn}</span>}</div>
   </li>
  })}</ol>

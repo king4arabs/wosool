@@ -201,6 +201,11 @@ class EventController extends Controller
             'ai_settings' => ['nullable', 'array'],
             'rsvp_settings' => ['nullable', 'array'],
             'post_event_recap' => ['nullable', 'string'],
+            'translations' => ['nullable', 'array:ar'],
+            'translations.ar' => ['nullable', 'array:title,description,location'],
+            'translations.ar.title' => ['nullable', 'string', 'max:255'],
+            'translations.ar.description' => ['nullable', 'string'],
+            'translations.ar.location' => ['nullable', 'string', 'max:255'],
             'agenda' => ['nullable', 'array'],
             'agenda.*.title' => ['required_with:agenda', 'string', 'max:255'],
             'agenda.*.description' => ['nullable', 'string'],
@@ -243,6 +248,17 @@ class EventController extends Controller
         }
         if (! isset($data['short_description']) && isset($data['description'])) {
             $data['short_description'] = mb_substr((string) $data['description'], 0, 180);
+        }
+        // Until the additive events.translations migration runs, keep saving everything else.
+        if (array_key_exists('translations', $data) && ! Schema::hasColumn('events', 'translations')) {
+            unset($data['translations']);
+        }
+        if (array_key_exists('translations', $data)) {
+            $arabic = array_filter(
+                array_map(fn ($value) => is_string($value) ? trim($value) : null, $data['translations']['ar'] ?? []),
+                fn ($value) => $value !== null && $value !== '',
+            );
+            $data['translations'] = $arabic ? ['ar' => $arabic] : null;
         }
         if (! isset($data['status_flow']) && isset($data['status'])) {
             $data['status_flow'] = match ($data['status']) {

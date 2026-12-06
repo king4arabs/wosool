@@ -52,6 +52,7 @@ class EventResource extends JsonResource
             'title' => $this->title,
             'slug' => $this->slug,
             'description' => $this->description,
+            'translations' => $this->arabicText(),
             'short_description' => is_string($shortDescription) ? $shortDescription : null,
             'full_description' => is_string($fullDescription) ? $fullDescription : null,
             'starts_at' => $this->starts_at?->toIso8601String(),
@@ -137,6 +138,21 @@ class EventResource extends JsonResource
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),
         ];
+    }
+
+    /** Arabic title, description and location for public pages; only non-empty strings. */
+    private function arabicText(): object
+    {
+        $arabic = $this->eventAttr('translations', []);
+        $arabic = is_array($arabic) && is_array($arabic['ar'] ?? null) ? $arabic['ar'] : [];
+        $text = [];
+        foreach (['title', 'description', 'location'] as $field) {
+            if (is_string($arabic[$field] ?? null) && trim($arabic[$field]) !== '') {
+                $text[$field] = trim($arabic[$field]);
+            }
+        }
+
+        return (object) ($text ? ['ar' => $text] : []);
     }
 
     private function eventAttr(string $key, mixed $default = null): mixed

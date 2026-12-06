@@ -2,6 +2,7 @@ import { fromCsvLines, toCsvLines, type AdminEvent } from "./admin"
 import { dateLocale } from "./date-locale"
 import { eventLocalInput, parseEventDate } from "./event-time"
 import type { Locale } from "./locale"
+import { eventTranslations } from "./event-text"
 
 /**
  * Copy and form helpers for the administrator events page (`/admin/events`).
@@ -98,6 +99,10 @@ export type EventForm = {
   ai_settings: string
   rsvp_settings: string
   tags: string
+  /** Arabic text shown on Arabic pages; sent as `translations.ar`. */
+  title_ar: string
+  description_ar: string
+  location_ar: string
 }
 
 export type EventFormField = keyof EventForm
@@ -147,6 +152,11 @@ const ar = {
   sectionAudience: "الحالة ومن يراها",
   sectionRegistration: "التسجيل",
   sectionDescriptions: "الوصف",
+  sectionArabic: "النص العربي",
+  sectionArabicHint: "يظهر لزوار الموقع بالعربية بدل النص الإنجليزي. اترك أي حقل فارغًا ليظهر النص الإنجليزي.",
+  titleAr: "عنوان الفعالية بالعربية",
+  descriptionAr: "وصف الفعالية بالعربية",
+  locationAr: "الموقع بالعربية",
   sectionAdvanced: "إعدادات متقدمة (JSON)",
   required: "مطلوب",
   eventTitle: "عنوان الفعالية",
@@ -252,6 +262,11 @@ const en: AdminEventsCopy = {
   sectionAudience: "Status and audience",
   sectionRegistration: "Registration",
   sectionDescriptions: "Description",
+  sectionArabic: "Arabic text",
+  sectionArabicHint: "Shown to visitors who use the site in Arabic. Leave a field empty to show the English text instead.",
+  titleAr: "Event title in Arabic",
+  descriptionAr: "Event description in Arabic",
+  locationAr: "Location in Arabic",
   sectionAdvanced: "Advanced settings (JSON)",
   required: "required",
   eventTitle: "Event title",
@@ -408,6 +423,9 @@ export const emptyEventForm: EventForm = {
   ai_settings: "",
   rsvp_settings: "",
   tags: "",
+  title_ar: "",
+  description_ar: "",
+  location_ar: "",
 }
 
 const json = (value: unknown) => (value && typeof value === "object" && Object.keys(value).length > 0 ? JSON.stringify(value, null, 2) : "")
@@ -415,6 +433,7 @@ const json = (value: unknown) => (value && typeof value === "object" && Object.k
 export function toEventForm(event?: AdminEvent | null): EventForm {
   if (!event) return emptyEventForm
   const timezone = validTimezone(event.timezone || "") ? event.timezone! : DEFAULT_EVENT_TIMEZONE
+  const arabic = eventTranslations(event.translations)?.ar
   return {
     ...emptyEventForm,
     title: event.title || "",
@@ -458,6 +477,9 @@ export function toEventForm(event?: AdminEvent | null): EventForm {
     ai_settings: json(event.ai_settings),
     rsvp_settings: json(event.rsvp_settings),
     tags: toCsvLines(event.tags),
+    title_ar: arabic?.title ?? "",
+    description_ar: arabic?.description ?? "",
+    location_ar: arabic?.location ?? "",
   }
 }
 
@@ -526,8 +548,9 @@ export function validateEventForm(locale: Locale, form: EventForm): EventFormErr
 export function eventPayload(form: EventForm) {
   const text = (value: string) => value.trim() || null
   const count = (value: string) => (value.trim() ? Number(value.trim()) : null)
+  const { title_ar, description_ar, location_ar, ...fields } = form
   return {
-    ...form,
+    ...fields,
     title: form.title.trim(),
     slug: form.slug.trim() || undefined,
     location: form.location.trim(),
@@ -545,6 +568,8 @@ export function eventPayload(form: EventForm) {
     ai_settings: parseJsonObject(form.ai_settings) ?? {},
     rsvp_settings: parseJsonObject(form.rsvp_settings) ?? {},
     tags: fromCsvLines(form.tags),
+    // Always sent, so clearing every Arabic field removes the translation.
+    translations: { ar: { title: text(title_ar), description: text(description_ar), location: text(location_ar) } },
   }
 }
 
@@ -554,7 +579,8 @@ export function eventFieldErrors(errors: unknown, fallback: string): EventFormEr
   if (!errors || typeof errors !== "object") return result
   const fields = new Set<string>(Object.keys(emptyEventForm))
   for (const [key, value] of Object.entries(errors as Record<string, unknown>)) {
-    const field = key === "image_url" ? "cover_image_url" : key.split(".")[0]
+    const arabic = /^translations\.ar\.(title|description|location)$/.exec(key)
+    const field = key === "image_url" ? "cover_image_url" : arabic ? `${arabic[1]}_ar` : key.split(".")[0]
     if (!fields.has(field) || result[field as EventFormField]) continue
     const message = Array.isArray(value) ? value.find((item) => typeof item === "string" && item.trim()) : value
     result[field as EventFormField] = typeof message === "string" && message.trim() ? message : fallback

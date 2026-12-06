@@ -1,5 +1,6 @@
 import { sessionFetch } from "./session-request"
 import { readResponse, requestErrorMessage } from "./response"
+import { eventTranslations } from "./event-text"
 import type {
   Company,
   Event,
@@ -123,6 +124,7 @@ export interface ApiEvent {
   is_public: boolean
   status?: string | null
   tags?: string[] | null
+  translations?: unknown
 }
 
 export interface ApiProgram {
@@ -288,6 +290,7 @@ export function mapEvent(event: ApiEvent): Event {
     isPublic: event.is_public,
     tags: event.tags ?? [],
     createdAt: undefined,
+    translations: eventTranslations(event.translations),
   }
 }
 

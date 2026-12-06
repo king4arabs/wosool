@@ -14,6 +14,8 @@ export type MemberEvent = {
   mode?: string | null
   max_attendees?: number | null
   is_public?: boolean
+  /** Arabic title, description and location; show through `eventText`. */
+  translations?: unknown
   status?: string
   tags?: string[] | null
   is_saved?: boolean

@@ -1,7 +1,25 @@
+## Main CI repair: regional news key facts — 2026-12-06
+
+- `main` CI (frontend job, run 47534062999 on `3811399`) failed because the two regional briefs added on 5 December (`egypt-visa-africa-demo-day-december-2026`, `saudi-technology-market-growth-november-2026`) had two key facts each; regional coverage requires at least three. Each brief now lists a third fact it already states in its own sourced excerpt or body (the Cape Town closing event of Visa’s African fintech accelerator; more than 1,500 companies supported by the National Technology Development Program), in English and Arabic, identically in both news mirrors. No new claim or source.
+- The content review test's expected news total now matches the 176-story catalog (CI never reached that step once the unit test failed). Local checks: frontend tests 499/499, content tests 14/14, content check, lint, type-check, production-ops, hosting, entrepreneur validation and production-env build passed. Backend tests and the browser QA crawl were not run locally: the session's PHP 8.3.6 is below the repository's patched-runtime floor, so the hosted PHP 8.3/8.4/8.5 jobs are the backend evidence. Data only: no API, schema, import or deployment change.
+
 ## Regional newsroom sources — 2026-12-05
 
 - Added bilingual briefs on Saudi technology growth and Egyptian participation in Visa’s African accelerator. Added both publishers to the [newsroom guide](docs/WEEKLY-NEWSROOM.md).
 
+## English program, sponsor and event text on Arabic pages — 2026-12-05
+
+- On Arabic pages, program, sponsor and event cards printed English text with right-to-left direction, so full stops and leading numbers landed at the wrong end of the line. For example, a program benefit read "weekly workshops 6" and a description started ".growth metrics". The cards now wrap record text in `<bdi>`, so English reads correctly while the cards keep their right-to-left alignment. Arabic text and English pages look the same as before. A new test (`frontend/src/lib/record-text-direction.test.ts`) fails if a card prints record text without the wrapper. See [testing](TESTING.md). Frontend only; no API, data or schema change. CI, merge and deployment are pending.
+
+## Laravel security patch — 2026-12-04
+
+- `main` CI has failed `composer audit` on PHP 8.3, 8.4 and 8.5 since 3 December. Two `laravel/framework` advisories apply: [GHSA-cq3g-fj94-c8p3](https://github.com/advisories/GHSA-cq3g-fj94-c8p3) (CVE-2026-142611, empty array key validation bypass, medium, fixed in 13.43.0) and [GHSA-c25c-x5r7-2v5m](https://github.com/advisories/GHSA-c25c-x5r7-2v5m) (CVE-2026-142610, numeric validation can exhaust resources with an extreme exponent, high, published 4 December, fixed in 13.44.1). The backend lock now pins `laravel/framework` 13.44.1, the smallest release that fixes both. Its only runtime constraint change is a conflict with `laravel/horizon` below 5.47.0, which Wosool does not use. No other package changed.
+- Laravel 13.43 disconnects every database connection when a test ends. `DataReadinessTest` replaced the whole database manager with a mock, so teardown failed. The test now uses a partial mock and still checks that database errors are not returned. Dependency and test change only: no UI, API, schema or hosting change. The patched framework reaches production only after a release.
+
+## Arabic source lines on news pages — 2026-12-03
+
+- Arabic news cards, story pages and weekly briefing cards no longer show English attribution text such as "Sooner press release via Zawya (25 November 2026)". They now read "بيان صحفي من Sooner عبر Zawya (25 نوفمبر 2026)". Publisher and company names stay as published, and English pages are unchanged. The wording is applied when the page renders (`frontend/src/lib/news-source.ts`), so catalog and API records need no new fields, import or migration. Arabic search also matches the Arabic wording. Tests cover every catalog source line. See the [newsroom guide](docs/WEEKLY-NEWSROOM.md). Frontend only; CI, merge and deployment are pending.
+- Fixed an intermittent hosted-CI failure in the newsletter browser check (`frontend/scripts/check-newsletter.mjs`), seen on `main` at `5319853` and on this branch. The homepage hero video downloads gradually while it plays, so under 4x CPU throttling the homepage took about 20.5 seconds to reach network idle, close to the 30-second navigation timeout. The check now skips video requests and shows the poster image. Under the same throttling the homepage reaches network idle in about 2 seconds. `check-home-hero` still checks the video. Test-only change.
 ## Founder and startup news refresh — 2026-12-05
 
 - Added Salma Tammam (Reme-D) and three bilingual news briefs covering Saudi licensing, Qatar investment cooperation and the Africa's Business Heroes prize. Candidate totals: 481 founders, 260 companies, 174 news. [Editorial evidence](docs/research/CONTENT-REFRESH-2026-12-05.md). Source integrity checks performed; hosted CI, independent review and production release remain separate.
@@ -63,6 +81,12 @@
 
 - Added GlassPoint founder Rod MacGregor, refreshed three existing Ziina founder profiles, and added two bilingual funding briefs with original source dates. Candidate totals: 449 founders, 240 companies, 169 news briefs. Preserved existing artwork and identity keys; see [editorial evidence](docs/research/CONTENT-REFRESH-2026-12-02.md). No migration, import, hosting or membership change. Hosted CI and independent review pending.
 
+## EO Riyadh at a Glance — Arabic programme times — 2026-12-02
+
+- **Found (nightly loop, Arabic page at 390px):** the programme on `/events/eo-riyadh-wow-2026` showed English times ("3:00 PM", "9:00–11:00 PM") on the Arabic page, left-aligned against right-aligned Arabic labels, while the hero above already used Arabic times.
+- **Changed:** the agenda moved unchanged into `frontend/src/lib/glance-agenda.ts`, and each slot now has an Arabic time in the hero's format (for example "٣:٠٠ عصراً", "٩:٠٠–١١:٠٠ مساءً"). These times are marked as Arabic and run right to left on Arabic pages. English times, slot order, labels, colours and the event data are unchanged. Frontend only.
+- **Tests:** `glance-agenda.test.ts` checks that each Arabic time has the same clock values as the English time, uses no Latin letters or digits, and that slots stay in order within 3:00–11:00 PM.
+
 ## Public copy cleanup — 2026-12-01
 
 - Shortened Arabic and English copy in the FAQ, public API introduction, accelerator mentoring and example directory. The sitewide browser crawl now flags visible AI notes, standalone pause text and anti-scraping labels. Accessibility names and directory access controls are preserved. See [testing](TESTING.md).
@@ -99,6 +123,15 @@
 
 - Renamed EO Riyadh WOW Event to **EO Riyadh at a Glance** across public event pages, event listing, metadata, sharing links, calendar invitations, future RSVP emails and the canonical event database record. Preserved the existing URL, event date, venue, registration, ticket link and calendar UID. External Luma title and live deployment require separate verification.
 
+## Events show Arabic descriptions and venues on Arabic pages — 2026-12-01
+
+- **Found (QA crawl plus an Arabic-text scan at 390px):** on the Arabic homepage and `/events`, every event card printed its English description and location (for example the EO Riyadh WOW card: "Golf, entrepreneurial conversations, networking and dinner…" and "Riyadh Golf Club, Riyadh"). Events had no field for Arabic text, so administrators could not fix it.
+- **Changed:** events gain a nullable `translations` column holding `ar.title`, `ar.description` and `ar.location`. The admin event editor has a new "Arabic text" section (right-to-left fields); empty fields fall back to the English text, and clearing all three removes the translation. The public API returns only filled Arabic fields (or `[]`), and `q` also searches the Arabic title and description. Event cards on the homepage, `/events` and `/dashboard/events`, the `/events` search box and the event detail page (including its server-rendered first view) use the Arabic text on Arabic pages. English pages, calendar downloads, metadata and RSVP emails are unchanged.
+- **WOW event:** the migration adds the Arabic description and venue (نادي الرياض للقولف، الرياض) already used on `/events/eo-riyadh-wow-2026`, only when the record still has the current venue and no translation. The event name falls back to its canonical title, now "EO Riyadh at a Glance".
+- **Tests:** `EventArabicTextTest` (6 cases: WOW record, admin save/trim, clearing, rejected keys and lengths, Arabic search, and saving/searching before the migration runs), `frontend/src/lib/event-text.test.ts` (4) and one new `admin-events.test.ts` case.
+- **Feature map:** added the public event display/search/detail journey with Arabic and English role/name selectors, repeatable steps and state coverage. The drift gate now rejects web journeys without those selectors or steps; the remaining public product is still unmapped.
+- **Verified locally:** `npm run verify` passes (frontend 478 tests, backend 423, content checks, lint, type-check, production build). QA crawl (every route, Arabic and English, 1366px and 390px, visitor and admin): 422 visits, 0 problems before and after the change. Local PHP is Ubuntu 8.3.6, below the repository's runtime floor, so Composer ran with the PHP platform check ignored; hosted CI on PHP 8.3–8.5 is the authoritative backend result.
+- **Needs a production migration** (`2026_12_01_120000_add_event_arabic_text`, additive) before the Arabic WOW text appears on wosool.org. Until it runs, the API omits Arabic text, admin saves skip the Arabic fields and search uses English only, so nothing breaks. No deployment, hosting or data change was made by this loop.
 ## PR #312 merge reconciliation — 2026-12-01
 
 - Reconciled the November 30 candidate with latest main, which already contains its founder and news records. Retained the consolidated 448-founder / 239-company / 167-story catalog without duplicates. [Validation and limitations](docs/research/CONTENT-REFRESH-2026-11-30.md#merge-reconciliation--1-december-2026). No production import or deployment.

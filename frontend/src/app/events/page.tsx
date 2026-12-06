@@ -31,7 +31,7 @@ export default function EventsPage() {
   const events = eventsForPeriod(allEvents, period, now)
   const filtered = events.filter((event) =>
     (activeTab === 0 || (activeTab === 1 && event.isVirtual) || (activeTab === 2 && !event.isVirtual) || (activeTab === 3 && !event.isPublic)) &&
-    [event.title, event.description, event.location, ...event.tags].join(" ").toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())
+    [event.title, event.description, event.location, ...Object.values(event.translations?.ar ?? {}), ...event.tags].join(" ").toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())
   )
   const hasFilters = activeTab !== 0 || Boolean(query.trim())
 

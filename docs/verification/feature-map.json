@@ -3,7 +3,7 @@
   "project": "wosool",
   "repository": "king4arabs/wosool",
   "trust_stage": "local-observed-partial",
-  "scope_note": "Database-operation entry points and regional hero source/server rendering are mapped. Client interaction, cloud eval promotion and protected auto-merge remain unverified where noted.",
+  "scope_note": "Database-operation entry points, the Arabic/English public event-display journey, and regional hero source/server rendering are mapped. Client interaction, cloud eval promotion and protected auto-merge remain unverified where noted.",
   "features": [
     {
       "id": "DB-READINESS-ADMIN-001",
@@ -68,6 +68,50 @@
       }
     },
     {
+      "id": "EVENT-BILINGUAL-DISPLAY-001",
+      "status": "verified-source-pending-hosted-test",
+      "description": "A visitor can load, search and open public events in Arabic or English; Arabic title, description and venue fields fall back independently to the stored English text.",
+      "platforms": ["web"],
+      "locales": ["ar", "en"],
+      "role": "visitor",
+      "requirements": ["A public event API response", "Optional translations.ar title, description and location fields"],
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/events",
+        "source": "frontend/src/app/events/page.tsx"
+      },
+      "steps": [
+        "Open /events in the selected locale",
+        "Search using a visible Arabic or English event term",
+        "Open the matching event detail link",
+        "Confirm the title, description and venue use the selected locale with field-level English fallback"
+      ],
+      "selectors": [
+        {
+          "role": "searchbox",
+          "name": {
+            "ar": "ابحث عن لقاء",
+            "en": "Find a community event"
+          }
+        },
+        {
+          "role": "link",
+          "name": {
+            "ar": "عرض التفاصيل: <event title>",
+            "en": "View details: <event title>"
+          }
+        }
+      ],
+      "keyboard": "Tab reaches the search box and matching event links; Enter opens the selected event.",
+      "states": ["loading", "error", "empty", "english_fallback", "arabic_display", "filtered", "detail"],
+      "synthetic_data": "An isolated public event fixture with English canonical text and partial Arabic translations",
+      "evidence": {
+        "implementation": "frontend/src/lib/event-text.ts",
+        "test": "frontend/src/lib/event-text.test.ts"
+      }
+    },
+    {
       "id": "HOME-REGIONAL-METRICS-001",
       "status": "verified-source-pending-hosted-test",
       "description": "A public visitor selects Saudi Arabia, GCC, MENA or World to read scoped founder/company counts and growth evidence; unsupported founders display an accessible unavailable dash.",
@@ -91,38 +135,23 @@
       "selectors": [
         {
           "role": "complementary",
-          "name": {
-            "en": "Ecosystem indicators",
-            "ar": "مؤشرات المنظومة"
-          }
+          "name": { "en": "Ecosystem indicators", "ar": "مؤشرات المنظومة" }
         },
         {
           "role": "button",
-          "name": {
-            "en": "Saudi Arabia",
-            "ar": "السعودية"
-          }
+          "name": { "en": "Saudi Arabia", "ar": "السعودية" }
         },
         {
           "role": "button",
-          "name": {
-            "en": "GCC",
-            "ar": "الخليج"
-          }
+          "name": { "en": "GCC", "ar": "الخليج" }
         },
         {
           "role": "button",
-          "name": {
-            "en": "MENA",
-            "ar": "الشرق الأوسط وشمال أفريقيا"
-          }
+          "name": { "en": "MENA", "ar": "الشرق الأوسط وشمال أفريقيا" }
         },
         {
           "role": "button",
-          "name": {
-            "en": "World",
-            "ar": "العالم"
-          }
+          "name": { "en": "World", "ar": "العالم" }
         }
       ],
       "steps": [

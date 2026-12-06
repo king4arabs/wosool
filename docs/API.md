@@ -43,7 +43,7 @@ The Wosool API is exposed through the Laravel backend and organized around **pub
 | GET | `/api/v1/companies` | Paginated public companies |
 | GET | `/api/v1/companies/{slug}` | Single company |
 | GET | `/api/v1/events` | Public events listing |
-| GET | `/api/v1/events/{slug}` | Single published public event |
+| GET | `/api/v1/events/{slug}` | Single published public event. Event records include `translations`: `{"ar": {"title", "description", "location"}}` with only the Arabic fields an administrator filled in, or `[]` when there are none. `q` also searches the Arabic title and description. |
 | GET | `/api/v1/events/{slug}/calendar.ics` | Calendar download for a published public event |
 | GET | `/api/v1/programs` | Program listing |
 | GET | `/api/v1/programs/{slug}` | Single program |
