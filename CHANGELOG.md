@@ -1,3 +1,8 @@
+## Main CI repair: regional news key facts — 2026-12-06
+
+- `main` CI (frontend job, run 47534062999 on `3811399`) failed because the two regional briefs added on 5 December (`egypt-visa-africa-demo-day-december-2026`, `saudi-technology-market-growth-november-2026`) had two key facts each; regional coverage requires at least three. Each brief now lists a third fact it already states in its own sourced excerpt or body (the Cape Town closing event of Visa’s African fintech accelerator; more than 1,500 companies supported by the National Technology Development Program), in English and Arabic, identically in both news mirrors. No new claim or source.
+- The content review test's expected news total now matches the 176-story catalog (CI never reached that step once the unit test failed). Local checks: frontend tests 499/499, content tests 14/14, content check, lint, type-check, production-ops, hosting, entrepreneur validation and production-env build passed. Backend tests and the browser QA crawl were not run locally: the session's PHP 8.3.6 is below the repository's patched-runtime floor, so the hosted PHP 8.3/8.4/8.5 jobs are the backend evidence. Data only: no API, schema, import or deployment change.
+
 ## Regional newsroom sources — 2026-12-05
 
 - Added bilingual briefs on Saudi technology growth and Egyptian participation in Visa’s African accelerator. Added both publishers to the [newsroom guide](docs/WEEKLY-NEWSROOM.md).
