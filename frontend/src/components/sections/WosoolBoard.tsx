@@ -18,7 +18,7 @@ type BoardMember = {
 const members: readonly BoardMember[] = [
   { name: "Thamer Aldhafiri", nameAr: "ثامر الظفيري", company: "CIPHER", website: "https://cipher.com.sa", linkedIn: "https://www.linkedin.com/in/thameraldhafiri", photo: "/wosool/board/thamer-aldhafiri.webp", photoSize: 460 },
   { name: "Mohammed Alsolami", nameAr: "محمد السلمي", company: "RABEH", website: "https://rabeh.sa", linkedIn: "https://www.linkedin.com/in/mohammedalsolami", photo: "/wosool/board/mohammed-alsolami.webp", photoSize: 512 },
-  { name: "Omar Alomar", nameAr: "عمر العمر", company: "Cyber Cube", website: "https://cc.com.sa/", linkedIn: null, photo: null, photoSize: 160 },
+  { name: "Omar Alomar", nameAr: "عمر العمر", company: "Cyber Cube", website: "https://cc.com.sa/", linkedIn: "https://sa.linkedin.com/in/oalomar", photo: null, photoSize: 160 },
   { name: "Faisal Almukles", nameAr: "فيصل المخلص", company: "Torood", website: "https://torod.co", linkedIn: "https://www.linkedin.com/in/falmaklas", photo: "/wosool/board/faisal-almukles.webp", photoSize: 512 },
   { name: "Rayan Alzamil", nameAr: "ريان الزامل", company: "Salesfine", website: "https://salesfine.co", linkedIn: "https://www.linkedin.com/in/rayan-f-alzamil-425b52157", photo: "/wosool/board/rayan-alzamil.webp", photoSize: 512 },
   { name: "Faisal Al-Abdulsalam", nameAr: "فيصل العبدالسلام", company: "Core Vision", website: "https://www.corevision.sa", linkedIn: "https://www.linkedin.com/in/faisal-al-abdulsalam", photo: "/wosool/board/faisal-al-abdulsalam.jpeg", photoSize: 1008, photoHeight: 1050 },
