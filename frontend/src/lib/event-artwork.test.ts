@@ -9,13 +9,13 @@ import { eventArtworkSources } from "./event-artwork"
 
 const event: Event = {
   id: "1", slug: "eo-riyadh-wow-2026", title: "EO Riyadh at a Glance", description: "",
-  date: "2026-12-18T15:00:00+03:00", location: "نادي الرياض للجولف", type: "Partner Event",
+  date: "2026-12-18T16:00:00+03:00", location: "المشتل، الرياض", type: "Partner Event",
   isVirtual: false, isPublic: true, tags: [], imageUrl: "/uploads/cover.jpg",
 }
 
 test("event cover, event artwork and city cover are tried in editorial order", () => {
   assert.deepEqual(eventArtworkSources({ event }).sources.map(art => art.src), [
-    "/uploads/cover.jpg", "/events/wow-2026/hero-golf-sunset.jpg", cityArtwork["الرياض"],
+    "/uploads/cover.jpg", "/events/wow-2026/hero-winter-evening.jpg", cityArtwork["الرياض"],
   ])
 })
 

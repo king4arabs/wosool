@@ -1,13 +1,13 @@
 # EO Riyadh at a Glance — artwork and release verification
 
-The [event page](https://wosool.org/events/eo-riyadh-wow-2026) uses the organizer-provided golf sunset design and generated dress-code reference, not documentary photographs of the venue or actual attendees.
+The [event page](https://wosool.org/events/eo-riyadh-wow-2026) uses an original illustrated winter-evening garden and a generated dress-code reference, not documentary photographs of the venue or actual attendees. Sections below dated before 7 December 2026 describe the earlier golf venue and are kept as history; the current state is under [Almashtal venue](#almashtal-venue--7-december-2026).
 
 | Asset | Placement |
 | --- | --- |
-| `frontend/public/events/wow-2026/hero-golf-sunset.jpg` | Full-bleed decorative background |
-| `frontend/public/events/wow-2026/dress-avatars.jpg` | Shared sprite for six full-body dress-code options |
+| `frontend/public/events/wow-2026/hero-winter-evening.jpg` | Full-bleed decorative background, events index feature, card fallback and Open Graph image |
+| `frontend/public/events/wow-2026/dress-winter.jpg` | Shared sprite for four full-body dress-code options |
 
-Both artwork files are locally served JPEGs resized to at most 1600 pixels on the long edge, so no temporary asset hosting URL is required. The hero uses the existing official EO Riyadh logo and text contrast overlays. The avatars retain head-to-toe views with bilingual HTML captions; both golf looks use long trousers. Original generated artwork is illustrative. No new sponsorship claims are introduced.
+Both artwork files are locally served JPEGs resized to at most 1600 pixels on the long edge, so no temporary asset hosting URL is required. The hero uses the existing official EO Riyadh logo and text contrast overlays. The avatars retain head-to-toe views with bilingual HTML captions. Original generated artwork is illustrative. No new sponsorship claims are introduced.
 
 ## Acceptance checks
 
@@ -64,3 +64,15 @@ The public `/events/eo-riyadh-wow-2026#partners` section renders the eight organ
 ## Continuous event partner strip
 
 The event's `#partners` section uses the existing rightward carousel engine in an opt-in logo-strip-only mode. The eight approved local assets retain original proportions and colors, equal frame dimensions and even spacing. Identical groups loop with decreasing LTR scroll offset in both languages. Touch and keyboard browsing are retained, with an icon-only pause/resume control; the OS reduced-motion preference instead renders a static single scrollable row. No enquiry placeholder or explanatory/view-all note is rendered, including for an intentionally empty configured roster. Other carousel consumers keep their existing controls and layout. The published roster and approved fallback behavior are unchanged. Added `node scripts/check-event-partner-strip.mjs` to the existing CI browser matrix after Firefox/WebKit installation; it checks the fallback, eight marks, equal one-row alignment, page containment, rightward motion, pause and reduced-motion behavior in both languages at 320/390/768/1440px. Tests and actual live deployment remain unverified at source publication.
+
+## Almashtal venue — 7 December 2026
+
+The organizer moved the event to **Almashtal, Riyadh** (المشتل، الرياض), Friday 18 December 2026, 4:00–11:00 PM Asia/Riyadh, with the official programme at 5:30–8:30 PM. Directions: <https://maps.app.goo.gl/FyYgXaJ7Lcz85TAdA> (also encoded in `location.svg`).
+
+- The agenda opens with 4:00–5:30 PM "Winter Afternoon & Open Networking" / "لقاء مفتوح وعصرية الشتاء". Golf slots, golf dress options and the club website link are removed.
+- Dress code: "Smart Casual – Winter Attire" / "أزياء شتوية أنيقة". `dress-winter.jpg` holds the four retained avatars cropped from the earlier generated sheet.
+- `hero-winter-evening.jpg` is an original vector illustration rendered to JPEG (1600×800). It does not depict the real venue. Replace it with an authorized Almashtal photograph when the organizer supplies one, keeping the same path or updating the page, events index, `event-artwork.ts`, the layout metadata and `cover_image_url`.
+- Migration `2026_12_07_210000_move_wow_event_to_almashtal.php` updates the canonical record field by field, only where the previous published value is still present. The event id, slug, ICS UID, Luma URL, registrations, approvals and partner roster are preserved. The ICS sequence is 6.
+- The Riyadh Golf Club logo remains in the partner roster pending an organizer decision. The Luma listing is managed outside this repository and must be updated by the organizer.
+
+Release checks after deployment: Arabic and English page at 390px and desktop width; venue card, hero button and QR code open the map link; hero shows 4:00 PM – 11:00 PM; `/events/wow-2026/event.ics` starts at 13:00 UTC; `/api/v1/events/eo-riyadh-wow-2026` returns the new location, `starts_at` 13:00 UTC and Arabic text; registration, OTP and ticket email on a controlled inbox; existing registration count unchanged before and after `php artisan migrate --force`; social preview shows the new image; `node scripts/production-smoke.mjs`.

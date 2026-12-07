@@ -4,13 +4,16 @@ PRODID:-//Wosool//EO Riyadh at a Glance//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:eo-riyadh-wow-2026@wosool.org
-DTSTAMP:20261201T154000Z
-SEQUENCE:5
-DTSTART:20261218T120000Z
+DTSTAMP:20261207T180000Z
+SEQUENCE:6
+DTSTART:20261218T130000Z
 DTEND:20261218T200000Z
 SUMMARY:EO Riyadh at a Glance
-LOCATION:Riyadh Golf Club\, Riyadh
-DESCRIPTION:Official program 5:30-8:30 PM Riyadh time. RSVP and organizer approval required.\nhttps://wosool.org/events/eo-riyadh-wow-2026
+LOCATION:Almashtal\, Riyadh
+DESCRIPTION:Friday\, December 18\, 2026\, 4:00-11:00 PM Riyadh time. Offici
+ al program 5:30-8:30 PM. RSVP and organizer approval required.\nDirections
+ : https://maps.app.goo.gl/FyYgXaJ7Lcz85TAdA\nhttps://wosool.org/events/eo-
+ riyadh-wow-2026
 URL:https://wosool.org/events/eo-riyadh-wow-2026
 END:VEVENT
 END:VCALENDAR

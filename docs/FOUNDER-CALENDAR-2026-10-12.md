@@ -42,7 +42,7 @@ A separate category includes New Year’s Day, International Women’s Day, Eart
 
 ## Event artwork
 
-The featured EO Riyadh invitation uses the organizer’s golf-sunset artwork until the event ends. The monthly agenda, selected-day list and community event cards use published cover images, event or organizer artwork and photographs matched to the listed city. Wosool’s palette identifies activity types in the cards, calendar and legend. Online sessions and activities with an unconfirmed venue use program artwork or a category illustration.
+The featured EO Riyadh invitation uses the illustrated winter-evening artwork until the event ends. The monthly agenda, selected-day list and community event cards use published cover images, event or organizer artwork and photographs matched to the listed city. Wosool’s palette identifies activity types in the cards, calendar and legend. Online sessions and activities with an unconfirmed venue use program artwork or a category illustration.
 
 To update a community cover, use the event’s cover image field. Existing records with a legacy photo or a gallery photo can use that artwork as well. For curated conferences, maintain the [event and city associations](../frontend/src/data/event-destinations.ts) and the [photographer credits and licenses](EVENT-CITY-PHOTOGRAPHY.md).
 
