@@ -71,6 +71,9 @@ try {
       const violations = await page.evaluate(async tags => (await window.axe.run(document, { runOnly: tags, resultTypes: ["violations"] })).violations
         .filter(violation => violation.impact === "serious" || violation.impact === "critical")
         .map(violation => `${violation.id} (${violation.nodes.length}): ${violation.help}\n      ${violation.nodes.slice(0, 2).map(node => node.html.slice(0, 160)).join("\n      ")}`), TAGS)
+      // Outage and unavailable states still need one page heading for screen-reader navigation.
+      const headings = await page.locator("h1").filter({ visible: true }).count()
+      if (headings !== 1) violations.push(`Expected exactly one visible <h1> in the outage state; found ${headings}`)
       const leaked = (await page.locator("body").innerText()).match(internalCopy)
       if (leaked) violations.push("Internal copy rendered: " + leaked[0])
       visits++
