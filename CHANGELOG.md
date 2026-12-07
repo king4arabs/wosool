@@ -1,3 +1,7 @@
+## Wosool board member update — 2026-12-07
+
+- **Owner update:** the third seat on the Wosool board card list (homepage and About, Arabic and English) now shows Omar Alomar / عمر العمر of Cyber Cube, linking to [cc.com.sa](https://cc.com.sa/), in place of Anas Alsahali of SEQUENCIVE. No LinkedIn profile or portrait was supplied, so the card shows no LinkedIn link and falls back to initials until the owner provides them. The previous portrait file stays in `frontend/public/wosool/board/` unused. Frontend data only (`frontend/src/components/sections/WosoolBoard.tsx`); no API, schema or hosting change. Local checks were not run; hosted CI, merge and deployment are pending.
+
 ## EO Riyadh at a Glance moves to Almashtal — 2026-12-07
 
 - **Organizer update:** the event is now at Almashtal, Riyadh (المشتل، الرياض) on Friday 18 December 2026, 4:00–11:00 PM Asia/Riyadh (previously 3:00 PM at Riyadh Golf Club). The official programme stays 5:30–8:30 PM. Directions use the organizer's [Google Maps link](https://maps.app.goo.gl/FyYgXaJ7Lcz85TAdA), including a regenerated QR code.
