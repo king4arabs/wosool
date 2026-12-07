@@ -1,7 +1,7 @@
 ## Page headings and a way forward when the API is down — 2026-12-07
 
 - With the API unreachable, three public screens rendered without any `<h1>`: `/apply`, founder profiles (`/founders/<slug>`) and company profiles (`/founders/companies/<slug>`). Screen-reader users landing there had no page heading, and `/apply` showed only "Unable to check your session. Please try again." with no button. `/apply` now has a heading ("Apply to Wosool" / "طلب العضوية"), and when the session check fails it offers **Try again** and **Continue to registration**. Profile pages show "Founder profile" / "Company profile" (Arabic: "ملف المؤسس" / "ملف الشركة") as the heading while the profile loads or when it is unavailable; a loaded profile keeps its name as the only heading.
-- The accessibility browser gate (`frontend/scripts/check-accessibility.mjs`) now also fails when a public page lacks exactly one visible `<h1>` in its outage state. Before the fix it failed exactly these three routes in Arabic and English at 390px and 1366px (12 of 224 visits); after it, all pass. See [testing](TESTING.md). Frontend only; no API, data or schema change. CI, merge and deployment are pending.
+- The accessibility browser gate (`frontend/scripts/check-accessibility.mjs`) now also fails when a public page lacks exactly one visible `<h1>` in its outage state. Before the fix it failed exactly these three routes in Arabic and English at 390px and 1366px (12 of 224 visits); after it, all pass. The journey is mapped as `PUBLIC-OUTAGE-RECOVERY-001` in the [feature map](docs/verification/feature-map.json). See [testing](TESTING.md). Frontend only; no API, data or schema change. CI, merge and deployment are pending.
 
 ## Main CI repair: regional news key facts — 2026-12-06
 

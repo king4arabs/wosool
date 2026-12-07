@@ -3,7 +3,7 @@
   "project": "wosool",
   "repository": "king4arabs/wosool",
   "trust_stage": "local-observed-partial",
-  "scope_note": "Database-operation entry points, the Arabic/English public event-display journey, and regional hero source/server rendering are mapped. Client interaction, cloud eval promotion and protected auto-merge remain unverified where noted.",
+  "scope_note": "Database-operation entry points, the Arabic/English public event-display journey, and regional hero source/server rendering and public outage headings/recovery on /apply and profiles are mapped. Client interaction, cloud eval promotion and protected auto-merge remain unverified where noted.",
   "features": [
     {
       "id": "DB-READINESS-ADMIN-001",
@@ -176,6 +176,87 @@
         "test": "frontend/scripts/check-regional-metrics.mjs",
         "unit_test": "frontend/src/lib/regional-hero-metrics.test.ts",
         "report": "docs/research/REGIONAL-METRICS-2026-12-01.md"
+      }
+    },
+    {
+      "id": "PUBLIC-OUTAGE-RECOVERY-001",
+      "status": "verified-source-pending-hosted-test",
+      "description": "When the API cannot be reached, a visitor on /apply or a founder/company profile still gets one page heading; on /apply a failed session check offers Try again and Continue to registration.",
+      "platforms": [
+        "web"
+      ],
+      "locales": [
+        "ar",
+        "en"
+      ],
+      "role": "visitor",
+      "prerequisites": [
+        "local production build; API requests blocked; no account required"
+      ],
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/apply",
+        "source": "frontend/src/components/layout/Footer.tsx"
+      },
+      "selectors": [
+        {
+          "role": "heading",
+          "name": {
+            "en": "Apply to Wosool",
+            "ar": "طلب العضوية"
+          }
+        },
+        {
+          "role": "button",
+          "name": {
+            "en": "Try again",
+            "ar": "إعادة المحاولة"
+          }
+        },
+        {
+          "role": "link",
+          "name": {
+            "en": "Continue to registration",
+            "ar": "المتابعة إلى التسجيل"
+          }
+        },
+        {
+          "role": "heading",
+          "name": {
+            "en": "Founder profile",
+            "ar": "ملف المؤسس"
+          }
+        },
+        {
+          "role": "heading",
+          "name": {
+            "en": "Company profile",
+            "ar": "ملف الشركة"
+          }
+        }
+      ],
+      "steps": [
+        "Open /apply with API requests blocked and confirm the Apply to Wosool heading and the session error",
+        "Activate Try again to repeat the session check, or Continue to registration to open /register",
+        "Open /founders/<slug> or /founders/companies/<slug> with API requests blocked and confirm the Founder profile or Company profile heading above the error and Try again button",
+        "With the API answering, confirm a loaded profile shows only the person's or company's name as its heading"
+      ],
+      "keyboard": "Tab reaches Try again and Continue to registration on /apply, and Try again on profiles; Enter activates them by native semantics.",
+      "states": {
+        "loading": "/apply shows Opening registration… under the heading; profiles show Loading profile… under the generic heading",
+        "error": "/apply shows the session error with Try again and Continue to registration; profiles show the load error with Try again",
+        "denied": "A 404 or non-public profile shows This profile is not publicly available under the generic heading",
+        "success": "/apply redirects to /register or /onboarding; a loaded profile shows its name as the only heading",
+        "offline": "Same as error: the API is unreachable and every page keeps exactly one visible heading",
+        "empty": "Not applicable: single-record pages"
+      },
+      "synthetic_data": "Accessibility gate blocks every API and external request; profile slugs are qa-unavailable; no user data",
+      "evidence": {
+        "implementation": "frontend/src/app/apply/page.tsx",
+        "profile_implementation": "frontend/src/components/sections/PublicProfile.tsx",
+        "test": "frontend/scripts/check-accessibility.mjs",
+        "unverified": "The Try again and Continue to registration clicks are not automated; the gate checks the heading in every public outage state. Hosted CI pending."
       }
     }
   ]
