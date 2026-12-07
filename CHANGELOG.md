@@ -1,3 +1,7 @@
+## Wosool board member update — 2026-12-07
+
+- **Owner update:** the third seat on the Wosool board card list (homepage and About, Arabic and English) now shows Omar Alomar / عمر العمر of Cyber Cube, linking to [cc.com.sa](https://cc.com.sa/), in place of Anas Alsahali of SEQUENCIVE. The card links to his owner-supplied [LinkedIn profile](https://sa.linkedin.com/in/oalomar). His owner-supplied portrait is added as `frontend/public/wosool/board/omar-alomar.webp` (224×224, cropped square from the supplied image). The previous portrait file stays in `frontend/public/wosool/board/` unused. Frontend data only (`frontend/src/components/sections/WosoolBoard.tsx`); no API, schema or hosting change. Local checks were not run; hosted CI, merge and deployment are pending.
+
 ## Page headings and a way forward when the API is down — 2026-12-07
 
 - With the API unreachable, three public screens rendered without any `<h1>`: `/apply`, founder profiles (`/founders/<slug>`) and company profiles (`/founders/companies/<slug>`). Screen-reader users landing there had no page heading, and `/apply` showed only "Unable to check your session. Please try again." with no button. `/apply` now has a heading ("Apply to Wosool" / "طلب العضوية"), and when the session check fails it offers **Try again** and **Continue to registration**. Profile pages show "Founder profile" / "Company profile" (Arabic: "ملف المؤسس" / "ملف الشركة") as the heading while the profile loads or when it is unavailable; a loaded profile keeps its name as the only heading.
