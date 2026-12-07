@@ -94,14 +94,46 @@ class WowDirectRegistrationTest extends TestCase
         $this->assertFalse($user->fresh()->hasVerifiedEmail());
     }
 
-    public function test_canonical_event_has_rescheduled_date_and_unchanged_hours(): void
+    public function test_canonical_event_is_at_almashtal_from_4pm_to_11pm_riyadh_time(): void
     {
+        // 13:00–20:00 UTC is 4:00–11:00 PM in Riyadh.
         $this->assertDatabaseHas('events', [
             'slug' => 'eo-riyadh-wow-2026',
             'title' => 'EO Riyadh at a Glance',
-            'starts_at' => '2026-12-18 12:00:00',
+            'starts_at' => '2026-12-18 13:00:00',
             'ends_at' => '2026-12-18 20:00:00',
+            'timezone' => 'Asia/Riyadh',
+            'location' => 'Almashtal, Riyadh',
+            'venue_name' => 'Almashtal',
+            'city' => 'Riyadh',
+            'google_maps_url' => 'https://maps.app.goo.gl/FyYgXaJ7Lcz85TAdA',
+            'cover_image_url' => 'https://wosool.org/events/wow-2026/hero-winter-evening.jpg',
         ]);
+        $event = \Illuminate\Support\Facades\DB::table('events')->where('slug', 'eo-riyadh-wow-2026')->first();
+        $this->assertStringNotContainsStringIgnoringCase('golf', $event->description.$event->tags.$event->location);
+        $this->assertStringNotContainsString('قولف', (string) $event->translations);
+    }
+
+    public function test_venue_migration_keeps_registrations_and_later_admin_edits(): void
+    {
+        $event = fn () => \Illuminate\Support\Facades\DB::table('events')->where('slug', 'eo-riyadh-wow-2026');
+        $before = $event()->first();
+        // Put the record back to the previous venue, with an administrator's own description.
+        $event()->update([
+            'location' => 'Riyadh Golf Club, Riyadh', 'venue_name' => 'Riyadh Golf Club',
+            'starts_at' => '2026-12-18 12:00:00', 'description' => 'Edited by an administrator.',
+        ]);
+        $migration = require database_path('migrations/2026_12_07_210000_move_wow_event_to_almashtal.php');
+        $migration->up();
+        $migration->up();
+
+        $after = $event()->first();
+        $this->assertSame($before->id, $after->id);
+        $this->assertSame('Almashtal, Riyadh', $after->location);
+        $this->assertSame('2026-12-18 13:00:00', $after->starts_at);
+        $this->assertSame('Edited by an administrator.', $after->description);
+        $this->assertSame($before->rsvp_settings, $after->rsvp_settings);
+        $this->assertSame($before->sponsor_partner_blocks ?? null, $after->sponsor_partner_blocks ?? null);
     }
 
     public function test_registration_remains_open_after_original_date(): void
