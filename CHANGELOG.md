@@ -1,6 +1,6 @@
 ## Wosool board member update — 2026-12-07
 
-- **Owner update:** the third seat on the Wosool board card list (homepage and About, Arabic and English) now shows Omar Alomar / عمر العمر of Cyber Cube, linking to [cc.com.sa](https://cc.com.sa/), in place of Anas Alsahali of SEQUENCIVE. The card links to his owner-supplied [LinkedIn profile](https://sa.linkedin.com/in/oalomar). No portrait was supplied, so the card falls back to initials until the owner provides one. The previous portrait file stays in `frontend/public/wosool/board/` unused. Frontend data only (`frontend/src/components/sections/WosoolBoard.tsx`); no API, schema or hosting change. Local checks were not run; hosted CI, merge and deployment are pending.
+- **Owner update:** the third seat on the Wosool board card list (homepage and About, Arabic and English) now shows Omar Alomar / عمر العمر of Cyber Cube, linking to [cc.com.sa](https://cc.com.sa/), in place of Anas Alsahali of SEQUENCIVE. The card links to his owner-supplied [LinkedIn profile](https://sa.linkedin.com/in/oalomar). His owner-supplied portrait is added as `frontend/public/wosool/board/omar-alomar.webp` (224×224, cropped square from the supplied image). The previous portrait file stays in `frontend/public/wosool/board/` unused. Frontend data only (`frontend/src/components/sections/WosoolBoard.tsx`); no API, schema or hosting change. Local checks were not run; hosted CI, merge and deployment are pending.
 
 ## EO Riyadh at a Glance moves to Almashtal — 2026-12-07
 
