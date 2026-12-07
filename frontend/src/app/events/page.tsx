@@ -52,12 +52,12 @@ export default function EventsPage() {
           </div>
           {showGlance ? (
             <section aria-labelledby="featured-event-title" className={styles.feature}>
-              <Image src="/events/wow-2026/hero-golf-sunset.jpg" alt="" fill preload unoptimized sizes="(min-width: 850px) 50vw, 100vw" className={styles.picture} />
+              <Image src="/events/wow-2026/hero-winter-evening.jpg" alt="" fill preload unoptimized sizes="(min-width: 850px) 50vw, 100vw" className={styles.picture} />
               <time className={styles.date} dateTime="2026-12-18" aria-label={ar ? "18 ديسمبر 2026" : "18 December 2026"}>
                 <strong>{ar ? "١٨" : "18"}</strong><span>{ar ? "ديسمبر" : "Dec"}</span>
               </time>
               <div className={styles.caption}>
-                <p className={styles.venue}><MapPin size={16} aria-hidden="true" />{ar ? "نادي الرياض للقولف" : "Riyadh Golf Club"}</p>
+                <p className={styles.venue}><MapPin size={16} aria-hidden="true" />{ar ? "المشتل، الرياض" : "Almashtal, Riyadh"}</p>
                 <h2 id="featured-event-title" dir="ltr">EO Riyadh at a Glance</h2>
                 <p className={styles.approval}>{ar ? "التسجيل المسبق والموافقة مطلوبان للحضور" : "Advance registration and approval required"}</p>
                 <Link className={styles.rsvp} href="/events/eo-riyadh-wow-2026">{ar ? "تفاصيل الفعالية والتسجيل" : "Event details & RSVP"}</Link>

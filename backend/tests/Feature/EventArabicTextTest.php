@@ -40,8 +40,8 @@ class EventArabicTextTest extends TestCase
     {
         $this->getJson('/api/v1/events/eo-riyadh-wow-2026')->assertOk()
             ->assertJsonPath('data.title', 'EO Riyadh at a Glance')
-            ->assertJsonPath('data.translations.ar.location', 'نادي الرياض للقولف، الرياض')
-            ->assertJsonPath('data.translations.ar.description', 'قولف وحوارات ريادية وتواصل وعشاء مع EO الرياض ومسرّعة EO الرياض.')
+            ->assertJsonPath('data.translations.ar.location', 'المشتل، الرياض')
+            ->assertJsonPath('data.translations.ar.description', 'عصرية شتوية وحوارات ريادية وتواصل وعشاء مع EO الرياض ومسرّعة EO الرياض.')
             ->assertJsonMissingPath('data.translations.ar.title');
     }
 
