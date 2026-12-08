@@ -1,3 +1,8 @@
+## EOA contact form autofill and confirmation — 2026-12-08
+
+- The EO Accelerator contact form (`/eoa/contact`) was the only public form whose name, email and organisation fields had no `autoComplete`, so browsers and password managers could not fill them. They now use `name`, `email` and `organization`, matching `/contact`. The email field also reads left to right on Arabic pages. After sending, the form now says the inquiry reached the program team, that a confirmation went to the address given, and that the team replies within 2–3 business days, as `/contact` already does for the same API. Before, it only said the inquiry was "recorded". The admin cohort-name field in accelerator operations now uses `autoComplete="off"`, so browsers no longer offer the admin's own name there.
+- New test `frontend/src/lib/form-autocomplete.test.ts` fails when a public input for a visitor's own name, email, phone, organisation or password lacks `autoComplete`, or when an email or phone input lacks `dir="ltr"`. Admin screens are skipped. Against the previous code it flagged exactly the three EOA contact fields. See [testing](TESTING.md). Frontend only; no API, data or schema change. CI, merge and deployment are pending.
+
 ## EO Riyadh at a Glance hero uses the Misk City evening view — 2026-12-08
 
 - **Owner request:** the hero background on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) now shows the owner-supplied evening architectural rendering of Misk City (`frontend/public/events/wow-2026/hero-misk-city.jpg`, 1600×985 JPEG resized from the supplied 2480×1526 image) in place of the illustrated winter-evening garden.

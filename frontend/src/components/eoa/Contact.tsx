@@ -9,7 +9,7 @@ export function EoaContact() {
   const ar = locale === 'ar'
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [saved, setSaved] = useState(false)
+  const [saved, setSaved] = useState('')
   const [category, setCategory] = useState('general')
   const [subject, setSubject] = useState('')
   useEffect(() => {
@@ -34,7 +34,7 @@ export function EoaContact() {
             subject: `EO Accelerator — ${f.get('subject')}`,
             message: f.get('message'),
           })
-          setSaved(true)
+          setSaved(String(f.get('email') ?? ''))
         } catch (e) {
           setError(errorText(e))
         } finally {
@@ -44,20 +44,20 @@ export function EoaContact() {
     >
       {saved ? (
         <Notice>
-          {ar
-            ? 'تم حفظ استفسارك لفريق البرنامج.'
-            : 'Your inquiry has been recorded for the program team.'}
+          {ar ? 'وصل استفسارك إلى فريق البرنامج. أرسلنا تأكيداً إلى ' : 'Your inquiry reached the program team. We sent a confirmation to '}
+          <bdi dir="ltr">{saved}</bdi>
+          {ar ? '، وسنرد خلال يومين إلى ثلاثة أيام عمل.' : '. We will reply within 2–3 business days.'}
         </Notice>
       ) : (
         <>
           <Field label={ar ? 'الاسم' : 'Name'}>
-            <input name="name" required maxLength={255} />
+            <input name="name" required maxLength={255} autoComplete="name" />
           </Field>
           <Field label={ar ? 'البريد الإلكتروني' : 'Email'}>
-            <input type="email" name="email" required maxLength={255} />
+            <input type="email" name="email" dir="ltr" required maxLength={255} autoComplete="email" />
           </Field>
           <Field label={ar ? 'الجهة (اختياري)' : 'Organization (optional)'}>
-            <input name="company" maxLength={255} />
+            <input name="company" maxLength={255} autoComplete="organization" />
           </Field>
           <Field label={ar ? 'نوع الاستفسار' : 'Inquiry type'}>
             <select name="category" value={category} onChange={e=>setCategory(e.target.value)}>
