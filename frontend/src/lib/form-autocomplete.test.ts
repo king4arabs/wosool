@@ -38,24 +38,54 @@ function inputs(source: string): string[] {
   return found
 }
 
-const personal = /\bname="(?:name|email|phone|company)"|\bfieldProps\("(?:name|email|phone|company)"\)|\btype="(?:email|tel|password)"/
+// A field is found by its name, its id suffix (controlled inputs such as id="sponsor-company"
+// have no name), the contact page's fieldProps("…") helper, or its type, including a
+// show/hide password toggle (type={visible ? "text" : "password"}).
+const field = "name|full_name|email|phone|mobile|company|password|password_confirmation|current_password"
+const personal = new RegExp(
+  [
+    `\\bname="(?:${field})"`,
+    `\\bid="[\\w-]*-(?:name|email|phone|company|password)"`,
+    `\\bfieldProps\\("(?:${field})"\\)`,
+    `\\btype="(?:email|tel|password)"`,
+    `\\btype=\\{[^}]*"password"[^}]*\\}`,
+  ].join("|"),
+)
 const leftToRight = /\btype="(?:email|tel)"/
+const needsAutoComplete = (element: string) => personal.test(element) && !/\bautoComplete=/.test(element)
+const needsLeftToRight = (element: string) => personal.test(element) && leftToRight.test(element) && !/\bdir="ltr"/.test(element)
 
 const files = sourceFiles(src)
 const fields = files.flatMap(file => inputs(readFileSync(file, "utf8")).filter(element => personal.test(element)).map(element => ({ file: relative(src, file), element })))
 
 test("the scan finds the public sign-in, registration and contact fields", () => {
-  for (const file of ["app/login/page.tsx", "app/register/page.tsx", "app/contact/page.tsx", "components/eoa/Contact.tsx"]) {
+  for (const file of ["app/login/page.tsx", "app/register/page.tsx", "app/contact/page.tsx", "components/eoa/Contact.tsx", "components/sections/SponsorInquiryForm.tsx"]) {
     assert.ok(fields.some(field => field.file === file), `${file} has no personal-data inputs any more; update this test`)
   }
 })
 
 test("public personal-data inputs set autoComplete", () => {
-  const missing = fields.filter(({ element }) => !/\bautoComplete=/.test(element)).map(({ file, element }) => `${file}: ${element.replace(/\s+/g, " ")}`)
+  const missing = fields.filter(({ element }) => needsAutoComplete(element)).map(({ file, element }) => `${file}: ${element.replace(/\s+/g, " ")}`)
   assert.deepEqual(missing, [])
 })
 
 test("public email and phone inputs read left to right", () => {
-  const missing = fields.filter(({ element }) => leftToRight.test(element) && !/\bdir="ltr"/.test(element)).map(({ file, element }) => `${file}: ${element.replace(/\s+/g, " ")}`)
+  const missing = fields.filter(({ element }) => needsLeftToRight(element)).map(({ file, element }) => `${file}: ${element.replace(/\s+/g, " ")}`)
   assert.deepEqual(missing, [])
+})
+
+test("the check catches each kind of regression", () => {
+  const regressions = [
+    `<input name="password" type={visible ? "text" : "password"} required />`,
+    `<input id="sponsor-name" className={field} value={values.name} onChange={e => set("name", e.target.value)} />`,
+    `<input id="sponsor-company" className={field} value={values.company} maxLength={255} />`,
+    `<input {...fieldProps("email")} type="email" dir="ltr" />`,
+    `<input name="phone" type="tel" dir="ltr" />`,
+    `<input name="password_confirmation" type="password" />`,
+  ]
+  assert.deepEqual(regressions.filter(element => !needsAutoComplete(element)), [])
+  assert.ok(needsLeftToRight(`<input type="email" name="email" autoComplete="email" />`))
+  assert.ok(needsLeftToRight(`<input name="phone" type="tel" autoComplete="tel" />`))
+  assert.ok(!needsAutoComplete(`<input name="subject" required />`))
+  assert.ok(!needsAutoComplete(`<input name="name" autoComplete="off" />`))
 })

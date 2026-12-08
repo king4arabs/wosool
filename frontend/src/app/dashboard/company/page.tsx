@@ -325,6 +325,7 @@ export default function CompanyPage() {
             <Label htmlFor="c-name">{copy.name}</Label>
             <Input
               id="c-name"
+              autoComplete="organization"
               value={form.name}
               onChange={(e) => updateField("name", e.target.value)}
               aria-invalid={Boolean(errors.name)}

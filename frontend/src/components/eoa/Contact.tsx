@@ -44,9 +44,9 @@ export function EoaContact() {
     >
       {saved ? (
         <Notice>
-          {ar ? 'وصل استفسارك إلى فريق البرنامج. أرسلنا تأكيداً إلى ' : 'Your inquiry reached the program team. We sent a confirmation to '}
+          {ar ? 'وصل استفسارك إلى فريق البرنامج، وسنرد عليك على ' : 'Your inquiry reached the program team. We will reply to '}
           <bdi dir="ltr">{saved}</bdi>
-          {ar ? '، وسنرد خلال يومين إلى ثلاثة أيام عمل.' : '. We will reply within 2–3 business days.'}
+          {ar ? ' خلال يومين إلى ثلاثة أيام عمل.' : ' within 2–3 business days.'}
         </Notice>
       ) : (
         <>
