@@ -12,7 +12,7 @@ const reviewedPaths = new Set([
  ...acceleratorPartnerLogos.flatMap(p => p.logo_path ? [p.logo_path] : []),
  "/events/wow-2026/partners/picnic.png",
  "/events/wow-2026/partners/axn-events.png",
- "/events/wow-2026/partners/riyadh-golf-club.png",
+ "/events/wow-2026/partners/misk-city.png",
 ])
 
 function reviewedEventLogo(url: string): string | undefined {

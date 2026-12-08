@@ -14,7 +14,7 @@ class GlanceEventPartnersTest extends TestCase
     {
         $partners = $this->getJson('/api/v1/events/eo-riyadh-wow-2026')
             ->assertOk()->json('data.sponsor_partner_blocks');
-        $this->assertSame(['LAMARKA', 'Misk Foundation', 'CODE by MCIT', 'The Garage', 'Monsha’at', 'PICNIC', 'AXN Events', 'Riyadh Golf Club'], array_column($partners, 'name'));
+        $this->assertSame(['LAMARKA', 'Misk Foundation', 'CODE by MCIT', 'The Garage', 'Monsha’at', 'PICNIC', 'AXN Events', 'Mohammed Bin Salman Nonprofit City'], array_column($partners, 'name'));
         foreach ($partners as $partner) {
             $this->assertStringStartsWith('https://wosool.org/', $partner['logo_url']);
             $this->assertStringStartsWith('https://', $partner['cta_link']);

@@ -5,7 +5,7 @@ import { eventPartnersForDisplay, glanceEventPartners } from './event-partner-ro
 test('organizer roster has all eight distinct local logos in the requested order', () => {
   assert.deepEqual(glanceEventPartners.map(p => p.name), [
     'LAMARKA', 'Misk Foundation', 'CODE by MCIT', 'The Garage',
-    'Monsha’at', 'PICNIC', 'AXN Events', 'Riyadh Golf Club',
+    'Monsha’at', 'PICNIC', 'AXN Events', 'Mohammed Bin Salman Nonprofit City',
   ])
   assert.equal(new Set(glanceEventPartners.map(p => p.logo_url)).size, 8)
   assert.ok(glanceEventPartners.every(p => p.logo_url.startsWith('https://wosool.org/')))
