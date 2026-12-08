@@ -35,6 +35,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 - [Roadmap](ROADMAP.md): priorities and work not yet completed.
 - [Historical README updates](docs/history/README-UPDATES-2026-11-24.md): preserved editorial and engineering reports.
 - [Research and source evidence](docs/research/): dated founder, company and news verification.
+- [Saudi events refresh](docs/research/SAUDI-EVENTS-REFRESH-2026-12-08.md): rescheduled and added Saudi conferences, with sources and open items.
 - [Latest Saudi founder review](docs/research/FOUNDER-REVIEW-2026-12-01.md): current official Mozn leadership and website evidence.
 - [Documentation update standard](docs/DOCUMENTATION-STANDARD.md): requirements for every material change.
 

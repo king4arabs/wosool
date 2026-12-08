@@ -1,3 +1,12 @@
+## Saudi events refreshed and listed first — 2026-12-08
+
+- **Owner request:** update the conference calendar on [/events](https://wosool.org/events) and put Saudi events first.
+- **Dates corrected:** nine Saudi records now carry their organizers' rescheduled dates: Cityscape Global (1–4 Feb 2027), IDC CIO Summit (25–26 Jan 2027), Black Hat MEA (31 May–2 Jun 2027), BICSI (1–2 Jun 2027), 10DX (8 Jun 2027), RLC Annual Forum (6–7 Apr 2027), SuperReturn Saudi Arabia and its LP breakfast (19–20 Apr 2027) and Global AI Show Riyadh (12–13 Jul 2027).
+- **Added:** ten Saudi events with organizer or named-source links: IS CyberNext final, Future Minerals Forum, 11th World Water Forum, TOURISE, Cityscape West KSA (Jeddah), Human Capability Initiative, DeepFest, Global Health Exhibition, FII10 (25–28 Oct 2027) and Global Logistics Forum 2027. The catalog is now 106 records.
+- **Ordering:** the agenda, the selected-day list and the month grid show Wosool and Saudi entries first, then GCC, MENA and the world, within each day; the agenda remains chronological. Filters and copy are unchanged.
+- **Open items and evidence:** see the [refresh record](docs/research/SAUDI-EVENTS-REFRESH-2026-12-08.md), including three Saudi records whose organizer pages currently show no dates.
+- **Checks (local, source only):** frontend unit tests 516/516, type-check and lint of the changed files passed. Build, browser and backend checks were not run. Frontend only; no API, schema or hosting change. Not deployed; hosted CI, merge and live verification are pending.
+
 ## Wosool board member update — 2026-12-07
 
 - **Owner update:** the third seat on the Wosool board card list (homepage and About, Arabic and English) now shows Omar Alomar / عمر العمر of Cyber Cube, linking to [cc.com.sa](https://cc.com.sa/), in place of Anas Alsahali of SEQUENCIVE. The card links to his owner-supplied [LinkedIn profile](https://sa.linkedin.com/in/oalomar). His owner-supplied portrait is added as `frontend/public/wosool/board/omar-alomar.webp` (224×224, cropped square from the supplied image). The previous portrait file stays in `frontend/public/wosool/board/` unused. Frontend data only (`frontend/src/components/sections/WosoolBoard.tsx`); no API, schema or hosting change. Local checks were not run; hosted CI, merge and deployment are pending.

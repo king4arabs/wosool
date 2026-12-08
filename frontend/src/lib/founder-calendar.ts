@@ -134,8 +134,19 @@ export function ecosystemCalendarEntries(): CalendarEntry[] {
   }))
 }
 
+const regionRank: Record<EcosystemRegion, number> = { riyadh: 1, saudi: 2, gcc: 3, mena: 4, global: 5 }
+
+/** Saudi first: Wosool and Saudi calendar entries, then Riyadh, the rest of the Kingdom, GCC, MENA and the world. */
+export function calendarPriority(entry: CalendarEntry): number {
+  if (entry.kind === "international") return regionRank.global
+  if (entry.kind !== "ecosystem") return 0
+  return entry.ecosystem ? regionRank[entry.ecosystem.region] : regionRank.global
+}
+
+/** Entries on a day, Saudi first; entries of equal priority keep their existing order. */
 export function entriesOnDate(entries: CalendarEntry[], date: string): CalendarEntry[] {
   return entries.filter((entry) => entry.date <= date && (entry.endDate || entry.date) >= date)
+    .sort((a, b) => calendarPriority(a) - calendarPriority(b))
 }
 
 
