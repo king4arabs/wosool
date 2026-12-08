@@ -44,8 +44,8 @@ class SendWowRegistrationMail implements ShouldQueue
             if ($this->kind !== 'ticket' || $record->ticket_email_sent_at) return;
             $mail = new WosoolMail('wow-rsvp', 'أكمل حجز تذكرتك | EO Riyadh at a Glance', 'Complete your RSVP | EO Riyadh at a Glance', BilingualEmail::data(
                 ar: ['title' => 'أكمل حجز تذكرتك', 'lines' => [
-                    'الجمعة، ١٨ ديسمبر ٢٠٢٦ | ٤:٠٠ عصراً – ١١:٠٠ مساءً | المشتل، الرياض.',
-                    'الموقع: https://maps.app.goo.gl/FyYgXaJ7Lcz85TAdA',
+                    'الجمعة، ١٨ ديسمبر ٢٠٢٦ | ٤:٠٠ عصراً – ١١:٠٠ مساءً | مدينة مسك، الرياض.',
+                    'الموقع: https://maps.app.goo.gl/ehQBpNZwBrGZ62Ln7',
                     'الزي: أزياء شتوية أنيقة. يفضل ارتداء ملابس شتوية دافئة خلال الفترة المسائية.',
                     'أكمل طلب الحضور في Luma بالبريد نفسه. الحضور بعد موافقة المنظمين.',
                     'لتفعيل عضوية وصول، أكّد بريدك وأكمل طلب العضوية عبر https://wosool.org/onboarding.',
@@ -53,8 +53,8 @@ class SendWowRegistrationMail implements ShouldQueue
                     ...($record->eo_interest ? ['تم تسجيل اهتمامك بعضوية EO.'] : []),
                 ]],
                 en: ['title' => 'Complete your RSVP', 'lines' => [
-                    'Friday, December 18, 2026 | 4:00 PM – 11:00 PM | Almashtal, Riyadh.',
-                    'Directions: https://maps.app.goo.gl/FyYgXaJ7Lcz85TAdA',
+                    'Friday, December 18, 2026 | 4:00 PM – 11:00 PM | Misk City, Riyadh.',
+                    'Directions: https://maps.app.goo.gl/ehQBpNZwBrGZ62Ln7',
                     'Dress code: smart casual winter attire. Warm clothing is recommended for the evening.',
                     'Use the same email on Luma. Admission requires organizer approval.',
                     'To activate Wosool membership, verify your email and complete your application at https://wosool.org/onboarding.',

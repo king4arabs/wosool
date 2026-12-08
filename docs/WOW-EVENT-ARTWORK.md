@@ -75,4 +75,14 @@ The organizer moved the event to **Almashtal, Riyadh** (المشتل، الري�
 - Migration `2026_12_07_210000_move_wow_event_to_almashtal.php` updates the canonical record field by field, only where the previous published value is still present. The event id, slug, ICS UID, Luma URL, registrations, approvals and partner roster are preserved. The ICS sequence is 6.
 - The Riyadh Golf Club logo remains in the partner roster pending an organizer decision. The Luma listing is managed outside this repository and must be updated by the organizer.
 
+## Misk City venue — 8 December 2026
+
+The owner moved the event to **Misk City, Riyadh** (مدينة مسك، الرياض; Mohammed Bin Salman Nonprofit City), superseding Almashtal above. Date, hours, agenda, dress code and artwork are unchanged. Directions: <https://maps.app.goo.gl/ehQBpNZwBrGZ62Ln7> (also encoded in `location.svg`).
+
+- `partners/misk-city.png` is the owner-supplied Mohammed Bin Salman Nonprofit City logo with its white background removed, cropped and scaled to 340×88. It replaces the Riyadh Golf Club logo in the roster; `riyadh-golf-club.png` is kept unused until the production roster no longer references it.
+- Migration `2026_12_08_150000_move_wow_event_to_misk_city.php` changes venue fields only where the Almashtal values are still present and swaps the roster entry in place. The ICS sequence is 7.
+- The hero remains the illustrated winter-evening artwork; replace it with an authorized Misk City photograph if the organizer supplies one. The Luma listing must be updated by the organizer.
+
+The release checks below apply with the Misk City venue, map link and logo.
+
 Release checks after deployment: Arabic and English page at 390px and desktop width; venue card, hero button and QR code open the map link; hero shows 4:00 PM – 11:00 PM; `/events/wow-2026/event.ics` starts at 13:00 UTC; `/api/v1/events/eo-riyadh-wow-2026` returns the new location, `starts_at` 13:00 UTC and Arabic text; registration, OTP and ticket email on a controlled inbox; existing registration count unchanged before and after `php artisan migrate --force`; social preview shows the new image; `node scripts/production-smoke.mjs`.

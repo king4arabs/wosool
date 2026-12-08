@@ -18,7 +18,7 @@ export const glanceEventPartners: EventPartner[] = [
   localPartner('Monsha’at', '/partner-ecosystem/monshaat-official.png', 'https://www.monshaat.gov.sa/en'),
   localPartner('PICNIC', '/events/wow-2026/partners/picnic.png', 'https://picnic.sa/'),
   localPartner('AXN Events', '/events/wow-2026/partners/axn-events.png', 'https://www.weareaxn.com/'),
-  localPartner('Riyadh Golf Club', '/events/wow-2026/partners/riyadh-golf-club.png', 'https://riyadhgolf.com/'),
+  localPartner('Mohammed Bin Salman Nonprofit City', '/events/wow-2026/partners/misk-city.png', 'https://miskcity.sa/'),
 ]
 
 export function eventPartnersForDisplay(
