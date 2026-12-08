@@ -39,6 +39,15 @@ export function safeNewsUrl(value?: string) {
   } catch { return undefined }
 }
 
+/** Editorial pillars: every new story carries at least one of these tags. See docs/WEEKLY-NEWSROOM.md. */
+export const NEWS_PILLARS = ["Entrepreneurship", "Private investment", "Community"] as const
+/** Pillar tagging is enforced for stories published from this date. */
+export const NEWS_PILLARS_SINCE = "2026-12-01"
+
+export function newsPillars(item: Pick<NewsItem, "tags">) {
+  return NEWS_PILLARS.filter(pillar => (item.tags ?? []).includes(pillar))
+}
+
 export const NEWS_REGIONS = ["saudi", "gcc", "mena", "global"] as const
 export type NewsRegion = (typeof NEWS_REGIONS)[number]
 

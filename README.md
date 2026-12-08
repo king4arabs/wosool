@@ -23,7 +23,7 @@ Wosool is an Arabic/English founders platform connecting Saudi Arabia, the GCC, 
 | Community account | [Registration](https://wosool.org/register) · [Registration QA](docs/REGISTRATION-QA.md) |
 | Events | [Calendar and events](https://wosool.org/events) · [EO Riyadh at a Glance](https://wosool.org/events/eo-riyadh-wow-2026) · [Event artwork and release checks](docs/WOW-EVENT-ARTWORK.md) |
 | Accelerator | [EOA](https://wosool.org/eoa) · [Operations](docs/EOA.md) |
-| News and ecosystem | [News](https://wosool.org/news) · [Partners](https://wosool.org/partners) |
+| News and ecosystem | [News](https://wosool.org/news) · [Partners](https://wosool.org/partners) · [Newsroom rules and sources](docs/WEEKLY-NEWSROOM.md#editorial-focus-and-source-priority) |
 | Administration | [Operations guide](docs/ADMIN-OPERATIONS.md) · `/admin/services` |
 
 Account identity, community membership, Accelerator admission, event attendance and administrator permissions are independent. Event registration must not grant membership or publish a founder profile. Community registration requires email verification and administrator review. See the linked workflow guides for the specific approval boundaries.
@@ -35,6 +35,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 - [Roadmap](ROADMAP.md): priorities and work not yet completed.
 - [Historical README updates](docs/history/README-UPDATES-2026-11-24.md): preserved editorial and engineering reports.
 - [Research and source evidence](docs/research/): dated founder, company and news verification.
+- [Newsroom focus and sources](docs/WEEKLY-NEWSROOM.md#editorial-focus-and-source-priority): entrepreneurship, private investment and community; Saudi first; Zero to One and Jawlah checked daily; a reference on every story. Latest update: [8 December 2026](docs/research/NEWS-SOURCES-2026-12-08.md).
 - [Latest Saudi founder review](docs/research/FOUNDER-REVIEW-2026-12-01.md): current official Mozn leadership and website evidence.
 - [Documentation update standard](docs/DOCUMENTATION-STANDARD.md): requirements for every material change.
 

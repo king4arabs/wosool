@@ -1,5 +1,58 @@
 [
   {
+    "publishedOn": "2026-12-08",
+    "stories": [
+      {
+        "title": {
+          "en": "National Water Company buys a quarter of a KAUST-licensed water startup",
+          "ar": "المياه الوطنية تستحوذ على ربع شركة ناشئة تعتمد تقنية مرخصة من كاوست"
+        },
+        "update": {
+          "en": "On 3 December, Jawlah reported that National Water Company paid SAR 20 million for 25% of a Saudi startup building decentralized wastewater treatment. The technology is licensed from KAUST, and the report calls it the company’s first direct commercial investment.",
+          "ar": "ذكرت جولة في 3 ديسمبر أن شركة المياه الوطنية دفعت 20 مليون ريال مقابل 25% من «نورين»، وهي شركة ناشئة سعودية تطوّر حلولًا لمعالجة مياه الصرف اللامركزية. والتقنية مرخصة من كاوست، ويصف الخبر الصفقة بأنها أول استثمار تجاري مباشر للشركة."
+        },
+        "insight": {
+          "en": "If a large operator is already piloting your product, ask early whether it invests in suppliers. A customer that has tested the technology can value it faster than a fund seeing it for the first time.",
+          "ar": "إذا كانت جهة تشغيلية كبرى تجرّب منتجك بالفعل، فاسأل مبكرًا عمّا إذا كانت تستثمر في مورّديها. العميل الذي اختبر التقنية ميدانيًا يستطيع تقييمها أسرع من صندوق يراها لأول مرة."
+        },
+        "sourceName": "جولة · Jawlah",
+        "sourceUrl": "https://jawlah.co/69055"
+      },
+      {
+        "title": {
+          "en": "Supply-chain financing opens for suppliers of Aramco and Saudi Energy",
+          "ar": "تمويل سلاسل الإمداد متاح لمورّدي أرامكو السعودية والسعودية للطاقة"
+        },
+        "update": {
+          "en": "On 1 December, Zero to One reported that Manafa launched a programme with the Saudi Industrial Development Fund. Suppliers can have approved invoices financed by banks through its platform, which runs within the Saudi Central Bank’s regulatory sandbox. Limits and fees were not published.",
+          "ar": "ذكر صفر لواحد في 1 ديسمبر أن منافع أطلقت برنامجًا مع صندوق التنمية الصناعية السعودي. ويتيح البرنامج للمورّدين تمويل فواتيرهم المعتمدة من البنوك عبر منصتها التي تعمل ضمن البيئة التجريبية التشريعية للبنك المركزي السعودي. ولم تُنشر حدود التمويل أو الرسوم."
+        },
+        "insight": {
+          "en": "Compare the cost of financing an approved invoice with what a 60- or 90-day wait costs you in missed orders. Ask for the fee and the limit in writing before relying on it for payroll.",
+          "ar": "قارن تكلفة تمويل الفاتورة المعتمدة بما يكلّفك انتظار 60 أو 90 يومًا من طلبات فائتة. واطلب الرسوم وحد التمويل كتابةً قبل الاعتماد عليه في صرف الرواتب."
+        },
+        "sourceName": "صفر لواحد · Zero to One",
+        "sourceUrl": "https://zto.sa/7190"
+      },
+      {
+        "title": {
+          "en": "Moody’s and SIMAH agree to invest in Saudi rating agency Tasnif",
+          "ar": "موديز وسمة تتفقان على الاستثمار في وكالة Tasnif السعودية للتصنيف الائتماني"
+        },
+        "update": {
+          "en": "On 7 December, Jawlah reported an agreement for Moody’s and SIMAH to take a minority stake in Tasnif, described as the first locally licensed credit rating agency. It awaits regulatory approval, and the stake and price were not disclosed.",
+          "ar": "ذكرت جولة في 7 ديسمبر اتفاق موديز وسمة على الاستحواذ على حصة أقلية في Tasnif، التي توصف بأنها أول وكالة تصنيف ائتماني مرخصة محليًا. وتنتظر الصفقة موافقة الجهات التنظيمية، ولم يُعلن حجم الحصة أو سعرها."
+        },
+        "insight": {
+          "en": "If you expect to borrow in the next two years, keep audited accounts and a clean repayment record now. Lenders and rating agencies read the same history.",
+          "ar": "إذا كنت تتوقع الاقتراض خلال العامين المقبلين، فاحرص من الآن على قوائم مالية مدققة وسجل سداد منتظم؛ فالمموّلون ووكالات التصنيف يقرؤون السجل نفسه."
+        },
+        "sourceName": "جولة · Jawlah",
+        "sourceUrl": "https://jawlah.co/69235"
+      }
+    ]
+  },
+  {
     "publishedOn": "2026-12-02",
     "stories": [
       {
