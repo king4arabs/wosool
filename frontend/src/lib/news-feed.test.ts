@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { relatedNews, curatedNews, mergeNews, companyMatches, safeNewsUrl, newsDate } from "./news-feed"
+import { relatedNews, curatedNews, mergeNews, companyMatches, safeNewsUrl, newsDate, newsPillars, NEWS_PILLARS_SINCE } from "./news-feed"
 import { companyAliases, newsFounders } from "./founder-spotlight"
 import { getLocalizedNewsContent } from "./news-content"
 import type { NewsItem } from "../types"
@@ -61,6 +61,20 @@ test("Saudi and GCC coverage carries region, key facts and Arabic key facts", ()
   for (const item of regional) {
     assert.ok((item.keyFacts?.length ?? 0) >= 3, item.slug)
     assert.equal(item.translations?.ar.keyFacts?.length, item.keyFacts?.length, item.slug)
+  }
+})
+
+test("new stories carry an editorial pillar and a reference, with Saudi coverage leading", () => {
+  const recent = curatedNews.filter(item => item.publishedAt >= NEWS_PILLARS_SINCE)
+  assert.ok(recent.length >= 10)
+  for (const item of recent) {
+    assert.ok(newsPillars(item).length >= 1, `${item.slug} needs an Entrepreneurship, Private investment or Community tag`)
+    assert.ok(safeNewsUrl(item.sourceUrl) && item.sourceName, item.slug)
+  }
+  const regions = recent.map(item => item.region)
+  assert.ok(regions.filter(region => region === "saudi").length >= regions.filter(region => region === "gcc").length)
+  for (const host of ["zto.sa", "jawlah.co"]) {
+    assert.ok(recent.some(item => new URL(item.sourceUrl!).hostname.endsWith(host)), `${host} should be represented in current coverage`)
   }
 })
 

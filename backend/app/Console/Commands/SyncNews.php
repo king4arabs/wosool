@@ -26,8 +26,17 @@ class SyncNews extends Command
 
     private const FEEDS = [
         [
+            // Saudi startup and investment news; feed format checked on 8 December 2026.
+            'url' => 'https://zto.sa/feed',
+            'name' => 'Zero to One',
+            'hosts' => ['zto.sa', 'www.zto.sa'],
+            'image_hosts' => ['zto.sa', 'www.zto.sa'],
+            'verified' => true,
+        ],
+        [
             'url' => 'https://www.microsoft.com/en-us/startups/blog/feed/',
             'name' => 'Microsoft for Startups',
+            'verified' => true,
             'hosts' => ['www.microsoft.com'],
             'image_hosts' => ['www.microsoft.com'],
         ],
@@ -58,7 +67,7 @@ class SyncNews extends Command
         $companyNames = CompanyProfile::query()->where('is_public', true)->pluck('name')->all();
 
         foreach (self::FEEDS as $feed) {
-            if ($feed['name'] !== 'Microsoft for Startups' && ! $this->option('include-unverified')) {
+            if (! ($feed['verified'] ?? false) && ! $this->option('include-unverified')) {
                 continue;
             }
 
