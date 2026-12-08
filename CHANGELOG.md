@@ -1,3 +1,10 @@
+## EO Riyadh at a Glance hero uses the Misk City evening view — 2026-12-08
+
+- **Owner request:** the hero background on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) now shows the owner-supplied evening architectural rendering of Misk City (`frontend/public/events/wow-2026/hero-misk-city.jpg`, 1600×985 JPEG resized from the supplied 2480×1526 image) in place of the illustrated winter-evening garden.
+- **Scope:** hero background only. The existing contrast overlays, logo, text and buttons are unchanged; the focal point is adjusted so the building stays visible on phones and desktop. The events index feature, card fallback, Open Graph image and `cover_image_url` still use `hero-winter-evening.jpg`.
+- **Asset note:** the image is a rendering, not a photograph of the event, and is used as supplied by the owner; reuse permission was not independently verified. See the [artwork and release guide](docs/WOW-EVENT-ARTWORK.md#misk-city-hero-background--8-december-2026).
+- **Checks (local, source only):** static composites of the hero at 1440px and 390px with the existing overlays reviewed for text contrast. Lint, type-check, unit tests, production build and browser checks were not run. No schema, API, dependency or deployment change. Not deployed.
+
 ## Newsroom: Saudi-first sources, three pillars and a reference on every story — 2026-12-08
 
 - **Owner request:** keep the news current and about entrepreneurship, private investment and community, Saudi first, with Zero to One (zto.sa) and Jawlah (jawlah.co) as priority sources, and always add a reference.
