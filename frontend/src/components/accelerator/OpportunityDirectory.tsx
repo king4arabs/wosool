@@ -13,6 +13,7 @@ import { sessionFetch } from "@/lib/session-request";
 import {
   arrangeOpportunities,
   opportunityCatalog,
+  opportunityIntro,
   type Opportunity,
 } from "@/lib/opportunity-catalog";
 import { LegacyOpportunityDetails } from "./LegacyOpportunityDetails";
@@ -222,13 +223,10 @@ export function OpportunityDirectory({ slug }: { slug?: string }) {
               ? ar
                 ? item.title_ar
                 : item.title_en
-              : t("علاقات تفتح لك الأبواب.", "Connections that open doors.")}
+              : opportunityIntro[ar ? "ar" : "en"].title}
           </h1>
           <p className="gateway-lead">
-            {t(
-              "استثمار، علاقات، ومزايا تدفع شركتك للأمام.",
-              "Capital, connections and benefits to move your business forward.",
-            )}
+            {opportunityIntro[ar ? "ar" : "en"].lead}
           </p>
         </div>
         {item ? (
