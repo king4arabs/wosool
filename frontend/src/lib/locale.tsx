@@ -28,7 +28,10 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY) as Locale | null
-      if (stored && localeOptions.some((option) => option.code === stored)) setLocaleState(stored)
+      // A transition lets sections that are still hydrating (for example behind Suspense on /news)
+      // finish against the server's Arabic HTML before the saved language is applied; switching
+      // urgently made them hydrate in the new language and fail with a text mismatch.
+      if (stored && localeOptions.some((option) => option.code === stored)) React.startTransition(() => setLocaleState(stored))
     } catch {
       // Language switching remains available when browser storage is disabled.
     }

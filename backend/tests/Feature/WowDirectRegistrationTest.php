@@ -103,10 +103,10 @@ class WowDirectRegistrationTest extends TestCase
             'starts_at' => '2026-12-18 13:00:00',
             'ends_at' => '2026-12-18 20:00:00',
             'timezone' => 'Asia/Riyadh',
-            'location' => 'Misk City, Riyadh',
-            'venue_name' => 'Misk City',
+            'location' => 'Misk City, Hena Experience Center',
+            'venue_name' => 'Hena Experience Center',
             'city' => 'Riyadh',
-            'google_maps_url' => 'https://maps.app.goo.gl/ehQBpNZwBrGZ62Ln7',
+            'google_maps_url' => 'https://maps.app.goo.gl/ixQDoptVQPPJrTvn9',
             'cover_image_url' => 'https://wosool.org/events/wow-2026/hero-winter-evening.jpg',
         ]);
         $event = \Illuminate\Support\Facades\DB::table('events')->where('slug', 'eo-riyadh-wow-2026')->first();
@@ -134,6 +134,41 @@ class WowDirectRegistrationTest extends TestCase
         $this->assertSame('Edited by an administrator.', $after->description);
         $this->assertSame($before->rsvp_settings, $after->rsvp_settings);
         $this->assertSame($before->sponsor_partner_blocks ?? null, $after->sponsor_partner_blocks ?? null);
+    }
+
+    public function test_hena_experience_center_migration_updates_published_values_and_keeps_admin_edits(): void
+    {
+        $event = fn () => \Illuminate\Support\Facades\DB::table('events')->where('slug', 'eo-riyadh-wow-2026');
+        $before = $event()->first();
+        $migration = require database_path('migrations/2026_12_10_120000_move_wow_event_to_hena_experience_center.php');
+
+        // Previous published Misk City values move to the Hena Experience Center wording and link.
+        $event()->update([
+            'location' => 'Misk City, Riyadh', 'venue_name' => 'Misk City',
+            'google_maps_url' => 'https://maps.app.goo.gl/ehQBpNZwBrGZ62Ln7',
+            'translations' => json_encode(['ar' => ['location' => 'مدينة مسك، الرياض']], JSON_UNESCAPED_UNICODE),
+            'description' => 'Edited by an administrator.',
+        ]);
+        $migration->up();
+        $migration->up();
+        $after = $event()->first();
+        $this->assertSame($before->id, $after->id);
+        $this->assertSame('Misk City, Hena Experience Center', $after->location);
+        $this->assertSame('Hena Experience Center', $after->venue_name);
+        $this->assertSame('https://maps.app.goo.gl/ixQDoptVQPPJrTvn9', $after->google_maps_url);
+        $this->assertSame('مدينة مسك، مركز هنا للتجارب', json_decode($after->translations, true)['ar']['location']);
+        $this->assertSame('Edited by an administrator.', $after->description);
+        $this->assertSame($before->starts_at, $after->starts_at);
+        $this->assertSame($before->rsvp_settings, $after->rsvp_settings);
+        $this->assertSame($before->sponsor_partner_blocks ?? null, $after->sponsor_partner_blocks ?? null);
+
+        // A venue an administrator has since changed is left alone.
+        $event()->update(['location' => 'Admin venue', 'venue_name' => 'Admin hall', 'google_maps_url' => 'https://example.test/map']);
+        $migration->up();
+        $kept = $event()->first();
+        $this->assertSame('Admin venue', $kept->location);
+        $this->assertSame('Admin hall', $kept->venue_name);
+        $this->assertSame('https://example.test/map', $kept->google_maps_url);
     }
 
     public function test_misk_city_migration_swaps_the_venue_and_golf_logo_and_keeps_admin_edits(): void
