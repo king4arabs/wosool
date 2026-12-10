@@ -53,6 +53,7 @@ test('moderator and special-thanks entries are bilingual and complete', () => {
     assert.ok(person.nameEn.trim() && person.roleEn.trim(), person.nameEn)
     assert.match(person.nameAr, /[\u0600-\u06FF]/, person.nameEn)
     assert.match(person.roleAr, /[\u0600-\u06FF]/, person.nameEn)
+    assert.ok(existsSync(new URL(`../../public${person.image}`, import.meta.url)), person.nameEn)
   }
 })
 
