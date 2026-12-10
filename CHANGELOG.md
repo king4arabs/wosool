@@ -1,3 +1,8 @@
+## EO Riyadh at a Glance: daytime hero image — 2026-12-10
+
+- **Owner update:** the hero on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) now uses the owner-supplied daytime rendering of Misk City (`frontend/public/events/wow-2026/hero-misk-city-day.jpg`, 1344×756) in place of the evening rendering, which is removed. The dark gradient over the hero is unchanged. The events index card and social preview image are not changed. Reuse permission for the rendering was not independently verified. See the [artwork guide](docs/WOW-EVENT-ARTWORK.md#daytime-hero--10-december-2026).
+- **Checks (local, source only):** frontend unit tests 534/534 and type-check passed. The hero was viewed on a local dev server in English at 1440px and 320px and Arabic at 390px and 768px: the image loads, text is readable over the gradient, no horizontal scroll, no page errors. At desktop widths the logo inside the rendering shows faintly behind the EO Riyadh logo. Lint, the production build and the accessibility browser gate were not run. Not deployed.
+
 ## EO Riyadh at a Glance: portrait for Aiman Said — 2026-12-10
 
 - **Owner update:** the "About the EO experience" short-talk card on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) now shows the owner-supplied portrait of Aiman Said (`frontend/public/events/wow-2026/speakers/aiman-said.webp`, cropped square to 384×384) instead of initials. Reuse permission was not independently verified.
