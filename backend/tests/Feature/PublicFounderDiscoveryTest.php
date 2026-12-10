@@ -38,6 +38,33 @@ class PublicFounderDiscoveryTest extends TestCase
         $this->getJson('/api/v1/founders/'.$profiles[27]->slug)->assertNotFound();
     }
 
+    public function test_directory_rotates_inside_each_region_per_visit_and_pages_without_repeats(): void
+    {
+        $saudi = collect(range(1, 30))->map(fn ($n) => $this->founder('saudi-'.$n))->sortBy('founder_uid')->values();
+        $gulf = collect(range(1, 5))->map(fn ($n) => $this->founder('gulf-'.$n, ['country_code' => 'AE']))->sortBy('founder_uid')->values();
+        $this->founder('hidden', ['is_public' => false]);
+        $start = $saudi[20]->founder_uid;
+        $expected = $saudi->slice(20)->concat($saudi->take(20))->pluck('slug')
+            ->concat($gulf->filter(fn ($p) => $p->founder_uid >= $start)->concat($gulf->filter(fn ($p) => $p->founder_uid < $start))->pluck('slug'))->all();
+
+        $url = '/api/v1/founders?per_page=24&start='.$start;
+        $response = $this->getJson($url)->assertOk();
+        $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
+        $first = $response->json('data');
+        $second = $this->getJson($url.'&page=2')->assertOk()->json('data');
+        $this->assertSame($expected, array_column([...$first, ...$second], 'slug'));
+        // The same visit repeats its order; another start point opens on different cards.
+        $this->assertSame(array_column($first, 'slug'), array_column($this->getJson($url)->json('data'), 'slug'));
+        $other = $this->getJson('/api/v1/founders?per_page=24&start='.$saudi[5]->founder_uid)->assertOk()->json('data');
+        $this->assertSame($saudi[5]->slug, $other[0]['slug']);
+        $this->assertNotSame(array_column($first, 'slug'), array_column($other, 'slug'));
+
+        // Search and exact card links keep the default order; a malformed start is rejected.
+        $default = array_column($this->getJson('/api/v1/founders?per_page=24&search=saudi')->assertOk()->json('data'), 'slug');
+        $this->assertSame($default, array_column($this->getJson('/api/v1/founders?per_page=24&search=saudi&start='.$start)->assertOk()->json('data'), 'slug'));
+        $this->getJson('/api/v1/founders?start=invalid')->assertUnprocessable();
+    }
+
     public function test_empty_directory_and_invalid_cursor_are_distinct(): void
     {
         $this->getJson('/api/v1/founders/discover/cards?start=00000000-0000-4000-8000-000000000000')
