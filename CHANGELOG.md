@@ -1,3 +1,8 @@
+## EO Riyadh at a Glance: Arabic titles and panel label — 2026-12-10
+
+- **Owner corrections:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the Arabic names now read "الأستاذ نبيل النور برهانو" (speaker) and "الأستاذ لؤي الألفي" (special thanks). The panel is labelled "جلسة حوارية خاصة" / "Special discussion panel", and the owner confirmed the Arabic panel title and line. English names are unchanged.
+- **Checks (local, source only):** frontend unit tests, type-check and lint of the changed files passed; the Arabic page was viewed on a local dev server at 390px. The production build was not run. Not deployed.
+
 ## EO Riyadh at a Glance: discussion panel title — 2026-12-10
 
 - **Owner update:** the founder panel on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) is titled "From First Break to Breakthrough: Who Opened the Door?" with the line "Founders from the power of community to win the first customer and reach the next market". It appears in the 3:00 PM agenda slot and in a title card above the speakers. English is the owner's wording; the Arabic is a translation pending owner confirmation (`glancePanel` in `frontend/src/lib/glance-speakers.ts`).
