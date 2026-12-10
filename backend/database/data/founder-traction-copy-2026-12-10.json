@@ -1,0 +1,486 @@
+[
+  {
+    "company_key": "aila",
+    "en": {
+      "from": "US$3m pre-Series A funding announced 19 August 2026; investment capital, not revenue.",
+      "to": "US$3m pre-Series A funding announced 19 August 2026."
+    },
+    "ar": {
+      "from": "تمويل ما قبل المرحلة «أ» بقيمة 3 ملايين دولار أُعلن في 19 أغسطس 2026؛ رأس مال استثماري وليس إيرادات.",
+      "to": "تمويل ما قبل المرحلة «أ» بقيمة 3 ملايين دولار أُعلن في 19 أغسطس 2026."
+    }
+  },
+  {
+    "company_key": "airev-agentic-ai-uae",
+    "en": {
+      "from": "AIREV reported more than four million OnDemand users and 300 specialised AI agents in November 2026; these are reported usage metrics, not revenue.",
+      "to": "AIREV reported more than four million OnDemand users and 300 specialised AI agents in November 2026."
+    },
+    "ar": {
+      "from": "ذكرت «أيريف» في نوفمبر 2026 تجاوز مستخدمي «OnDemand» أربعة ملايين وأكثر من 300 وكيل ذكاء اصطناعي متخصص؛ وهي مؤشرات استخدام معلنة وليست إيرادات.",
+      "to": "ذكرت «أيريف» في نوفمبر 2026 تجاوز مستخدمي «OnDemand» أربعة ملايين وأكثر من 300 وكيل ذكاء اصطناعي متخصص."
+    }
+  },
+  {
+    "company_key": "brkz",
+    "en": {
+      "from": "As reported by BRKZ on 14 September 2026: over 1,500 contracting companies, about 2,100 suppliers and over US$133M in cumulative building-material sales through the platform (transaction value, not BRKZ revenue).",
+      "to": "As reported by BRKZ on 14 September 2026: over 1,500 contracting companies, about 2,100 suppliers and over US$133M in cumulative building-material sales through the platform."
+    },
+    "ar": {
+      "from": "وفق إفصاح «بركز» في 14 سبتمبر 2026: أكثر من 1500 شركة مقاولات ونحو 2100 مورد، ومبيعات مواد بناء تراكمية عبر المنصة تتجاوز 133 مليون دولار (قيمة معاملات وليست إيرادات للشركة).",
+      "to": "وفق إفصاح «بركز» في 14 سبتمبر 2026: أكثر من 1500 شركة مقاولات ونحو 2100 مورد، ومبيعات مواد بناء تراكمية عبر المنصة تتجاوز 133 مليون دولار."
+    }
+  },
+  {
+    "company_key": "cashin",
+    "en": {
+      "from": "SAR 60m (approximately US$16m) Series A announced 16 February 2026 led by Impact46; not revenue.",
+      "to": "SAR 60m (approximately US$16m) Series A announced 16 February 2026, led by Impact46."
+    },
+    "ar": {
+      "from": "جولة «أ» بقيمة 60 مليون ريال (نحو 16 مليون دولار) أُعلنت في 16 فبراير 2026 بقيادة إمباكت46؛ وليست إيرادات.",
+      "to": "جولة «أ» بقيمة 60 مليون ريال (نحو 16 مليون دولار) أُعلنت في 16 فبراير 2026 بقيادة إمباكت46."
+    }
+  },
+  {
+    "company_key": "connect-money-egypt",
+    "en": {
+      "from": "On 19 November 2026 Connect Money reported issuing over 300,000 cards in six sectors. This company-reported card count is neither revenue nor a count of unique active users.",
+      "to": "On 19 November 2026 Connect Money reported issuing over 300,000 cards in six sectors."
+    },
+    "ar": {
+      "from": "أعلنت «كونكت موني» في 19 نوفمبر 2026 إصدار أكثر من 300 ألف بطاقة في ستة قطاعات. هذا الرقم المعلن من الشركة لا يمثل إيرادات ولا عدد المستخدمين النشطين الفريدين.",
+      "to": "أعلنت «كونكت موني» في 19 نوفمبر 2026 إصدار أكثر من 300 ألف بطاقة في ستة قطاعات."
+    }
+  },
+  {
+    "company_key": "daleela-motherbeing",
+    "en": {
+      "from": "The CEO said on 16 November 2026 that Daleela had more than 430,000 registered users. Company-reported registrations are not audited revenue or patient outcomes.",
+      "to": "The CEO said on 16 November 2026 that Daleela had more than 430,000 registered users."
+    },
+    "ar": {
+      "from": "صرح الرئيس التنفيذي في 16 نوفمبر 2026 بوجود أكثر من 430 ألف مستخدمة مسجلة، وهو رقم معلن من الشركة وليس إيرادات مدققة أو نتائج علاجية مثبتة.",
+      "to": "صرح الرئيس التنفيذي في 16 نوفمبر 2026 بوجود أكثر من 430 ألف مستخدمة مسجلة."
+    }
+  },
+  {
+    "company_key": "edfapay",
+    "en": {
+      "from": "Company reports a $5M pre-Series A investment round in 2024; funding, not operating revenue.",
+      "to": "Company reports a $5M pre-Series A investment round in 2024."
+    },
+    "ar": {
+      "from": "تعلن الشركة جولة استثمارية قبل المرحلة أ بقيمة 5 ملايين دولار في 2024؛ وهي تمويل وليست إيرادات تشغيلية.",
+      "to": "تعلن الشركة جولة استثمارية قبل المرحلة أ بقيمة 5 ملايين دولار في 2024."
+    }
+  },
+  {
+    "company_key": "ejari",
+    "en": {
+      "from": "Company-reported expanded Shariah-compliant rental warehouse facility of up to US$50m in November 2026 and service in more than 40 Saudi cities; a financing capacity, not equity or revenue.",
+      "to": "Expanded its Shariah-compliant rental financing facility to up to US$50m in November 2026 and serves more than 40 Saudi cities."
+    },
+    "ar": {
+      "from": "توسيع تسهيل ائتماني لتمويل الإيجارات متوافق مع الشريعة إلى سقف 50 مليون دولار في نوفمبر 2026، وخدمة أكثر من 40 مدينة وفق الشركة؛ وهو سقف تمويل لا أسهم أو إيرادات.",
+      "to": "وسّعت تسهيل تمويل الإيجارات المتوافق مع الشريعة إلى سقف 50 مليون دولار في نوفمبر 2026 وتخدم أكثر من 40 مدينة سعودية."
+    }
+  },
+  {
+    "company_key": "flyakeed",
+    "en": {
+      "from": "Wamda reported more than 150 Saudi corporate customers in September 2026, a reported client count, not revenue.",
+      "to": "Wamda reported more than 150 Saudi corporate customers in September 2026."
+    },
+    "ar": {
+      "from": "ذكرت «ومضة» وجود أكثر من 150 شركة عميلة في السعودية في سبتمبر 2026؛ وهذا ليس رقماً للإيرادات.",
+      "to": "ذكرت «ومضة» وجود أكثر من 150 شركة عميلة في السعودية في سبتمبر 2026."
+    }
+  },
+  {
+    "company_key": "glasspoint",
+    "en": {
+      "from": "GlassPoint announced $24 million in additional investment on 17 November 2026, bringing its reported 2026 funding to $44 million. Its Ma’aden Solar I project targets 500 MWth of continuous thermal output; this is designed capacity, not operating output.",
+      "to": "GlassPoint announced $24 million in additional investment on 17 November 2026, bringing its reported 2026 funding to $44 million. Its Ma’aden Solar I project is designed for 500 MWth of continuous thermal output."
+    },
+    "ar": {
+      "from": "أعلنت الشركة في 17 نوفمبر 2026 استثماراً إضافياً بقيمة 24 مليون دولار، ليبلغ التمويل المعلن في 2026 نحو 44 مليون دولار. ويستهدف مشروع معادن سولار 1 قدرة حرارية مستمرة تبلغ 500 ميغاواط حراري، وهي قدرة تصميمية وليست إنتاجاً فعلياً.",
+      "to": "أعلنت الشركة في 17 نوفمبر 2026 استثماراً إضافياً بقيمة 24 مليون دولار، ليبلغ التمويل المعلن في 2026 نحو 44 مليون دولار. وصُمم مشروع معادن سولار 1 لقدرة حرارية مستمرة تبلغ 500 ميغاواط حراري."
+    }
+  },
+  {
+    "company_key": "imena-holding",
+    "en": {
+      "from": "iMENA reported on 16 November 2026 that its marketplaces collectively serve over 100 million users across more than 20 MENA countries, and that it completed a SAR 802m capital increase in two tranches. These group-reported numbers are not revenue.",
+      "to": "iMENA reported on 16 November 2026 that its marketplaces collectively serve over 100 million users across more than 20 MENA countries, and that it completed a SAR 802m capital increase in two tranches."
+    },
+    "ar": {
+      "from": "ذكرت «آي مينا» في 16 نوفمبر 2026 أن منصاتها تخدم مجتمعةً أكثر من 100 مليون مستخدم في أكثر من 20 دولة بالمنطقة، وأنها استكملت زيادة رأس مال بقيمة 802 مليون ريال على شريحتين. ولا تمثل هذه المؤشرات المعلنة إيرادات.",
+      "to": "ذكرت «آي مينا» في 16 نوفمبر 2026 أن منصاتها تخدم مجتمعةً أكثر من 100 مليون مستخدم في أكثر من 20 دولة بالمنطقة، وأنها استكملت زيادة رأس مال بقيمة 802 مليون ريال على شريحتين."
+    }
+  },
+  {
+    "company_key": "journify",
+    "en": {
+      "from": "More than 100 businesses use the platform as reported by Journify in November 2026; customer count, not revenue.",
+      "to": "More than 100 businesses use the platform, as reported by Journify in November 2026."
+    },
+    "ar": {
+      "from": "أكثر من 100 شركة تستخدم المنصة وفق إفادة جورنيفي في نوفمبر 2026؛ عدد عملاء وليس إيرادات.",
+      "to": "أكثر من 100 شركة تستخدم المنصة وفق إفادة جورنيفي في نوفمبر 2026."
+    }
+  },
+  {
+    "company_key": "kalepa",
+    "en": {
+      "from": "US$75M Series B at US$470M valuation, announced November 2026; valuation is not revenue.",
+      "to": "US$75M Series B at a US$470M valuation, announced November 2026."
+    },
+    "ar": {
+      "from": "جولة السلسلة ب بقيمة 75 مليون دولار بتقييم 470 مليون دولار في نوفمبر 2026؛ التقييم ليس إيرادات.",
+      "to": "جولة السلسلة ب بقيمة 75 مليون دولار بتقييم 470 مليون دولار في نوفمبر 2026."
+    }
+  },
+  {
+    "company_key": "lahint",
+    "en": {
+      "from": "Company website reports 500+ companies and 35,000+ users served (reviewed October 2026).",
+      "to": "Company website reports 500+ companies and 35,000+ users served."
+    },
+    "ar": {
+      "from": "يعرض موقع الشركة خدمة أكثر من 500 شركة و35 ألف مستخدم؛ تمت المراجعة في أكتوبر 2026.",
+      "to": "يعرض موقع الشركة خدمة أكثر من 500 شركة و35 ألف مستخدم."
+    }
+  },
+  {
+    "company_key": "lambda-studios",
+    "en": {
+      "from": "US$1.3m financing led by Merak Capital, reported 12 November 2026. Merak reports millions of Roblox players, but audited player numbers or revenue were not disclosed.",
+      "to": "US$1.3m financing led by Merak Capital, reported 12 November 2026."
+    },
+    "ar": {
+      "from": "تمويل بقيمة 1.3 مليون دولار بقيادة «ميراك كابيتال» وفق تقرير 12 نوفمبر 2026. وتشير الجهة المستثمرة إلى ملايين اللاعبين على «روبلوكس» دون نشر أعداد مدققة أو إيرادات.",
+      "to": "تمويل بقيمة 1.3 مليون دولار بقيادة «ميراك كابيتال» وفق تقرير 12 نوفمبر 2026."
+    }
+  },
+  {
+    "company_key": "madeed",
+    "en": {
+      "from": "US$925,000 cumulative pre-seed funding as of May 2026, including a US$400,000 earlier tranche; not revenue.",
+      "to": "US$925,000 cumulative pre-seed funding as of May 2026, including a US$400,000 earlier tranche."
+    },
+    "ar": {
+      "from": "إجمالي تمويل قبل بذري 925 ألف دولار في مايو 2026، بما يشمل 400 ألف دولار سابقة؛ وليس إيرادات.",
+      "to": "إجمالي تمويل قبل بذري 925 ألف دولار في مايو 2026، بما يشمل 400 ألف دولار سابقة."
+    }
+  },
+  {
+    "company_key": "mamun",
+    "en": {
+      "from": "Just under US$20M in cumulative trade financing facilitated across 175+ facilities for 84 businesses by November 2026; transaction volume, not Mamun's revenue.",
+      "to": "Just under US$20M in cumulative trade financing facilitated across 175+ facilities for 84 businesses by November 2026."
+    },
+    "ar": {
+      "from": "تيسير تمويلات تجارية تراكمية تقل قليلًا عن 20 مليون دولار عبر أكثر من 175 تسهيلًا لـ84 شركة حتى نوفمبر 2026؛ وهي قيمة معاملات وليست إيرادات مأمون.",
+      "to": "تيسير تمويلات تجارية تراكمية تقل قليلًا عن 20 مليون دولار عبر أكثر من 175 تسهيلًا لـ84 شركة حتى نوفمبر 2026."
+    }
+  },
+  {
+    "company_key": "mamun",
+    "en": {
+      "from": "Just under US$20M of trade financing facilitated for 84 businesses as reported in November 2026 (transaction volume, not company revenue).",
+      "to": "Just under US$20M of trade financing facilitated for 84 businesses, as reported in November 2026."
+    },
+    "ar": {
+      "from": "تيسير تمويلات تجارية تقل قليلًا عن 20 مليون دولار لـ84 شركة وفق تقرير نوفمبر 2026 (معاملات وليست إيرادات الشركة).",
+      "to": "تيسير تمويلات تجارية تقل قليلًا عن 20 مليون دولار لـ84 شركة وفق تقرير نوفمبر 2026."
+    }
+  },
+  {
+    "company_key": "mercor",
+    "en": {
+      "from": "Mercor announced a US$750m Series D on 10 November 2026 at US$20bn valuation, including an employee tender of undisclosed size; financing and valuation are not company revenue.",
+      "to": "Mercor announced a US$750m Series D on 10 November 2026 at a US$20bn valuation, including an employee tender."
+    },
+    "ar": {
+      "from": "أعلنت «ميركور» في 10 نوفمبر 2026 جولة «د» بقيمة 750 مليون دولار عند تقييم 20 مليار دولار شملت شراء أسهم موظفين دون إعلان حصته؛ التمويل والتقييم ليسا إيرادات.",
+      "to": "أعلنت «ميركور» في 10 نوفمبر 2026 جولة «د» بقيمة 750 مليون دولار عند تقييم 20 مليار دولار شملت شراء أسهم موظفين."
+    }
+  },
+  {
+    "company_key": "multipolitan",
+    "en": {
+      "from": "US$2m pre-seed financing led by EmergentX was reported on 10 November 2026, at a company-reported US$25m pre-money valuation.",
+      "to": "US$2m pre-seed financing led by EmergentX, reported on 10 November 2026 at a US$25m pre-money valuation."
+    },
+    "ar": {
+      "from": "تمويل ما قبل البذرة بقيمة مليوني دولار بقيادة إيمرجنت إكس في تقرير 10 نوفمبر 2026، مع تقييم معلن قبل الاستثمار بقيمة 25 مليون دولار.",
+      "to": "تمويل ما قبل البذرة بقيمة مليوني دولار بقيادة إيمرجنت إكس في تقرير 10 نوفمبر 2026، بتقييم 25 مليون دولار قبل الاستثمار."
+    }
+  },
+  {
+    "company_key": "nooks",
+    "en": {
+      "from": "Nooks reported 2,000+ customer companies and 135% net revenue retention on 4 November 2026; revenue amount undisclosed.",
+      "to": "Nooks reported 2,000+ customer companies and 135% net revenue retention on 4 November 2026."
+    },
+    "ar": {
+      "from": "أعلنت «نوكس» في 4 نوفمبر 2026 تجاوز ألفي شركة عميلة وصافي احتفاظ بالإيرادات بنسبة 135%، دون إعلان قيمة الإيرادات.",
+      "to": "أعلنت «نوكس» في 4 نوفمبر 2026 تجاوز ألفي شركة عميلة وصافي احتفاظ بالإيرادات بنسبة 135%."
+    }
+  },
+  {
+    "company_key": "nugttah",
+    "en": {
+      "from": "Announced SAR 8.5M in seed funding in 2023; investment capital, not revenue.",
+      "to": "Announced SAR 8.5M in seed funding in 2023."
+    },
+    "ar": {
+      "from": "أعلنت جولة استثمارية تأسيسية بقيمة 8.5 مليون ريال في 2023؛ وهي تمويل استثماري وليست إيرادات.",
+      "to": "أعلنت جولة استثمارية تأسيسية بقيمة 8.5 مليون ريال في 2023."
+    }
+  },
+  {
+    "company_key": "omniops",
+    "en": {
+      "from": "OmniOps announced Bunyan Inference Hub on 11 November 2026. Its Saudi-hosted inference capabilities are company-reported, not independently verified adoption metrics.",
+      "to": "OmniOps announced Bunyan Inference Hub, with inference hosted in Saudi Arabia, on 11 November 2026."
+    },
+    "ar": {
+      "from": "أعلنت «أومني أوبس» منصة «بنيان» في 11 نوفمبر 2026. قدرات الاستدلال المستضاف داخل السعودية معلومات أعلنتها الشركة وليست أرقام استخدام مدققة.",
+      "to": "أعلنت «أومني أوبس» منصة «بنيان» للاستدلال المستضاف داخل السعودية في 11 نوفمبر 2026."
+    }
+  },
+  {
+    "company_key": "raff-retailtech",
+    "en": {
+      "from": "In its 25 August 2026 announcement, Raff reported enabling 900+ brands in nine countries, a company-reported activity metric, not revenue. Its US$1.7m pre-seed was financing, not sales.",
+      "to": "Raff reported enabling 900+ brands in nine countries in its 25 August 2026 announcement, alongside US$1.7m in pre-seed financing."
+    },
+    "ar": {
+      "from": "ذكرت «رفّ» في إعلان 25 أغسطس 2026 تمكين أكثر من 900 علامة تجارية في تسع دول؛ وهو نشاط معلن من الشركة وليس إيرادات. وتمويلها ما قبل البذري بقيمة 1.7 مليون دولار ليس مبيعات.",
+      "to": "ذكرت «رفّ» في إعلان 25 أغسطس 2026 تمكين أكثر من 900 علامة تجارية في تسع دول، إلى جانب تمويل ما قبل البذري بقيمة 1.7 مليون دولار."
+    }
+  },
+  {
+    "company_key": "rewaa",
+    "en": {
+      "from": "Rewaa reports more than 23,000 merchants using its platform (reviewed 23 November 2026).",
+      "to": "Rewaa reports more than 23,000 merchants using its platform."
+    },
+    "ar": {
+      "from": "تعلن «رواء» استخدام أكثر من 23 ألف تاجر لمنصتها؛ تمت المراجعة في 23 نوفمبر 2026.",
+      "to": "تعلن «رواء» استخدام أكثر من 23 ألف تاجر لمنصتها."
+    }
+  },
+  {
+    "company_key": "rime-physical-ai",
+    "en": {
+      "from": "RIME reported 6,000+ cameras connected to AI agents across GCC retail and service chains in August 2026; company-reported deployment, not revenue.",
+      "to": "RIME reported more than 6,000 cameras connected to AI agents across GCC retail and service chains in August 2026."
+    },
+    "ar": {
+      "from": "ذكرت «رايم» ربط أكثر من 6,000 كاميرا بوكلاء ذكاء اصطناعي في منشآت خليجية في أغسطس 2026؛ حجم نشر معلن من الشركة وليس إيرادات.",
+      "to": "ذكرت «رايم» ربط أكثر من 6,000 كاميرا بوكلاء ذكاء اصطناعي في منشآت خليجية في أغسطس 2026."
+    }
+  },
+  {
+    "company_key": "sabika-egypt",
+    "en": {
+      "from": "Sabika reports more than 120,000 users in its 16 November 2026 announcement. New financing amounts, participating investors and stages were not disclosed.",
+      "to": "Sabika reported more than 120,000 users in its 16 November 2026 announcement."
+    },
+    "ar": {
+      "from": "تقول «سبيكة» إن عدد مستخدميها تجاوز 120 ألفاً وفق إعلان 16 نوفمبر 2026. ولم تكشف مبالغ التمويل الجديد أو أسماء المستثمرين أو مراحل الجولات.",
+      "to": "تقول «سبيكة» إن عدد مستخدميها تجاوز 120 ألفاً وفق إعلان 16 نوفمبر 2026."
+    }
+  },
+  {
+    "company_key": "safqah-capital",
+    "en": {
+      "from": "US$15.2m equity seed financing announced by the company on 9 February 2026; not revenue.",
+      "to": "US$15.2m equity seed financing announced on 9 February 2026."
+    },
+    "ar": {
+      "from": "تمويل تأسيسي بحقوق ملكية بقيمة 15.2 مليون دولار أعلنته الشركة في 9 فبراير 2026؛ وليس إيرادًا.",
+      "to": "تمويل تأسيسي بحقوق ملكية بقيمة 15.2 مليون دولار أُعلن في 9 فبراير 2026."
+    }
+  },
+  {
+    "company_key": "sav-fintech",
+    "en": {
+      "from": "US$3.5m pre-Series A funding announced September 2026; financing, not revenue.",
+      "to": "US$3.5m pre-Series A funding announced September 2026."
+    },
+    "ar": {
+      "from": "تمويل بقيمة 3.5 ملايين دولار قبل الجولة «أ» أُعلن في سبتمبر 2026؛ وهو تمويل وليس إيرادات.",
+      "to": "تمويل بقيمة 3.5 ملايين دولار قبل الجولة «أ» أُعلن في سبتمبر 2026."
+    }
+  },
+  {
+    "company_key": "serval-automation",
+    "en": {
+      "from": "US$150m Series C announced 29 October 2026 at a reported US$3bn post-money valuation; funding and valuation, not revenue.",
+      "to": "US$150m Series C announced 29 October 2026 at a reported US$3bn post-money valuation."
+    },
+    "ar": {
+      "from": "أعلنت جولة «ج» بقيمة 150 مليون دولار في 29 أكتوبر 2026 بتقييم مُعلن 3 مليارات دولار بعد الاستثمار؛ التمويل والتقييم ليسا إيرادات.",
+      "to": "أعلنت جولة «ج» بقيمة 150 مليون دولار في 29 أكتوبر 2026 بتقييم مُعلن 3 مليارات دولار بعد الاستثمار."
+    }
+  },
+  {
+    "company_key": "shaffra-ai",
+    "en": {
+      "from": "Shaffra stated on 16 November 2026 that its AI call centre handles approximately 7,000–8,000 calls a day in Saudi Arabia. This is company-reported operational volume, not audited revenue.",
+      "to": "Shaffra stated on 16 November 2026 that its AI call centre handles approximately 7,000–8,000 calls a day in Saudi Arabia."
+    },
+    "ar": {
+      "from": "ذكرت «شفرا» في 16 نوفمبر 2026 أن مركز الاتصال بالذكاء الاصطناعي لديها يتعامل مع نحو 7 إلى 8 آلاف مكالمة يومياً في السعودية؛ وهي بيانات تشغيلية معلنة وليست إيرادات مدققة.",
+      "to": "ذكرت «شفرا» في 16 نوفمبر 2026 أن مركز الاتصال بالذكاء الاصطناعي لديها يتعامل مع نحو 7 إلى 8 آلاف مكالمة يومياً في السعودية."
+    }
+  },
+  {
+    "company_key": "sifi",
+    "en": {
+      "from": "SiFi reported serving more than 7,000 businesses in September 2026. Customer count is not revenue.",
+      "to": "SiFi reported serving more than 7,000 businesses in September 2026."
+    },
+    "ar": {
+      "from": "أعلنت ساي فاي خدمة أكثر من 7,000 منشأة في سبتمبر 2026. عدد العملاء لا يمثل الإيرادات.",
+      "to": "أعلنت ساي فاي خدمة أكثر من 7,000 منشأة في سبتمبر 2026."
+    }
+  },
+  {
+    "company_key": "signit",
+    "en": {
+      "from": "US$15m Series A announced in April 2026, with 700-plus customers reported by the company; financing is not revenue.",
+      "to": "US$15m Series A announced in April 2026, with more than 700 customers reported by the company."
+    },
+    "ar": {
+      "from": "جولة استثمارية من الفئة A بقيمة 15 مليون دولار أُعلنت في أبريل 2026 وأكثر من 700 عميل بحسب الشركة؛ التمويل ليس إيرادًا.",
+      "to": "جولة استثمارية من الفئة A بقيمة 15 مليون دولار أُعلنت في أبريل 2026 وأكثر من 700 عميل بحسب الشركة."
+    }
+  },
+  {
+    "company_key": "stitch-saudi",
+    "en": {
+      "from": "US$25m Series A in May 2026; over US$5bn in transactions processed over the preceding six months, company-reported and not revenue.",
+      "to": "US$25m Series A in May 2026; the company reported over US$5bn in transactions processed over the preceding six months."
+    },
+    "ar": {
+      "from": "جولة تمويل فئة «أ» بقيمة 25 مليون دولار في مايو 2026، وقيمة معاملات تتجاوز 5 مليارات دولار خلال الأشهر الستة السابقة وفق الشركة، وليست إيرادات.",
+      "to": "جولة تمويل فئة «أ» بقيمة 25 مليون دولار في مايو 2026، وأعلنت الشركة معالجة معاملات تتجاوز 5 مليارات دولار خلال الأشهر الستة السابقة."
+    }
+  },
+  {
+    "company_key": "swarm-robotics",
+    "en": {
+      "from": "Misk’s Launchpad founder story reports annual revenue above $200,000; the reporting year is not specified.",
+      "to": "Misk’s Launchpad founder story reports annual revenue above $200,000."
+    },
+    "ar": {
+      "from": "تذكر قصة المؤسسين المنشورة لدى مسك إيرادات سنوية تتجاوز 200 ألف دولار، دون تحديد السنة المالية.",
+      "to": "تذكر قصة المؤسسين المنشورة لدى مسك إيرادات سنوية تتجاوز 200 ألف دولار."
+    }
+  },
+  {
+    "company_key": "syarah",
+    "en": {
+      "from": "Reported selling 12,000+ cars annually in September 2024; sales volume, not a revenue amount.",
+      "to": "Reported selling 12,000+ cars annually in September 2024."
+    },
+    "ar": {
+      "from": "أفادت ببيع أكثر من 12 ألف سيارة سنويًا في سبتمبر 2024؛ وهو حجم مبيعات وليس مبلغ إيرادات.",
+      "to": "أفادت ببيع أكثر من 12 ألف سيارة سنويًا في سبتمبر 2024."
+    }
+  },
+  {
+    "company_key": "synapse-analytics",
+    "en": {
+      "from": "Company said its tools had facilitated US$200m+ in lending by September 2026; not company revenue or investment raised.",
+      "to": "Company said its tools had facilitated US$200m+ in lending by September 2026."
+    },
+    "ar": {
+      "from": "تذكر الشركة أن أدواتها ساعدت في تسهيل قروض تتجاوز 200 مليون دولار حتى سبتمبر 2026؛ وليست إيرادات أو تمويلاً استثمارياً.",
+      "to": "تذكر الشركة أن أدواتها ساعدت في تسهيل قروض تتجاوز 200 مليون دولار حتى سبتمبر 2026."
+    }
+  },
+  {
+    "company_key": "think-ai",
+    "en": {
+      "from": "Over US$8m pre-seed financing announced July 2026; this is funding, not revenue.",
+      "to": "Over US$8m pre-seed financing announced July 2026."
+    },
+    "ar": {
+      "from": "تمويل ما قبل التأسيس يتجاوز 8 ملايين دولار أُعلن في يوليو 2026، وهو تمويل وليس إيرادات.",
+      "to": "تمويل ما قبل التأسيس يتجاوز 8 ملايين دولار أُعلن في يوليو 2026."
+    }
+  },
+  {
+    "company_key": "turuq-innovations",
+    "en": {
+      "from": "Turuq's official site advertises 200+ brands served across Egypt; company-reported service activity, not revenue.",
+      "to": "Turuq's official site reports 200+ brands served across Egypt."
+    },
+    "ar": {
+      "from": "يذكر الموقع الرسمي خدمة أكثر من 200 علامة تجارية في مصر؛ وهو نشاط معلن من الشركة وليس إيرادات.",
+      "to": "يذكر الموقع الرسمي خدمة أكثر من 200 علامة تجارية في مصر."
+    }
+  },
+  {
+    "company_key": "upwind-security",
+    "en": {
+      "from": "US$400m Series C financing announced 28 October 2026; this is funding, not revenue.",
+      "to": "US$400m Series C financing announced 28 October 2026."
+    },
+    "ar": {
+      "from": "تمويل بقيمة 400 مليون دولار في الجولة «ج» أُعلن في 28 أكتوبر 2026؛ وهو تمويل وليس إيرادات.",
+      "to": "تمويل بقيمة 400 مليون دولار في الجولة «ج» أُعلن في 28 أكتوبر 2026."
+    }
+  },
+  {
+    "company_key": "vision-makers-web3",
+    "en": {
+      "from": "Wamda reported US$4m cumulative financing across pre-seed and seed rounds on 16 November 2026, with the latest round valuing the company at US$20m. Vision Makers reports 600,000+ registrations and 110,000+ marketplace transactions, not audited revenue.",
+      "to": "Wamda reported US$4m in cumulative pre-seed and seed financing on 16 November 2026, with the latest round valuing the company at US$20m. Vision Makers reports 600,000+ registrations and 110,000+ marketplace transactions."
+    },
+    "ar": {
+      "from": "نشرت «ومضة» في 16 نوفمبر 2026 تمويلاً تراكمياً بقيمة 4 ملايين دولار عبر جولتي ما قبل البذرة والبذرة، وتقييماً قدره 20 مليون دولار في الجولة الأخيرة. وتعلن الشركة أكثر من 600 ألف تسجيل و110 آلاف معاملة سوقية؛ ليست إيرادات مدققة.",
+      "to": "نشرت «ومضة» في 16 نوفمبر 2026 تمويلاً تراكمياً بقيمة 4 ملايين دولار عبر جولتي ما قبل البذرة والبذرة، وتقييماً قدره 20 مليون دولار في الجولة الأخيرة. وتعلن الشركة أكثر من 600 ألف تسجيل و110 آلاف معاملة سوقية."
+    }
+  },
+  {
+    "company_key": "vrtx",
+    "en": {
+      "from": "Company announced US$3.6m pre-seed financing on 19 October 2026 (not revenue), and SAMA in-principle EMI approval (not a final licence).",
+      "to": "Announced US$3.6m in pre-seed financing on 19 October 2026 and received SAMA's in-principle approval for an EMI licence."
+    },
+    "ar": {
+      "from": "أعلنت الشركة تمويلاً ما قبل البذري بقيمة 3.6 ملايين دولار في 19 أكتوبر 2026 (ليس إيرادات)، وموافقة مبدئية من ساما لترخيص نقود إلكترونية (وليست ترخيصاً نهائياً).",
+      "to": "أعلنت تمويلاً ما قبل البذري بقيمة 3.6 ملايين دولار في 19 أكتوبر 2026 وحصلت على موافقة مبدئية من ساما لترخيص نقود إلكترونية."
+    }
+  },
+  {
+    "company_key": "wafr-fintech",
+    "en": {
+      "from": "Wafr announced undisclosed pre-seed backing and WafrChain on 10 November 2026. The funding amount and independently audited usage were not disclosed; consumer products remain plans subject to regulatory approvals.",
+      "to": "Wafr announced pre-seed backing and WafrChain on 10 November 2026; the round size was not disclosed."
+    },
+    "ar": {
+      "from": "أعلنت «وفر» في 10 نوفمبر 2026 عن تمويل ما قبل البذرة بقيمة غير معلنة وإطلاق «وفر تشين». لم تُعلن قيمة الجولة أو مؤشرات استخدام مدققة؛ وخدمات الأفراد خطط تخضع للموافقات اللازمة.",
+      "to": "أعلنت «وفر» في 10 نوفمبر 2026 عن تمويل ما قبل البذرة وإطلاق «وفر تشين»، ولم تُعلن قيمة الجولة."
+    }
+  },
+  {
+    "company_key": "ynmo",
+    "en": {
+      "from": "Company reports use by 100+ centers and schools in six countries (reviewed October 2026).",
+      "to": "Company reports use by 100+ centers and schools in six countries."
+    },
+    "ar": {
+      "from": "تعلن الشركة استخدام حلولها في أكثر من 100 مركز ومدرسة في ست دول؛ تمت المراجعة في أكتوبر 2026.",
+      "to": "تعلن الشركة استخدام حلولها في أكثر من 100 مركز ومدرسة في ست دول."
+    }
+  }
+]
