@@ -37,10 +37,15 @@ export const metadata: Metadata = {
   creator: "Wosool",
   publisher: "Wosool",
   icons: {
-    icon: [{ url: "/wosool-w-favicon.svg", type: "image/svg+xml" }],
-    shortcut: "/wosool-w-favicon.svg",
-    apple: "/apple-icon.png",
+    icon: [
+      { url: "/wosool-w-favicon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  manifest: "/site.webmanifest",
   openGraph: {
     title: "Wosool — Founders to Founders | وصول — من مؤسس إلى مؤسس",
     description: "شبكة خاصة للمؤسسين الطموحين الذين يبنون شركات جادة في السعودية والخليج.",

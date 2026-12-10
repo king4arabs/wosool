@@ -42,10 +42,9 @@ export const glanceModerator = {
 }
 
 /** Special thanks for the Misk and EO strategic partnership: names and titles as supplied by the owner. */
-export const glanceThanks: { nameEn: string; nameAr: string; roleEn: string; roleAr: string }[] = [
-  { nameEn: "Dr. Badr Al-Badr", nameAr: "د. بدر البدر", roleEn: "CEO, Misk Foundation", roleAr: "الرئيس التنفيذي، مؤسسة مسك" },
-  { nameEn: "Eng. Sami Al-Jasser", nameAr: "م. سامي الجاسر", roleEn: "CEO, Misk City", roleAr: "الرئيس التنفيذي، مدينة مسك" },
-  { nameEn: "Loay Al Alfi", nameAr: "الأستاذ لؤي الألفي", roleEn: "CXO, Misk City", roleAr: "الرئيس التنفيذي للتجربة (CXO)، مدينة مسك" },
+export const glanceThanks: { nameEn: string; nameAr: string; roleEn: string; roleAr: string; image: string }[] = [
+  { nameEn: "Eng. Sami Al-Jasser", nameAr: "م. سامي الجاسر", roleEn: "CEO, Misk City", roleAr: "الرئيس التنفيذي، مدينة مسك", image: "/events/wow-2026/speakers/sami-al-jasser.webp" },
+  { nameEn: "Loay Al Alfi", nameAr: "الأستاذ لؤي الألفي", roleEn: "CXO, Misk City", roleAr: "الرئيس التنفيذي للتجربة (CXO)، مدينة مسك", image: "/events/wow-2026/speakers/loay-al-alfi.webp" },
 ]
 
 /** Founder discussion panel label and title; English and Arabic wording confirmed by the owner. */
@@ -83,3 +82,16 @@ export const glanceShortTalks: GlanceShortTalk[] = [
   { slug: "abdelrahman-al-kuhaymi", topicEn: "About the EO Saudi Summit", topicAr: "عن قمة EO السعودية", nameEn: "Abdelrahman Al Kuhaymi", nameAr: "عبدالرحمن الكحيمي", roleEn: "Founder, Healing Village", roleAr: "مؤسس Healing Village", image: "/eoa/board/abdelrahman-al-kuhaymi.webp", initials: "AK" },
   { slug: "suhail-tarabulsi", topicEn: "About EO Learning", topicAr: "عن التعلّم في EO", nameEn: "Suhail Tarabulsi", nameAr: "سهيل طرابلسي", roleEn: "Founder, Delta", roleAr: "مؤسس دلتا", image: "/eoa/board/suhail-tarabulsi.webp", initials: "ST" },
 ]
+
+/** Host sponsor shown under the special thanks; name, English and Arabic labels and logo as supplied by the owner. */
+export const glanceHostPartner = {
+  nameEn: "Misk City",
+  nameAr: "مدينة مسك",
+  roleEn: "Host Sponsor",
+  roleAr: "الشريك المستضيف",
+  logo: "/events/wow-2026/partners/misk-city-full.png",
+  logoWidth: 458,
+  logoHeight: 110,
+  logoAltEn: "Mohammed Bin Salman Nonprofit City (Misk City) logo",
+  logoAltAr: "شعار مدينة محمد بن سلمان غير الربحية (مدينة مسك)",
+}

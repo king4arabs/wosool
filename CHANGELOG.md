@@ -3,6 +3,40 @@
 - **Owner update:** the 3:00 PM agenda slot on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) no longer repeats the moderator and speaker names. It keeps the session line, the special discussion panel title and the short description; the people remain in the Speakers and Moderator cards below.
 - **Checks (local, source only):** frontend unit tests, type-check and lint of the changed file passed; the agenda was viewed on a local dev server. The production build was not run. Not deployed.
 
+## EO Riyadh at a Glance: tighter attire and weather copy — 2026-12-10
+
+- **Owner request:** reduce repeated phrases such as "cold" and "winter" on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) and make the copy more focused. The page mentioned winter or warm clothing five times across the attire and weather sections; it now gives the advice once, tied to the schedule.
+- **Attire:** the heading card reads "أنيق غير رسمي" / "Smart casual" with one line of description; the separate warm-clothing note under the attire cards is removed.
+- **Weather:** the advice tile reads "تنخفض الحرارة بعد المغرب" / "Cooler after sunset" with "أحضر سترة خفيفة لفترة التواصل المفتوح." / "Bring a light layer for the open networking session." Temperatures and sources are unchanged.
+- **Also updated:** the page description for search engines no longer says "winter afternoon", and the RSVP ticket email carries the same shorter attire line. The stored event description in the database is not changed.
+- **Checks (local, source only):** frontend unit tests 535/535, type-check and lint of the changed files passed; Laravel `WowDirectRegistrationTest` passed all 92 assertions with PHPUnit warnings (not investigated) on the session's PHP 8.3.6. On a local dev server the page showed no remaining "winter" or "cold" wording in Arabic (390px) or English (1280px), with no horizontal scroll or page errors. The production build was not run. Not deployed.
+
+## Favicon set and event share image — 2026-12-10
+
+- **Owner request (favicon):** the Wosool icon mark is slightly larger and centred in its tile (`frontend/src/app/icon.svg`, mirrored at `public/wosool-w-favicon.svg`); colours and shape are unchanged. `favicon.ico` (16, 32, 48 px) and the 180 px Apple touch icon are regenerated from it, the Apple icon as a full square because iOS rounds corners itself. New 192 px and 512 px PNG icons, a maskable 512 px icon and `public/site.webmanifest` let Android and installed shortcuts use the Wosool icon; the root layout links them.
+- **Owner request (share image):** links to the [EO Riyadh at a Glance page](https://wosool.org/events/eo-riyadh-wow-2026) now preview the daytime Misk City hero image (`frontend/public/events/wow-2026/share-misk-city.jpg`, 1200×630, cropped from the hero) instead of the earlier evening artwork, with a matching large-image card for X. WhatsApp, X and LinkedIn cache previews, so links already shared may keep the old image for a while.
+- **Not changed:** the events index card image, the stored event cover image, and share images for other pages.
+- **Checks (local, source only):** frontend unit tests 535/535, type-check and lint of the changed files passed. On a local dev server the event page's head carried the new `og:image` (1200×630) and X card tags, the icon and manifest links, and every new file returned HTTP 200 with the right content type. The icons were reviewed as rendered images at 16 to 512 px. The production build was not run and no share preview was tested on a live network. Not deployed.
+
+## EO Riyadh at a Glance: special thanks list — 2026-12-10
+
+- **Owner update:** the special-thanks band on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) now names Eng. Sami Al-Jasser (CEO, Misk City) and Loay Al Alfi (CXO, Misk City). The entry for Dr. Badr Al-Badr is removed at the owner's request, and the two remaining cards are centred.
+- **Owner update (portraits):** both cards show owner-supplied portraits (`sami-al-jasser.webp`, `loay-al-alfi.webp` in `frontend/public/events/wow-2026/speakers/`, cropped square to 384×384), assigned in the order supplied. Reuse permission was not independently verified.
+- **Owner update (host partner):** under the thanks cards, a highlighted card names Misk City as "Host Sponsor" / "الشريك المستضيف" with the owner-supplied full Mohammed Bin Salman Nonprofit City logo (`frontend/public/events/wow-2026/partners/misk-city-full.png`, 458×110 as supplied). The logo file is small, so it is shown at up to 416px wide.
+- **Checks (local, source only):** frontend unit tests, type-check and lint of the changed files passed; the band was viewed on a local dev server. The production build was not run. Not deployed.
+
+## EO Riyadh at a Glance: venue named Visitor Center, Misk City — 2026-12-10
+
+- **Owner update:** the venue on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) reads "مركز الزوار، مدينة محمد بن سلمان غير الربحية (مدينة مسك)" / "Visitor Center, Misk City" (was "مدينة مسك، مركز هنا للتجارب" / "Misk City, Hena Experience Center"). The map link and QR code are unchanged; the link still opens the Google Maps place named "Hena Experience Center".
+- **Connected surfaces:** hero and venue card, events index card, page metadata, Google Calendar link, ICS file (sequence 10, same UID), email share text, weather heading, QR code title and the RSVP ticket email.
+- **Database:** forward migration `2026_12_10_170000_rename_wow_event_venue_to_visitor_center.php` updates location, venue name and the Arabic location, each only while it still holds the previous wording. Until it runs in production the API keeps returning the previous venue wording. The Luma listing must be updated by the organizer.
+- **Checks (local, source only):** frontend unit tests 534/534, type-check and lint of the changed files passed; Laravel `WowDirectRegistrationTest` and `EventArabicTextTest` passed all 120 assertions with PHPUnit warnings (not investigated) on the session's PHP 8.3.6. The event page was viewed on a local dev server in Arabic at 320px and 1280px and English at 390px, and the events index in Arabic at 390px: the new venue wording shows, with no horizontal scroll or page errors. The full backend suite and production build were not run. Not deployed; hosted CI, merge, production migration and live verification are pending.
+
+## EO Riyadh at a Glance: daytime hero image — 2026-12-10
+
+- **Owner update:** the hero on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) now uses the owner-supplied daytime rendering of Misk City (`frontend/public/events/wow-2026/hero-misk-city-day.jpg`, 1344×756) in place of the evening rendering, which is removed. The dark gradient over the hero is unchanged. The events index card and social preview image are not changed. Reuse permission for the rendering was not independently verified. See the [artwork guide](docs/WOW-EVENT-ARTWORK.md#daytime-hero--10-december-2026).
+- **Checks (local, source only):** frontend unit tests 534/534 and type-check passed. The hero was viewed on a local dev server in English at 1440px and 320px and Arabic at 390px and 768px: the image loads, text is readable over the gradient, no horizontal scroll, no page errors. At desktop widths the logo inside the rendering shows faintly behind the EO Riyadh logo. Lint, the production build and the accessibility browser gate were not run. Not deployed.
+
 ## EO Riyadh at a Glance: portrait for Aiman Said — 2026-12-10
 
 - **Owner update:** the "About the EO experience" short-talk card on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) now shows the owner-supplied portrait of Aiman Said (`frontend/public/events/wow-2026/speakers/aiman-said.webp`, cropped square to 384×384) instead of initials. Reuse permission was not independently verified.

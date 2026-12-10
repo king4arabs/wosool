@@ -11,11 +11,11 @@ import { EoaLogo } from "@/components/eoa/Logo"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { useLocale } from "@/lib/locale"
 import { glanceAgenda as agenda, type AgendaTone } from "@/lib/glance-agenda"
-import { glanceSpeakers as speakers, glanceModerator as moderator, glanceThanks as thanks, glancePanel as panel, glanceShortTalks as shortTalks, type GlanceShortTalk } from "@/lib/glance-speakers"
+import { glanceSpeakers as speakers, glanceModerator as moderator, glanceThanks as thanks, glanceHostPartner as host, glancePanel as panel, glanceShortTalks as shortTalks, type GlanceShortTalk } from "@/lib/glance-speakers"
 
 const eventUrl = "https://wosool.org/events/eo-riyadh-wow-2026"
-const venueEn = "Misk City, Hena Experience Center"
-const venueAr = "مدينة مسك، مركز هنا للتجارب"
+const venueEn = "Visitor Center, Misk City"
+const venueAr = "مركز الزوار، مدينة محمد بن سلمان غير الربحية (مدينة مسك)"
 const map = "https://maps.app.goo.gl/ixQDoptVQPPJrTvn9"
 
 const agendaStyles: Record<AgendaTone, {row:string; time:string; label:string; detail:string}> = {
@@ -43,7 +43,7 @@ export default function WowEventPage() {
  const action = "inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-6 py-3 font-bold text-indigo-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
  return <PublicLayout><div dir={ar ? "rtl" : "ltr"} className="bg-[#f5f7fb]">
  <section aria-labelledby="wow-title" className="relative isolate overflow-hidden bg-[#161b11] px-4 py-10 text-white sm:px-6 sm:py-14 lg:py-20">
- <Image src="/events/wow-2026/hero-misk-city.jpg" alt="" fill preload unoptimized sizes="100vw" className="z-0 object-cover object-[62%_center] sm:object-[center_60%]" />
+ <Image src="/events/wow-2026/hero-misk-city-day.jpg" alt="" fill preload unoptimized sizes="100vw" className="z-0 object-cover object-[58%_center] sm:object-center" />
  <div aria-hidden="true" className="absolute inset-0 z-10 pointer-events-none" style={{background: `linear-gradient(${ar ? "270deg" : "90deg"}, rgba(18,22,13,.92) 0%, rgba(18,22,13,.70) 45%, rgba(18,22,13,.18) 100%), linear-gradient(0deg, rgba(18,22,13,.80), transparent 85%)`}} />
  <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-2 bg-gradient-to-r from-[#7a8450] via-[#d9b36a] to-[#f3e3bd]"/>
  <div className="relative z-20 mx-auto max-w-6xl">
@@ -66,7 +66,12 @@ export default function WowEventPage() {
   <p className="inline-flex items-center gap-2 rounded-full border border-[#b98a2f]/50 bg-white/70 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-[#6b4a0f]"><Handshake size={16} aria-hidden="true"/>{ar?"شراكة استراتيجية":"Strategic partnership"}</p>
   <h2 id="special-thanks" className="mt-3 text-2xl font-extrabold text-[#3a2a08] sm:text-3xl">{ar?"شكر خاص":"Special thanks"}</h2>
   <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-[#4d3a12] sm:text-base">{ar?"على الدعم الكبير والشراكة الاستراتيجية بين مسك و EO":"For the great support and the strategic partnership between Misk and EO"}</p>
-  <ul className="mt-5 grid gap-3 sm:grid-cols-3">{thanks.map(t=><li key={t.nameEn} className="min-w-0 rounded-2xl border border-[#d9b36a] bg-white px-4 py-4 shadow-sm"><p className="break-words text-lg font-extrabold leading-snug text-[#2b1f06]">{ar?t.nameAr:t.nameEn}</p><p className="mt-1 text-sm leading-5 text-[#5a4516]">{ar?t.roleAr:t.roleEn}</p></li>)}</ul>
+  <ul className="mx-auto mt-5 grid max-w-3xl gap-3 sm:grid-cols-2">{thanks.map(t=><li key={t.nameEn} className="flex min-w-0 items-center gap-4 rounded-2xl border border-[#d9b36a] bg-white px-4 py-4 text-start shadow-sm"><Image src={t.image} width={88} height={88} unoptimized alt={ar?t.nameAr:t.nameEn} className="h-[5.5rem] w-[5.5rem] shrink-0 rounded-full object-cover ring-2 ring-[#d9b36a]"/><div className="min-w-0"><p className="break-words text-lg font-extrabold leading-snug text-[#2b1f06]">{ar?t.nameAr:t.nameEn}</p><p className="mt-1 text-sm leading-5 text-[#5a4516]">{ar?t.roleAr:t.roleEn}</p></div></li>)}</ul>
+  <div className="mx-auto mt-6 max-w-3xl rounded-3xl border-2 border-[#d9b36a] bg-white px-5 py-6 shadow-md sm:px-8 sm:py-8">
+   <p className="text-xs font-bold uppercase tracking-wide text-[#6b4a0f]">{ar?host.roleAr:host.roleEn}</p>
+   <p className="mt-1 text-xl font-extrabold text-[#2b1f06] sm:text-2xl">{ar?host.nameAr:host.nameEn}</p>
+   <Image src={host.logo} width={host.logoWidth} height={host.logoHeight} unoptimized alt={ar?host.logoAltAr:host.logoAltEn} className="mx-auto mt-4 h-auto w-full max-w-[26rem]"/>
+  </div>
  </div></section>
  <nav aria-label={ar?"أقسام الفعالية":"Event sections"} className="border-b border-slate-200 bg-white"><div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto overscroll-x-contain px-4 py-2 text-sm font-semibold text-indigo-950 md:justify-center sm:gap-4">{[["agenda",ar?"البرنامج":"Agenda"],["speakers",ar?"المتحدثون":"Speakers"],["dress",ar?"الزي":"Dress code"],["weather",ar?"الطقس":"Weather"],["partners",ar?"الشركاء":"Partners"],["actions",ar?"المشاركة":"Share & save"],["registration",ar?"التسجيل":"Register"]].map(([id,label])=><a key={id} href={"#"+id} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">{label}</a>)}</div></nav>
  <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
@@ -110,8 +115,8 @@ export default function WowEventPage() {
  </div>
  <h2 id="dress" className="mt-10 scroll-mt-28 text-2xl font-bold">{ar?"الزي المقترح للحضور الكرام":"Suggested attire for our guests"}</h2>
  <div className="mt-4 rounded-2xl border border-[#e3dcc6] bg-[#f8f4e8] p-4 sm:p-5">
- <p className="text-lg font-extrabold text-[#2f351d]">{ar?"أزياء شتوية أنيقة":"Smart Casual – Winter Attire"}</p>
- <p className="mt-1 text-sm leading-6 text-[#4a4f3a]">{ar?"ملابس أنيقة غير رسمية تناسب الأجواء الشتوية وطبيعة اللقاء.":"Elegant, comfortable winter clothing suitable for an entrepreneurial networking gathering."}</p>
+ <p className="text-lg font-extrabold text-[#2f351d]">{ar?"أنيق غير رسمي":"Smart casual"}</p>
+ <p className="mt-1 text-sm leading-6 text-[#4a4f3a]">{ar?"ملابس أنيقة ومريحة تليق بلقاء المؤسسين.":"Polished, comfortable clothing for a founders' gathering."}</p>
  </div>
  <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
  {[
@@ -123,7 +128,6 @@ export default function WowEventPage() {
  <figcaption className="mt-2 break-words text-xs font-semibold leading-snug text-slate-800">{item.label}</figcaption>
  </figure>)}</div></div>)}
  </div>
- <p className="mt-3 rounded-xl border border-[#e3dcc6] bg-[#f8f4e8] p-3 text-sm font-semibold leading-6 text-[#2f351d]">{ar?"يفضل ارتداء ملابس شتوية دافئة خلال الفترة المسائية.":"Warm winter clothing is recommended for the evening."}</p>
  <div id="weather" className="scroll-mt-28"><WowWeather /></div>
  </div><aside className="min-w-0 lg:sticky lg:top-24"><WowRegistration /></aside></div>
  <section id="actions" className="mt-10 scroll-mt-28 rounded-3xl bg-[#101e50] p-5 text-white sm:p-8"><h2 className="text-2xl font-bold">{ar?"احفظ وشارك الفعالية":"Save & share the event"}</h2><div className="mt-4 flex min-w-0 gap-2 overflow-x-auto overscroll-x-contain pb-2 sm:gap-3" aria-label={ar?"اختصارات حفظ ومشاركة الفعالية":"Event save and share shortcuts"}>{[
