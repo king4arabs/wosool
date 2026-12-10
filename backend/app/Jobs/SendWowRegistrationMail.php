@@ -44,7 +44,7 @@ class SendWowRegistrationMail implements ShouldQueue
             if ($this->kind !== 'ticket' || $record->ticket_email_sent_at) return;
             $mail = new WosoolMail('wow-rsvp', 'أكمل حجز تذكرتك | EO Riyadh at a Glance', 'Complete your RSVP | EO Riyadh at a Glance', BilingualEmail::data(
                 ar: ['title' => 'أكمل حجز تذكرتك', 'lines' => [
-                    'الجمعة، ١٨ ديسمبر ٢٠٢٦ | ٤:٠٠ عصراً – ١١:٠٠ مساءً | مدينة مسك، مركز هنا للتجارب.',
+                    'السبت، ١٩ ديسمبر ٢٠٢٦ | ٢:٣٠ عصراً – ٦:٣٠ مساءً | مدينة مسك، مركز هنا للتجارب.',
                     'الموقع: https://maps.app.goo.gl/ixQDoptVQPPJrTvn9',
                     'الزي: أزياء شتوية أنيقة. يفضل ارتداء ملابس شتوية دافئة خلال الفترة المسائية.',
                     'أكمل طلب الحضور في Luma بالبريد نفسه. الحضور بعد موافقة المنظمين.',
@@ -53,7 +53,7 @@ class SendWowRegistrationMail implements ShouldQueue
                     ...($record->eo_interest ? ['تم تسجيل اهتمامك بعضوية EO.'] : []),
                 ]],
                 en: ['title' => 'Complete your RSVP', 'lines' => [
-                    'Friday, December 18, 2026 | 4:00 PM – 11:00 PM | Misk City, Hena Experience Center.',
+                    'Saturday, December 19, 2026 | 2:30 PM – 6:30 PM | Misk City, Hena Experience Center.',
                     'Directions: https://maps.app.goo.gl/ixQDoptVQPPJrTvn9',
                     'Dress code: smart casual winter attire. Warm clothing is recommended for the evening.',
                     'Use the same email on Luma. Admission requires organizer approval.',

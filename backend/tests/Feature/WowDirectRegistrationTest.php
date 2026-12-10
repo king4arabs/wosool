@@ -100,8 +100,8 @@ class WowDirectRegistrationTest extends TestCase
         $this->assertDatabaseHas('events', [
             'slug' => 'eo-riyadh-wow-2026',
             'title' => 'EO Riyadh at a Glance',
-            'starts_at' => '2026-12-18 13:00:00',
-            'ends_at' => '2026-12-18 20:00:00',
+            'starts_at' => '2026-12-19 11:30:00',
+            'ends_at' => '2026-12-19 15:30:00',
             'timezone' => 'Asia/Riyadh',
             'location' => 'Misk City, Hena Experience Center',
             'venue_name' => 'Hena Experience Center',
@@ -215,10 +215,32 @@ class WowDirectRegistrationTest extends TestCase
             ->assertCreated()->assertJsonPath('ticket_url', 'https://luma.com/8fccrqkx');
     }
 
-    public function test_registration_closes_at_11pm_on_rescheduled_date(): void
+    public function test_december_19_reschedule_updates_the_previous_schedule_and_keeps_admin_edits(): void
+    {
+        $event = fn () => \Illuminate\Support\Facades\DB::table('events')->where('slug', 'eo-riyadh-wow-2026');
+        $before = $event()->first();
+        $migration = require database_path('migrations/2026_12_10_150000_reschedule_wow_event_to_december_19.php');
+
+        $event()->update(['starts_at' => '2026-12-18 13:00:00', 'ends_at' => '2026-12-18 20:00:00']);
+        $migration->up();
+        $migration->up();
+        $after = $event()->first();
+        $this->assertSame('2026-12-19 11:30:00', $after->starts_at);
+        $this->assertSame('2026-12-19 15:30:00', $after->ends_at);
+        $this->assertSame($before->location, $after->location);
+        $this->assertSame($before->google_maps_url, $after->google_maps_url);
+        $this->assertSame($before->rsvp_settings, $after->rsvp_settings);
+
+        // A schedule an administrator has since changed is left alone.
+        $event()->update(['starts_at' => '2026-12-20 10:00:00', 'ends_at' => '2026-12-20 12:00:00']);
+        $migration->up();
+        $this->assertSame('2026-12-20 10:00:00', $event()->first()->starts_at);
+    }
+
+    public function test_registration_closes_when_the_rescheduled_event_ends(): void
     {
         Queue::fake();
-        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-18T23:00:00+03:00'));
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-19T18:30:00+03:00'));
         $this->postJson('/api/v1/auth/wow-register', $this->signup())->assertStatus(410);
         $this->assertDatabaseMissing('users', ['email' => 'wow-guest@example.test']);
         Queue::assertNothingPushed();

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { agendaClockValues, glanceAgenda } from './glance-agenda'
-import { glanceSpeakers } from './glance-speakers'
+import { glanceModerator, glanceSpeakers, glanceThanks } from './glance-speakers'
 
 test('every agenda slot has Arabic text and an Arabic time without Latin letters or digits', () => {
   for (const item of glanceAgenda) {
@@ -21,14 +21,14 @@ test('Arabic and English agenda times give the same clock values', () => {
   }
 })
 
-test('agenda runs in order within the 4:00–11:00 PM event hours and keys are unique', () => {
+test('agenda runs in order within the 2:30–6:30 PM event hours and keys are unique', () => {
   const starts = glanceAgenda.map(item => {
     const [h, m] = agendaClockValues(item.time)[0].split(':').map(Number)
     return (h + 12) * 60 + m
   })
   assert.deepEqual([...starts].sort((a, b) => a - b), starts)
-  assert.equal(starts[0], 16 * 60)
-  assert.ok(starts.every(start => start < 23 * 60))
+  assert.equal(starts[0], 14 * 60 + 30)
+  assert.ok(starts.every(start => start < 18 * 60 + 30))
   assert.equal(new Set(glanceAgenda.map(item => item.time)).size, glanceAgenda.length)
 })
 
@@ -39,5 +39,17 @@ test('the founder panel slot lists speakers with bilingual names, roles and loca
     assert.ok(speaker.nameEn.trim() && speaker.nameAr.trim() && speaker.roleEn.trim() && speaker.roleAr.trim(), speaker.slug)
     assert.match(speaker.image, /^\/events\/wow-2026\/speakers\/[a-z-]+\.webp$/, speaker.slug)
     assert.match(speaker.xHandle, /^[A-Za-z0-9_]{1,15}$/, speaker.slug)
+  }
+})
+
+test('moderator and special-thanks entries are bilingual and complete', () => {
+  assert.ok(glanceModerator.nameEn.trim() && glanceModerator.roleEn.trim())
+  assert.match(glanceModerator.nameAr + glanceModerator.roleAr, /[\u0600-\u06FF]/)
+  assert.match(glanceModerator.xHandle, /^[A-Za-z0-9_]{1,15}$/)
+  assert.equal(glanceThanks.length, 3)
+  for (const person of glanceThanks) {
+    assert.ok(person.nameEn.trim() && person.roleEn.trim(), person.nameEn)
+    assert.match(person.nameAr, /[\u0600-\u06FF]/, person.nameEn)
+    assert.match(person.roleAr, /[\u0600-\u06FF]/, person.nameEn)
   }
 })

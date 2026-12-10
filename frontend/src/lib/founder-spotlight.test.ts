@@ -600,6 +600,9 @@ test('December 10 Saudi founders are sourced, bilingual and mirror the importer'
   for (const key of ['sifi', 'sary', 'ninja', 'ejari']) {
     const websites = new Set(sourceProfiles.filter(p => p.company_key === key).map(p => p.website))
     assert.equal(websites.size, 1, key)
+  }
+})
+
 test('public traction lines state the sourced fact without reviewer caveats', () => {
   for (const p of sourceProfiles) {
     if (!p.traction_en) continue
