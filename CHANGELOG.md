@@ -1,3 +1,8 @@
+## EO Riyadh at a Glance: discussion panel title — 2026-12-10
+
+- **Owner update:** the founder panel on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) is titled "From First Break to Breakthrough: Who Opened the Door?" with the line "Founders from the power of community to win the first customer and reach the next market". It appears in the 3:00 PM agenda slot and in a title card above the speakers. English is the owner's wording; the Arabic is a translation pending owner confirmation (`glancePanel` in `frontend/src/lib/glance-speakers.ts`).
+- **Checks (local, source only):** frontend unit tests, type-check and lint of the changed files passed; the page was viewed on a local dev server in English at 1280px and Arabic at 390px with no horizontal scroll. The production build was not run. Not deployed.
+
 ## EO Riyadh at a Glance: moderator portrait — 2026-12-10
 
 - **Owner update:** the moderator card on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) now shows the owner-supplied portrait of Mr. Fouad Alnazawi (`frontend/public/events/wow-2026/speakers/fouad-alnazawi.webp`, cropped square to 384×384) instead of initials. Reuse permission was not independently verified.
