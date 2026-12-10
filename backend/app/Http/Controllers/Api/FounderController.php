@@ -38,7 +38,7 @@ class FounderController extends Controller
     {
         $request->validate([
             'country' => 'sometimes|string|size:2', 'region' => 'sometimes|in:saudi,gcc,mena,other',
-            'search' => 'sometimes|string|max:120', 'slug' => 'sometimes|string|max:255',
+            'search' => 'sometimes|string|max:120', 'slug' => 'sometimes|string|max:255', 'start' => 'sometimes|uuid',
             'companies' => 'sometimes|array|min:1|max:10', 'companies.*' => 'required|string|max:255',
         ]);
         $query = $this->profiles();
@@ -72,14 +72,24 @@ class FounderController extends Controller
             $query->where('is_featured', true);
         }
 
-        $founders = DirectoryGeography::orderFounders($query)
-            ->orderBy('is_featured', 'desc')
-            ->orderBy('created_at', 'desc')
-            ->orderBy('id', 'desc')
+        $ordered = DirectoryGeography::orderFounders($query)->orderBy('is_featured', 'desc');
+        // A visit's start point rotates the order inside each region, so every visit opens on different
+        // cards and later pages continue the same sequence without repeats. Search results and exact
+        // card links keep the default order.
+        $rotate = $request->filled('start') && ! $request->filled('search') && ! $request->filled('slug');
+        if ($rotate) {
+            $ordered->orderByRaw('CASE WHEN founder_uid >= ? THEN 0 ELSE 1 END', [strtolower($request->string('start')->toString())])
+                ->orderBy('founder_uid');
+        } else {
+            $ordered->orderBy('created_at', 'desc');
+        }
+        $founders = $ordered->orderBy('id', 'desc')
             ->paginate(max(1, min(24, $request->integer('per_page', 12))))
             ->withQueryString();
 
-        return FounderResource::collection($founders)->additional(['meta' => $facets])->response();
+        $response = FounderResource::collection($founders)->additional(['meta' => $facets])->response();
+
+        return $rotate ? $response->header('Cache-Control', 'no-store') : $response;
     }
 
     public function show(string $slug): JsonResponse

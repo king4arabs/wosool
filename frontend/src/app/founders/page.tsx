@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, Search } from "lucide-react"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { FounderShowcase } from "@/components/sections/CommunityShowcase"
 import { type FounderRegionFilter } from "@/lib/founder-filters"
-import { createFounderMixStore } from "@/lib/founder-discovery"
+import { createFounderMixStore, founderVisitStart } from "@/lib/founder-discovery"
 import { programStageLabel } from "@/lib/program-labels"
 import { countryRegion, directoryCountryGroups, isDirectoryRecordVisible } from '@/lib/directory-geography'
 import { type FounderCardProfile } from "@/components/sections/FounderCard"
@@ -43,7 +43,11 @@ function FounderDirectory({ visitSeed }: { visitSeed: number }) {
   const params = new URLSearchParams({ facets: '1' })
   if (linkedSlug) params.set('slug', linkedSlug)
   else for (const [key, value] of Object.entries({ search: settledSearch, sector, stage, country: location, region: region === 'all' ? '' : region })) if (value) params.set(key, value)
-  const collection = usePublicCollection<ApiFounder>(`/founders?${params}`, 24)
+  // Each visit opens the directory at its own start point, so different founders lead every time.
+  // Search results and exact card links keep the API's default order.
+  const rotates = !linkedSlug && !settledSearch
+  if (rotates && visitSeed) params.set('start', founderVisitStart(visitSeed))
+  const collection = usePublicCollection<ApiFounder>(`/founders?${params}`, 24, {}, !rotates || Boolean(visitSeed))
   const founders: FounderCardProfile[] = collection.items.filter(row => row.is_public === true && row.status === "active" && isDirectoryRecordVisible(row)).map(mapFounder)
   const countries = directoryCountryGroups(locale)
   const Arrow = ar ? ArrowLeft : ArrowRight

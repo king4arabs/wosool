@@ -32,6 +32,14 @@ export function founderDiscoveryOrder<T extends Pick<Founder, 'slug' | 'countryC
   return mix
 }
 
+/**
+ * Start point for one visit's directory order, as the UUID the founders API accepts.
+ * Founder identifiers are random, so the seed's 32 bits pick an even spread of start points.
+ */
+export function founderVisitStart(seed: number): string {
+  return seed ? `${(seed >>> 0).toString(16).padStart(8, '0')}-0000-4000-8000-000000000000` : ''
+}
+
 /** Initialize randomness on subscription, after hydration, never during rendering. */
 export function createFounderMixStore(randomSeed: () => number = () => {
   const value = new Uint32Array(1)
