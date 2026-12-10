@@ -71,14 +71,14 @@ export default function WowEventPage() {
   const style=agendaStyles[item.tone]
   return <li key={item.time} className={`grid min-w-0 gap-1 border-s-4 px-3 py-3.5 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-3 sm:px-4 ${style.row}`}>
    <span lang={ar?"ar":"en"} dir={ar?"rtl":"ltr"} className={`text-start text-sm font-bold tabular-nums ${style.time}`}>{ar?item.timeAr:item.time}</span>
-   <div className="min-w-0"><span className={`block break-words text-sm leading-6 ${style.label}`}>{ar?item.ar:item.en}</span>{item.speakers&&<span className="mt-2 block rounded-lg border border-[#d9b36a]/70 bg-white/10 px-3 py-2"><span className={`block text-[11px] font-bold uppercase tracking-wide ${style.detail}`}>{ar?"الجلسة الحوارية":"Discussion panel"}</span><span className="mt-0.5 block break-words text-sm font-extrabold leading-6 text-[#f1d9a0]">{ar?panel.titleAr:panel.titleEn}</span><span className={`mt-0.5 block text-xs leading-5 ${style.detail}`}>{ar?panel.subtitleAr:panel.subtitleEn}</span></span>}{item.detailEn&&<span className={`mt-2 block text-xs leading-5 ${style.detail}`}>{ar?item.detailAr:item.detailEn}</span>}
+   <div className="min-w-0"><span className={`block break-words text-sm leading-6 ${style.label}`}>{ar?item.ar:item.en}</span>{item.speakers&&<span className="mt-2 block rounded-lg border border-[#d9b36a]/70 bg-white/10 px-3 py-2"><span className={`block text-[11px] font-bold uppercase tracking-wide ${style.detail}`}>{ar?panel.labelAr:panel.labelEn}</span><span className="mt-0.5 block break-words text-sm font-extrabold leading-6 text-[#f1d9a0]">{ar?panel.titleAr:panel.titleEn}</span><span className={`mt-0.5 block text-xs leading-5 ${style.detail}`}>{ar?panel.subtitleAr:panel.subtitleEn}</span></span>}{item.detailEn&&<span className={`mt-2 block text-xs leading-5 ${style.detail}`}>{ar?item.detailAr:item.detailEn}</span>}
    {item.speakers&&<div className={`mt-2 text-xs leading-5 ${style.detail}`}><p><span className="font-bold">{ar?"مدير الجلسة:":"Moderator:"}</span> {ar?`${moderator.nameAr}، ${moderator.roleAr}`:`${moderator.nameEn}, ${moderator.roleEn}`}</p><p className="mt-1.5 font-bold">{ar?"المتحدثون:":"Speakers:"}</p><ul className="mt-1 list-disc space-y-0.5 ps-4">{speakers.map(s=><li key={s.slug}>{ar?`${s.nameAr}، ${s.roleAr}`:`${s.nameEn}, ${s.roleEn}`}</li>)}<li>{ar?"… وأعضاء EO":"… and EO Members"}</li></ul></div>}</div>
   </li>
  })}</ol>
  <p className="mt-2 text-xs text-slate-600">{ar?"الصلاة حسب التوقيت المحلي.":"Prayer times are local."}</p>
  <h2 id="speakers" className="mt-10 scroll-mt-28 text-2xl font-extrabold text-indigo-950">{ar?"المتحدثون":"Speakers"}</h2>
  <div className="mt-4 rounded-2xl border border-[#d9b36a] bg-indigo-950 px-5 py-5 shadow-sm">
-  <p className="text-xs font-bold uppercase tracking-wide text-[#f1d9a0]">{ar?"الجلسة الحوارية":"Discussion panel"}</p>
+  <p className="text-xs font-bold uppercase tracking-wide text-[#f1d9a0]">{ar?panel.labelAr:panel.labelEn}</p>
   <h3 className="mt-1 break-words text-xl font-extrabold leading-snug text-white sm:text-2xl">{ar?panel.titleAr:panel.titleEn}</h3>
   <p className="mt-2 text-sm leading-6 text-indigo-100">{ar?panel.subtitleAr:panel.subtitleEn}</p>
  </div>
@@ -94,7 +94,7 @@ export default function WowEventPage() {
   <div className="min-w-0"><p className="break-words font-bold leading-snug text-indigo-950">{ar?moderator.nameAr:moderator.nameEn}</p><p className="mt-1 text-sm leading-5 text-slate-700">{ar?moderator.roleAr:moderator.roleEn}</p>
   <a dir="ltr" href={"https://x.com/"+moderator.xHandle} target="_blank" rel="noopener noreferrer" aria-label={(ar?moderator.nameAr+" على X":moderator.nameEn+" on X")} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-indigo-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">@{moderator.xHandle}</a></div>
  </div>
- <h2 id="dress" className="mt-10 scroll-mt-28 text-2xl font-bold">{ar?"الزي المقترح":"Dress code"}</h2>
+ <h2 id="dress" className="mt-10 scroll-mt-28 text-2xl font-bold">{ar?"الزي المقترح للحضور الكرام":"Suggested attire for our guests"}</h2>
  <div className="mt-4 rounded-2xl border border-[#e3dcc6] bg-[#f8f4e8] p-4 sm:p-5">
  <p className="text-lg font-extrabold text-[#2f351d]">{ar?"أزياء شتوية أنيقة":"Smart Casual – Winter Attire"}</p>
  <p className="mt-1 text-sm leading-6 text-[#4a4f3a]">{ar?"ملابس أنيقة غير رسمية تناسب الأجواء الشتوية وطبيعة اللقاء.":"Elegant, comfortable winter clothing suitable for an entrepreneurial networking gathering."}</p>
