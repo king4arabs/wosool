@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { agendaClockValues, glanceAgenda } from './glance-agenda'
-import { glanceModerator, glanceSpeakers, glanceThanks } from './glance-speakers'
+import { glanceModerator, glancePanel, glanceSpeakers, glanceThanks } from './glance-speakers'
 
 test('every agenda slot has Arabic text and an Arabic time without Latin letters or digits', () => {
   for (const item of glanceAgenda) {
@@ -53,4 +53,10 @@ test('moderator and special-thanks entries are bilingual and complete', () => {
     assert.match(person.nameAr, /[\u0600-\u06FF]/, person.nameEn)
     assert.match(person.roleAr, /[\u0600-\u06FF]/, person.nameEn)
   }
+})
+
+test('the discussion panel has a bilingual title and subtitle', () => {
+  assert.ok(glancePanel.titleEn.trim() && glancePanel.subtitleEn.trim())
+  assert.match(glancePanel.titleAr, /[\u0600-\u06FF]/)
+  assert.match(glancePanel.subtitleAr, /[\u0600-\u06FF]/)
 })

@@ -47,3 +47,11 @@ export const glanceThanks: { nameEn: string; nameAr: string; roleEn: string; rol
   { nameEn: "Eng. Sami Al-Jasser", nameAr: "م. سامي الجاسر", roleEn: "CEO, Misk City", roleAr: "الرئيس التنفيذي، مدينة مسك" },
   { nameEn: "Loay Al Alfi", nameAr: "لؤي الألفي", roleEn: "CXO, Misk City", roleAr: "الرئيس التنفيذي للتجربة (CXO)، مدينة مسك" },
 ]
+
+/** Founder discussion panel title, as supplied by the owner. Arabic is a translation pending owner confirmation. */
+export const glancePanel = {
+  titleEn: "From First Break to Breakthrough: Who Opened the Door?",
+  titleAr: "من الفرصة الأولى إلى الإنجاز: من فتح الباب؟",
+  subtitleEn: "Founders from the power of community to win the first customer and reach the next market",
+  subtitleAr: "مؤسسون من قوة المجتمع إلى كسب العميل الأول والوصول إلى السوق التالية",
+}

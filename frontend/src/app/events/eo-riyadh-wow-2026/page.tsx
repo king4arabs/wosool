@@ -11,7 +11,7 @@ import { EoaLogo } from "@/components/eoa/Logo"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { useLocale } from "@/lib/locale"
 import { glanceAgenda as agenda, type AgendaTone } from "@/lib/glance-agenda"
-import { glanceSpeakers as speakers, glanceModerator as moderator, glanceThanks as thanks } from "@/lib/glance-speakers"
+import { glanceSpeakers as speakers, glanceModerator as moderator, glanceThanks as thanks, glancePanel as panel } from "@/lib/glance-speakers"
 
 const eventUrl = "https://wosool.org/events/eo-riyadh-wow-2026"
 const venueEn = "Misk City, Hena Experience Center"
@@ -71,12 +71,17 @@ export default function WowEventPage() {
   const style=agendaStyles[item.tone]
   return <li key={item.time} className={`grid min-w-0 gap-1 border-s-4 px-3 py-3.5 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-3 sm:px-4 ${style.row}`}>
    <span lang={ar?"ar":"en"} dir={ar?"rtl":"ltr"} className={`text-start text-sm font-bold tabular-nums ${style.time}`}>{ar?item.timeAr:item.time}</span>
-   <div className="min-w-0"><span className={`block break-words text-sm leading-6 ${style.label}`}>{ar?item.ar:item.en}</span>{item.detailEn&&<span className={`mt-1 block text-xs leading-5 ${style.detail}`}>{ar?item.detailAr:item.detailEn}</span>}
+   <div className="min-w-0"><span className={`block break-words text-sm leading-6 ${style.label}`}>{ar?item.ar:item.en}</span>{item.speakers&&<span className="mt-2 block rounded-lg border border-[#d9b36a]/70 bg-white/10 px-3 py-2"><span className={`block text-[11px] font-bold uppercase tracking-wide ${style.detail}`}>{ar?"الجلسة الحوارية":"Discussion panel"}</span><span className="mt-0.5 block break-words text-sm font-extrabold leading-6 text-[#f1d9a0]">{ar?panel.titleAr:panel.titleEn}</span><span className={`mt-0.5 block text-xs leading-5 ${style.detail}`}>{ar?panel.subtitleAr:panel.subtitleEn}</span></span>}{item.detailEn&&<span className={`mt-2 block text-xs leading-5 ${style.detail}`}>{ar?item.detailAr:item.detailEn}</span>}
    {item.speakers&&<div className={`mt-2 text-xs leading-5 ${style.detail}`}><p><span className="font-bold">{ar?"مدير الجلسة:":"Moderator:"}</span> {ar?`${moderator.nameAr}، ${moderator.roleAr}`:`${moderator.nameEn}, ${moderator.roleEn}`}</p><p className="mt-1.5 font-bold">{ar?"المتحدثون:":"Speakers:"}</p><ul className="mt-1 list-disc space-y-0.5 ps-4">{speakers.map(s=><li key={s.slug}>{ar?`${s.nameAr}، ${s.roleAr}`:`${s.nameEn}, ${s.roleEn}`}</li>)}<li>{ar?"… وأعضاء EO":"… and EO Members"}</li></ul></div>}</div>
   </li>
  })}</ol>
  <p className="mt-2 text-xs text-slate-600">{ar?"الصلاة حسب التوقيت المحلي.":"Prayer times are local."}</p>
  <h2 id="speakers" className="mt-10 scroll-mt-28 text-2xl font-extrabold text-indigo-950">{ar?"المتحدثون":"Speakers"}</h2>
+ <div className="mt-4 rounded-2xl border border-[#d9b36a] bg-indigo-950 px-5 py-5 shadow-sm">
+  <p className="text-xs font-bold uppercase tracking-wide text-[#f1d9a0]">{ar?"الجلسة الحوارية":"Discussion panel"}</p>
+  <h3 className="mt-1 break-words text-xl font-extrabold leading-snug text-white sm:text-2xl">{ar?panel.titleAr:panel.titleEn}</h3>
+  <p className="mt-2 text-sm leading-6 text-indigo-100">{ar?panel.subtitleAr:panel.subtitleEn}</p>
+ </div>
  <ul aria-labelledby="speakers" className="mt-4 grid gap-3 sm:grid-cols-2">{speakers.map(s=><li key={s.slug} className="flex min-w-0 items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
   <Image src={s.image} width={96} height={96} unoptimized alt={ar?s.nameAr:s.nameEn} className="h-24 w-24 shrink-0 rounded-full object-cover ring-2 ring-[#d9b36a]"/>
   <div className="min-w-0"><h3 className="break-words font-bold leading-snug text-indigo-950">{ar?s.nameAr:s.nameEn}</h3><p className="mt-1 text-sm leading-5 text-slate-700">{ar?s.roleAr:s.roleEn}</p>
