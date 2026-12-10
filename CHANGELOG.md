@@ -1,3 +1,10 @@
+## Founder directory: 24 Saudi founders from the owner's list — 2026-12-10
+
+- **Owner request:** update the founder directory from a supplied list of 220 founders, checking each name, with profile cards and company logos. This update covers the list's Saudi section (75 rows); UAE and other GCC rows are the next batch.
+- **Added:** 24 bilingual, source-linked founder profiles at 13 companies (9 new: PayTabs, Madfu, Vennre, Tweeq, Manafa, Abyan Capital, Raed Ventures, Nana, UTURN Entertainment; founders added to SiFi, Sary, Ninja and Ejari). Catalog `founder-directory-expansion-2026-12-10.json` and its frontend mirror are registered in the importer, the spotlight source and content coverage. Totals: 481 → 505 founders, 260 → 269 companies.
+- **Not added:** 22 listed names could not be confirmed against a source and were left out; 34 were already listed. Dr. Meshari Alwashmi (AmplifAI Health) is confirmed but held until the company website is supplied. Details, corrections and evidence are in the [list review](docs/research/FOUNDER-LIST-REVIEW-2026-12-10.md).
+- **Logos:** not added. Company websites could not be reached from the build session, so the nine new companies use the name fallback until original artwork is collected.
+- **Checks (local, source only):** frontend unit tests 516/516 and type-check passed; content tests 14/14 and `content:check` reported 0 integrity problems; Laravel `FounderActivationTest` and `FounderDirectoryPresentationTest` ran with all 156 assertions passing and 15 PHPUnit warnings (not investigated) on the session's PHP 8.3.6 (below the supported patch level). Lint, the full backend suite, production build and browser checks were not run. No schema or API contract change. Not deployed: hosted CI, merge, the production `wosool:import-founders` run and live verification are pending.
 ## Saudi events refreshed and listed first — 2026-12-08
 
 - **Owner request:** update the conference calendar on [/events](https://wosool.org/events) and put Saudi events first.
