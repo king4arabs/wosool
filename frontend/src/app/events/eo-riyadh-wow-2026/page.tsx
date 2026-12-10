@@ -43,7 +43,7 @@ export default function WowEventPage() {
  const action = "inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-6 py-3 font-bold text-indigo-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
  return <PublicLayout><div dir={ar ? "rtl" : "ltr"} className="bg-[#f5f7fb]">
  <section aria-labelledby="wow-title" className="relative isolate overflow-hidden bg-[#161b11] px-4 py-10 text-white sm:px-6 sm:py-14 lg:py-20">
- <Image src="/events/wow-2026/hero-misk-city.jpg" alt="" fill preload unoptimized sizes="100vw" className="z-0 object-cover object-[62%_center] sm:object-[center_60%]" />
+ <Image src="/events/wow-2026/hero-misk-city-day.jpg" alt="" fill preload unoptimized sizes="100vw" className="z-0 object-cover object-[58%_center] sm:object-center" />
  <div aria-hidden="true" className="absolute inset-0 z-10 pointer-events-none" style={{background: `linear-gradient(${ar ? "270deg" : "90deg"}, rgba(18,22,13,.92) 0%, rgba(18,22,13,.70) 45%, rgba(18,22,13,.18) 100%), linear-gradient(0deg, rgba(18,22,13,.80), transparent 85%)`}} />
  <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-2 bg-gradient-to-r from-[#7a8450] via-[#d9b36a] to-[#f3e3bd]"/>
  <div className="relative z-20 mx-auto max-w-6xl">

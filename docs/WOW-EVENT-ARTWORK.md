@@ -4,7 +4,7 @@ The [event page](https://wosool.org/events/eo-riyadh-wow-2026) uses an original 
 
 | Asset | Placement |
 | --- | --- |
-| `frontend/public/events/wow-2026/hero-misk-city.jpg` | Full-bleed hero background on the event page (owner-supplied Misk City evening rendering) |
+| `frontend/public/events/wow-2026/hero-misk-city-day.jpg` | Full-bleed hero background on the event page (owner-supplied Misk City daytime rendering, 10 December 2026; replaces `hero-misk-city.jpg`) |
 | `frontend/public/events/wow-2026/hero-winter-evening.jpg` | Events index feature, card fallback and Open Graph image |
 | `frontend/public/events/wow-2026/dress-winter.jpg` | Shared sprite for four full-body dress-code options |
 
@@ -109,6 +109,12 @@ The owner moved the event to **Saturday 19 December 2026, 2:30 PM – 6:30 PM** 
 - Moderator and special thanks (owner-supplied, 10 December): `glanceModerator` and `glanceThanks` in `frontend/src/lib/glance-speakers.ts` feed the moderator card, the 3:00 PM agenda slot and the special-thanks band under the hero.
 
 The release checks below apply with the 19 December date and 2:30–6:30 PM hours.
+
+## Daytime hero — 10 December 2026
+
+The owner supplied a daytime architectural rendering of Misk City for the event-page hero, matching the afternoon schedule. It is stored as `hero-misk-city-day.jpg` (1344×756, as supplied, converted from PNG to JPEG) and replaces the evening rendering `hero-misk-city.jpg`, which is removed. The existing dark gradient over the hero is unchanged so the white title, facts and buttons stay readable. Reuse permission for the rendering was not independently verified. The events index card and the stored cover image keep `hero-winter-evening.jpg`.
+
+Verify after deployment: `/events/wow-2026/hero-misk-city-day.jpg` returns HTTP 200 with image content, and the hero text is readable in Arabic and English at 320, 390, 768 and 1440 px.
 
 Release checks after deployment: Arabic and English page at 390px and desktop width; venue card, hero button and QR code open the map link; hero shows 4:00 PM – 11:00 PM; `/events/wow-2026/event.ics` starts at 13:00 UTC; `/api/v1/events/eo-riyadh-wow-2026` returns the new location, `starts_at` 13:00 UTC and Arabic text; registration, OTP and ticket email on a controlled inbox; existing registration count unchanged before and after `php artisan migrate --force`; social preview shows the new image; `node scripts/production-smoke.mjs`.
 
