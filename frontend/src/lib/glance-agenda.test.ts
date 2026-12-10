@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { agendaClockValues, glanceAgenda } from './glance-agenda'
-import { glanceModerator, glancePanel, glanceSpeakers, glanceThanks } from './glance-speakers'
+import { existsSync } from 'node:fs'
+import { glanceModerator, glancePanel, glanceShortTalks, glanceSpeakers, glanceThanks } from './glance-speakers'
 
 test('every agenda slot has Arabic text and an Arabic time without Latin letters or digits', () => {
   for (const item of glanceAgenda) {
@@ -59,4 +60,15 @@ test('the discussion panel has a bilingual title and subtitle', () => {
   assert.ok(glancePanel.titleEn.trim() && glancePanel.subtitleEn.trim())
   assert.match(glancePanel.titleAr, /[\u0600-\u06FF]/)
   assert.match(glancePanel.subtitleAr, /[\u0600-\u06FF]/)
+})
+
+test('short talks are bilingual, split into two rows and use existing board portraits', () => {
+  assert.equal(glanceShortTalks.length, 6)
+  assert.equal(new Set(glanceShortTalks.map(talk => talk.slug)).size, 6)
+  for (const talk of glanceShortTalks) {
+    assert.ok(talk.topicEn.trim() && talk.nameEn.trim() && talk.roleEn.trim() && talk.initials.trim(), talk.slug)
+    assert.match(talk.topicAr, /[\u0600-\u06FF]/, talk.slug)
+    assert.match(talk.nameAr, /[\u0600-\u06FF]/, talk.slug)
+    if (talk.image) assert.ok(existsSync(new URL(`../../public${talk.image}`, import.meta.url)), talk.slug)
+  }
 })
