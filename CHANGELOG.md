@@ -1,3 +1,8 @@
+## EO Riyadh at a Glance: portrait for Aiman Said — 2026-12-10
+
+- **Owner update:** the "About the EO experience" short-talk card on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) now shows the owner-supplied portrait of Aiman Said (`frontend/public/events/wow-2026/speakers/aiman-said.webp`, cropped square to 384×384) instead of initials. Reuse permission was not independently verified.
+- **Checks (local, source only):** frontend unit tests and type-check passed; the test confirms the portrait file exists. The card was not viewed in a browser and the production build was not run. Not deployed.
+
 ## EO Riyadh at a Glance: short talks slider — 2026-12-10
 
 - **Owner update:** a "Short talks" section sits between the moderator and the attire section on the [event page](https://wosool.org/events/eo-riyadh-wow-2026). Six talks run in two auto-moving rows, the first moving left and the second right: EO Riyadh (Musaad Alkadi), EO Riyadh Accelerator (Mohammed Alsolami), the EO experience (Aiman Said), EO partnerships (Mohamed Balsharaf), the EO Saudi Summit (Abdelrahman Al Kuhaymi) and EO Learning (Suhail Tarabulsi).
