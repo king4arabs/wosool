@@ -1,3 +1,10 @@
+## EO Riyadh at a Glance: moderator and special thanks — 2026-12-10
+
+- **Owner update (moderator):** the [event page](https://wosool.org/events/eo-riyadh-wow-2026) names Mr. Fouad Alnazawi, CEO of Lamarka ([@fouad99](https://x.com/fouad99)), as moderator, in the Speakers section and in the 3:00 PM agenda slot. No portrait was supplied, so the card shows initials.
+- **Owner update (special thanks):** a highlighted band directly under the hero thanks Dr. Badr Al-Badr (CEO, Misk Foundation), Eng. Sami Al-Jasser (CEO, Misk City) and Loay Al Alfi (CXO, Misk City) for the support and strategic partnership between Misk and EO. Names and titles are as supplied by the owner and were not independently checked; Arabic names and titles are translations pending owner confirmation.
+- **Data:** `glanceModerator` and `glanceThanks` in `frontend/src/lib/glance-speakers.ts`. Frontend only; no API, schema or email change.
+- **Checks (local, source only):** frontend unit tests 532/532, type-check and lint of the changed files passed. The page was viewed on a local dev server in English at 1280px and 320px and Arabic at 390px with the API unreachable: no horizontal scroll, no page errors. The production build and accessibility browser gate were not run. Not deployed.
+
 ## EO Riyadh at a Glance moves to Saturday 19 December with a shorter schedule — 2026-12-10
 
 - **Owner update (date and hours):** the [event](https://wosool.org/events/eo-riyadh-wow-2026) moves from Friday 18 December to **Saturday 19 December 2026, 2:30 PM – 6:30 PM** Riyadh time (previously 4:00 PM – 11:00 PM). The "Official program" line now reads 3:00 PM – 5:00 PM.

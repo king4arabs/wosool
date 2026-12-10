@@ -106,6 +106,8 @@ The owner moved the event to **Saturday 19 December 2026, 2:30 PM – 6:30 PM** 
 - The weather panel keeps the long-range outlook retrieved for 18 December; only its heading date changed.
 - People already registered are not notified by this change, and the Luma listing must be updated by the organizer.
 
+- Moderator and special thanks (owner-supplied, 10 December): `glanceModerator` and `glanceThanks` in `frontend/src/lib/glance-speakers.ts` feed the moderator card, the 3:00 PM agenda slot and the special-thanks band under the hero.
+
 The release checks below apply with the 19 December date and 2:30–6:30 PM hours.
 
 Release checks after deployment: Arabic and English page at 390px and desktop width; venue card, hero button and QR code open the map link; hero shows 4:00 PM – 11:00 PM; `/events/wow-2026/event.ics` starts at 13:00 UTC; `/api/v1/events/eo-riyadh-wow-2026` returns the new location, `starts_at` 13:00 UTC and Arabic text; registration, OTP and ticket email on a controlled inbox; existing registration count unchanged before and after `php artisan migrate --force`; social preview shows the new image; `node scripts/production-smoke.mjs`.

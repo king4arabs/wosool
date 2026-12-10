@@ -29,3 +29,22 @@ export const glanceSpeakers: GlanceSpeaker[] = [
     xHandle: "MeshariAlwashmi",
   },
 ]
+
+/** Founder panel moderator, as supplied by the owner. No portrait was supplied, so the card shows initials. */
+export const glanceModerator = {
+  slug: "fouad-alnazawi",
+  nameEn: "Mr. Fouad Alnazawi",
+  nameAr: "الأستاذ فؤاد النزاوي",
+  roleEn: "CEO, Lamarka",
+  roleAr: "الرئيس التنفيذي، لاماركا",
+  initialsEn: "FA",
+  initialsAr: "ف ن",
+  xHandle: "fouad99",
+}
+
+/** Special thanks for the Misk and EO strategic partnership: names and titles as supplied by the owner. */
+export const glanceThanks: { nameEn: string; nameAr: string; roleEn: string; roleAr: string }[] = [
+  { nameEn: "Dr. Badr Al-Badr", nameAr: "د. بدر البدر", roleEn: "CEO, Misk Foundation", roleAr: "الرئيس التنفيذي، مؤسسة مسك" },
+  { nameEn: "Eng. Sami Al-Jasser", nameAr: "م. سامي الجاسر", roleEn: "CEO, Misk City", roleAr: "الرئيس التنفيذي، مدينة مسك" },
+  { nameEn: "Loay Al Alfi", nameAr: "لؤي الألفي", roleEn: "CXO, Misk City", roleAr: "الرئيس التنفيذي للتجربة (CXO)، مدينة مسك" },
+]
