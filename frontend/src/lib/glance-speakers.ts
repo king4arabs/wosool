@@ -30,15 +30,14 @@ export const glanceSpeakers: GlanceSpeaker[] = [
   },
 ]
 
-/** Founder panel moderator, as supplied by the owner. No portrait was supplied, so the card shows initials. */
+/** Founder panel moderator and portrait, as supplied by the owner. */
 export const glanceModerator = {
   slug: "fouad-alnazawi",
   nameEn: "Mr. Fouad Alnazawi",
   nameAr: "الأستاذ فؤاد النزاوي",
   roleEn: "CEO, Lamarka",
   roleAr: "الرئيس التنفيذي، لاماركا",
-  initialsEn: "FA",
-  initialsAr: "ف ن",
+  image: "/events/wow-2026/speakers/fouad-alnazawi.webp",
   xHandle: "fouad99",
 }
 
