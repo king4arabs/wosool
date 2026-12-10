@@ -120,6 +120,10 @@ Verify after deployment: `/events/wow-2026/hero-misk-city-day.jpg` returns HTTP 
 
 The owner renamed the venue to **Visitor Center, Misk City** (مركز الزوار، مدينة محمد بن سلمان غير الربحية (مدينة مسك)), superseding the "Misk City, Hena Experience Center" wording above. The directions link and QR code are unchanged. Migration `2026_12_10_170000_rename_wow_event_venue_to_visitor_center.php` updates the stored venue fields where the previous wording is still present; the ICS sequence is 10. The release checks below apply with this venue wording.
 
+## Share image — 10 December 2026
+
+Link previews for the event page use `share-misk-city.jpg` (1200×630, cropped from `hero-misk-city-day.jpg`) through Open Graph and X card metadata in the event layout. After deployment, check that `/events/wow-2026/share-misk-city.jpg` returns the image and re-scrape the page in the platform's preview tool if an old image persists.
+
 Release checks after deployment: Arabic and English page at 390px and desktop width; venue card, hero button and QR code open the map link; hero shows 4:00 PM – 11:00 PM; `/events/wow-2026/event.ics` starts at 13:00 UTC; `/api/v1/events/eo-riyadh-wow-2026` returns the new location, `starts_at` 13:00 UTC and Arabic text; registration, OTP and ticket email on a controlled inbox; existing registration count unchanged before and after `php artisan migrate --force`; social preview shows the new image; `node scripts/production-smoke.mjs`.
 
 ## Misk City hero background — 8 December 2026

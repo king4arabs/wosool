@@ -1,3 +1,10 @@
+## Favicon set and event share image — 2026-12-10
+
+- **Owner request (favicon):** the Wosool icon mark is slightly larger and centred in its tile (`frontend/src/app/icon.svg`, mirrored at `public/wosool-w-favicon.svg`); colours and shape are unchanged. `favicon.ico` (16, 32, 48 px) and the 180 px Apple touch icon are regenerated from it, the Apple icon as a full square because iOS rounds corners itself. New 192 px and 512 px PNG icons, a maskable 512 px icon and `public/site.webmanifest` let Android and installed shortcuts use the Wosool icon; the root layout links them.
+- **Owner request (share image):** links to the [EO Riyadh at a Glance page](https://wosool.org/events/eo-riyadh-wow-2026) now preview the daytime Misk City hero image (`frontend/public/events/wow-2026/share-misk-city.jpg`, 1200×630, cropped from the hero) instead of the earlier evening artwork, with a matching large-image card for X. WhatsApp, X and LinkedIn cache previews, so links already shared may keep the old image for a while.
+- **Not changed:** the events index card image, the stored event cover image, and share images for other pages.
+- **Checks (local, source only):** frontend unit tests 535/535, type-check and lint of the changed files passed. On a local dev server the event page's head carried the new `og:image` (1200×630) and X card tags, the icon and manifest links, and every new file returned HTTP 200 with the right content type. The icons were reviewed as rendered images at 16 to 512 px. The production build was not run and no share preview was tested on a live network. Not deployed.
+
 ## EO Riyadh at a Glance: special thanks list — 2026-12-10
 
 - **Owner update:** the special-thanks band on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) now names Eng. Sami Al-Jasser (CEO, Misk City) and Loay Al Alfi (CXO, Misk City). The entry for Dr. Badr Al-Badr is removed at the owner's request, and the two remaining cards are centred.
