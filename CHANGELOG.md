@@ -1,3 +1,8 @@
+## EO Riyadh at a Glance: special thanks list — 2026-12-10
+
+- **Owner update:** the special-thanks band on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) now names Eng. Sami Al-Jasser (CEO, Misk City) and Loay Al Alfi (CXO, Misk City). The entry for Dr. Badr Al-Badr is removed at the owner's request, and the two remaining cards are centred.
+- **Checks (local, source only):** frontend unit tests, type-check and lint of the changed files passed; the band was viewed on a local dev server. The production build was not run. Not deployed.
+
 ## EO Riyadh at a Glance: venue named Visitor Center, Misk City — 2026-12-10
 
 - **Owner update:** the venue on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) reads "مركز الزوار، مدينة محمد بن سلمان غير الربحية (مدينة مسك)" / "Visitor Center, Misk City" (was "مدينة مسك، مركز هنا للتجارب" / "Misk City, Hena Experience Center"). The map link and QR code are unchanged; the link still opens the Google Maps place named "Hena Experience Center".

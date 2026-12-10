@@ -48,7 +48,7 @@ test('moderator and special-thanks entries are bilingual and complete', () => {
   assert.match(glanceModerator.nameAr + glanceModerator.roleAr, /[\u0600-\u06FF]/)
   assert.match(glanceModerator.xHandle, /^[A-Za-z0-9_]{1,15}$/)
   assert.match(glanceModerator.image, /^\/events\/wow-2026\/speakers\/[a-z-]+\.webp$/)
-  assert.equal(glanceThanks.length, 3)
+  assert.equal(glanceThanks.length, 2)
   for (const person of glanceThanks) {
     assert.ok(person.nameEn.trim() && person.roleEn.trim(), person.nameEn)
     assert.match(person.nameAr, /[\u0600-\u06FF]/, person.nameEn)

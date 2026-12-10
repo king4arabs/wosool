@@ -43,7 +43,6 @@ export const glanceModerator = {
 
 /** Special thanks for the Misk and EO strategic partnership: names and titles as supplied by the owner. */
 export const glanceThanks: { nameEn: string; nameAr: string; roleEn: string; roleAr: string }[] = [
-  { nameEn: "Dr. Badr Al-Badr", nameAr: "د. بدر البدر", roleEn: "CEO, Misk Foundation", roleAr: "الرئيس التنفيذي، مؤسسة مسك" },
   { nameEn: "Eng. Sami Al-Jasser", nameAr: "م. سامي الجاسر", roleEn: "CEO, Misk City", roleAr: "الرئيس التنفيذي، مدينة مسك" },
   { nameEn: "Loay Al Alfi", nameAr: "الأستاذ لؤي الألفي", roleEn: "CXO, Misk City", roleAr: "الرئيس التنفيذي للتجربة (CXO)، مدينة مسك" },
 ]
