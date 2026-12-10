@@ -90,4 +90,16 @@ class PublicFounderDiscoveryTest extends TestCase
         $company->update(['is_public' => false]);
         $this->getJson('/api/v1/founders?companies[]=atlas')->assertOk()->assertJsonCount(0, 'data');
     }
+
+    public function test_featured_profiles_take_their_turn_when_a_visit_rotates_the_directory(): void
+    {
+        $saudi = collect(range(1, 6))->map(fn ($n) => $this->founder('saudi-'.$n))->sortBy('founder_uid')->values();
+        $saudi[0]->update(['is_featured' => true]);
+
+        // Without a start point the featured profile still leads.
+        $this->assertSame($saudi[0]->slug, $this->getJson('/api/v1/founders')->assertOk()->json('data.0.slug'));
+        // With one, the order is the rotation alone: the featured profile comes last here.
+        $rotated = array_column($this->getJson('/api/v1/founders?start='.$saudi[1]->founder_uid)->assertOk()->json('data'), 'slug');
+        $this->assertSame($saudi->slice(1)->concat($saudi->take(1))->pluck('slug')->all(), $rotated);
+    }
 }

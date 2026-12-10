@@ -72,16 +72,17 @@ class FounderController extends Controller
             $query->where('is_featured', true);
         }
 
-        $ordered = DirectoryGeography::orderFounders($query)->orderBy('is_featured', 'desc');
+        $ordered = DirectoryGeography::orderFounders($query);
         // A visit's start point rotates the order inside each region, so every visit opens on different
-        // cards and later pages continue the same sequence without repeats. Search results and exact
-        // card links keep the default order.
+        // cards and later pages continue the same sequence without repeats. Featured profiles take their
+        // turn in the rotation instead of leading every visit. Search results and exact card links keep
+        // the default order, featured first.
         $rotate = $request->filled('start') && ! $request->filled('search') && ! $request->filled('slug');
         if ($rotate) {
             $ordered->orderByRaw('CASE WHEN founder_uid >= ? THEN 0 ELSE 1 END', [strtolower($request->string('start')->toString())])
                 ->orderBy('founder_uid');
         } else {
-            $ordered->orderBy('created_at', 'desc');
+            $ordered->orderBy('is_featured', 'desc')->orderBy('created_at', 'desc');
         }
         $founders = $ordered->orderBy('id', 'desc')
             ->paginate(max(1, min(24, $request->integer('per_page', 12))))

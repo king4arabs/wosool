@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createFounderMixStore, editorialFounders, founderDiscoveryOrder, founderVisitOrder, founderVisitStart } from './founder-discovery'
+import { createFounderMixStore, editorialFounders, founderDiscoveryOrder, founderVisitOrder, founderVisitStart, createFounderVisitStartStore, founderUidAfter, founderVisitStartFor, rememberFounderVisitEnd } from './founder-discovery'
 import { getFounderSpotlights } from './founder-spotlight'
 import { founderRegion } from './founder-filters'
 import { loadFounderPages } from './founder-pages'
@@ -93,4 +93,46 @@ test('a visit seed becomes a valid, distinct directory start point and no seed s
   assert.match(founderVisitStart(0xffffffff), uuid)
   assert.equal(founderVisitStart(0x0a1b2c3d).slice(0, 8), '0a1b2c3d')
   assert.notEqual(founderVisitStart(101), founderVisitStart(202))
+})
+
+test('a returning browser starts directly after the last founder it was shown', () => {
+  const saved = new Map<string, string>()
+  const storage = { getItem: (key: string) => saved.get(key) ?? null, setItem: (key: string, value: string) => { saved.set(key, value) } }
+  const random = () => 'AAAAAAAA-0000-4000-8000-000000000000'
+  // First visit: nothing stored, so the start is random.
+  assert.equal(founderVisitStartFor('home', storage, random), 'aaaaaaaa-0000-4000-8000-000000000000')
+  rememberFounderVisitEnd('home', '0A1B2C3D-0000-4000-8000-00000000000F', storage)
+  assert.equal(founderVisitStartFor('home', storage, random), '0a1b2c3d-0000-4000-8000-000000000010')
+  // The homepage and the directory keep separate places.
+  assert.equal(founderVisitStartFor('directory', storage, random), 'aaaaaaaa-0000-4000-8000-000000000000')
+  // Missing or malformed values never replace a good place, and a damaged one falls back to random.
+  rememberFounderVisitEnd('home', undefined, storage)
+  rememberFounderVisitEnd('home', 'not-a-uuid', storage)
+  assert.equal(founderVisitStartFor('home', storage, random), '0a1b2c3d-0000-4000-8000-000000000010')
+  saved.set('wosool-founders-next-home', '<script>')
+  assert.equal(founderVisitStartFor('home', storage, random), 'aaaaaaaa-0000-4000-8000-000000000000')
+})
+
+test('the next identifier carries, wraps and stays a valid UUID', () => {
+  assert.equal(founderUidAfter('00000000-0000-4000-8000-0000000000ff'), '00000000-0000-4000-8000-000000000100')
+  assert.equal(founderUidAfter('0000ffff-ffff-ffff-ffff-ffffffffffff'), '00010000-0000-0000-0000-000000000000')
+  assert.equal(founderUidAfter('ffffffff-ffff-ffff-ffff-ffffffffffff'), '00000000-0000-0000-0000-000000000000')
+})
+
+test('blocked storage falls back to a random start without throwing', () => {
+  const blocked = { getItem: () => { throw new Error('denied') }, setItem: () => { throw new Error('denied') } }
+  assert.equal(founderVisitStartFor('home', blocked, () => 'bbbbbbbb-0000-4000-8000-000000000000'), 'bbbbbbbb-0000-4000-8000-000000000000')
+  assert.doesNotThrow(() => rememberFounderVisitEnd('home', 'bbbbbbbb-0000-4000-8000-000000000000', blocked))
+  assert.match(founderVisitStartFor('home', undefined, () => 'cccccccc-0000-4000-8000-000000000000'), /^cccccccc/)
+})
+
+test('a page view keeps one start point, chosen only after hydration', () => {
+  let picks = 0
+  const store = createFounderVisitStartStore('directory', () => `0000000${++picks}-0000-4000-8000-000000000000`)
+  assert.equal(store.getServerSnapshot(), '')
+  assert.equal(store.getSnapshot(), '')
+  store.subscribe()
+  store.subscribe()
+  assert.equal(store.getSnapshot(), '00000001-0000-4000-8000-000000000000')
+  assert.equal(picks, 1)
 })
