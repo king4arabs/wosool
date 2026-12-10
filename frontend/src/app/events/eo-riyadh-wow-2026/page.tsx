@@ -94,7 +94,7 @@ export default function WowEventPage() {
   <div className="min-w-0"><p className="break-words font-bold leading-snug text-indigo-950">{ar?moderator.nameAr:moderator.nameEn}</p><p className="mt-1 text-sm leading-5 text-slate-700">{ar?moderator.roleAr:moderator.roleEn}</p>
   <a dir="ltr" href={"https://x.com/"+moderator.xHandle} target="_blank" rel="noopener noreferrer" aria-label={(ar?moderator.nameAr+" على X":moderator.nameEn+" on X")} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-indigo-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">@{moderator.xHandle}</a></div>
  </div>
- <h2 id="dress" className="mt-10 scroll-mt-28 text-2xl font-bold">{ar?"الزي المقترح":"Dress code"}</h2>
+ <h2 id="dress" className="mt-10 scroll-mt-28 text-2xl font-bold">{ar?"الزي المقترح للحضور الكرام":"Suggested attire for our guests"}</h2>
  <div className="mt-4 rounded-2xl border border-[#e3dcc6] bg-[#f8f4e8] p-4 sm:p-5">
  <p className="text-lg font-extrabold text-[#2f351d]">{ar?"أزياء شتوية أنيقة":"Smart Casual – Winter Attire"}</p>
  <p className="mt-1 text-sm leading-6 text-[#4a4f3a]">{ar?"ملابس أنيقة غير رسمية تناسب الأجواء الشتوية وطبيعة اللقاء.":"Elegant, comfortable winter clothing suitable for an entrepreneurial networking gathering."}</p>
