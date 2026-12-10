@@ -3,11 +3,16 @@
 - **Owner update:** the 3:00 PM agenda slot on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) no longer repeats the moderator and speaker names. It keeps the session line, the special discussion panel title and the short description; the people remain in the Speakers and Moderator cards below.
 - **Checks (local, source only):** frontend unit tests, type-check and lint of the changed file passed; the agenda was viewed on a local dev server. The production build was not run. Not deployed.
 
+## EO Riyadh at a Glance: attire and weather notes removed — 2026-12-10
+
+- **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the attire card keeps only its heading ("أنيق غير رسمي" / "Smart casual"); its description line is removed. The weather section keeps the expected high and low and the "Latest Riyadh forecast" link; the advice tile and the line "Long-range estimates; subject to change. Source" are removed, so the long-range source link is no longer shown beside the temperatures.
+- **Checks (local, source only):** frontend unit tests, type-check and lint of the changed files passed; both sections were viewed on a local dev server. The production build was not run. Not deployed.
+
 ## EO Riyadh at a Glance: tighter attire and weather copy — 2026-12-10
 
 - **Owner request:** reduce repeated phrases such as "cold" and "winter" on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) and make the copy more focused. The page mentioned winter or warm clothing five times across the attire and weather sections; it now gives the advice once, tied to the schedule.
 - **Attire:** the heading card reads "أنيق غير رسمي" / "Smart casual" with one line of description; the separate warm-clothing note under the attire cards is removed.
-- **Weather:** the advice tile reads "تنخفض الحرارة بعد المغرب" / "Cooler after sunset" with "أحضر سترة خفيفة لفترة التواصل المفتوح." / "Bring a light layer for the open networking session." Temperatures and sources are unchanged.
+- **Weather:** the advice tile reads "تنخفض الحرارة بعد المغرب" / "Cooler after sunset" as a single line, with no advice sentence under it (removed at the owner's request). Temperatures and sources are unchanged.
 - **Also updated:** the page description for search engines no longer says "winter afternoon", and the RSVP ticket email carries the same shorter attire line. The stored event description in the database is not changed.
 - **Checks (local, source only):** frontend unit tests 535/535, type-check and lint of the changed files passed; Laravel `WowDirectRegistrationTest` passed all 92 assertions with PHPUnit warnings (not investigated) on the session's PHP 8.3.6. On a local dev server the page showed no remaining "winter" or "cold" wording in Arabic (390px) or English (1280px), with no horizontal scroll or page errors. The production build was not run. Not deployed.
 

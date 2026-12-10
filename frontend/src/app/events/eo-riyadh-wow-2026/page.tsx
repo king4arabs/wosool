@@ -116,7 +116,6 @@ export default function WowEventPage() {
  <h2 id="dress" className="mt-10 scroll-mt-28 text-2xl font-bold">{ar?"الزي المقترح للحضور الكرام":"Suggested attire for our guests"}</h2>
  <div className="mt-4 rounded-2xl border border-[#e3dcc6] bg-[#f8f4e8] p-4 sm:p-5">
  <p className="text-lg font-extrabold text-[#2f351d]">{ar?"أنيق غير رسمي":"Smart casual"}</p>
- <p className="mt-1 text-sm leading-6 text-[#4a4f3a]">{ar?"ملابس أنيقة ومريحة تليق بلقاء المؤسسين.":"Polished, comfortable clothing for a founders' gathering."}</p>
  </div>
  <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
  {[
