@@ -1,3 +1,11 @@
+## EO Riyadh at a Glance: tighter attire and weather copy — 2026-12-10
+
+- **Owner request:** reduce repeated phrases such as "cold" and "winter" on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) and make the copy more focused. The page mentioned winter or warm clothing five times across the attire and weather sections; it now gives the advice once, tied to the schedule.
+- **Attire:** the heading card reads "أنيق غير رسمي" / "Smart casual" with one line of description; the separate warm-clothing note under the attire cards is removed.
+- **Weather:** the advice tile reads "تنخفض الحرارة بعد المغرب" / "Cooler after sunset" with "أحضر سترة خفيفة لفترة التواصل المفتوح." / "Bring a light layer for the open networking session." Temperatures and sources are unchanged.
+- **Also updated:** the page description for search engines no longer says "winter afternoon", and the RSVP ticket email carries the same shorter attire line. The stored event description in the database is not changed.
+- **Checks (local, source only):** frontend unit tests 535/535, type-check and lint of the changed files passed; Laravel `WowDirectRegistrationTest` passed all 92 assertions with PHPUnit warnings (not investigated) on the session's PHP 8.3.6. On a local dev server the page showed no remaining "winter" or "cold" wording in Arabic (390px) or English (1280px), with no horizontal scroll or page errors. The production build was not run. Not deployed.
+
 ## Favicon set and event share image — 2026-12-10
 
 - **Owner request (favicon):** the Wosool icon mark is slightly larger and centred in its tile (`frontend/src/app/icon.svg`, mirrored at `public/wosool-w-favicon.svg`); colours and shape are unchanged. `favicon.ico` (16, 32, 48 px) and the 180 px Apple touch icon are regenerated from it, the Apple icon as a full square because iOS rounds corners itself. New 192 px and 512 px PNG icons, a maskable 512 px icon and `public/site.webmanifest` let Android and installed shortcuts use the Wosool icon; the root layout links them.
