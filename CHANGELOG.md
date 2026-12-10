@@ -1,3 +1,8 @@
+## EO Riyadh at a Glance: attire and weather notes removed — 2026-12-10
+
+- **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the attire card keeps only its heading ("أنيق غير رسمي" / "Smart casual"); its description line is removed. The weather section keeps the expected high and low and the "Latest Riyadh forecast" link; the advice tile and the line "Long-range estimates; subject to change. Source" are removed, so the long-range source link is no longer shown beside the temperatures.
+- **Checks (local, source only):** frontend unit tests, type-check and lint of the changed files passed; both sections were viewed on a local dev server. The production build was not run. Not deployed.
+
 ## EO Riyadh at a Glance: tighter attire and weather copy — 2026-12-10
 
 - **Owner request:** reduce repeated phrases such as "cold" and "winter" on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) and make the copy more focused. The page mentioned winter or warm clothing five times across the attire and weather sections; it now gives the advice once, tied to the schedule.
