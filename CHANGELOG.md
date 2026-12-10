@@ -1,3 +1,8 @@
+## EO Riyadh at a Glance: moderator portrait — 2026-12-10
+
+- **Owner update:** the moderator card on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) now shows the owner-supplied portrait of Mr. Fouad Alnazawi (`frontend/public/events/wow-2026/speakers/fouad-alnazawi.webp`, cropped square to 384×384) instead of initials. Reuse permission was not independently verified.
+- **Checks (local, source only):** frontend unit tests, type-check and lint of the changed files passed; the card was viewed on a local dev server. The production build was not run. Not deployed.
+
 ## EO Riyadh at a Glance: moderator and special thanks — 2026-12-10
 
 - **Owner update (moderator):** the [event page](https://wosool.org/events/eo-riyadh-wow-2026) names Mr. Fouad Alnazawi, CEO of Lamarka ([@fouad99](https://x.com/fouad99)), as moderator, in the Speakers section and in the 3:00 PM agenda slot. No portrait was supplied, so the card shows initials.

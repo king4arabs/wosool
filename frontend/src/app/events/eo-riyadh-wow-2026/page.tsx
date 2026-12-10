@@ -85,7 +85,7 @@ export default function WowEventPage() {
  <p className="mt-2 text-xs text-slate-600">{ar?"… وأعضاء EO":"… and EO Members"}</p>
  <h3 id="moderator" className="mt-6 text-lg font-extrabold text-indigo-950">{ar?"مدير الجلسة":"Moderator"}</h3>
  <div className="mt-3 flex min-w-0 items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:max-w-md">
-  <span aria-hidden="true" className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-indigo-950 text-2xl font-extrabold text-[#f1d9a0] ring-2 ring-[#d9b36a]">{ar?moderator.initialsAr:moderator.initialsEn}</span>
+  <Image src={moderator.image} width={96} height={96} unoptimized alt={ar?moderator.nameAr:moderator.nameEn} className="h-24 w-24 shrink-0 rounded-full object-cover object-top ring-2 ring-[#d9b36a]"/>
   <div className="min-w-0"><p className="break-words font-bold leading-snug text-indigo-950">{ar?moderator.nameAr:moderator.nameEn}</p><p className="mt-1 text-sm leading-5 text-slate-700">{ar?moderator.roleAr:moderator.roleEn}</p>
   <a dir="ltr" href={"https://x.com/"+moderator.xHandle} target="_blank" rel="noopener noreferrer" aria-label={(ar?moderator.nameAr+" على X":moderator.nameEn+" on X")} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-indigo-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">@{moderator.xHandle}</a></div>
  </div>
