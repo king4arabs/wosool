@@ -82,3 +82,16 @@ export const glanceShortTalks: GlanceShortTalk[] = [
   { slug: "abdelrahman-al-kuhaymi", topicEn: "About the EO Saudi Summit", topicAr: "عن قمة EO السعودية", nameEn: "Abdelrahman Al Kuhaymi", nameAr: "عبدالرحمن الكحيمي", roleEn: "Founder, Healing Village", roleAr: "مؤسس Healing Village", image: "/eoa/board/abdelrahman-al-kuhaymi.webp", initials: "AK" },
   { slug: "suhail-tarabulsi", topicEn: "About EO Learning", topicAr: "عن التعلّم في EO", nameEn: "Suhail Tarabulsi", nameAr: "سهيل طرابلسي", roleEn: "Founder, Delta", roleAr: "مؤسس دلتا", image: "/eoa/board/suhail-tarabulsi.webp", initials: "ST" },
 ]
+
+/** Host sponsor shown under the special thanks; name, English and Arabic labels and logo as supplied by the owner. */
+export const glanceHostPartner = {
+  nameEn: "Misk City",
+  nameAr: "مدينة مسك",
+  roleEn: "Host Sponsor",
+  roleAr: "الشريك المستضيف",
+  logo: "/events/wow-2026/partners/misk-city-full.png",
+  logoWidth: 458,
+  logoHeight: 110,
+  logoAltEn: "Mohammed Bin Salman Nonprofit City (Misk City) logo",
+  logoAltAr: "شعار مدينة محمد بن سلمان غير الربحية (مدينة مسك)",
+}

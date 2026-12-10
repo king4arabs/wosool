@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { agendaClockValues, glanceAgenda } from './glance-agenda'
 import { existsSync } from 'node:fs'
-import { glanceModerator, glancePanel, glanceShortTalks, glanceSpeakers, glanceThanks } from './glance-speakers'
+import { glanceHostPartner, glanceModerator, glancePanel, glanceShortTalks, glanceSpeakers, glanceThanks } from './glance-speakers'
 
 test('every agenda slot has Arabic text and an Arabic time without Latin letters or digits', () => {
   for (const item of glanceAgenda) {
@@ -72,4 +72,11 @@ test('short talks are bilingual, split into two rows and use existing board port
     assert.match(talk.nameAr, /[\u0600-\u06FF]/, talk.slug)
     if (talk.image) assert.ok(existsSync(new URL(`../../public${talk.image}`, import.meta.url)), talk.slug)
   }
+})
+
+test('the host partner has bilingual labels and a local logo with its real proportions', () => {
+  assert.ok(glanceHostPartner.nameEn.trim() && glanceHostPartner.roleEn.trim() && glanceHostPartner.logoAltEn.trim())
+  assert.match(glanceHostPartner.nameAr + glanceHostPartner.roleAr + glanceHostPartner.logoAltAr, /[\u0600-\u06FF]/)
+  assert.ok(existsSync(new URL(`../../public${glanceHostPartner.logo}`, import.meta.url)))
+  assert.ok(glanceHostPartner.logoWidth > glanceHostPartner.logoHeight)
 })
