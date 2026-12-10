@@ -2,6 +2,7 @@
 
 - **Owner corrections:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the Arabic names now read "الأستاذ نبيل النور برهانو" (speaker) and "الأستاذ لؤي الألفي" (special thanks). The panel is labelled "جلسة حوارية خاصة" / "Special discussion panel", and the owner confirmed the Arabic panel title and line. English names are unchanged.
 - **Owner wording:** the dress section heading reads "الزي المقترح للحضور الكرام" / "Suggested attire for our guests" (was "الزي المقترح" / "Dress code"). The section link in the page navigation is unchanged.
+- **Owner correction:** the moderator's role reads "مؤسس، لاماركا" / "Founder, Lamarka" (was CEO), on his card and in the 3:00 PM agenda slot.
 - **Checks (local, source only):** frontend unit tests, type-check and lint of the changed files passed; the Arabic page was viewed on a local dev server at 390px. The production build was not run. Not deployed.
 
 ## EO Riyadh at a Glance: discussion panel title — 2026-12-10

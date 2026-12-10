@@ -35,8 +35,8 @@ export const glanceModerator = {
   slug: "fouad-alnazawi",
   nameEn: "Mr. Fouad Alnazawi",
   nameAr: "الأستاذ فؤاد النزاوي",
-  roleEn: "CEO, Lamarka",
-  roleAr: "الرئيس التنفيذي، لاماركا",
+  roleEn: "Founder, Lamarka",
+  roleAr: "مؤسس، لاماركا",
   image: "/events/wow-2026/speakers/fouad-alnazawi.webp",
   xHandle: "fouad99",
 }
