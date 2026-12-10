@@ -22,3 +22,17 @@ test("next matching date respects the supplied filter and does not mutate its in
   assert.equal(nextCalendarEntry(entries, "2026-11-03"), undefined)
   assert.equal(entries[0].id, "future")
 })
+
+test("Saudi events lead each agenda day, then GCC, MENA and the world", () => {
+  const regional = (id: string, region: "riyadh" | "saudi" | "gcc" | "mena" | "global", date: string, endDate?: string): CalendarEntry => ({ ...entry(id, date, endDate), ecosystem: { region, access: "registration", focus: "tech", organizer: id } })
+  const session: CalendarEntry = { ...entry("session", "2026-12-09"), kind: "learning", status: "planned" }
+  const mixed = [
+    regional("world", "global", "2026-12-08"), regional("gulf-ongoing", "gcc", "2026-12-07", "2026-12-11"), regional("mena", "mena", "2026-12-08"),
+    regional("jeddah", "saudi", "2026-12-08"), regional("riyadh", "riyadh", "2026-12-08", "2026-12-09"), regional("gulf-next", "gcc", "2026-12-09"), session, regional("riyadh-later", "riyadh", "2026-12-10"),
+  ]
+  assert.deepEqual(calendarAgendaEntries(mixed, "2026-12", "2026-12-08").map((item) => item.id), ["riyadh", "jeddah", "gulf-ongoing", "mena", "world", "session", "gulf-next", "riyadh-later"])
+  assert.equal(nextCalendarEntry(mixed, "2026-12-08")?.id, "riyadh")
+  assert.equal(nextCalendarEntry(mixed.filter((item) => item.ecosystem?.region === "gcc"), "2026-12-08")?.id, "gulf-ongoing")
+  assert.deepEqual(calendarAgendaEntries(mixed, "2026-12", "2026-12-08", true).slice(0, 2).map((item) => item.id), ["gulf-ongoing", "riyadh"], "the whole-month view stays chronological by start date")
+  assert.equal(mixed[0].id, "world")
+})

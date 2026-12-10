@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { ONLINE_ANCHOR, PROGRAM_END, PROGRAM_START, RAMADAN_BREAK_END, RAMADAN_BREAK_START } from "../data/founder-calendar"
-import { acceleratorBreak, cohortMilestones, ecosystemCalendarEntries, internationalCalendarHolidays, isAcceleratorOff, addCalendarDays, calendarDateLabel, calendarMonthDays, entriesOnDate, plannedFounderSessions, publishedCalendarEntries, riyadhDate, saudiCalendarHolidays, shiftCalendarMonth } from "./founder-calendar"
+import { acceleratorBreak, calendarPriority, cohortMilestones, ecosystemCalendarEntries, internationalCalendarHolidays, isAcceleratorOff, addCalendarDays, calendarDateLabel, calendarMonthDays, entriesOnDate, plannedFounderSessions, publishedCalendarEntries, riyadhDate, saudiCalendarHolidays, shiftCalendarMonth } from "./founder-calendar"
 import type { Event } from "../types"
 
 const sessions = plannedFounderSessions()
@@ -113,7 +113,7 @@ test("international holidays are sourced, distinctly categorized and do not canc
 
 test("sourced ecosystem conference calendar spans the requested archive and future years without fabricated daily dates", () => {
   const entries = ecosystemCalendarEntries()
-  assert.equal(entries.length, 96)
+  assert.equal(entries.length, 106)
   assert.equal(new Set(entries.map(item => item.id)).size, entries.length)
   assert.deepEqual([...new Set(entries.map(item => item.date.slice(0, 4)))].sort(), ["2025", "2026", "2027", "2028", "2029"])
   const validDay = (date: string) => /^\d{4}-\d{2}-\d{2}$/.test(date)
@@ -150,7 +150,35 @@ test("new regional and international dates are discoverable and postponed FII da
     assert.equal(entry?.endDate, end)
     assert.ok(entriesOnDate(entries, end).includes(entry!))
   }
-  assert.equal(entries.some(entry => /fii10/.test(entry.id)), false, 'The organizer has postponed FII10 without replacement dates')
+})
+
+test("rescheduled Saudi conferences carry their new organizer dates and Saudi entries lead each day", () => {
+  const entries = ecosystemCalendarEntries()
+  for (const [id, start, end] of [
+    ['cityscape-global-2026', '2027-02-01', '2027-02-04'],
+    ['idc-cio-saudi-2026', '2027-01-25', '2027-01-26'],
+    ['blackhat-mea-2026', '2027-05-31', '2027-06-02'],
+    ['bicsi-riyadh-2027', '2027-06-01', '2027-06-02'],
+    ['10dx-ksa-2027', '2027-06-08', '2027-06-08'],
+    ['rlc-riyadh-2027', '2027-04-06', '2027-04-07'],
+    ['superreturn-saudi-2027', '2027-04-19', '2027-04-20'],
+    ['superreturn-lp-boardroom-2027', '2027-04-19', '2027-04-19'],
+    ['global-ai-show-riyadh-2027', '2027-07-12', '2027-07-13'],
+    ['fii10-2027', '2027-10-25', '2027-10-28'],
+    ['future-minerals-forum-2027', '2027-01-12', '2027-01-14'],
+    ['cityscape-west-ksa-2027', '2027-03-29', '2027-03-31'],
+  ]) {
+    const entry = entries.find(item => item.id === `ecosystem-${id}`)
+    assert.equal(entry?.date, start, id)
+    assert.equal(entry?.endDate, end, id)
+  }
+  assert.equal(entries.filter(entry => /fii10/.test(entry.id)).length, 1, 'FII10 appears once, on its rescheduled October 2027 dates')
+  assert.equal(entries.find(entry => entry.id === 'ecosystem-cityscape-west-ksa-2027')?.ecosystem?.region, 'saudi')
+  const day = entriesOnDate([...internationalCalendarHolidays(2027), ...entries, ...plannedFounderSessions()], '2027-02-03')
+  const ranks = day.map(calendarPriority)
+  assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b))
+  assert.equal(day[0].kind, 'learning', 'Wosool sessions stay ahead of external conferences')
+  assert.equal(day.find(entry => entry.kind === 'ecosystem')?.ecosystem?.region, 'riyadh')
 })
 
 test("multi-day conferences appear on their actual calendar dates and organizer-only meetings are identified", () => {

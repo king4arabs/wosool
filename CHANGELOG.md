@@ -1,3 +1,11 @@
+## Saudi events refreshed and listed first — 2026-12-08
+
+- **Owner request:** update the conference calendar on [/events](https://wosool.org/events) and put Saudi events first.
+- **Dates corrected:** nine Saudi records now carry their organizers' rescheduled dates: Cityscape Global (1–4 Feb 2027), IDC CIO Summit (25–26 Jan 2027), Black Hat MEA (31 May–2 Jun 2027), BICSI (1–2 Jun 2027), 10DX (8 Jun 2027), RLC Annual Forum (6–7 Apr 2027), SuperReturn Saudi Arabia and its LP breakfast (19–20 Apr 2027) and Global AI Show Riyadh (12–13 Jul 2027).
+- **Added:** ten Saudi events with organizer or named-source links: IS CyberNext final, Future Minerals Forum, 11th World Water Forum, TOURISE, Cityscape West KSA (Jeddah), Human Capability Initiative, DeepFest, Global Health Exhibition, FII10 (25–28 Oct 2027) and Global Logistics Forum 2027. The catalog is now 106 records.
+- **Ordering:** the agenda, the selected-day list and the month grid show Wosool and Saudi entries first, then GCC, MENA and the world, within each day; the agenda remains chronological. Filters and copy are unchanged.
+- **Open items and evidence:** see the [refresh record](docs/research/SAUDI-EVENTS-REFRESH-2026-12-08.md), including three Saudi records whose organizer pages currently show no dates.
+- **Checks (local, source only):** frontend unit tests 516/516, type-check and lint of the changed files passed. Build, browser and backend checks were not run. Frontend only; no API, schema or hosting change. Not deployed; hosted CI, merge and live verification are pending.
 ## Newsletter link page kept out of search results — 2026-12-10
 
 - `/newsletter`, the page that newsletter confirmation and unsubscribe emails link to, was the only page opened from a personal emailed link that search engines were allowed to index (`<meta name="robots" content="index, follow">`), and it used the site-wide title. Password reset, founder activation and email verification pages already set `noindex`. It now has its own layout with `robots: { index: false, follow: false }`, the title "تأكيد أو إلغاء النشرة | Newsletter subscription" and `referrer: "no-referrer"`, matching the password-reset pages, so the subscription id in the address is not passed to other sites.

@@ -35,6 +35,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 - [Roadmap](ROADMAP.md): priorities and work not yet completed.
 - [Historical README updates](docs/history/README-UPDATES-2026-11-24.md): preserved editorial and engineering reports.
 - [Research and source evidence](docs/research/): dated founder, company and news verification.
+- [Saudi events refresh](docs/research/SAUDI-EVENTS-REFRESH-2026-12-08.md): rescheduled and added Saudi conferences, with sources and open items.
 - [Newsroom focus and sources](docs/WEEKLY-NEWSROOM.md#editorial-focus-and-source-priority): entrepreneurship, private investment and community; Saudi first; Zero to One and Jawlah checked daily; a reference on every story. Latest update: [8 December 2026](docs/research/NEWS-SOURCES-2026-12-08.md).
 - [Latest Saudi founder review](docs/research/FOUNDER-REVIEW-2026-12-01.md): current official Mozn leadership and website evidence.
 - [Documentation update standard](docs/DOCUMENTATION-STANDARD.md): requirements for every material change.
