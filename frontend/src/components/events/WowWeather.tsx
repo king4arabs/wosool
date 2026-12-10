@@ -16,7 +16,7 @@ export function WowWeather() {
    <div className="rounded-xl bg-indigo-50 p-3"><p className="text-sm text-slate-600">{t("العظمى المتوقعة","Expected high")}</p><p dir="ltr" className="mt-2 text-3xl font-extrabold text-indigo-950">≈20°C</p></div>
    <div className="rounded-xl bg-indigo-50 p-3"><p className="text-sm text-slate-600">{t("الصغرى المتوقعة","Expected low")}</p><p dir="ltr" className="mt-2 text-3xl font-extrabold text-indigo-950">≈9°C</p></div>
   </div>
-  <div className="mt-4 rounded-xl border border-indigo-100 bg-indigo-50 p-3 text-indigo-950"><p className="text-sm font-bold">{t("أجواء باردة مساءً","Cold evenings")}</p><p className="mt-1 text-sm leading-6">{t("يفضل ارتداء ملابس شتوية دافئة خلال الفترة المسائية.","Warm winter clothing is recommended for the evening.")}</p></div>
+  <div className="mt-4 rounded-xl border border-indigo-100 bg-indigo-50 p-3 text-indigo-950"><p className="text-sm font-bold">{t("تنخفض الحرارة بعد المغرب","Cooler after sunset")}</p><p className="mt-1 text-sm leading-6">{t("أحضر سترة خفيفة لفترة التواصل المفتوح.","Bring a light layer for the open networking session.")}</p></div>
   <p className="mt-2 text-xs text-slate-600">{t("تقديرات بعيدة المدى، قابلة للتغير.","Long-range estimates; subject to change.")} <a className="underline" href="https://meteum.ai/weather/en/riyadh/month?amp=1">{t("المصدر","Source")}</a></p>
   <a className="mt-5 inline-flex min-h-11 items-center rounded-xl border border-indigo-200 bg-white px-4 py-2 text-sm font-bold text-indigo-900" href="https://www.timeanddate.com/weather/saudi-arabia/riyadh/ext">{t("أحدث توقعات الرياض","Latest Riyadh forecast")}</a>
  </section>

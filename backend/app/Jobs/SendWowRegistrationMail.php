@@ -46,7 +46,7 @@ class SendWowRegistrationMail implements ShouldQueue
                 ar: ['title' => 'أكمل حجز تذكرتك', 'lines' => [
                     'السبت، ١٩ ديسمبر ٢٠٢٦ | ٢:٣٠ عصراً – ٦:٣٠ مساءً | مركز الزوار، مدينة محمد بن سلمان غير الربحية (مدينة مسك).',
                     'الموقع: https://maps.app.goo.gl/ixQDoptVQPPJrTvn9',
-                    'الزي: أزياء شتوية أنيقة. يفضل ارتداء ملابس شتوية دافئة خلال الفترة المسائية.',
+                    'الزي: أنيق غير رسمي. أحضر سترة خفيفة لما بعد المغرب.',
                     'أكمل طلب الحضور في Luma بالبريد نفسه. الحضور بعد موافقة المنظمين.',
                     'لتفعيل عضوية وصول، أكّد بريدك وأكمل طلب العضوية عبر https://wosool.org/onboarding.',
                     ...($record->eoa_interest ? ['تابع اهتمامك بمسرّعة EOA عبر https://wosool.org/eoa/account.'] : []),
@@ -55,7 +55,7 @@ class SendWowRegistrationMail implements ShouldQueue
                 en: ['title' => 'Complete your RSVP', 'lines' => [
                     'Saturday, December 19, 2026 | 2:30 PM – 6:30 PM | Visitor Center, Misk City.',
                     'Directions: https://maps.app.goo.gl/ixQDoptVQPPJrTvn9',
-                    'Dress code: smart casual winter attire. Warm clothing is recommended for the evening.',
+                    'Dress code: smart casual. Bring a light layer for after sunset.',
                     'Use the same email on Luma. Admission requires organizer approval.',
                     'To activate Wosool membership, verify your email and complete your application at https://wosool.org/onboarding.',
                     ...($record->eoa_interest ? ['Follow up on EOA interest at https://wosool.org/eoa/account.'] : []),
