@@ -15,7 +15,25 @@ The existing Wosool daily news and founders task prepares the weekly edition on 
 
 The initial edition covers the Madinah Entrepreneurship and Innovation Award, KAUST’s agreement with Riyadh Chamber and Ziina’s funding announcement. Each item links directly to its source.
 
-Check Jawlah (https://jawlah.co/) and Zero to One (https://zto.sa/), including the business newsletter archive (https://www.newsletter.zto.sa/archive), on every daily refresh. Compare publication dates and underlying events with the existing catalog before adding bilingual coverage.
+## Editorial focus and source priority
+
+Set by the owner on 8 December 2026. Every daily refresh and weekly edition follows these rules.
+
+1. **Three pillars only.** A story is published when it is about entrepreneurship (founders, SMEs, programmes, operating lessons), private investment (funding rounds, funds, acquisitions, corporate and strategic stakes) or community (talent, events, awards, networks). Tag each story with at least one of `Entrepreneurship`, `Private investment` or `Community`; `frontend/src/lib/news-feed.test.ts` fails for any story dated from 1 December 2026 without one. General macro, sovereign or consumer news is left out unless it changes a founder's decision.
+2. **Saudi first, then GCC, MENA and the world.** Fill the day's coverage with qualifying Saudi stories before adding regional ones. The same test fails if recent Saudi stories are outnumbered by GCC stories.
+3. **Priority Saudi sources, checked on every refresh:**
+
+| Source | Where to look | How it arrives |
+| --- | --- | --- |
+| Zero to One · صفر لواحد | [News](https://zto.sa/), [business newsletter archive](https://www.newsletter.zto.sa/archive) | `news:sync` reads `https://zto.sa/feed` daily and stores private drafts for review; the newsletter is read by hand |
+| Jawlah · جولة | [News](https://jawlah.co/news), [reports](https://jawlah.co/reports) | Read by hand; no working feed was found on 8 December 2026 |
+
+   Then Saudi Press Agency, issuer and regulator announcements, and the regional publishers already in the catalog. Both mirrors must hold at least one current story from each priority source.
+4. **Always add a reference.** Every story and weekly item carries the publisher name and the canonical `https` link to the article it summarises. Use the date printed by the source. When the source gives a name only in Arabic, say so in the English copy instead of inventing a spelling, and leave out a story whose company names cannot be confirmed.
+5. **Compare before adding.** Check publication dates and the underlying event against the existing catalog so the same announcement is not published twice from two publishers.
+6. **Update the README.** Each newsroom change updates the README index and the changelog in the same PR.
+
+Feed drafts are discovery, not verification: an editor confirms the claim, writes the bilingual brief and adds key facts before anything is public.
 
 ## Source lines in Arabic
 

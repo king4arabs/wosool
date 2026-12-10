@@ -128,6 +128,7 @@ export function ProgramOperations() {
               required
               className="gateway-input"
               maxLength={255}
+              autoComplete="off"
             />
           </label>
           <label className="gateway-label">

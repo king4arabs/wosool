@@ -176,7 +176,8 @@ class NewsSyncTest extends TestCase
             $this->assertSame(3, $options['connect_timeout']);
             $this->assertSame(3, $options['read_timeout']);
         }
-        Http::assertSentCount(4);
+        Http::assertSentCount(5);
+        Http::assertSent(fn (Request $request) => $request->url() === 'https://zto.sa/feed');
         Http::assertSent(fn (Request $request) => $request->url() === 'https://www.wamda.com/feed');
         Http::assertSent(fn (Request $request) => $request->url() === 'https://www.microsoft.com/en-us/startups/blog/feed/');
         $this->assertDatabaseCount('news_items', 0);
@@ -222,7 +223,7 @@ class NewsSyncTest extends TestCase
                 'image_url' => $image,
                 'image_credit' => 'Wamda',
             ]);
-            Http::assertSentCount(4);
+            Http::assertSentCount(5);
         }
 
         $techCrunchImage = 'https://techcrunch.com/wp-content/uploads/2026/10/acme.jpg';
@@ -287,8 +288,11 @@ class NewsSyncTest extends TestCase
 
         $this->artisan('news:sync')->assertSuccessful();
         $this->artisan('news:sync')->assertSuccessful();
-        Http::assertSentCount(2);
-        Http::assertNotSent(fn (Request $request) => $request->url() !== 'https://www.microsoft.com/en-us/startups/blog/feed/');
+        Http::assertSentCount(4);
+        Http::assertNotSent(fn (Request $request) => ! in_array($request->url(), [
+            'https://www.microsoft.com/en-us/startups/blog/feed/',
+            'https://zto.sa/feed',
+        ], true));
         $this->assertDatabaseCount('news_items', 1);
         $this->assertDatabaseHas('news_items', [
             'source_url' => $source,
@@ -297,6 +301,31 @@ class NewsSyncTest extends TestCase
             'image_credit' => 'Microsoft for Startups',
             'content' => null,
         ]);
+    }
+
+    public function test_sync_imports_zero_to_one_saudi_feed_by_default_as_private_drafts(): void
+    {
+        $source = 'https://zto.sa/7190';
+        Http::fake([
+            'https://zto.sa/feed' => fn () => Http::response($this->rss($this->item(
+                url: $source,
+                date: 'Sat, 10 Oct 2026 12:00:00 +0000',
+                description: '<p>برنامج تمويل سلاسل الإمداد.</p><img src="https://zto.sa/wp-content/uploads/2026/10/cover.jpg">',
+            ).$this->item(url: 'https://www.newsletter.zto.sa/p/a00'))),
+            '*' => fn () => Http::response($this->rss('')),
+        ]);
+
+        $this->artisan('news:sync')->assertSuccessful();
+        $this->assertDatabaseCount('news_items', 1);
+        $this->assertDatabaseHas('news_items', [
+            'source_url' => $source,
+            'source_name' => 'Zero to One',
+            'image_url' => 'https://zto.sa/wp-content/uploads/2026/10/cover.jpg',
+            'image_credit' => 'Zero to One',
+            'status' => 'draft',
+            'is_public' => false,
+        ]);
+        $this->getJson('/api/v1/news')->assertOk()->assertJsonCount(0, 'data');
     }
 
     public function test_admin_can_validate_and_edit_source_metadata(): void
@@ -346,6 +375,7 @@ class NewsSyncTest extends TestCase
         );
         Http::fake([
             'https://www.microsoft.com/en-us/startups/blog/feed/' => fn () => Http::response($this->rss($items)),
+            'https://zto.sa/feed' => fn () => Http::response($this->rss('')),
         ]);
 
         $this->artisan('news:sync')->assertSuccessful();
@@ -367,7 +397,7 @@ class NewsSyncTest extends TestCase
             'image_credit' => null,
             'content' => null,
         ]);
-        Http::assertSentCount(1);
+        Http::assertSentCount(2);
     }
 
     public function test_company_filter_matches_only_exact_company_names_or_tags(): void

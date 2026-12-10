@@ -220,7 +220,7 @@ Content-Type: application/json
 
 | Endpoint | Supported parameters |
 |---|---|
-| `/founders` | `companies[]` (up to 10 exact public company names or slugs), `search`, `stage`, `sector`, `featured`, `per_page` |
+| `/founders` | `companies[]` (up to 10 exact public company names or slugs), `search`, `stage`, `sector`, `featured`, `per_page`, `start` (UUID; rotates the order inside each region for one visit, ignored with `search` or `slug`) |
 | `/companies` | `search`, `stage`, `sector`, `featured`, `per_page` |
 | `/events` | `period` (`upcoming`, `past`, `today`, `this_week`, `this_month`), `type`, `mode`, `format`, `q`, `category`, `tag`, `per_page` (1–100) |
 | `/programs` | `open` |

@@ -4,7 +4,8 @@ The [event page](https://wosool.org/events/eo-riyadh-wow-2026) uses an original 
 
 | Asset | Placement |
 | --- | --- |
-| `frontend/public/events/wow-2026/hero-winter-evening.jpg` | Full-bleed decorative background, events index feature, card fallback and Open Graph image |
+| `frontend/public/events/wow-2026/hero-misk-city.jpg` | Full-bleed hero background on the event page (owner-supplied Misk City evening rendering) |
+| `frontend/public/events/wow-2026/hero-winter-evening.jpg` | Events index feature, card fallback and Open Graph image |
 | `frontend/public/events/wow-2026/dress-winter.jpg` | Shared sprite for four full-body dress-code options |
 
 Both artwork files are locally served JPEGs resized to at most 1600 pixels on the long edge, so no temporary asset hosting URL is required. The hero uses the existing official EO Riyadh logo and text contrast overlays. The avatars retain head-to-toe views with bilingual HTML captions. Original generated artwork is illustrative. No new sponsorship claims are introduced.
@@ -81,8 +82,27 @@ The owner moved the event to **Misk City, Riyadh** (مدينة مسك، الري
 
 - `partners/misk-city.png` is the owner-supplied Mohammed Bin Salman Nonprofit City logo with its white background removed, cropped and scaled to 340×88. It replaces the Riyadh Golf Club logo in the roster; `riyadh-golf-club.png` is kept unused until the production roster no longer references it.
 - Migration `2026_12_08_150000_move_wow_event_to_misk_city.php` changes venue fields only where the Almashtal values are still present and swaps the roster entry in place. The ICS sequence is 7.
-- The hero remains the illustrated winter-evening artwork; replace it with an authorized Misk City photograph if the organizer supplies one. The Luma listing must be updated by the organizer.
+- The Luma listing must be updated by the organizer. The hero background changed the same day; see [Misk City hero background](#misk-city-hero-background--8-december-2026).
 
 The release checks below apply with the Misk City venue, map link and logo.
 
+## Hena Experience Center, speakers and schedule — 10 December 2026
+
+The owner named the venue as **Misk City, Hena Experience Center** (مدينة مسك، مركز هنا للتجارب), superseding the "Misk City, Riyadh" wording above. Directions: <https://maps.app.goo.gl/ixQDoptVQPPJrTvn9> (also encoded in `location.svg`). Date and hours are unchanged.
+
+- Speakers: `speakers/nabil-alnoor.webp` and `speakers/meshari-alwashmi.webp` are owner-supplied portraits cropped square to 384×384; reuse permission was not independently verified. Names, roles and X handles are in `frontend/src/lib/glance-speakers.ts` and feed both the Speakers section and the 5:30 PM agenda slot.
+- Agenda: four slots (4:00–5:00 PM, 5:00 PM, 5:30 PM, 8:00 PM) in `frontend/src/lib/glance-agenda.ts`.
+- Migration `2026_12_10_120000_move_wow_event_to_hena_experience_center.php` changes venue fields only where the previous Misk City values are still present. The ICS sequence is 8.
+- The Luma listing must be updated by the organizer.
+
+The release checks below apply with the Hena Experience Center venue and map link; also check that both speaker portraits load and the X links open.
+
 Release checks after deployment: Arabic and English page at 390px and desktop width; venue card, hero button and QR code open the map link; hero shows 4:00 PM – 11:00 PM; `/events/wow-2026/event.ics` starts at 13:00 UTC; `/api/v1/events/eo-riyadh-wow-2026` returns the new location, `starts_at` 13:00 UTC and Arabic text; registration, OTP and ticket email on a controlled inbox; existing registration count unchanged before and after `php artisan migrate --force`; social preview shows the new image; `node scripts/production-smoke.mjs`.
+
+## Misk City hero background — 8 December 2026
+
+The owner supplied an evening architectural rendering of Misk City for the event-page hero. It is stored as `hero-misk-city.jpg` (1600×985, resized from the supplied 2480×1526 JPEG) and replaces the illustrated garden in the hero only. It is a rendering, not a photograph of the event or its attendees, and reuse permission was not independently verified.
+
+- The hero keeps its contrast overlays, logo, text and buttons. Focal point: `object-[62%_center]` on phones and `object-[center_60%]` from the `sm` breakpoint, so the building stays in view beside the text.
+- `hero-winter-evening.jpg` still serves the events index feature, the card fallback in `event-artwork.ts`, the Open Graph image and `cover_image_url`. Move those to the new file only on an owner decision.
+- Verify after deployment: `/events/wow-2026/hero-misk-city.jpg` returns HTTP 200 with image content; the hero is readable in Arabic and English at 320, 390, 768 and 1440 CSS pixels; buttons work. Only static composites at 1440px and 390px were reviewed at source publication.

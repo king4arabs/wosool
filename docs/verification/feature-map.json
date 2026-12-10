@@ -258,6 +258,107 @@
         "test": "frontend/scripts/check-accessibility.mjs",
         "unverified": "The Try again and Continue to registration clicks are not automated; the gate checks the heading in every public outage state. Hosted CI pending."
       }
+    },
+    {
+      "id": "EOA-CONTACT-001",
+      "status": "verified-source-pending-hosted-test",
+      "description": "A visitor on /eoa/contact sends an inquiry to the EO Accelerator program team; browsers can fill name, email and organisation, and after sending the visitor sees that the inquiry arrived and when and where the team will reply.",
+      "platforms": [
+        "web"
+      ],
+      "locales": [
+        "ar",
+        "en"
+      ],
+      "role": "visitor",
+      "prerequisites": [
+        "local production build with the Laravel API running; no account required"
+      ],
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/eoa/contact",
+        "source": "frontend/src/components/eoa/Landing.tsx"
+      },
+      "selectors": [
+        {
+          "role": "textbox",
+          "name": {
+            "en": "Name",
+            "ar": "الاسم"
+          }
+        },
+        {
+          "role": "textbox",
+          "name": {
+            "en": "Email",
+            "ar": "البريد الإلكتروني"
+          }
+        },
+        {
+          "role": "textbox",
+          "name": {
+            "en": "Organization (optional)",
+            "ar": "الجهة (اختياري)"
+          }
+        },
+        {
+          "role": "combobox",
+          "name": {
+            "en": "Inquiry type",
+            "ar": "نوع الاستفسار"
+          }
+        },
+        {
+          "role": "textbox",
+          "name": {
+            "en": "Subject",
+            "ar": "الموضوع"
+          }
+        },
+        {
+          "role": "textbox",
+          "name": {
+            "en": "Message",
+            "ar": "الرسالة"
+          }
+        },
+        {
+          "role": "button",
+          "name": {
+            "en": "Submit inquiry",
+            "ar": "إرسال الاستفسار"
+          }
+        },
+        {
+          "role": "status",
+          "name": {
+            "en": "Your inquiry reached the program team. We will reply to <email> within 2–3 business days.",
+            "ar": "وصل استفسارك إلى فريق البرنامج، وسنرد عليك على <email> خلال يومين إلى ثلاثة أيام عمل."
+          }
+        }
+      ],
+      "steps": [
+        "Open /eoa/contact (linked from Ask the team on /eoa); ?category= and ?subject= prefill the inquiry type and subject",
+        "Fill Name, Email and optionally Organization; the inputs carry autocomplete name, email and organization, and Email reads left to right on Arabic pages",
+        "Choose an Inquiry type, enter Subject and Message, and activate Submit inquiry",
+        "Confirm the status message replaces the form and shows the submitted email address in left-to-right order"
+      ],
+      "keyboard": "Tab moves through every field and Submit inquiry; Enter in a single-line field submits the form by native semantics.",
+      "states": {
+        "loading": "Submit inquiry is disabled while the request is in flight",
+        "error": "A validation or server error appears as an alert under the form and the form stays filled",
+        "success": "The form is replaced by the status message naming the reply address and the 2–3 business day reply window; it does not claim a confirmation email was delivered",
+        "offline": "Same as error: the request fails and the alert explains it",
+        "denied": "Not applicable: the form is public",
+        "empty": "Not applicable: a form, not a collection"
+      },
+      "synthetic_data": "Layla Test, layla.test@example.com, subject Program dates; local SQLite only",
+      "evidence": {
+        "implementation": "frontend/src/components/eoa/Contact.tsx",
+        "test": "frontend/src/lib/form-autocomplete.test.ts",
+        "unverified": "Submission is not automated in CI; it was checked once in a local browser in Arabic and English at 390px and 1366px on 8 December 2026. The source test covers the autocomplete and direction attributes only. Hosted CI pending."
+      }
     }
   ]
 }

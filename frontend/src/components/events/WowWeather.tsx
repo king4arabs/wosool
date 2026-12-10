@@ -8,7 +8,7 @@ export function WowWeather() {
  const t = (a: string, e: string) => ar ? a : e
  return <section aria-labelledby="wow-weather-title" className="mt-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
   <div className="flex flex-wrap items-start justify-between gap-3">
-   <div><h2 id="wow-weather-title" className="text-2xl font-extrabold text-slate-900">{t("طقس يوم الفعالية","Event-day weather")}</h2><p className="mt-2 text-sm text-slate-600">{t("الجمعة ١٨ ديسمبر · مدينة مسك، الرياض","Friday, Dec 18 · Misk City, Riyadh")}</p></div>
+   <div><h2 id="wow-weather-title" className="text-2xl font-extrabold text-slate-900">{t("طقس يوم الفعالية","Event-day weather")}</h2><p className="mt-2 text-sm text-slate-600">{t("الجمعة ١٨ ديسمبر · مدينة مسك، مركز هنا للتجارب","Friday, Dec 18 · Misk City, Hena Experience Center")}</p></div>
    <svg aria-hidden="true" viewBox="0 0 48 48" className="h-12 w-12 shrink-0" fill="none" strokeLinecap="round" strokeWidth="2.5"><circle cx="18" cy="17" r="8" stroke="#b45309"/><path d="M18 3v4M18 27v4M4 17h4M28 17h4M8 7l3 3M25 7l3 3" stroke="#b45309"/><path d="M14 39a8 8 0 1 1 2-15 11 11 0 0 1 21 3 6 6 0 1 1 1 12Z" fill="#f8fafc" stroke="#64748b"/></svg>
   </div>
   <p className="mt-5 text-sm font-semibold text-slate-700">{t("توقعات أولية للرياض","Preliminary Riyadh outlook")}</p>
