@@ -73,3 +73,33 @@
 .hero .heroGrid { padding-bottom:max(var(--section-space),84px); }
 
 @media(min-width:1100px) { .hero .heroGrid { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; direction:ltr; }.home[dir="rtl"] .heroGrid>div { direction:rtl; }.hero h1 {font-size:clamp(2.75rem,5vw,4.5rem);} }
+
+/* Homepage infographic: three reasons and a three-step membership path in one card.
+   Columns on wide screens; stacked rows with a vertical path on phones. Logical properties keep it correct in Arabic. */
+.infographic { padding-block:var(--section-space); }
+.infoCard { border:1px solid var(--border-soft); border-radius:24px; background:var(--surface); box-shadow:var(--shadow-card); padding:clamp(20px,4vw,44px); }
+.infoBlock+.infoBlock { margin-top:clamp(24px,4vw,40px); padding-top:clamp(24px,4vw,40px); border-top:1px solid var(--border-soft); }
+.values,.path { list-style:none; margin:24px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.values li { display:flex; align-items:flex-start; gap:14px; min-width:0; padding:18px; border-radius:16px; background:var(--surface-soft); }
+.values li>div,.path li>div { min-width:0; }
+.valueIcon { flex:none; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#3750D3; color:#fff; }
+.values li:nth-child(2) .valueIcon { background:#06C6C8; color:#0C0C31; }
+.values li:nth-child(3) .valueIcon { background:#FF9F1C; color:#0C0C31; }
+.values h3,.path h3 { font-size:1.0625rem; line-height:1.5; font-weight:700; margin:0 0 4px; overflow-wrap:anywhere; }
+.values p,.path p { font-size:14px; line-height:1.7; color:var(--text-muted); margin:0; }
+.path li { position:relative; min-width:0; text-align:center; padding-inline:8px; }
+.pathNum { position:relative; z-index:1; width:56px; height:56px; margin:0 auto 14px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--action-bg); color:var(--on-dark); font-size:20px; font-weight:800; }
+.path li:not(:last-child)::after { content:""; position:absolute; top:27px; inset-inline-start:calc(50% + 40px); width:calc(100% - 64px); border-top:2px dashed var(--border-soft); }
+.pathAction { margin-top:28px; text-align:center; }
+@media(max-width:820px) {
+  .values,.path { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .path { gap:0; }
+  .path li { display:flex; align-items:flex-start; gap:14px; text-align:start; padding:0 0 22px; }
+  .path li:last-child { padding-bottom:0; }
+  .pathNum { flex:none; width:48px; height:48px; margin:0; font-size:18px; }
+  .path li>div { padding-top:10px; }
+  .path li:not(:last-child)::after { top:52px; bottom:4px; inset-inline-start:23px; width:0; border-top:0; border-inline-start:2px dashed var(--border-soft); }
+  .pathAction { text-align:start; }
+  .pathAction a { width:100%; }
+}
+@media(max-width:360px) { .infoCard { padding:16px; }.values li { padding:14px; } }
