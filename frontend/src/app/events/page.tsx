@@ -57,7 +57,7 @@ export default function EventsPage() {
                 <strong>{ar ? "١٩" : "19"}</strong><span>{ar ? "ديسمبر" : "Dec"}</span>
               </time>
               <div className={styles.caption}>
-                <p className={styles.venue}><MapPin size={16} aria-hidden="true" />{ar ? "مدينة مسك، مركز هنا للتجارب" : "Misk City, Hena Experience Center"}</p>
+                <p className={styles.venue}><MapPin size={16} aria-hidden="true" />{ar ? "مركز الزوار، مدينة محمد بن سلمان غير الربحية (مدينة مسك)" : "Visitor Center, Misk City"}</p>
                 <h2 id="featured-event-title" dir="ltr">EO Riyadh at a Glance</h2>
                 <p className={styles.approval}>{ar ? "التسجيل المسبق والموافقة مطلوبان للحضور" : "Advance registration and approval required"}</p>
                 <Link className={styles.rsvp} href="/events/eo-riyadh-wow-2026">{ar ? "تفاصيل الفعالية والتسجيل" : "Event details & RSVP"}</Link>

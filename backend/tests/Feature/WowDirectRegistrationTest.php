@@ -103,8 +103,8 @@ class WowDirectRegistrationTest extends TestCase
             'starts_at' => '2026-12-19 11:30:00',
             'ends_at' => '2026-12-19 15:30:00',
             'timezone' => 'Asia/Riyadh',
-            'location' => 'Misk City, Hena Experience Center',
-            'venue_name' => 'Hena Experience Center',
+            'location' => 'Visitor Center, Misk City',
+            'venue_name' => 'Visitor Center',
             'city' => 'Riyadh',
             'google_maps_url' => 'https://maps.app.goo.gl/ixQDoptVQPPJrTvn9',
             'cover_image_url' => 'https://wosool.org/events/wow-2026/hero-winter-evening.jpg',
@@ -213,6 +213,33 @@ class WowDirectRegistrationTest extends TestCase
         $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-12T12:00:00+03:00'));
         $this->postJson('/api/v1/auth/wow-register', $this->signup())
             ->assertCreated()->assertJsonPath('ticket_url', 'https://luma.com/8fccrqkx');
+    }
+
+    public function test_visitor_center_migration_renames_the_venue_and_keeps_admin_edits(): void
+    {
+        $event = fn () => \Illuminate\Support\Facades\DB::table('events')->where('slug', 'eo-riyadh-wow-2026');
+        $before = $event()->first();
+        $migration = require database_path('migrations/2026_12_10_170000_rename_wow_event_venue_to_visitor_center.php');
+
+        $event()->update([
+            'location' => 'Misk City, Hena Experience Center', 'venue_name' => 'Hena Experience Center',
+            'translations' => json_encode(['ar' => ['location' => 'مدينة مسك، مركز هنا للتجارب']], JSON_UNESCAPED_UNICODE),
+        ]);
+        $migration->up();
+        $migration->up();
+        $after = $event()->first();
+        $this->assertSame('Visitor Center, Misk City', $after->location);
+        $this->assertSame('Visitor Center', $after->venue_name);
+        $this->assertSame('مركز الزوار، مدينة محمد بن سلمان غير الربحية (مدينة مسك)', json_decode($after->translations, true)['ar']['location']);
+        $this->assertSame($before->google_maps_url, $after->google_maps_url);
+        $this->assertSame($before->starts_at, $after->starts_at);
+        $this->assertSame($before->rsvp_settings, $after->rsvp_settings);
+
+        // A venue an administrator has since changed is left alone.
+        $event()->update(['location' => 'Admin venue', 'venue_name' => 'Admin hall']);
+        $migration->up();
+        $this->assertSame('Admin venue', $event()->first()->location);
+        $this->assertSame('Admin hall', $event()->first()->venue_name);
     }
 
     public function test_december_19_reschedule_updates_the_previous_schedule_and_keeps_admin_edits(): void
