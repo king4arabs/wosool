@@ -42,10 +42,9 @@ export const glanceModerator = {
 }
 
 /** Special thanks for the Misk and EO strategic partnership: names and titles as supplied by the owner. */
-export const glanceThanks: { nameEn: string; nameAr: string; roleEn: string; roleAr: string }[] = [
-  { nameEn: "Dr. Badr Al-Badr", nameAr: "د. بدر البدر", roleEn: "CEO, Misk Foundation", roleAr: "الرئيس التنفيذي، مؤسسة مسك" },
-  { nameEn: "Eng. Sami Al-Jasser", nameAr: "م. سامي الجاسر", roleEn: "CEO, Misk City", roleAr: "الرئيس التنفيذي، مدينة مسك" },
-  { nameEn: "Loay Al Alfi", nameAr: "الأستاذ لؤي الألفي", roleEn: "CXO, Misk City", roleAr: "الرئيس التنفيذي للتجربة (CXO)، مدينة مسك" },
+export const glanceThanks: { nameEn: string; nameAr: string; roleEn: string; roleAr: string; image: string }[] = [
+  { nameEn: "Eng. Sami Al-Jasser", nameAr: "م. سامي الجاسر", roleEn: "CEO, Misk City", roleAr: "الرئيس التنفيذي، مدينة مسك", image: "/events/wow-2026/speakers/sami-al-jasser.webp" },
+  { nameEn: "Loay Al Alfi", nameAr: "الأستاذ لؤي الألفي", roleEn: "CXO, Misk City", roleAr: "الرئيس التنفيذي للتجربة (CXO)، مدينة مسك", image: "/events/wow-2026/speakers/loay-al-alfi.webp" },
 ]
 
 /** Founder discussion panel label and title; English and Arabic wording confirmed by the owner. */
