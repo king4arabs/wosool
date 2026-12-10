@@ -11,7 +11,7 @@ import { EoaLogo } from "@/components/eoa/Logo"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { useLocale } from "@/lib/locale"
 import { glanceAgenda as agenda, type AgendaTone } from "@/lib/glance-agenda"
-import { glanceSpeakers as speakers, glanceModerator as moderator, glanceThanks as thanks, glancePanel as panel, glanceShortTalks as shortTalks, type GlanceShortTalk } from "@/lib/glance-speakers"
+import { glanceSpeakers as speakers, glanceModerator as moderator, glanceThanks as thanks, glanceHostPartner as host, glancePanel as panel, glanceShortTalks as shortTalks, type GlanceShortTalk } from "@/lib/glance-speakers"
 
 const eventUrl = "https://wosool.org/events/eo-riyadh-wow-2026"
 const venueEn = "Visitor Center, Misk City"
@@ -67,6 +67,11 @@ export default function WowEventPage() {
   <h2 id="special-thanks" className="mt-3 text-2xl font-extrabold text-[#3a2a08] sm:text-3xl">{ar?"شكر خاص":"Special thanks"}</h2>
   <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-[#4d3a12] sm:text-base">{ar?"على الدعم الكبير والشراكة الاستراتيجية بين مسك و EO":"For the great support and the strategic partnership between Misk and EO"}</p>
   <ul className="mx-auto mt-5 grid max-w-3xl gap-3 sm:grid-cols-2">{thanks.map(t=><li key={t.nameEn} className="flex min-w-0 items-center gap-4 rounded-2xl border border-[#d9b36a] bg-white px-4 py-4 text-start shadow-sm"><Image src={t.image} width={88} height={88} unoptimized alt={ar?t.nameAr:t.nameEn} className="h-[5.5rem] w-[5.5rem] shrink-0 rounded-full object-cover ring-2 ring-[#d9b36a]"/><div className="min-w-0"><p className="break-words text-lg font-extrabold leading-snug text-[#2b1f06]">{ar?t.nameAr:t.nameEn}</p><p className="mt-1 text-sm leading-5 text-[#5a4516]">{ar?t.roleAr:t.roleEn}</p></div></li>)}</ul>
+  <div className="mx-auto mt-6 max-w-3xl rounded-3xl border-2 border-[#d9b36a] bg-white px-5 py-6 shadow-md sm:px-8 sm:py-8">
+   <p className="text-xs font-bold uppercase tracking-wide text-[#6b4a0f]">{ar?host.roleAr:host.roleEn}</p>
+   <p className="mt-1 text-xl font-extrabold text-[#2b1f06] sm:text-2xl">{ar?host.nameAr:host.nameEn}</p>
+   <Image src={host.logo} width={host.logoWidth} height={host.logoHeight} unoptimized alt={ar?host.logoAltAr:host.logoAltEn} className="mx-auto mt-4 h-auto w-full max-w-[26rem]"/>
+  </div>
  </div></section>
  <nav aria-label={ar?"أقسام الفعالية":"Event sections"} className="border-b border-slate-200 bg-white"><div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto overscroll-x-contain px-4 py-2 text-sm font-semibold text-indigo-950 md:justify-center sm:gap-4">{[["agenda",ar?"البرنامج":"Agenda"],["speakers",ar?"المتحدثون":"Speakers"],["dress",ar?"الزي":"Dress code"],["weather",ar?"الطقس":"Weather"],["partners",ar?"الشركاء":"Partners"],["actions",ar?"المشاركة":"Share & save"],["registration",ar?"التسجيل":"Register"]].map(([id,label])=><a key={id} href={"#"+id} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">{label}</a>)}</div></nav>
  <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">

@@ -2,6 +2,7 @@
 
 - **Owner update:** the special-thanks band on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) now names Eng. Sami Al-Jasser (CEO, Misk City) and Loay Al Alfi (CXO, Misk City). The entry for Dr. Badr Al-Badr is removed at the owner's request, and the two remaining cards are centred.
 - **Owner update (portraits):** both cards show owner-supplied portraits (`sami-al-jasser.webp`, `loay-al-alfi.webp` in `frontend/public/events/wow-2026/speakers/`, cropped square to 384×384), assigned in the order supplied. Reuse permission was not independently verified.
+- **Owner update (host partner):** under the thanks cards, a highlighted card names Misk City as "Host Sponsor" / "الشريك المستضيف" with the owner-supplied full Mohammed Bin Salman Nonprofit City logo (`frontend/public/events/wow-2026/partners/misk-city-full.png`, 458×110 as supplied). The logo file is small, so it is shown at up to 416px wide.
 - **Checks (local, source only):** frontend unit tests, type-check and lint of the changed files passed; the band was viewed on a local dev server. The production build was not run. Not deployed.
 
 ## EO Riyadh at a Glance: venue named Visitor Center, Misk City — 2026-12-10
