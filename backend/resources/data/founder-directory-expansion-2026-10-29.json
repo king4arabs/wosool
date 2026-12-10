@@ -29,8 +29,8 @@
     "company_key": "rime-physical-ai",
     "region": "saudi",
     "founded_year": 2024,
-    "traction_en": "RIME reported 6,000+ cameras connected to AI agents across GCC retail and service chains in August 2026; company-reported deployment, not revenue.",
-    "traction_ar": "ذكرت «رايم» ربط أكثر من 6,000 كاميرا بوكلاء ذكاء اصطناعي في منشآت خليجية في أغسطس 2026؛ حجم نشر معلن من الشركة وليس إيرادات.",
+    "traction_en": "RIME reported more than 6,000 cameras connected to AI agents across GCC retail and service chains in August 2026.",
+    "traction_ar": "ذكرت «رايم» ربط أكثر من 6,000 كاميرا بوكلاء ذكاء اصطناعي في منشآت خليجية في أغسطس 2026.",
     "traction_source_url": "https://rime.sa/en/news/rime-closes-seed-round-led-by-seedra-ventures"
   },
   {
@@ -97,8 +97,8 @@
     "company_key": "serval-automation",
     "region": "global",
     "founded_year": 2024,
-    "traction_en": "US$150m Series C announced 29 October 2026 at a reported US$3bn post-money valuation; funding and valuation, not revenue.",
-    "traction_ar": "أعلنت جولة «ج» بقيمة 150 مليون دولار في 29 أكتوبر 2026 بتقييم مُعلن 3 مليارات دولار بعد الاستثمار؛ التمويل والتقييم ليسا إيرادات.",
+    "traction_en": "US$150m Series C announced 29 October 2026 at a reported US$3bn post-money valuation.",
+    "traction_ar": "أعلنت جولة «ج» بقيمة 150 مليون دولار في 29 أكتوبر 2026 بتقييم مُعلن 3 مليارات دولار بعد الاستثمار.",
     "traction_source_url": "https://www.serval.com/blog/we-raised-150m-to-make-everyone-a-builder"
   },
   {
@@ -235,8 +235,8 @@
     "company_key": "sav-fintech",
     "region": "gcc",
     "founded_year": 2022,
-    "traction_en": "US$3.5m pre-Series A funding announced September 2026; financing, not revenue.",
-    "traction_ar": "تمويل بقيمة 3.5 ملايين دولار قبل الجولة «أ» أُعلن في سبتمبر 2026؛ وهو تمويل وليس إيرادات.",
+    "traction_en": "US$3.5m pre-Series A funding announced September 2026.",
+    "traction_ar": "تمويل بقيمة 3.5 ملايين دولار قبل الجولة «أ» أُعلن في سبتمبر 2026.",
     "traction_source_url": "https://www.wamda.com/en/2026/09/phoenix-venture-partners-leads-3-5-million-round-uae-fintech-sav"
   },
   {
@@ -303,8 +303,8 @@
     "company_key": "upwind-security",
     "region": "global",
     "founded_year": null,
-    "traction_en": "US$400m Series C financing announced 28 October 2026; this is funding, not revenue.",
-    "traction_ar": "تمويل بقيمة 400 مليون دولار في الجولة «ج» أُعلن في 28 أكتوبر 2026؛ وهو تمويل وليس إيرادات.",
+    "traction_en": "US$400m Series C financing announced 28 October 2026.",
+    "traction_ar": "تمويل بقيمة 400 مليون دولار في الجولة «ج» أُعلن في 28 أكتوبر 2026.",
     "traction_source_url": "https://www.upwind.io/feed/the-next-wave-is-here-upwinds-400m-series-c-to-build-the-cloud-ai-security-platform"
   },
   {
@@ -342,8 +342,8 @@
     "company_key": "think-ai",
     "region": "saudi",
     "founded_year": 2025,
-    "traction_en": "Over US$8m pre-seed financing announced July 2026; this is funding, not revenue.",
-    "traction_ar": "تمويل ما قبل التأسيس يتجاوز 8 ملايين دولار أُعلن في يوليو 2026، وهو تمويل وليس إيرادات.",
+    "traction_en": "Over US$8m pre-seed financing announced July 2026.",
+    "traction_ar": "تمويل ما قبل التأسيس يتجاوز 8 ملايين دولار أُعلن في يوليو 2026.",
     "traction_source_url": "https://raed.vc/news/think-closes-menas-largest-ai-infrastructure-pre-seed-round-at-over-8-million/"
   },
   {
@@ -415,8 +415,8 @@
     "company_key": "stitch-saudi",
     "region": "saudi",
     "founded_year": null,
-    "traction_en": "US$25m Series A in May 2026; over US$5bn in transactions processed over the preceding six months, company-reported and not revenue.",
-    "traction_ar": "جولة تمويل فئة «أ» بقيمة 25 مليون دولار في مايو 2026، وقيمة معاملات تتجاوز 5 مليارات دولار خلال الأشهر الستة السابقة وفق الشركة، وليست إيرادات.",
+    "traction_en": "US$25m Series A in May 2026; the company reported over US$5bn in transactions processed over the preceding six months.",
+    "traction_ar": "جولة تمويل فئة «أ» بقيمة 25 مليون دولار في مايو 2026، وأعلنت الشركة معالجة معاملات تتجاوز 5 مليارات دولار خلال الأشهر الستة السابقة.",
     "traction_source_url": "https://www.stitch.co/press/stitch-raises-25m-series-a-led-by-andreessen-horowitz"
   },
   {
@@ -723,8 +723,8 @@
     ],
     "region": "gcc",
     "founded_year": 2019,
-    "traction_en": "Just under US$20M in cumulative trade financing facilitated across 175+ facilities for 84 businesses by November 2026; transaction volume, not Mamun's revenue.",
-    "traction_ar": "تيسير تمويلات تجارية تراكمية تقل قليلًا عن 20 مليون دولار عبر أكثر من 175 تسهيلًا لـ84 شركة حتى نوفمبر 2026؛ وهي قيمة معاملات وليست إيرادات مأمون.",
+    "traction_en": "Just under US$20M in cumulative trade financing facilitated across 175+ facilities for 84 businesses by November 2026.",
+    "traction_ar": "تيسير تمويلات تجارية تراكمية تقل قليلًا عن 20 مليون دولار عبر أكثر من 175 تسهيلًا لـ84 شركة حتى نوفمبر 2026.",
     "traction_source_url": "https://www.omanobserver.om/article/1199115/business/economy/omans-mamun-reaches-20m-financing-milestone"
   },
   {
@@ -759,8 +759,8 @@
     ],
     "region": "gcc",
     "founded_year": 2019,
-    "traction_en": "Just under US$20M in cumulative trade financing facilitated across 175+ facilities for 84 businesses by November 2026; transaction volume, not Mamun's revenue.",
-    "traction_ar": "تيسير تمويلات تجارية تراكمية تقل قليلًا عن 20 مليون دولار عبر أكثر من 175 تسهيلًا لـ84 شركة حتى نوفمبر 2026؛ وهي قيمة معاملات وليست إيرادات مأمون.",
+    "traction_en": "Just under US$20M in cumulative trade financing facilitated across 175+ facilities for 84 businesses by November 2026.",
+    "traction_ar": "تيسير تمويلات تجارية تراكمية تقل قليلًا عن 20 مليون دولار عبر أكثر من 175 تسهيلًا لـ84 شركة حتى نوفمبر 2026.",
     "traction_source_url": "https://www.omanobserver.om/article/1199115/business/economy/omans-mamun-reaches-20m-financing-milestone"
   },
   {
@@ -4424,8 +4424,8 @@
     "company_key": "flyakeed",
     "region": "saudi",
     "founded_year": 2015,
-    "traction_en": "Wamda reported more than 150 Saudi corporate customers in September 2026, a reported client count, not revenue.",
-    "traction_ar": "ذكرت «ومضة» وجود أكثر من 150 شركة عميلة في السعودية في سبتمبر 2026؛ وهذا ليس رقماً للإيرادات.",
+    "traction_en": "Wamda reported more than 150 Saudi corporate customers in September 2026.",
+    "traction_ar": "ذكرت «ومضة» وجود أكثر من 150 شركة عميلة في السعودية في سبتمبر 2026.",
     "traction_source_url": "https://www.wamda.com/2026/09/saudi-flyakeed-secures-25-15-million-scale-enterprise-travel-platform"
   },
   {
@@ -4459,8 +4459,8 @@
     "company_key": "synapse-analytics",
     "region": "gcc",
     "founded_year": 2018,
-    "traction_en": "Company said its tools had facilitated US$200m+ in lending by September 2026; not company revenue or investment raised.",
-    "traction_ar": "تذكر الشركة أن أدواتها ساعدت في تسهيل قروض تتجاوز 200 مليون دولار حتى سبتمبر 2026؛ وليست إيرادات أو تمويلاً استثمارياً.",
+    "traction_en": "Company said its tools had facilitated US$200m+ in lending by September 2026.",
+    "traction_ar": "تذكر الشركة أن أدواتها ساعدت في تسهيل قروض تتجاوز 200 مليون دولار حتى سبتمبر 2026.",
     "traction_source_url": "https://synapse-analytics.io/blog/synapse-analytics-raised-13m-to-drive-ai-powered-decisioning-for-financial-institutions"
   },
   {
@@ -4495,8 +4495,8 @@
     "company_key": "synapse-analytics",
     "region": "gcc",
     "founded_year": 2018,
-    "traction_en": "Company said its tools had facilitated US$200m+ in lending by September 2026; not company revenue or investment raised.",
-    "traction_ar": "تذكر الشركة أن أدواتها ساعدت في تسهيل قروض تتجاوز 200 مليون دولار حتى سبتمبر 2026؛ وليست إيرادات أو تمويلاً استثمارياً.",
+    "traction_en": "Company said its tools had facilitated US$200m+ in lending by September 2026.",
+    "traction_ar": "تذكر الشركة أن أدواتها ساعدت في تسهيل قروض تتجاوز 200 مليون دولار حتى سبتمبر 2026.",
     "traction_source_url": "https://synapse-analytics.io/blog/synapse-analytics-raised-13m-to-drive-ai-powered-decisioning-for-financial-institutions"
   },
   {
@@ -4530,8 +4530,8 @@
     "company_key": "nooks",
     "region": "global",
     "founded_year": 2020,
-    "traction_en": "Nooks reported 2,000+ customer companies and 135% net revenue retention on 4 November 2026; revenue amount undisclosed.",
-    "traction_ar": "أعلنت «نوكس» في 4 نوفمبر 2026 تجاوز ألفي شركة عميلة وصافي احتفاظ بالإيرادات بنسبة 135%، دون إعلان قيمة الإيرادات.",
+    "traction_en": "Nooks reported 2,000+ customer companies and 135% net revenue retention on 4 November 2026.",
+    "traction_ar": "أعلنت «نوكس» في 4 نوفمبر 2026 تجاوز ألفي شركة عميلة وصافي احتفاظ بالإيرادات بنسبة 135%.",
     "traction_source_url": "https://www.nooks.ai/blog-posts/introducing-node-revenue-agent-platform"
   },
   {
@@ -4609,8 +4609,8 @@
     ],
     "region": "gcc",
     "founded_year": 2019,
-    "traction_en": "Just under US$20M of trade financing facilitated for 84 businesses as reported in November 2026 (transaction volume, not company revenue).",
-    "traction_ar": "تيسير تمويلات تجارية تقل قليلًا عن 20 مليون دولار لـ84 شركة وفق تقرير نوفمبر 2026 (معاملات وليست إيرادات الشركة).",
+    "traction_en": "Just under US$20M of trade financing facilitated for 84 businesses, as reported in November 2026.",
+    "traction_ar": "تيسير تمويلات تجارية تقل قليلًا عن 20 مليون دولار لـ84 شركة وفق تقرير نوفمبر 2026.",
     "traction_source_url": "https://www.omanobserver.om/article/1199115/business/economy/omans-mamun-reaches-20m-financing-milestone"
   },
   {
@@ -4644,8 +4644,8 @@
     ],
     "region": "gcc",
     "founded_year": 2022,
-    "traction_en": "More than 100 businesses use the platform as reported by Journify in November 2026; customer count, not revenue.",
-    "traction_ar": "أكثر من 100 شركة تستخدم المنصة وفق إفادة جورنيفي في نوفمبر 2026؛ عدد عملاء وليس إيرادات.",
+    "traction_en": "More than 100 businesses use the platform, as reported by Journify in November 2026.",
+    "traction_ar": "أكثر من 100 شركة تستخدم المنصة وفق إفادة جورنيفي في نوفمبر 2026.",
     "traction_source_url": "https://www.journify.io/resources/journify-raises-12m-series-a/"
   },
   {
@@ -4679,8 +4679,8 @@
     ],
     "region": "gcc",
     "founded_year": 2022,
-    "traction_en": "More than 100 businesses use the platform as reported by Journify in November 2026; customer count, not revenue.",
-    "traction_ar": "أكثر من 100 شركة تستخدم المنصة وفق إفادة جورنيفي في نوفمبر 2026؛ عدد عملاء وليس إيرادات.",
+    "traction_en": "More than 100 businesses use the platform, as reported by Journify in November 2026.",
+    "traction_ar": "أكثر من 100 شركة تستخدم المنصة وفق إفادة جورنيفي في نوفمبر 2026.",
     "traction_source_url": "https://www.journify.io/resources/journify-raises-12m-series-a/"
   },
   {
@@ -4714,8 +4714,8 @@
     ],
     "region": "gcc",
     "founded_year": 2022,
-    "traction_en": "More than 100 businesses use the platform as reported by Journify in November 2026; customer count, not revenue.",
-    "traction_ar": "أكثر من 100 شركة تستخدم المنصة وفق إفادة جورنيفي في نوفمبر 2026؛ عدد عملاء وليس إيرادات.",
+    "traction_en": "More than 100 businesses use the platform, as reported by Journify in November 2026.",
+    "traction_ar": "أكثر من 100 شركة تستخدم المنصة وفق إفادة جورنيفي في نوفمبر 2026.",
     "traction_source_url": "https://www.journify.io/resources/journify-raises-12m-series-a/"
   },
   {
@@ -4749,8 +4749,8 @@
     ],
     "region": "global",
     "founded_year": 2018,
-    "traction_en": "US$75M Series B at US$470M valuation, announced November 2026; valuation is not revenue.",
-    "traction_ar": "جولة السلسلة ب بقيمة 75 مليون دولار بتقييم 470 مليون دولار في نوفمبر 2026؛ التقييم ليس إيرادات.",
+    "traction_en": "US$75M Series B at a US$470M valuation, announced November 2026.",
+    "traction_ar": "جولة السلسلة ب بقيمة 75 مليون دولار بتقييم 470 مليون دولار في نوفمبر 2026.",
     "traction_source_url": "https://www.reuters.com/legal/transactional/ai-powered-insurance-startup-kalepa-valued-470-million-new-funding-round-2026-11-05/"
   },
   {
@@ -4784,8 +4784,8 @@
     ],
     "region": "global",
     "founded_year": 2018,
-    "traction_en": "US$75M Series B at US$470M valuation, announced November 2026; valuation is not revenue.",
-    "traction_ar": "جولة السلسلة ب بقيمة 75 مليون دولار بتقييم 470 مليون دولار في نوفمبر 2026؛ التقييم ليس إيرادات.",
+    "traction_en": "US$75M Series B at a US$470M valuation, announced November 2026.",
+    "traction_ar": "جولة السلسلة ب بقيمة 75 مليون دولار بتقييم 470 مليون دولار في نوفمبر 2026.",
     "traction_source_url": "https://www.reuters.com/legal/transactional/ai-powered-insurance-startup-kalepa-valued-470-million-new-funding-round-2026-11-05/"
   },
   {
@@ -4855,8 +4855,8 @@
     ],
     "region": "saudi",
     "founded_year": 2022,
-    "traction_en": "As reported by BRKZ on 14 September 2026: over 1,500 contracting companies, about 2,100 suppliers and over US$133M in cumulative building-material sales through the platform (transaction value, not BRKZ revenue).",
-    "traction_ar": "وفق إفصاح «بركز» في 14 سبتمبر 2026: أكثر من 1500 شركة مقاولات ونحو 2100 مورد، ومبيعات مواد بناء تراكمية عبر المنصة تتجاوز 133 مليون دولار (قيمة معاملات وليست إيرادات للشركة).",
+    "traction_en": "As reported by BRKZ on 14 September 2026: over 1,500 contracting companies, about 2,100 suppliers and over US$133M in cumulative building-material sales through the platform.",
+    "traction_ar": "وفق إفصاح «بركز» في 14 سبتمبر 2026: أكثر من 1500 شركة مقاولات ونحو 2100 مورد، ومبيعات مواد بناء تراكمية عبر المنصة تتجاوز 133 مليون دولار.",
     "traction_source_url": "https://www.globenewswire.com/news-release/2026/09/14/3360818/0/en/brkz-secures-31-million-to-scale-ai-enabled-building-materials-procurement-across-saudi-arabia-and-the-gcc.html"
   },
   {
@@ -4890,8 +4890,8 @@
     ],
     "region": "saudi",
     "founded_year": 2025,
-    "traction_en": "US$925,000 cumulative pre-seed funding as of May 2026, including a US$400,000 earlier tranche; not revenue.",
-    "traction_ar": "إجمالي تمويل قبل بذري 925 ألف دولار في مايو 2026، بما يشمل 400 ألف دولار سابقة؛ وليس إيرادات.",
+    "traction_en": "US$925,000 cumulative pre-seed funding as of May 2026, including a US$400,000 earlier tranche.",
+    "traction_ar": "إجمالي تمويل قبل بذري 925 ألف دولار في مايو 2026، بما يشمل 400 ألف دولار سابقة.",
     "traction_source_url": "https://www.wamda.com/2026/05/madeed-closes-925k-pre-seed-scale-personalised-preventive-healthcare-ksa"
   },
   {
@@ -4925,8 +4925,8 @@
     ],
     "region": "saudi",
     "founded_year": 2023,
-    "traction_en": "US$3m pre-Series A funding announced 19 August 2026; investment capital, not revenue.",
-    "traction_ar": "تمويل ما قبل المرحلة «أ» بقيمة 3 ملايين دولار أُعلن في 19 أغسطس 2026؛ رأس مال استثماري وليس إيرادات.",
+    "traction_en": "US$3m pre-Series A funding announced 19 August 2026.",
+    "traction_ar": "تمويل ما قبل المرحلة «أ» بقيمة 3 ملايين دولار أُعلن في 19 أغسطس 2026.",
     "traction_source_url": "https://www.wamda.com/2026/08/aila-raises-3-million-pre-series-a-expand-personalised-learning-platform"
   },
   {
@@ -4960,8 +4960,8 @@
     ],
     "region": "saudi",
     "founded_year": 2023,
-    "traction_en": "US$3m pre-Series A funding announced 19 August 2026; investment capital, not revenue.",
-    "traction_ar": "تمويل ما قبل المرحلة «أ» بقيمة 3 ملايين دولار أُعلن في 19 أغسطس 2026؛ رأس مال استثماري وليس إيرادات.",
+    "traction_en": "US$3m pre-Series A funding announced 19 August 2026.",
+    "traction_ar": "تمويل ما قبل المرحلة «أ» بقيمة 3 ملايين دولار أُعلن في 19 أغسطس 2026.",
     "traction_source_url": "https://www.wamda.com/2026/08/aila-raises-3-million-pre-series-a-expand-personalised-learning-platform"
   },
   {
@@ -4995,8 +4995,8 @@
     ],
     "region": "saudi",
     "founded_year": 2023,
-    "traction_en": "US$3m pre-Series A funding announced 19 August 2026; investment capital, not revenue.",
-    "traction_ar": "تمويل ما قبل المرحلة «أ» بقيمة 3 ملايين دولار أُعلن في 19 أغسطس 2026؛ رأس مال استثماري وليس إيرادات.",
+    "traction_en": "US$3m pre-Series A funding announced 19 August 2026.",
+    "traction_ar": "تمويل ما قبل المرحلة «أ» بقيمة 3 ملايين دولار أُعلن في 19 أغسطس 2026.",
     "traction_source_url": "https://www.wamda.com/2026/08/aila-raises-3-million-pre-series-a-expand-personalised-learning-platform"
   },
   {
@@ -5031,8 +5031,8 @@
     ],
     "region": "saudi",
     "founded_year": 2021,
-    "traction_en": "SAR 60m (approximately US$16m) Series A announced 16 February 2026 led by Impact46; not revenue.",
-    "traction_ar": "جولة «أ» بقيمة 60 مليون ريال (نحو 16 مليون دولار) أُعلنت في 16 فبراير 2026 بقيادة إمباكت46؛ وليست إيرادات.",
+    "traction_en": "SAR 60m (approximately US$16m) Series A announced 16 February 2026, led by Impact46.",
+    "traction_ar": "جولة «أ» بقيمة 60 مليون ريال (نحو 16 مليون دولار) أُعلنت في 16 فبراير 2026 بقيادة إمباكت46.",
     "traction_source_url": "https://impact46.sa/cashin-closes-sar-60-million-series-a-round-led-by-impact46-to-accelerate-automation-and-digitalization-of-fuel-and-energy-stations/"
   },
   {
@@ -5067,8 +5067,8 @@
     ],
     "region": "saudi",
     "founded_year": 2021,
-    "traction_en": "SAR 60m (approximately US$16m) Series A announced 16 February 2026 led by Impact46; not revenue.",
-    "traction_ar": "جولة «أ» بقيمة 60 مليون ريال (نحو 16 مليون دولار) أُعلنت في 16 فبراير 2026 بقيادة إمباكت46؛ وليست إيرادات.",
+    "traction_en": "SAR 60m (approximately US$16m) Series A announced 16 February 2026, led by Impact46.",
+    "traction_ar": "جولة «أ» بقيمة 60 مليون ريال (نحو 16 مليون دولار) أُعلنت في 16 فبراير 2026 بقيادة إمباكت46.",
     "traction_source_url": "https://impact46.sa/cashin-closes-sar-60-million-series-a-round-led-by-impact46-to-accelerate-automation-and-digitalization-of-fuel-and-energy-stations/"
   },
   {
@@ -5103,8 +5103,8 @@
     ],
     "region": "saudi",
     "founded_year": 2021,
-    "traction_en": "SAR 60m (approximately US$16m) Series A announced 16 February 2026 led by Impact46; not revenue.",
-    "traction_ar": "جولة «أ» بقيمة 60 مليون ريال (نحو 16 مليون دولار) أُعلنت في 16 فبراير 2026 بقيادة إمباكت46؛ وليست إيرادات.",
+    "traction_en": "SAR 60m (approximately US$16m) Series A announced 16 February 2026, led by Impact46.",
+    "traction_ar": "جولة «أ» بقيمة 60 مليون ريال (نحو 16 مليون دولار) أُعلنت في 16 فبراير 2026 بقيادة إمباكت46.",
     "traction_source_url": "https://impact46.sa/cashin-closes-sar-60-million-series-a-round-led-by-impact46-to-accelerate-automation-and-digitalization-of-fuel-and-energy-stations/"
   },
   {
@@ -5140,8 +5140,8 @@
     ],
     "region": "mena",
     "founded_year": 2023,
-    "traction_en": "Turuq's official site advertises 200+ brands served across Egypt; company-reported service activity, not revenue.",
-    "traction_ar": "يذكر الموقع الرسمي خدمة أكثر من 200 علامة تجارية في مصر؛ وهو نشاط معلن من الشركة وليس إيرادات.",
+    "traction_en": "Turuq's official site reports 200+ brands served across Egypt.",
+    "traction_ar": "يذكر الموقع الرسمي خدمة أكثر من 200 علامة تجارية في مصر.",
     "traction_source_url": "https://www.turuq.co/"
   },
   {
@@ -5177,8 +5177,8 @@
     ],
     "region": "mena",
     "founded_year": 2023,
-    "traction_en": "Turuq's official site advertises 200+ brands served across Egypt; company-reported service activity, not revenue.",
-    "traction_ar": "يذكر الموقع الرسمي خدمة أكثر من 200 علامة تجارية في مصر؛ وهو نشاط معلن من الشركة وليس إيرادات.",
+    "traction_en": "Turuq's official site reports 200+ brands served across Egypt.",
+    "traction_ar": "يذكر الموقع الرسمي خدمة أكثر من 200 علامة تجارية في مصر.",
     "traction_source_url": "https://www.turuq.co/"
   },
   {

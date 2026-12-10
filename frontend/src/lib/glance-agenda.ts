@@ -10,20 +10,27 @@ export type AgendaItem = {
   tone: AgendaTone
   detailEn?: string
   detailAr?: string
+  /** Lists the founder panel speakers from glance-speakers.ts under this slot. */
+  speakers?: boolean
 }
 
 export const glanceAgenda: AgendaItem[] = [
-  {
-    time: "4:00–5:30 PM", timeAr: "٤:٠٠–٥:٣٠ عصراً", en: "Winter Afternoon & Open Networking", ar: "لقاء مفتوح وعصرية الشتاء", tone: "welcome",
-    detailEn: "Welcome reception, meaningful conversations, and networking with entrepreneurs and business leaders in a relaxed winter atmosphere.",
-    detailAr: "استقبال الضيوف والتعارف والتواصل بين رواد الأعمال وقادة الأعمال في أجواء شتوية مميزة.",
-  },
+  { time: "4:00–5:00 PM", timeAr: "٤:٠٠–٥:٠٠ عصراً", en: "Winter welcome reception, refreshments, and open networking", ar: "استقبال شتوي ترحيبي وضيافة وتواصل مفتوح", tone: "welcome" },
   { time: "5:00 PM", timeAr: "٥:٠٠ مساءً", en: "Maghrib prayer break", ar: "استراحة صلاة المغرب", tone: "maghrib" },
-  { time: "5:30 PM", timeAr: "٥:٣٠ مساءً", en: "Formal opening, introducing EO, and panel discussion", ar: "الافتتاح الرسمي والتعريف بـ EO وجلسة حوارية", tone: "formal" },
-  { time: "6:30 PM", timeAr: "٦:٣٠ مساءً", en: "Isha prayer break", ar: "استراحة صلاة العشاء", tone: "isha" },
-  { time: "7:00 PM", timeAr: "٧:٠٠ مساءً", en: "Learning event with special guests", ar: "لقاء تعليمي مع ضيوف مميزين", tone: "main" },
-  { time: "8:00 PM", timeAr: "٨:٠٠ مساءً", en: "Dinner and networking", ar: "العشاء والتواصل", tone: "dinner" },
-  { time: "9:00–11:00 PM", timeAr: "٩:٠٠–١١:٠٠ مساءً", en: "Open networking and activities", ar: "لقاءات وأنشطة مفتوحة", tone: "regular" },
+  {
+    time: "5:30 PM", timeAr: "٥:٣٠ مساءً", tone: "formal", speakers: true,
+    en: "Opening remarks, an introduction to EO Riyadh and EO Accelerator, and an inspiring founder panel discussion",
+    ar: "الكلمة الافتتاحية والتعريف بـ EO الرياض ومسرّعة EO وجلسة حوارية ملهمة مع المؤسسين",
+    detailEn: "Special guests share entrepreneurial journeys, experiences, and lessons learned.",
+    detailAr: "ضيوف مميزون يشاركون رحلاتهم الريادية وتجاربهم والدروس المستفادة.",
+  },
+  {
+    time: "8:00 PM", timeAr: "٨:٠٠ مساءً", tone: "dinner",
+    en: "Dinner and networking, Isha prayer break, and open evening gathering",
+    ar: "العشاء والتواصل واستراحة صلاة العشاء ولقاء مسائي مفتوح",
+    detailEn: "Informal conversations, networking, and social activities.",
+    detailAr: "أحاديث ودية وتواصل وأنشطة اجتماعية.",
+  },
 ]
 
 /** Clock values in an agenda time, with Arabic-Indic digits read as Western ones: "٩:٠٠–١١:٠٠" → ["9:00", "11:00"]. */

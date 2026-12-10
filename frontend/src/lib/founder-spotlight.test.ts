@@ -208,7 +208,8 @@ test('Syarah founders retain current bilingual roles and activity evidence witho
     assert.ok(profile.traction_source_url)
     assert.ok(profile.traction_en)
     assert.ok(profile.source_urls.includes(profile.traction_source_url))
-    assert.match(profile.traction_en, /sales volume, not a revenue amount/)
+    assert.match(profile.traction_en, /12,000\+ cars annually/)
+    assert.doesNotMatch(profile.traction_en, /revenue/i)
     assert.ok(!('member' in profile) && !('user_id' in profile) && !('is_verified' in profile))
   }
 
@@ -579,4 +580,12 @@ test('December 5 Reme-D profile is bilingual, unique and mirrors the importer', 
   assert.ok(p.source_urls.includes(p.traction_source_url))
   assert.ok(p.founder_socials.every(link => p.source_urls.includes(link.url)))
   assert.equal(p.logo_url, null)
+})
+
+test('public traction lines state the sourced fact without reviewer caveats', () => {
+  for (const p of sourceProfiles) {
+    if (!p.traction_en) continue
+    assert.doesNotMatch(p.traction_en, /not (audited |company |operating )?revenue|not sales|\(reviewed |independently (verified|audited)/i, p.slug)
+    assert.doesNotMatch(String(p.traction_ar), /(ليس|ليست|ليسا|لا يمثل|لا تمثل)[^.؛]*إيراد|تمت المراجعة|مدقق/, p.slug)
+  }
 })
