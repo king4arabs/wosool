@@ -11,7 +11,7 @@ import { EoaLogo } from "@/components/eoa/Logo"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { useLocale } from "@/lib/locale"
 import { glanceAgenda as agenda, type AgendaTone } from "@/lib/glance-agenda"
-import { glanceSpeakers as speakers, glanceModerator as moderator, glanceThanks as thanks, glancePanel as panel } from "@/lib/glance-speakers"
+import { glanceSpeakers as speakers, glanceModerator as moderator, glanceThanks as thanks, glancePanel as panel, glanceShortTalks as shortTalks, type GlanceShortTalk } from "@/lib/glance-speakers"
 
 const eventUrl = "https://wosool.org/events/eo-riyadh-wow-2026"
 const venueEn = "Misk City, Hena Experience Center"
@@ -26,6 +26,15 @@ const agendaStyles: Record<AgendaTone, {row:string; time:string; label:string; d
  isha: {row:"bg-violet-50 border-s-violet-500",time:"text-violet-900",label:"font-semibold text-violet-950",detail:"text-violet-900"},
  main: {row:"bg-[#4b2078] border-s-fuchsia-300",time:"text-fuchsia-100",label:"font-extrabold text-white",detail:"text-fuchsia-50"},
  dinner: {row:"bg-rose-50 border-s-rose-500",time:"text-rose-900",label:"font-bold text-rose-950",detail:"text-rose-900"},
+}
+
+/** One auto-moving row of short-talk cards. The second copy only fills the loop and is hidden from assistive technology. */
+function ShortTalkRow({talks,direction,ar}:{talks:GlanceShortTalk[];direction:"left"|"right";ar:boolean}) {
+ const cards=(copy:boolean)=><ul className="glance-talks-group" aria-hidden={copy||undefined}>{talks.map(t=><li key={t.slug} dir={ar?"rtl":"ltr"} className="flex w-[17.5rem] shrink-0 items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+  {t.image?<Image src={t.image} width={64} height={64} unoptimized alt={copy?"":(ar?t.nameAr:t.nameEn)} className="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-[#d9b36a]"/>:<span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-indigo-950 text-lg font-extrabold text-[#f1d9a0] ring-2 ring-[#d9b36a]">{t.initials}</span>}
+  <div className="min-w-0"><p className="text-xs font-bold text-indigo-700">{ar?t.topicAr:t.topicEn}</p><p className="mt-0.5 break-words font-bold leading-snug text-indigo-950">{ar?t.nameAr:t.nameEn}</p><p className="mt-0.5 text-xs leading-5 text-slate-700">{ar?t.roleAr:t.roleEn}</p></div>
+ </li>)}</ul>
+ return <div className="glance-talks-window" tabIndex={0} aria-label={ar?"كلمات قصيرة، صف متحرك":"Short talks, moving row"}><div className={"glance-talks-track glance-talks-"+direction}>{cards(false)}{cards(true)}</div></div>
 }
 
 export default function WowEventPage() {
@@ -93,6 +102,11 @@ export default function WowEventPage() {
   <Image src={moderator.image} width={96} height={96} unoptimized alt={ar?moderator.nameAr:moderator.nameEn} className="h-24 w-24 shrink-0 rounded-full object-cover object-top ring-2 ring-[#d9b36a]"/>
   <div className="min-w-0"><p className="break-words font-bold leading-snug text-indigo-950">{ar?moderator.nameAr:moderator.nameEn}</p><p className="mt-1 text-sm leading-5 text-slate-700">{ar?moderator.roleAr:moderator.roleEn}</p>
   <a dir="ltr" href={"https://x.com/"+moderator.xHandle} target="_blank" rel="noopener noreferrer" aria-label={(ar?moderator.nameAr+" على X":moderator.nameEn+" on X")} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-indigo-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">@{moderator.xHandle}</a></div>
+ </div>
+ <h2 id="short-talks" className="mt-10 scroll-mt-28 text-2xl font-extrabold text-indigo-950">{ar?"كلمات قصيرة":"Short talks"}</h2>
+ <div className="mt-4 space-y-3" role="group" aria-labelledby="short-talks">
+  <ShortTalkRow talks={shortTalks.slice(0,3)} direction="left" ar={ar}/>
+  <ShortTalkRow talks={shortTalks.slice(3)} direction="right" ar={ar}/>
  </div>
  <h2 id="dress" className="mt-10 scroll-mt-28 text-2xl font-bold">{ar?"الزي المقترح للحضور الكرام":"Suggested attire for our guests"}</h2>
  <div className="mt-4 rounded-2xl border border-[#e3dcc6] bg-[#f8f4e8] p-4 sm:p-5">

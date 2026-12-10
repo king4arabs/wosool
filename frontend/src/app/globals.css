@@ -601,6 +601,16 @@ input, select, textarea {
 .eoa-partner-group img { object-fit:contain; width:160px; height:55px; }
 .eoa-partner-window:hover .eoa-partner-track,.eoa-partner-window:focus-within .eoa-partner-track { animation-play-state:paused; }
 @keyframes eoa-marquee-right { from { transform:translateX(-50%); } to { transform:translateX(0); } }
+/* EO Riyadh at a Glance short talks: two rows that move in opposite directions and pause on hover or keyboard focus. */
+.glance-talks-window { overflow:hidden; direction:ltr; border-radius:16px; -webkit-mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent); mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent); }
+.glance-talks-window:focus-visible { outline:2px solid #4f46e5; outline-offset:2px; }
+.glance-talks-track { display:flex; width:max-content; }
+.glance-talks-group { display:flex; gap:12px; padding:4px 12px 4px 0; margin:0; list-style:none; }
+.glance-talks-left { animation:glance-talks-left 32s linear infinite; }
+.glance-talks-right { animation:eoa-marquee-right 32s linear infinite; }
+.glance-talks-window:hover .glance-talks-track,.glance-talks-window:focus-within .glance-talks-track,.glance-talks-window:focus .glance-talks-track { animation-play-state:paused; }
+@keyframes glance-talks-left { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@media (prefers-reduced-motion:reduce) { .glance-talks-track {animation:none;transform:none;}.glance-talks-window {overflow-x:auto;-webkit-mask-image:none;mask-image:none;}.glance-talks-group[aria-hidden=true] {display:none;} }
 .eoa-honeypot { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .eoa-admin-grid { display:grid; grid-template-columns:340px minmax(0,1fr); gap:28px; align-items:start; }
 .eoa-app-row { display:flex; flex-direction:column; align-items:flex-start; gap:6px; width:100%; text-align:start; border-bottom:1px solid var(--eoa-border); padding:18px 8px; }
