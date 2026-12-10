@@ -97,6 +97,17 @@ The owner named the venue as **Misk City, Hena Experience Center** (مدينة �
 
 The release checks below apply with the Hena Experience Center venue and map link; also check that both speaker portraits load and the X links open.
 
+## Saturday 19 December schedule — 10 December 2026
+
+The owner moved the event to **Saturday 19 December 2026, 2:30 PM – 6:30 PM** Asia/Riyadh, superseding the Friday 18 December date and 4:00–11:00 PM hours above. Venue, map link, speakers and partners are unchanged.
+
+- Agenda (`frontend/src/lib/glance-agenda.ts`): 2:30 PM welcome reception and Asr prayer; 3:00 PM opening remarks, introductions and founder panel; 5:00 PM Maghrib prayer; 5:30–6:30 PM open networking until Isha prayer. There is no dinner slot.
+- Migration `2026_12_10_150000_reschedule_wow_event_to_december_19.php` sets start and end to 11:30 and 15:30 UTC only where the 18 December schedule is still present. The ICS sequence is 9. Direct registration closes at 6:30 PM on 19 December.
+- The weather panel keeps the long-range outlook retrieved for 18 December; only its heading date changed.
+- People already registered are not notified by this change, and the Luma listing must be updated by the organizer.
+
+The release checks below apply with the 19 December date and 2:30–6:30 PM hours.
+
 Release checks after deployment: Arabic and English page at 390px and desktop width; venue card, hero button and QR code open the map link; hero shows 4:00 PM – 11:00 PM; `/events/wow-2026/event.ics` starts at 13:00 UTC; `/api/v1/events/eo-riyadh-wow-2026` returns the new location, `starts_at` 13:00 UTC and Arabic text; registration, OTP and ticket email on a controlled inbox; existing registration count unchanged before and after `php artisan migrate --force`; social preview shows the new image; `node scripts/production-smoke.mjs`.
 
 ## Misk City hero background — 8 December 2026

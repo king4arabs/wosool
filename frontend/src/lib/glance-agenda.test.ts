@@ -21,14 +21,14 @@ test('Arabic and English agenda times give the same clock values', () => {
   }
 })
 
-test('agenda runs in order within the 4:00–11:00 PM event hours and keys are unique', () => {
+test('agenda runs in order within the 2:30–6:30 PM event hours and keys are unique', () => {
   const starts = glanceAgenda.map(item => {
     const [h, m] = agendaClockValues(item.time)[0].split(':').map(Number)
     return (h + 12) * 60 + m
   })
   assert.deepEqual([...starts].sort((a, b) => a - b), starts)
-  assert.equal(starts[0], 16 * 60)
-  assert.ok(starts.every(start => start < 23 * 60))
+  assert.equal(starts[0], 14 * 60 + 30)
+  assert.ok(starts.every(start => start < 18 * 60 + 30))
   assert.equal(new Set(glanceAgenda.map(item => item.time)).size, glanceAgenda.length)
 })
 

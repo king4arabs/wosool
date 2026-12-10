@@ -35,7 +35,7 @@ export default function EventsPage() {
   )
   const hasFilters = activeTab !== 0 || Boolean(query.trim())
 
-  const showGlance = now < Date.parse("2026-12-18T23:00:00+03:00")
+  const showGlance = now < Date.parse("2026-12-19T18:30:00+03:00")
 
   return (
     <PublicLayout>
@@ -53,8 +53,8 @@ export default function EventsPage() {
           {showGlance ? (
             <section aria-labelledby="featured-event-title" className={styles.feature}>
               <Image src="/events/wow-2026/hero-winter-evening.jpg" alt="" fill preload unoptimized sizes="(min-width: 850px) 50vw, 100vw" className={styles.picture} />
-              <time className={styles.date} dateTime="2026-12-18" aria-label={ar ? "18 ديسمبر 2026" : "18 December 2026"}>
-                <strong>{ar ? "١٨" : "18"}</strong><span>{ar ? "ديسمبر" : "Dec"}</span>
+              <time className={styles.date} dateTime="2026-12-19" aria-label={ar ? "19 ديسمبر 2026" : "19 December 2026"}>
+                <strong>{ar ? "١٩" : "19"}</strong><span>{ar ? "ديسمبر" : "Dec"}</span>
               </time>
               <div className={styles.caption}>
                 <p className={styles.venue}><MapPin size={16} aria-hidden="true" />{ar ? "مدينة مسك، مركز هنا للتجارب" : "Misk City, Hena Experience Center"}</p>

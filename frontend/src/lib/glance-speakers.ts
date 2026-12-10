@@ -1,4 +1,4 @@
-// EO Riyadh at a Glance founder panel speakers (18 December 2026), as supplied by the owner.
+// EO Riyadh at a Glance founder panel speakers (19 December 2026), as supplied by the owner.
 export type GlanceSpeaker = {
   slug: string
   nameEn: string

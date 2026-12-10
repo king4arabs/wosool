@@ -1,4 +1,4 @@
-// EO Riyadh at a Glance programme (18 December 2026, Riyadh time).
+// EO Riyadh at a Glance programme (19 December 2026, Riyadh time).
 // Arabic times follow the event hero: Arabic-Indic digits, "عصراً" before Maghrib, "مساءً" after.
 export type AgendaTone = "regular" | "welcome" | "maghrib" | "formal" | "isha" | "main" | "dinner"
 
@@ -15,22 +15,16 @@ export type AgendaItem = {
 }
 
 export const glanceAgenda: AgendaItem[] = [
-  { time: "4:00–5:00 PM", timeAr: "٤:٠٠–٥:٠٠ عصراً", en: "Winter welcome reception, refreshments, and open networking", ar: "استقبال شتوي ترحيبي وضيافة وتواصل مفتوح", tone: "welcome" },
-  { time: "5:00 PM", timeAr: "٥:٠٠ مساءً", en: "Maghrib prayer break", ar: "استراحة صلاة المغرب", tone: "maghrib" },
+  { time: "2:30 PM", timeAr: "٢:٣٠ عصراً", en: "Welcome reception and Asr prayer", ar: "الاستقبال والترحيب وصلاة العصر", tone: "welcome" },
   {
-    time: "5:30 PM", timeAr: "٥:٣٠ مساءً", tone: "formal", speakers: true,
+    time: "3:00 PM", timeAr: "٣:٠٠ عصراً", tone: "formal", speakers: true,
     en: "Opening remarks, an introduction to EO Riyadh and EO Accelerator, and an inspiring founder panel discussion",
     ar: "الكلمة الافتتاحية والتعريف بـ EO الرياض ومسرّعة EO وجلسة حوارية ملهمة مع المؤسسين",
     detailEn: "Special guests share entrepreneurial journeys, experiences, and lessons learned.",
     detailAr: "ضيوف مميزون يشاركون رحلاتهم الريادية وتجاربهم والدروس المستفادة.",
   },
-  {
-    time: "8:00 PM", timeAr: "٨:٠٠ مساءً", tone: "dinner",
-    en: "Dinner and networking, Isha prayer break, and open evening gathering",
-    ar: "العشاء والتواصل واستراحة صلاة العشاء ولقاء مسائي مفتوح",
-    detailEn: "Informal conversations, networking, and social activities.",
-    detailAr: "أحاديث ودية وتواصل وأنشطة اجتماعية.",
-  },
+  { time: "5:00 PM", timeAr: "٥:٠٠ مساءً", en: "Maghrib prayer", ar: "صلاة المغرب", tone: "maghrib" },
+  { time: "5:30–6:30 PM", timeAr: "٥:٣٠–٦:٣٠ مساءً", en: "Open networking until Isha prayer", ar: "تواصل مفتوح حتى صلاة العشاء", tone: "isha" },
 ]
 
 /** Clock values in an agenda time, with Arabic-Indic digits read as Western ones: "٩:٠٠–١١:٠٠" → ["9:00", "11:00"]. */
