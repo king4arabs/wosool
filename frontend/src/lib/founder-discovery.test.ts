@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createFounderMixStore, editorialFounders, founderDiscoveryOrder, founderVisitOrder } from './founder-discovery'
+import { createFounderMixStore, editorialFounders, founderDiscoveryOrder, founderVisitOrder, founderVisitStart } from './founder-discovery'
 import { getFounderSpotlights } from './founder-spotlight'
 import { founderRegion } from './founder-filters'
 import { loadFounderPages } from './founder-pages'
@@ -84,4 +84,13 @@ test('homepage fetches all founder pages, deduplicates slugs and rejects incompl
     if (page === 2) throw new Error('Denied')
     return { data: [row('first')], meta: { last_page: 2 } }
   }), /Denied/)
+})
+
+test('a visit seed becomes a valid, distinct directory start point and no seed sends none', () => {
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
+  assert.equal(founderVisitStart(0), '')
+  assert.match(founderVisitStart(1), uuid)
+  assert.match(founderVisitStart(0xffffffff), uuid)
+  assert.equal(founderVisitStart(0x0a1b2c3d).slice(0, 8), '0a1b2c3d')
+  assert.notEqual(founderVisitStart(101), founderVisitStart(202))
 })

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { agendaClockValues, glanceAgenda } from './glance-agenda'
+import { glanceSpeakers } from './glance-speakers'
 
 test('every agenda slot has Arabic text and an Arabic time without Latin letters or digits', () => {
   for (const item of glanceAgenda) {
@@ -27,6 +28,16 @@ test('agenda runs in order within the 4:00–11:00 PM event hours and keys are u
   })
   assert.deepEqual([...starts].sort((a, b) => a - b), starts)
   assert.equal(starts[0], 16 * 60)
-  assert.equal(agendaClockValues(glanceAgenda.at(-1)!.time).at(-1), '11:00')
+  assert.ok(starts.every(start => start < 23 * 60))
   assert.equal(new Set(glanceAgenda.map(item => item.time)).size, glanceAgenda.length)
+})
+
+test('the founder panel slot lists speakers with bilingual names, roles and local portraits', () => {
+  assert.equal(glanceAgenda.filter(item => item.speakers).length, 1)
+  assert.ok(glanceSpeakers.length > 0)
+  for (const speaker of glanceSpeakers) {
+    assert.ok(speaker.nameEn.trim() && speaker.nameAr.trim() && speaker.roleEn.trim() && speaker.roleAr.trim(), speaker.slug)
+    assert.match(speaker.image, /^\/events\/wow-2026\/speakers\/[a-z-]+\.webp$/, speaker.slug)
+    assert.match(speaker.xHandle, /^[A-Za-z0-9_]{1,15}$/, speaker.slug)
+  }
 })

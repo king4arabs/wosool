@@ -209,7 +209,8 @@ test('Syarah founders retain current bilingual roles and activity evidence witho
     assert.ok(profile.traction_source_url)
     assert.ok(profile.traction_en)
     assert.ok(profile.source_urls.includes(profile.traction_source_url))
-    assert.match(profile.traction_en, /sales volume, not a revenue amount/)
+    assert.match(profile.traction_en, /12,000\+ cars annually/)
+    assert.doesNotMatch(profile.traction_en, /revenue/i)
     assert.ok(!('member' in profile) && !('user_id' in profile) && !('is_verified' in profile))
   }
 
@@ -599,5 +600,10 @@ test('December 10 Saudi founders are sourced, bilingual and mirror the importer'
   for (const key of ['sifi', 'sary', 'ninja', 'ejari']) {
     const websites = new Set(sourceProfiles.filter(p => p.company_key === key).map(p => p.website))
     assert.equal(websites.size, 1, key)
+test('public traction lines state the sourced fact without reviewer caveats', () => {
+  for (const p of sourceProfiles) {
+    if (!p.traction_en) continue
+    assert.doesNotMatch(p.traction_en, /not (audited |company |operating )?revenue|not sales|\(reviewed |independently (verified|audited)/i, p.slug)
+    assert.doesNotMatch(String(p.traction_ar), /(ليس|ليست|ليسا|لا يمثل|لا تمثل)[^.؛]*إيراد|تمت المراجعة|مدقق/, p.slug)
   }
 })

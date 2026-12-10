@@ -86,6 +86,17 @@ The owner moved the event to **Misk City, Riyadh** (مدينة مسك، الري
 
 The release checks below apply with the Misk City venue, map link and logo.
 
+## Hena Experience Center, speakers and schedule — 10 December 2026
+
+The owner named the venue as **Misk City, Hena Experience Center** (مدينة مسك، مركز هنا للتجارب), superseding the "Misk City, Riyadh" wording above. Directions: <https://maps.app.goo.gl/ixQDoptVQPPJrTvn9> (also encoded in `location.svg`). Date and hours are unchanged.
+
+- Speakers: `speakers/nabil-alnoor.webp` and `speakers/meshari-alwashmi.webp` are owner-supplied portraits cropped square to 384×384; reuse permission was not independently verified. Names, roles and X handles are in `frontend/src/lib/glance-speakers.ts` and feed both the Speakers section and the 5:30 PM agenda slot.
+- Agenda: four slots (4:00–5:00 PM, 5:00 PM, 5:30 PM, 8:00 PM) in `frontend/src/lib/glance-agenda.ts`.
+- Migration `2026_12_10_120000_move_wow_event_to_hena_experience_center.php` changes venue fields only where the previous Misk City values are still present. The ICS sequence is 8.
+- The Luma listing must be updated by the organizer.
+
+The release checks below apply with the Hena Experience Center venue and map link; also check that both speaker portraits load and the X links open.
+
 Release checks after deployment: Arabic and English page at 390px and desktop width; venue card, hero button and QR code open the map link; hero shows 4:00 PM – 11:00 PM; `/events/wow-2026/event.ics` starts at 13:00 UTC; `/api/v1/events/eo-riyadh-wow-2026` returns the new location, `starts_at` 13:00 UTC and Arabic text; registration, OTP and ticket email on a controlled inbox; existing registration count unchanged before and after `php artisan migrate --force`; social preview shows the new image; `node scripts/production-smoke.mjs`.
 
 ## Misk City hero background — 8 December 2026

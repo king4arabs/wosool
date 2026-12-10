@@ -21,7 +21,7 @@ Wosool is an Arabic/English founders platform connecting Saudi Arabia, the GCC, 
 | --- | --- |
 | Founder and company directory | [Founders](https://wosool.org/founders) · [Identity review](docs/MEMBER-IDENTITY-REVIEW.md) |
 | Community account | [Registration](https://wosool.org/register) · [Registration QA](docs/REGISTRATION-QA.md) |
-| Events | [Calendar and events](https://wosool.org/events) · [EO Riyadh at a Glance](https://wosool.org/events/eo-riyadh-wow-2026) · [Event artwork and release checks](docs/WOW-EVENT-ARTWORK.md) (hero: [Misk City evening view](docs/WOW-EVENT-ARTWORK.md#misk-city-hero-background--8-december-2026), 8 December 2026) |
+| Events | [Calendar and events](https://wosool.org/events) · [EO Riyadh at a Glance](https://wosool.org/events/eo-riyadh-wow-2026) · [Event artwork and release checks](docs/WOW-EVENT-ARTWORK.md) (hero: [Misk City evening view](docs/WOW-EVENT-ARTWORK.md#misk-city-hero-background--8-december-2026), 8 December 2026; [Hena Experience Center venue, speakers and schedule](docs/WOW-EVENT-ARTWORK.md#hena-experience-center-speakers-and-schedule--10-december-2026), 10 December 2026) |
 | Accelerator | [EOA](https://wosool.org/eoa) · [Operations](docs/EOA.md) |
 | News and ecosystem | [News](https://wosool.org/news) · [Partners](https://wosool.org/partners) · [Newsroom rules and sources](docs/WEEKLY-NEWSROOM.md#editorial-focus-and-source-priority) |
 | Administration | [Operations guide](docs/ADMIN-OPERATIONS.md) · `/admin/services` |
@@ -35,6 +35,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 - [Roadmap](ROADMAP.md): priorities and work not yet completed.
 - [Historical README updates](docs/history/README-UPDATES-2026-11-24.md): preserved editorial and engineering reports.
 - [Research and source evidence](docs/research/): dated founder, company and news verification.
+- [Saudi events refresh](docs/research/SAUDI-EVENTS-REFRESH-2026-12-08.md): rescheduled and added Saudi conferences, with sources and open items.
 - [Newsroom focus and sources](docs/WEEKLY-NEWSROOM.md#editorial-focus-and-source-priority): entrepreneurship, private investment and community; Saudi first; Zero to One and Jawlah checked daily; a reference on every story. Latest update: [8 December 2026](docs/research/NEWS-SOURCES-2026-12-08.md).
 - [Latest Saudi founder review](docs/research/FOUNDER-REVIEW-2026-12-01.md): current official Mozn leadership and website evidence.
 - [Owner founder list review, Saudi section](docs/research/FOUNDER-LIST-REVIEW-2026-12-10.md): 24 founders added, names not confirmed and the reasons.

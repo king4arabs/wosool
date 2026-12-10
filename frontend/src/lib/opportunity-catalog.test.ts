@@ -5,6 +5,8 @@ import {
   opportunityCatalog,
   arrangeOpportunities,
   opportunityGroups,
+  opportunityIntro,
+  opportunityIntroProviders,
 } from "./opportunity-catalog";
 test("catalog has short bilingual titles, unique slugs and HTTPS sources", () => {
   assert.equal(
@@ -50,4 +52,25 @@ test("frontend and independently deployed API have identical opportunity destina
     ),
     opportunityCatalog,
   );
+});
+test("directory heading names only providers that are in the catalog, in both languages", () => {
+  for (const provider of opportunityIntroProviders) {
+    assert.ok(
+      opportunityCatalog.some(
+        (row) => row.brand === provider.brand && row.group === provider.group,
+      ),
+      `${provider.brand} (${provider.group}) is named in the heading but missing from the catalog`,
+    );
+    assert.ok(opportunityIntro.ar.lead.includes(provider.ar), provider.ar);
+    assert.ok(opportunityIntro.en.lead.includes(provider.en), provider.en);
+  }
+  for (const copy of [opportunityIntro.ar, opportunityIntro.en]) {
+    assert.doesNotMatch(
+      `${copy.title} ${copy.lead}`,
+      /open doors|move your business forward|تفتح لك الأبواب|تدفع شركتك للأمام/,
+    );
+  }
+});
+test("Arabic heading never joins و directly to a Latin name, which renders it on the wrong side", () => {
+  assert.doesNotMatch(opportunityIntro.ar.lead, /و[A-Za-z]/);
 });
