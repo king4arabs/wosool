@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createFounderMixStore, editorialFounders, founderDiscoveryOrder, founderVisitOrder, founderVisitStart, createFounderVisitStartStore, founderUidAfter, founderVisitStartFor, rememberFounderVisitEnd } from './founder-discovery'
+import { createFounderDirectoryVisitStore, createFounderMixStore, editorialFounders, founderDiscoveryOrder, founderVisitOrder, founderVisitStart, createFounderVisitStartStore, founderUidAfter, founderVisitStartFor, rememberFounderVisitEnd } from './founder-discovery'
 import { getFounderSpotlights } from './founder-spotlight'
 import { founderRegion } from './founder-filters'
 import { loadFounderPages } from './founder-pages'
@@ -135,4 +135,48 @@ test('a page view keeps one start point, chosen only after hydration', () => {
   store.subscribe()
   assert.equal(store.getSnapshot(), '00000001-0000-4000-8000-000000000000')
   assert.equal(picks, 1)
+})
+
+test('directory visits resume region-first pages without moving backwards on resets', () => {
+  const saved = new Map<string, string>()
+  const storage = { getItem: (key: string) => saved.get(key) ?? null, setItem: (key: string, value: string) => { saved.set(key, value) } }
+  const start = 'aaaaaaaa-0000-4000-8000-000000000000'
+  const rows = [...Array(30)].map((_, i) => `sa-${i}`).concat([...Array(40)].map((_, i) => `gcc-${i}`))
+  const visit = () => {
+    const store = createFounderDirectoryVisitStore(storage, () => start)
+    store.subscribe()
+    return store
+  }
+  const first = visit()
+  assert.deepEqual(first.getSnapshot(), { start, page: 1 })
+  first.advance(1, 3)
+  first.advance(2, 3)
+  first.advance(1, 3) // Clearing filters or remounting the locale reloads the first page.
+  const second = visit()
+  assert.deepEqual(second.getSnapshot(), { start, page: 3 })
+  assert.deepEqual(rows.slice((second.getSnapshot()!.page - 1) * 24, second.getSnapshot()!.page * 24), rows.slice(48))
+  second.advance(3, 3)
+  assert.deepEqual(visit().getSnapshot(), { start, page: 1 })
+})
+
+test('directory visit storage handles stale positions and unavailable or malformed storage', () => {
+  const saved = new Map<string, string>()
+  const storage = { getItem: (key: string) => saved.get(key) ?? null, setItem: (key: string, value: string) => { saved.set(key, value) } }
+  const start = 'aaaaaaaa-0000-4000-8000-000000000000'
+  saved.set('wosool-founders-directory-progress', JSON.stringify({ start, page: 5 }))
+  const stale = createFounderDirectoryVisitStore(storage, () => start)
+  stale.subscribe()
+  stale.advance(1, 2)
+  stale.advance(2, 2)
+  stale.advance(1, 2)
+  const resumed = createFounderDirectoryVisitStore(storage, () => start)
+  resumed.subscribe()
+  assert.deepEqual(resumed.getSnapshot(), { start, page: 1 })
+  const blocked = { getItem: () => { throw new Error('denied') }, setItem: () => { throw new Error('denied') } }
+  const fallback = createFounderDirectoryVisitStore(blocked, () => start)
+  assert.doesNotThrow(() => { fallback.subscribe(); fallback.advance(1, 2) })
+  saved.set('wosool-founders-directory-progress', '{"start":"invalid","page":-1}')
+  const malformed = createFounderDirectoryVisitStore(storage, () => start)
+  malformed.subscribe()
+  assert.deepEqual(malformed.getSnapshot(), { start, page: 1 })
 })

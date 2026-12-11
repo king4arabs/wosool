@@ -113,6 +113,79 @@ try {
     await context.close()
     console.log(`Founder discovery passed: ${locale}, ${width}px, pagination, shuffle, search, grid and reload`)
   }
+  {
+    const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, reducedMotion: 'reduce' })
+    await context.addInitScript(() => localStorage.setItem('wosool-locale', 'en'))
+    const page = await context.newPage()
+    const errors = []
+    const requests = []
+    let responseMode = 'normal'
+    page.on('pageerror', error => errors.push(error.message))
+    const rows = Array.from({ length: 70 }, (_, i) => ({
+      id: i + 1, founder_uid: `${(i + 1).toString(16).padStart(8, '0')}-0000-4000-8000-000000000000`,
+      slug: `directory-fixture-${i}`, name: `Founder ${i}`, sector: 'Technology',
+      country_code: i < 30 ? 'SA' : 'AE', status: 'active', is_public: true, companies: [],
+    }))
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url())
+      if (url.origin !== origin) return route.abort()
+      if (!url.pathname.startsWith('/api/')) return route.continue()
+      if (url.pathname === '/api/v1/founders') {
+        const pageNumber = Number(url.searchParams.get('page') || 1)
+        const country = url.searchParams.get('country')
+        const filtered = responseMode === 'empty' ? [] : country ? rows.filter(row => row.country_code === country) : rows
+        requests.push({ page: pageNumber, start: url.searchParams.get('start'), country })
+        if (responseMode === 'error') return route.fulfill({ status: 503, json: { message: 'Fixture outage' } })
+        return route.fulfill({ json: { data: filtered.slice((pageNumber - 1) * 24, pageNumber * 24), meta: { current_page: pageNumber, last_page: Math.ceil(filtered.length / 24), total: filtered.length } } })
+      }
+      return route.fulfill({ json: { data: [], meta: { last_page: 1, total: 0 } } })
+    })
+    const cards = page.locator('#founder-directory [aria-roledescription] article')
+    const progress = () => page.evaluate(() => JSON.parse(localStorage.getItem('wosool-founders-directory-progress') || 'null'))
+    await page.goto(origin + '/founders')
+    await eventually(async () => await cards.count() === 24 && (await progress())?.page === 2)
+    const start = (await progress()).start
+    await page.reload()
+    await eventually(async () => await cards.count() === 24 && (await progress())?.page === 3)
+    assert.ok(requests.some(request => request.start === start && request.page === 2 && !request.country))
+    assert.ok(await cards.locator('a[href="/founders/directory-fixture-30"]').count() > 0, 'Second visit reaches GCC')
+    await page.reload()
+    await eventually(async () => await cards.count() === 22 && (await progress())?.page === 1)
+    assert.ok(requests.some(request => request.start === start && request.page === 3 && !request.country))
+    await page.reload()
+    await eventually(async () => await cards.count() === 24 && (await progress())?.page === 2)
+    await page.getByRole('button', { name: 'Load more founders' }).click()
+    await eventually(async () => (await progress())?.page === 3)
+    await page.getByRole('combobox', { name: 'Country' }).selectOption('AE')
+    await eventually(() => requests.some(request => request.country === 'AE'))
+    await page.getByRole('button', { name: 'Clear filters' }).click()
+    await eventually(async () => await cards.count() === 24)
+    assert.equal((await progress()).page, 3, 'Clearing filters preserves the furthest page')
+    await page.locator('header select:visible').selectOption('ar')
+    await eventually(async () => await page.evaluate(() => document.documentElement.lang === 'ar') && await cards.count() === 24)
+    assert.equal((await progress()).page, 3, 'Changing locale preserves the furthest page')
+    await page.reload()
+    await eventually(async () => (await progress())?.page === 1 && await cards.count() === 22)
+    responseMode = 'error'
+    await page.reload()
+    await page.getByText('Founder profiles are temporarily unavailable.').waitFor()
+    assert.equal((await progress()).page, 1, 'An outage does not advance progress')
+    responseMode = 'normal'
+    await page.getByRole('button', { name: 'Try again' }).click()
+    await eventually(async () => (await progress())?.page === 2 && await cards.count() === 24)
+    responseMode = 'empty'
+    await page.reload()
+    await page.getByText('No matching profiles. Try another name, sector or region.').waitFor()
+    assert.equal((await progress()).page, 2, 'An empty result does not advance progress')
+    responseMode = 'normal'
+    await page.evaluate(value => localStorage.setItem('wosool-founders-directory-progress', JSON.stringify(value)), { start, page: 10 })
+    await page.reload()
+    await eventually(async () => (await progress())?.page === 2 && await cards.count() === 24)
+    assert.ok(requests.some(request => request.start === start && request.page === 10), 'An obsolete page is retried from the beginning')
+    assert.deepEqual(errors, [])
+    await context.close()
+    console.log('Directory discovery passed: repeated regional visits, filter reset and locale remount')
+  }
 } finally {
   await browser?.close()
   if (app.exitCode === null) { app.kill('SIGTERM'); await once(app, 'exit') }

@@ -114,3 +114,33 @@ export function createFounderVisitStartStore(list: string, pick: (list: string) 
     subscribe: () => { start ||= pick(list); return () => {} },
   }
 }
+
+type DirectoryVisit = { start: string; page: number }
+const directoryProgressKey = 'wosool-founders-directory-progress'
+
+export function createFounderDirectoryVisitStore(storage: VisitStorage | undefined = browserStorage(), random: () => string = () => crypto.randomUUID()) {
+  let visit: DirectoryVisit | null = null
+  let furthest = 0
+  let recovered = false
+  return {
+    getSnapshot: () => visit,
+    getServerSnapshot: () => null,
+    subscribe: () => {
+      if (!visit) {
+        try {
+          const saved = JSON.parse(storage?.getItem(directoryProgressKey) ?? 'null')
+          if (typeof saved?.start === 'string' && UUID.test(saved.start) && Number.isSafeInteger(saved.page) && saved.page > 0) visit = saved
+        } catch { /* Start a fresh rotation when storage is unavailable or invalid. */ }
+        visit ||= { start: random().toLowerCase(), page: 1 }
+      }
+      return () => {}
+    },
+    advance: (page: number, lastPage: number) => {
+      if (!visit || !Number.isSafeInteger(page) || !Number.isSafeInteger(lastPage) || page < 1 || page > lastPage) return
+      if (visit.page > lastPage && !recovered) { furthest = 0; recovered = true }
+      if (page <= furthest) return
+      furthest = page
+      try { storage?.setItem(directoryProgressKey, JSON.stringify({ start: visit.start, page: page < lastPage ? page + 1 : 1 })) } catch { /* Storage is optional. */ }
+    },
+  }
+}
