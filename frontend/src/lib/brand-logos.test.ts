@@ -10,6 +10,9 @@ test('reviewed company brands match exact canonical hosts, including legacy API 
   assert.equal(reviewedCompanyLogo('https://zid.sa.example.com'), undefined)
   assert.equal(reviewedCompanyLogo('javascript:alert(1)'), undefined)
   assert.equal(reviewedCompanyLogo(undefined), undefined)
+  // Owner-supplied white wordmark: shown on the dark surface.
+  assert.equal(reviewedCompanyLogo('https://barq.com/'), '/company-logos/barq.png')
+  assert.equal(brandLogoNeedsDarkSurface(undefined, 'https://barq.com/'), true)
   assert.equal(brandLogoSource('/storage/member-upload.png'), '/storage/member-upload.png')
   assert.equal(brandLogoNeedsDarkSurface(undefined, 'https://zid.sa'), true)
   assert.equal(brandLogoNeedsDarkSurface('/storage/member-upload.png', 'https://zid.sa'), false)

@@ -1312,5 +1312,11 @@
     "website": "https://takalamhere.com/",
     "src": "/company-logos/takalam.svg",
     "tone": "dark"
+  },
+  {
+    "company_key": "barq",
+    "website": "https://barq.com/",
+    "src": "/company-logos/barq.png",
+    "tone": "dark"
   }
 ]
