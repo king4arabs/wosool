@@ -5,6 +5,24 @@
 - **Not covered:** FAQ or program text that editors saved in the database overrides the defaults and is not changed by this release.
 - **Checks (local, source only):** frontend unit tests and type-check passed; a search finds no remaining "مجموعات/مدربو المساءلة" in the frontend source. Not viewed in a browser. Not deployed.
 
+## Founder directory: owner's sector list — 2026-12-11
+
+- **Owner request:** update the founder cards and list from a second list of about 25 companies grouped by sector.
+- **Added:** 19 founders at 11 companies. Nine companies are new (Tarabut, Fuze, PetroApp, Cura, Labayh, Noon Academy, Altibbi, Baims, Speero); Mark Tester joins iyris and Hussein Alsarabi joins Abwaab. Totals move from 532 founders / 283 companies to 551 / 292.
+- **Already listed:** Lendo, Rewaa, Gathern, Floward, Tamatem, TruKKer, Nitx, Jisr, Ejari, Spare and Barq; no change.
+- **Names recorded as the sources give them:** several supplied names differ from the sources (for example Fuze's Arpit Mehta, Cura's Mohammad Zekrallah, Labayh's Basim Albeladi, Speero's Abdullah Bin Shamlan and Ameen Mahfouz). The supplied "Barq" line describes a delivery business, not the payments company already listed; nothing was changed there. All differences are in the [review](docs/research/FOUNDER-LIST-REVIEW-2026-12-11B.md).
+- **Not added:** Mismar (founders not confirmed) and the cybersecurity line (no single company or founder named).
+- **Logos and portraits:** none added; the nine new companies use the name fallback.
+- **Code:** new catalog `founder-directory-expansion-2026-12-11b.json` and its frontend mirror, registered in the importer, the spotlight source and the content review.
+- **Checks (local, source only):** content check reports 551 founders, 292 companies and 0 integrity problems; content tests 14/14; frontend unit tests 536/536 and type-check passed; backend founder activation, directory, discovery, identity and copy tests passed. The full backend suite, production build and browser checks were not run. Not deployed: the records appear only after release and an operator run of `php artisan wosool:import-founders`.
+
+## Founder directory: Barq logo — 2026-12-11
+
+- **Owner request:** add the supplied Barq logo to Ahmed Alenazi's company (برق) in the [founder directory](https://wosool.org/founders).
+- **Artwork:** the owner's image (white wordmark on black, 1000×600 JPEG) was cropped to the wordmark and the black background made transparent: `frontend/public/company-logos/barq.png` (510×214). The wordmark itself is unaltered and stays white, so the card shows it on the dark logo surface.
+- **Registration:** `frontend/src/data/company-logos.json` maps `barq.com` to the file with the dark tone. No database change is needed; cards for that website pick it up.
+- **Checks (local, source only):** frontend unit tests and type-check passed, including a new assertion for the Barq mapping; the file was inspected on a dark background. The card was not viewed in a browser. Not deployed.
+
 ## EO Riyadh Accelerator page: reorganised, shortened and colour-coded infographics — 2026-12-11
 
 - **Owner requests:** reorganise the [Accelerator page](https://wosool.org/eoa), shorten the long content, and present it as friendly, colourful infographics on every browser and screen size.

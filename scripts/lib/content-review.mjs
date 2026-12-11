@@ -37,6 +37,7 @@ export const catalogs = [
   { kind: 'founders', backend: 'backend/resources/data/founder-directory-expansion-2026-12-05.json', frontend: 'frontend/src/data/founder-spotlight-expansion-2026-12-05.json' },
   { kind: 'founders', backend: 'backend/resources/data/founder-directory-expansion-2026-12-10.json', frontend: 'frontend/src/data/founder-spotlight-expansion-2026-12-10.json' },
   { kind: 'founders', backend: 'backend/resources/data/founder-directory-expansion-2026-12-11.json', frontend: 'frontend/src/data/founder-spotlight-expansion-2026-12-11.json' },
+  { kind: 'founders', backend: 'backend/resources/data/founder-directory-expansion-2026-12-11b.json', frontend: 'frontend/src/data/founder-spotlight-expansion-2026-12-11b.json' },
 ]
 const hasText = value => typeof value === 'string' && value.trim().length > 0
 const validUrl = value => {
