@@ -1,3 +1,9 @@
+## WOW event: "Mr." for three English names — 2026-12-11
+
+- **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the English names now read "Mr. Sami Al-Jasser" (was "Eng. Sami Al-Jasser"), "Mr. Loay Al Alfi" and "Mr. Nabil Alnoor Borhanu".
+- **Scope:** `frontend/src/lib/glance-speakers.ts` only. Arabic names, roles and photos are unchanged.
+- **Checks (local, source only):** frontend unit tests and type-check passed. Not viewed in a browser. Not deployed.
+
 ## WOW event: panel title on two lines with a larger question — 2026-12-11
 
 - **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the session title now shows "من الفرصة الأولى إلى الإنجاز:" on the first line and "من فتح الباب؟" on its own line in larger type.
