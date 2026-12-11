@@ -3,6 +3,17 @@
 - **Owner update:** the 3:00 PM agenda slot on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) no longer repeats the moderator and speaker names. It keeps the session line, the special discussion panel title and the short description; the people remain in the Speakers and Moderator cards below.
 - **Checks (local, source only):** frontend unit tests, type-check and lint of the changed file passed; the agenda was viewed on a local dev server. The production build was not run. Not deployed.
 
+## Founder directory: UAE and Gulf rows of the owner's list — 2026-12-11
+
+- **Owner request:** update the founders list and cards. This continues the 220-founder list: the United Arab Emirates rows (76–140) and the Kuwait, Bahrain, Qatar and Oman rows (186–205), 85 rows in all.
+- **Added:** 27 founders at 17 companies (14 new: Souqalmal, Quiqup, iMile, Global Ventures, BECO Capital, BitOasis, Brands For Less, SellAnyCar.com, IQ Fulfillment, Talabat, Boutiqaat, Spare, Stellic, Knowledge Oman; 3 existing: Ziina, Kitopi, grubtech). Totals move from 505 founders / 269 companies to 532 / 283.
+- **Not added:** 25 rows were already listed. 8 confirmed founders are held because the company website or status could not be confirmed (Postpay, STARZPLAY, Fetchr, Opontia). 10 names were searched and not confirmed. 18 rows were not checked in this round. Every row is recorded in the [review](docs/research/FOUNDER-LIST-REVIEW-2026-12-11.md).
+- **Corrections:** two listed names are recorded as the sources give them (Saurabh Shah, Rukhsar Neyaz), and three sourced co-founders the list omitted were added (Rami Idriss, Mohamed Hamedi, Daniel Robenek).
+- **Owner decisions flagged in the review:** Spare is recorded under Saudi Arabia although sources also place it in Kuwait and Bahrain; Boutiqaat was the subject of a 2020 investigation that a later report says was closed with no wrongdoing found; Knowledge Oman is a community platform, not a startup.
+- **Logos and portraits:** none added; the 14 new companies use the name fallback.
+- **Code:** new catalog `founder-directory-expansion-2026-12-11.json` and its frontend mirror, registered in the importer, the spotlight source and the content review.
+- **Checks (local, source only):** content check reports 532 founders, 283 companies and 0 integrity problems; content tests 14/14; frontend unit tests 536/536 and type-check passed; backend founder activation, directory, discovery, identity and copy tests passed. The full backend suite, production build and browser checks were not run. Not deployed: the records appear on the live site only after release and an operator run of `php artisan wosool:import-founders`.
+
 ## Homepage: reasons and membership steps as one short infographic — 2026-12-10
 
 - **Owner request:** make the "What brings us together" and "How membership works" sections of the [homepage](https://wosool.org/) very simple, short and infographic-like on every browser and screen size.
