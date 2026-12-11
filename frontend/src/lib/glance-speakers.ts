@@ -43,7 +43,7 @@ export const glanceModerator = {
 
 /** Special thanks for the Misk and EO strategic partnership: names and titles as supplied by the owner. */
 export const glanceThanks: { nameEn: string; nameAr: string; roleEn: string; roleAr: string; image: string }[] = [
-  { nameEn: "Eng. Sami Al-Jasser", nameAr: "م. سامي الجاسر", roleEn: "CEO, Misk City", roleAr: "الرئيس التنفيذي، مدينة مسك", image: "/events/wow-2026/speakers/sami-al-jasser.webp" },
+  { nameEn: "Eng. Sami Al-Jasser", nameAr: "الأستاذ سامي الجاسر", roleEn: "CEO, Misk City", roleAr: "الرئيس التنفيذي، مدينة مسك", image: "/events/wow-2026/speakers/sami-al-jasser.webp" },
   { nameEn: "Loay Al Alfi", nameAr: "الأستاذ لؤي الألفي", roleEn: "CXO, Misk City", roleAr: "الرئيس التنفيذي للتجربة (CXO)، مدينة مسك", image: "/events/wow-2026/speakers/loay-al-alfi.webp" },
 ]
 

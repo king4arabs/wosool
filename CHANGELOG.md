@@ -1,3 +1,9 @@
+## WOW event: Arabic title for Sami Al-Jasser — 2026-12-11
+
+- **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the Arabic thanks line now reads "الأستاذ سامي الجاسر" instead of "م. سامي الجاسر".
+- **Scope:** `frontend/src/lib/glance-speakers.ts` only. The English name ("Eng. Sami Al-Jasser"), role and photo are unchanged.
+- **Checks (local, source only):** frontend unit tests and type-check passed. Not viewed in a browser. Not deployed.
+
 ## Founder directory: UAE and Gulf rows of the owner's list — 2026-12-11
 
 - **Owner request:** update the founders list and cards. This continues the 220-founder list: the United Arab Emirates rows (76–140) and the Kuwait, Bahrain, Qatar and Oman rows (186–205), 85 rows in all.
