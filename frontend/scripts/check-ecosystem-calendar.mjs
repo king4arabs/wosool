@@ -2,7 +2,16 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
+import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
+
+// Sourced conference dates move when organizers reschedule, so the filter check
+// derives its expected entries from the data instead of naming one event.
+const ecosystemEvents = JSON.parse(readFileSync(new URL('../src/data/ecosystem-events.json', import.meta.url), 'utf8'))
+const riyadhInvestmentInvitations = new Set(ecosystemEvents
+  .filter(row => row.region === 'riyadh' && row.focus === 'investment' && (row.access === 'invitation' || row.access === 'application'))
+  .map(row => 'ecosystem-' + row.id))
+assert.ok(riyadhInvestmentInvitations.size > 0, 'Calendar data has no Riyadh investment invitation to filter for')
 
 const origin = 'http://127.0.0.1:18091'
 const app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', '18091'], { stdio: ['ignore', 'pipe', 'pipe'] })
@@ -69,7 +78,13 @@ try {
     const special = calendar.getByRole('button', { name: ar ? 'الدعوات الخاصة واللقاءات المنتقاة' : 'Invitations & curated meetings' })
     await special.click()
     assert.equal(await special.getAttribute('aria-pressed'), 'true')
-    await eventually(async () => await calendar.locator('[data-calendar-entry="ecosystem-superreturn-lp-boardroom-2027"]').count() === 1)
+    const entries = calendar.locator('[data-calendar-entry]')
+    const nextMatch = calendar.getByRole('button', { name: ar ? 'انتقل إلى الموعد التالي' : 'Go to next matching date' })
+    await eventually(async () => await entries.count() > 0 || await nextMatch.count() === 1)
+    if (await entries.count() === 0) await nextMatch.click()
+    await eventually(async () => await entries.count() > 0)
+    const filteredIds = await entries.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-calendar-entry')))
+    assert.deepEqual(filteredIds.filter(id => !riyadhInvestmentInvitations.has(id)), [], 'Region, focus and invitation filters let other entries through')
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, 'Expanded filters horizontal overflow')
     await activity.selectOption('learning')
     assert.equal(await calendar.getByRole('combobox', { name: ar ? 'اختر منطقة المؤتمرات' : 'Conference region' }).inputValue(), 'all', 'Changing activity clears incompatible conference location')
@@ -77,6 +92,8 @@ try {
     assert.equal(await special.getAttribute('aria-pressed'), 'false')
     assert.ok(await calendar.locator('[data-calendar-entry^="plan-learning"]').count() > 0)
     await calendar.getByRole('button', { name: ar ? 'مسح التصفية' : 'Clear filters', exact: true }).first().click()
+    // The filter check may have moved to a later month; return to January before changing year.
+    await calendar.getByRole('button', { name: ar ? 'اليوم' : 'Today', exact: true }).click()
     await years.selectOption('2029')
     await calendar.getByRole('button', { name: ar ? 'الأجندة' : 'Agenda', exact: true }).click()
     await eventually(async () => await calendar.locator('[data-calendar-entry="ecosystem-ces-2029"]').count() === 1)
