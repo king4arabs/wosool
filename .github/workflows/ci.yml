@@ -15,7 +15,10 @@ concurrency:
 
 jobs:
   frontend:
-    runs-on: ubuntu-latest
+    # Playwright's --with-deps currently fails on ubuntu-26.04 because the
+    # Microsoft package source returns HTTP 403. Keep the browser matrix on
+    # the last verified image until the upstream repository is available.
+    runs-on: ubuntu-24.04
     # The full browser suite (incl. browser installs, Firefox/WebKit EOA checks and axe)
     # reached the final axe crawl when the previous 25-minute ceiling cancelled it.
     # Fresh Playwright browser downloads can now consume most of 40 minutes before
@@ -195,7 +198,7 @@ jobs:
         with:
           node-version: 22
       - name: Test deployment contract and smoke-check failure handling
-        run: node --test frontend/scripts/hosting-preflight.test.mjs frontend/scripts/hosting-assets.test.mjs scripts/production-smoke.test.mjs
+        run: node --test frontend/scripts/hosting-preflight.test.mjs frontend/scripts/hosting-assets.test.mjs scripts/ci-runner-policy.test.mjs scripts/production-smoke.test.mjs
       - name: Verify frontend environment contract using nonsecret examples
         env:
           NEXT_PUBLIC_SITE_URL: https://wosool.org
