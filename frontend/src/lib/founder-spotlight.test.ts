@@ -31,9 +31,10 @@ import december03Profiles from '../data/founder-spotlight-expansion-2026-12-03.j
 import december04Profiles from '../data/founder-spotlight-expansion-2026-12-04.json'
 import december05Profiles from '../data/founder-spotlight-expansion-2026-12-05.json'
 import december10Profiles from '../data/founder-spotlight-expansion-2026-12-10.json'
+import december11Profiles from '../data/founder-spotlight-expansion-2026-12-11.json'
 
 const rank: Record<string, number> = { saudi: 0, gcc: 1, mena: 2, global: 3 }
-const sourceProfiles = [...historicalProfiles, ...additionalProfiles, ...discoveryProfiles, ...countryProfiles, ...novemberProfiles, ...november12Profiles, ...november13Profiles, ...november14Profiles, ...november15Profiles, ...november17Profiles, ...november18Profiles, ...november19Profiles, ...november20Profiles, ...november21Profiles, ...november22Profiles, ...november23Profiles, ...november24Profiles, ...november25Profiles, ...november26Profiles, ...november27Profiles, ...november28Profiles, ...november29Profiles, ...november30Profiles, ...december02Profiles, ...december03Profiles, ...december04Profiles, ...december05Profiles, ...december10Profiles]
+const sourceProfiles = [...historicalProfiles, ...additionalProfiles, ...discoveryProfiles, ...countryProfiles, ...novemberProfiles, ...november12Profiles, ...november13Profiles, ...november14Profiles, ...november15Profiles, ...november17Profiles, ...november18Profiles, ...november19Profiles, ...november20Profiles, ...november21Profiles, ...november22Profiles, ...november23Profiles, ...november24Profiles, ...november25Profiles, ...november26Profiles, ...november27Profiles, ...november28Profiles, ...november29Profiles, ...november30Profiles, ...december02Profiles, ...december03Profiles, ...december04Profiles, ...december05Profiles, ...december10Profiles, ...december11Profiles]
   .sort((left, right) => (rank[left.region] ?? 4) - (rank[right.region] ?? 4))
 // Historical batches retain their membership when an existing profile receives new verification dates.
 // Cohort boundaries are source-linked, not array positions: editorial entries can be prepended.
@@ -122,8 +123,8 @@ test('frontend source snapshots and database import share the same reviewed reco
   assert.equal(october30Additions.length, 8)
   assert.equal(new Set(originalCountryCohort.map(profile => profile.country_code)).size, 51)
   for (const code of new Set(originalCountryCohort.map(profile => profile.country_code))) assert.equal(originalCountryCohort.filter(profile => profile.country_code === code).length, 2, code)
-  assert.equal(new Set(sourceProfiles.map(profile => profile.company_key)).size, 269)
-  assert.equal(sourceProfiles.length, 505)
+  assert.equal(new Set(sourceProfiles.map(profile => profile.company_key)).size, 283)
+  assert.equal(sourceProfiles.length, 532)
   assert.equal(new Set(sourceProfiles.map(profile => profile.founder_name_en.toLowerCase())).size, sourceProfiles.length)
   assert.equal(new Set(sourceProfiles.map(profile => profile.slug)).size, sourceProfiles.length)
   assert.ok(sourceProfiles.every(profile => profile.source_urls.length > 0 && profile.reviewed_at))
@@ -601,6 +602,30 @@ test('December 10 Saudi founders are sourced, bilingual and mirror the importer'
     const websites = new Set(sourceProfiles.filter(p => p.company_key === key).map(p => p.website))
     assert.equal(websites.size, 1, key)
   }
+})
+
+test('December 11 UAE and Gulf founders are sourced, bilingual and mirror the importer', () => {
+  assert.deepEqual(JSON.parse(readFileSync(new URL('../../../backend/resources/data/founder-directory-expansion-2026-12-11.json', import.meta.url), 'utf8')), december11Profiles)
+  assert.equal(december11Profiles.length, 27)
+  assert.equal(new Set(december11Profiles.map(p => p.company_key)).size, 17)
+  for (const p of december11Profiles) {
+    assert.ok(['AE', 'KW', 'QA', 'OM', 'SA'].includes(p.country_code), p.slug)
+    assert.equal(p.region, p.country_code === 'SA' ? 'saudi' : 'gcc', p.slug)
+    assert.ok(p.source_urls.length >= 1 && p.source_urls.includes(p.source_url), p.slug)
+    assert.match(p.founder_name_ar, /[\u0600-\u06FF]/, p.slug)
+    assert.match(p.founder_brief_ar, /[\u0600-\u06FF]/, p.slug)
+    assert.equal(p.traction_en, null, p.slug)
+    assert.equal(p.portrait_url, null, p.slug)
+  }
+  // Founders added to companies already in the directory reuse that company's key, website and logo.
+  for (const key of ['ziina', 'kitopi', 'grubtech']) {
+    const rows = sourceProfiles.filter(p => p.company_key === key)
+    assert.equal(new Set(rows.map(p => p.website)).size, 1, key)
+    assert.equal(new Set(rows.map(p => p.logo_url)).size, 1, key)
+  }
+  // Names the supplied list gave differently are recorded as the sources give them.
+  const slugs = december11Profiles.map(p => p.slug)
+  for (const slug of ['saurabh-shah-spare', 'rukhsar-neyaz-stellic', 'mohamed-hamedi-grubtech', 'daniel-robenek-bitoasis']) assert.ok(slugs.includes(slug), slug)
 })
 
 test('public traction lines state the sourced fact without reviewer caveats', () => {
