@@ -104,7 +104,7 @@ function localDateInput(value: unknown) {
 const operationTitles: Record<OperationType, [string, string]> = {
   cohorts: ['الدفعات', 'Cohorts'],
   sessions: ['الجلسات', 'Sessions'],
-  groups: ['مجموعات المساءلة', 'Accountability groups'],
+  groups: ['مجموعات المسرّعة', 'Accountability groups'],
   resources: ['مواد التعلم', 'Learning materials'],
   announcements: ['الإعلانات', 'Announcements'],
 }

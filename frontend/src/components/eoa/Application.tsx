@@ -544,7 +544,7 @@ function ApplicationSession() {
                               [
                                 'attendance_commitment',
                                 ar
-                                  ? 'ألتزم بالمشاركة في أيام التعلم ومجموعات المساءلة وتطبيق التعلم في شركتي.'
+                                  ? 'ألتزم بالمشاركة في أيام التعلم ومجموعات المسرّعة وتطبيق التعلم في شركتي.'
                                   : 'I commit to learning days, accountability meetings and applying the learning in my company.',
                               ],
                             ] as [keyof ApplicationFields, string][]

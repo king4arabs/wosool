@@ -61,7 +61,7 @@ export function EoaContact() {
           </Field>
           <Field label={ar ? 'نوع الاستفسار' : 'Inquiry type'}>
             <select name="category" value={category} onChange={e=>setCategory(e.target.value)}>
-              <option value="eoa-coaching">{ar?'التدريب ومجموعات المساءلة':'Coaching & accountability'}</option><option value="eoa-fees">{ar?'الرسوم والسداد':'Fees & payment'}</option><option value="eoa-privacy">{ar?'الخصوصية والبيانات':'Privacy & data'}</option><option value="general">
+              <option value="eoa-coaching">{ar?'التدريب ومجموعات المسرّعة':'Coaching & accountability'}</option><option value="eoa-fees">{ar?'الرسوم والسداد':'Fees & payment'}</option><option value="eoa-privacy">{ar?'الخصوصية والبيانات':'Privacy & data'}</option><option value="general">
                 {ar ? 'البرنامج والتقديم' : 'Program & applications'}
               </option>
               <option value="partnerships">
