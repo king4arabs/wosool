@@ -27,8 +27,8 @@ There is no application, API, OpenAPI, database, migration, content, authorizati
 
 | Check | Result |
 | --- | --- |
-| `node --test scripts/ci-runner-policy.test.mjs` | 3/3 passed |
-| `npm run test:production-ops` | 26/26 passed |
+| `node --test scripts/ci-runner-policy.test.mjs` | 5/5 passed, including commented job/runner fixtures |
+| `npm run test:production-ops` | 28/28 passed |
 | `npm run lint` | Passed |
 | `npm run type-check` | Passed |
 | `npm run test:frontend` | 536/536 passed |

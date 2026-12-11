@@ -3,15 +3,19 @@ export const PLAYWRIGHT_RUNNER = "ubuntu-24.04"
 export function frontendRunner(workflow) {
   if (typeof workflow !== "string") return null
 
-  const frontendStart = workflow.search(/^  frontend:\s*$/m)
+  const lines = workflow.split(/\r?\n/)
+  const frontendStart = lines.findIndex(line => /^  frontend:\s*(?:#.*)?$/.test(line))
   if (frontendStart === -1) return null
 
-  const remaining = workflow.slice(frontendStart + "  frontend:".length)
-  const nextJob = remaining.search(/^  [A-Za-z0-9_-]+:\s*$/m)
-  const frontendJob = nextJob === -1 ? remaining : remaining.slice(0, nextJob)
-  const match = frontendJob.match(/^    runs-on:\s*([^#\r\n]+?)\s*$/m)
+  for (const line of lines.slice(frontendStart + 1)) {
+    if (/^  [A-Za-z0-9_-]+:\s*(?:#.*)?$/.test(line)) return null
+    if (!line.startsWith("    runs-on:")) continue
 
-  return match?.[1] ?? null
+    const value = line.slice(line.indexOf(":") + 1).split("#", 1)[0].trim()
+    return value || null
+  }
+
+  return null
 }
 
 export function assertPlaywrightRunnerPolicy(workflow) {
