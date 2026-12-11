@@ -3,6 +3,14 @@
 - **Owner update:** the 3:00 PM agenda slot on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) no longer repeats the moderator and speaker names. It keeps the session line, the special discussion panel title and the short description; the people remain in the Speakers and Moderator cards below.
 - **Checks (local, source only):** frontend unit tests, type-check and lint of the changed file passed; the agenda was viewed on a local dev server. The production build was not run. Not deployed.
 
+## Homepage: reasons and membership steps as one short infographic — 2026-12-10
+
+- **Owner request:** make the "What brings us together" and "How membership works" sections of the [homepage](https://wosool.org/) very simple, short and infographic-like on every browser and screen size.
+- **Design:** the two sections now share one card. Three reasons appear as tiles with a coloured icon, a title and one short line; the three membership steps appear as numbered circles joined by a dashed path, with the "Apply for membership" button under them. On phones the tiles stack and the path runs vertically; in Arabic the path follows the reading direction.
+- **Copy:** each description is cut to one short sentence in Arabic and English (about 185 words down to about 75 in English). Headings, section order, the two section landmarks and the apply link are unchanged.
+- **Code:** `frontend/src/app/page.tsx` and new `.infographic`, `.values` and `.path` rules in `frontend/src/app/home.module.css`, using flexbox, grid and logical properties only.
+- **Checks (local, source only):** frontend unit tests 535/535, type-check and lint of the changed file passed. The card was viewed on a local dev server in English at 1440, 768 and 320px and Arabic at 1024 and 390px: no horizontal scroll and no page errors. Only Chromium was run; Safari and Firefox were not. The production build and accessibility browser gate were not run. Not deployed.
+
 ## EO Riyadh at a Glance: attire and weather notes removed — 2026-12-10
 
 - **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the attire card keeps only its heading ("أنيق غير رسمي" / "Smart casual"); its description line is removed. The weather section keeps the expected high and low and the "Latest Riyadh forecast" link; the advice tile and the line "Long-range estimates; subject to change. Source" are removed, so the long-range source link is no longer shown beside the temperatures.
