@@ -34,45 +34,6 @@ export function EoaJourney({ program }: { program: EoaProgram | null }) {
 
   return (
     <>
-      <section className="eoa-section eoa-light" id="application-journey">
-        <div className="eoa-container">
-          <div className="eoa-section-head">
-            <div>
-              <span className="eoa-eyebrow">
-                {ar
-                  ? 'من السؤال الأول إلى قرار القبول'
-                  : 'FROM FIRST QUESTION TO ADMISSION'}
-              </span>
-              <h2>
-                {ar
-                  ? 'ماذا يحدث بعد تقديم الطلب؟'
-                  : 'What happens after you apply?'}
-              </h2>
-            </div>
-            <Link className="eoa-text-link" href="/dashboard/eoa">
-              {ar ? 'افتح لوحة EOA' : 'Open your EOA dashboard'} ↗
-            </Link>
-          </div>
-          <ol className="eoa-journey-grid eoa-full-journey">
-            {steps.map(([title, body], index) => (
-              <li className="eoa-pillar" key={title}>
-                <span>0{index + 1}</span>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="eoa-actions">
-            <Link className="eoa-btn" href="/eoa/apply">
-              {ar ? 'ابدأ طلب الالتحاق' : 'Start your application'}
-            </Link>
-            <Link className="eoa-btn eoa-btn-outline" href="/eoa/account">
-              {ar ? 'إنشاء حساب أو الدخول' : 'Create account or sign in'}
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <section className="eoa-section" id="admission">
         <div className="eoa-container eoa-two-grid">
           <div>
@@ -84,6 +45,10 @@ export function EoaJourney({ program }: { program: EoaProgram | null }) {
                 ? 'لديك شركة قائمة وتريد العمل على مرحلتها القادمة؟'
                 : 'Running a business and planning its next stage?'}
             </h2>
+            <div className="eoa-ig-scale" role="img" aria-label={ar ? 'نطاق الإيراد السنوي المستهدف: من 250 ألفاً إلى 999 ألف دولار. هدف الإيراد السنوي: مليون دولار وأكثر.' : 'Target annual revenue: US$250K to US$999K. Annual revenue goal: US$1M and beyond.'}>
+              <div><i /><strong dir="ltr">$250K–$999K</strong><span>{ar ? 'نطاق الإيراد السنوي المستهدف' : 'Target annual revenue'}</span></div>
+              <div><i /><strong dir="ltr">$1M+</strong><span>{ar ? 'هدف الإيراد السنوي' : 'Annual revenue goal'}</span></div>
+            </div>
             <p>
               {ar
                 ? 'يستهدف البرنامج مؤسسي ومالكي الشركات القائمة بإيرادات سنوية بين 250 ألفاً و999,999 دولار أمريكي، ممن يسعون للنمو إلى مليون دولار وأكثر.'
@@ -128,6 +93,47 @@ export function EoaJourney({ program }: { program: EoaProgram | null }) {
                 ? 'تؤكد القيادة مسار القبول والدفعة المناسبة بعد مراجعة طلبك.'
                 : 'Leadership confirms your admission track and cohort after reviewing your application.'}
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="eoa-section eoa-light" id="application-journey">
+        <div className="eoa-container">
+          <div className="eoa-section-head">
+            <div>
+              <span className="eoa-eyebrow">
+                {ar
+                  ? 'من السؤال الأول إلى قرار القبول'
+                  : 'FROM FIRST QUESTION TO ADMISSION'}
+              </span>
+              <h2>
+                {ar
+                  ? 'ماذا يحدث بعد تقديم الطلب؟'
+                  : 'What happens after you apply?'}
+              </h2>
+            </div>
+            <Link className="eoa-text-link" href="/dashboard/eoa">
+              {ar ? 'افتح لوحة EOA' : 'Open your EOA dashboard'} ↗
+            </Link>
+          </div>
+          <ol className="eoa-ig-steps">
+            {steps.map(([title, body], index) => (
+              <li key={title}>
+                <span aria-hidden="true">0{index + 1}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="eoa-actions">
+            <Link className="eoa-btn" href="/eoa/apply">
+              {ar ? 'ابدأ طلب الالتحاق' : 'Start your application'}
+            </Link>
+            <Link className="eoa-btn eoa-btn-outline" href="/eoa/account">
+              {ar ? 'إنشاء حساب أو الدخول' : 'Create account or sign in'}
+            </Link>
           </div>
         </div>
       </section>

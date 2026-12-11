@@ -1,5 +1,9 @@
 'use client'
 import Link from 'next/link'
+import { CalendarDays, CalendarRange, DoorOpen, UsersRound } from 'lucide-react'
+
+const icons = [CalendarRange, CalendarDays, UsersRound, DoorOpen]
+
 export function CohortModel({ar}: {ar: boolean}) {
  const steps = ar ? [
   ['عامان','رحلة تعلم ونمو','منهج لمدة عامين مع مشاركة وتجديد سنويين، للعمل على النقد والاستراتيجية والأفراد والتنفيذ.'],
@@ -12,5 +16,8 @@ export function CohortModel({ar}: {ar: boolean}) {
   ['MONTHLY','Accountability groups','An EO-member coach guides 4–6 participants. Allow two to four hours each month for your group.'],
   ['WHEN QUALIFIED','Apply to EO','When you meet EO requirements, speak with the program team and follow the chapter’s separate admission process.']
  ]
- return <section className="eoa-space" aria-label={ar?'رحلة التعلم والنمو':'Learning and growth journey'}><div className="eoa-four-grid">{steps.map(([label,title,body])=><article className="eoa-pillar" key={title}><span className="eoa-eyebrow">{label}</span><h3>{title}</h3><p>{body}</p></article>)}</div><p className="eoa-muted">{ar?'قد تفتح دفعات جديدة كل ستة أشهر وفق المواعيد المؤكدة. موعد استقبال الدفعة لا يغيّر مدة المنهج؛ مراجعة التقدم ليست تخرجاً ولا تمنح عضوية EO.':'New intakes may open every six months on confirmed dates. Intake frequency does not shorten the curriculum; a progress review is not graduation or EO membership.'}</p><Link href="/eoa/alumni" className="eoa-text-link">{ar?'التخرج ومتابعة النمو':'Graduation and continued growth'} ↗</Link></section>
+ return <section className="eoa-ig-rhythm-wrap" aria-label={ar?'رحلة التعلم والنمو':'Learning and growth journey'}>
+  <ol className="eoa-ig-rhythm">{steps.map(([label,title,body],index)=>{ const Icon = icons[index]; return <li key={title}><span className="eoa-ig-node" aria-hidden="true"><Icon size={24} /></span><div><span className="eoa-eyebrow">{label}</span><h3>{title}</h3><p>{body}</p></div></li> })}</ol>
+  <div className="eoa-ig-note"><p>{ar?'قد تفتح دفعات جديدة كل ستة أشهر وفق المواعيد المؤكدة. موعد استقبال الدفعة لا يغيّر مدة المنهج؛ مراجعة التقدم ليست تخرجاً ولا تمنح عضوية EO.':'New intakes may open every six months on confirmed dates. Intake frequency does not shorten the curriculum; a progress review is not graduation or EO membership.'}</p><Link href="/eoa/alumni" className="eoa-text-link">{ar?'التخرج ومتابعة النمو':'Graduation and continued growth'} ↗</Link></div>
+ </section>
 }
