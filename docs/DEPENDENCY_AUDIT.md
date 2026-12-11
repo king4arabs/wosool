@@ -1,12 +1,12 @@
 # Dependency audit
 
-Last reviewed: **4 December 2026**. Exact package versions are recorded in the committed npm, pnpm and Composer lockfiles; manifest ranges are not an installed-version inventory.
+Last reviewed: **11 December 2026**. Exact package versions are recorded in the committed npm, pnpm and Composer lockfiles; manifest ranges are not an installed-version inventory.
 
 | Scope | Result | Evidence |
 | --- | --- | --- |
 | Frontend production dependencies | No reported vulnerabilities | `npm audit --omit=dev --audit-level=high` passed in PR #93 CI |
 | Frontend including development tools | 5 high-severity dependency entries, all tracing to one advisory | Full `npm audit --json` on 23 October 2026 |
-| Backend PHP dependencies | No reported advisories in the verified package tree | `composer audit` passed in all three backend jobs in historical [candidate CI run 962](https://github.com/king4arabs/wosool/actions/runs/47273006239); final-head status is bound by [PR #332 Checks](https://github.com/king4arabs/wosool/pull/332/checks) |
+| Backend PHP dependencies | Current `main` lock: 20 advisories; bounded candidate: zero locally, hosted matrix pending | Unsuppressed `composer audit --locked`; [11 December evidence](verification/BACKEND-DEPENDENCIES-2026-12-11.md) |
 | Backend asset-build dependencies | Audit passed | `npm audit --audit-level=high` in PR #93 CI |
 
 ## Patched backend validation advisories: Laravel (4 December 2026)

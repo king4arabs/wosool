@@ -13,7 +13,7 @@
 
 Wosool is an Arabic/English founders platform connecting Saudi Arabia, the GCC, MENA and the world. It brings founder and company profiles, events, news, introductions and community services together, with a dedicated EO Riyadh Accelerator experience.
 
-**Project version:** 0.6.0 (root package and [version register](VERSION.md)). **Documentation revision:** 5 December 2026. Source versions, CI and serving deployment revisions are separate.
+**Project version:** 0.6.0 (root package and [version register](VERSION.md)). **Documentation revision:** 11 December 2026. Source versions, CI and serving deployment revisions are separate.
 
 ## Platform
 
@@ -40,6 +40,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 - [Latest Saudi founder review](docs/research/FOUNDER-REVIEW-2026-12-01.md): current official Mozn leadership and website evidence.
 - [Owner founder list review, Saudi section](docs/research/FOUNDER-LIST-REVIEW-2026-12-10.md): 24 founders added, names not confirmed and the reasons.
 - [Owner founder list review, UAE and Gulf rows](docs/research/FOUNDER-LIST-REVIEW-2026-12-11.md): 27 founders added, 8 held, and the rows not confirmed or not yet checked.
+- [Backend dependency security candidate](docs/verification/BACKEND-DEPENDENCIES-2026-12-11.md): bounded Composer lock update for the 20 advisories blocking PHP 8.3–8.5 CI.
 - [Documentation update standard](docs/DOCUMENTATION-STANDARD.md): requirements for every material change.
 
 Use the linked records for dated figures and release evidence. Source catalog totals are not member counts or proof of production imports. Do not infer production deployment from a commit, merge or successful CI run.
@@ -47,6 +48,8 @@ Use the linked records for dated figures and release evidence. Source catalog to
 The EOA browser gate validates each organization card by its stable public result: loaded artwork, framed reviewed artwork, or a readable organization-name fallback. Pending, broken and empty logo spaces remain failures; one isolated fixture deliberately rejects a local logo so the fallback path cannot regress silently.
 
 The standalone frontend artifact gate also starts the production build and requires `/api/openapi.json` to serve OpenAPI 3.1.0 contract 1.9.0 with all ten public GET operation IDs. This protects the deployable artifact; it does not prove that Hostinger activated it. The 5 December production check still receives HTTP 404 from the live OpenAPI URL and reports no serving revisions.
+
+The backend security candidate updates only the Composer lock for Laravel, Guzzle and its two direct protocol dependencies, CommonMark, Carbon and Carbon's required time polyfill. Local strict validation and an unsuppressed audit report zero advisories; the complete native PHP 8.3, 8.4 and 8.5 hosted matrix remains required before merge. No application code, schema, production data or hosting configuration changes in that candidate.
 
 ## Architecture
 
