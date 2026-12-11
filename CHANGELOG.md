@@ -1,3 +1,11 @@
+## CI browser runner recovery — 2026-12-11
+
+- Reproduced main run 1058 failing at `playwright install --with-deps chromium` after the frontend unit, type, content, dependency-audit and local-build gates passed. Ubuntu 26.04's Microsoft package source returned HTTP 403 before browser checks started.
+- Pinned only the frontend browser job to GitHub's supported `ubuntu-24.04` runner; pnpm packaging, production guardrails and the PHP matrix retain their existing runner selection.
+- Added a production-guardrail test that reads the checked-in workflow and rejects `ubuntu-latest`, a missing frontend runner and accidental runner matching from another job.
+- Local evidence: runner policy 5/5, including inline-comment and cross-job negative fixtures; production operations 28/28; frontend 536/536; lint, type-check and the 99-page one-worker build passed; content integrity 532 founders / 283 companies / 184 stories with zero problems and 355 reviews due. Live monitoring passes 18/19 and still finds `/api/openapi.json` at HTTP 404 with both serving revisions unreported.
+- Release boundary: hosted exact-head CI must prove the browser install and full matrix. The backend remains independently blocked by 20 Composer advisories across four packages. No application behavior, schema, content, database, import, deployment or hosting setting changed. See [the verification record](docs/verification/CI-RUNNER-PIN-2026-12-11.md).
+
 ## Founder directory: UAE and Gulf rows of the owner's list — 2026-12-11
 
 - **Owner request:** update the founders list and cards. This continues the 220-founder list: the United Arab Emirates rows (76–140) and the Kuwait, Bahrain, Qatar and Oman rows (186–205), 85 rows in all.
