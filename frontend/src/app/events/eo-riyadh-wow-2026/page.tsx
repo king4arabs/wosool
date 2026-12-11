@@ -86,7 +86,7 @@ export default function WowEventPage() {
   return <li key={item.time} className={`grid min-w-0 gap-1 border-s-4 px-3 py-3.5 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-3 sm:px-4 ${style.row}`}>
    <span lang={ar?"ar":"en"} dir={ar?"rtl":"ltr"} className={`text-start text-sm font-bold tabular-nums ${style.time}`}>{ar?item.timeAr:item.time}</span>
    <div className="min-w-0"><span className={`block break-words text-sm leading-6 ${style.label}`}>{ar?item.ar:item.en}</span>{item.speakers&&<span className="mt-2 block rounded-lg border border-[#d9b36a]/70 bg-white/10 px-3 py-2"><span className={`block text-[11px] font-bold uppercase tracking-wide ${style.detail}`}>{ar?panel.labelAr:panel.labelEn}</span><span className="mt-0.5 block break-words text-sm font-extrabold leading-6 text-[#f1d9a0]">{ar?panel.titleAr:panel.titleEn}</span><span className={`mt-0.5 block text-xs leading-5 ${style.detail}`}>{ar?panel.subtitleAr:panel.subtitleEn}</span></span>}{item.detailEn&&<span className={`mt-2 block text-xs leading-5 ${style.detail}`}>{ar?item.detailAr:item.detailEn}</span>}
-   {item.speakers&&<div className={`mt-2 text-xs leading-5 ${style.detail}`}><p><span className="font-bold">{ar?"مدير الجلسة:":"Moderator:"}</span> {ar?`${moderator.nameAr}، ${moderator.roleAr}`:`${moderator.nameEn}, ${moderator.roleEn}`}</p><p className="mt-1.5 font-bold">{ar?"المتحدثون:":"Speakers:"}</p><ul className="mt-1 list-disc space-y-0.5 ps-4">{speakers.map(s=><li key={s.slug}>{ar?`${s.nameAr}، ${s.roleAr}`:`${s.nameEn}, ${s.roleEn}`}</li>)}<li>{ar?"… وأعضاء EO":"… and EO Members"}</li></ul></div>}</div>
+   </div>
   </li>
  })}</ol>
  <p className="mt-2 text-xs text-slate-600">{ar?"الصلاة حسب التوقيت المحلي.":"Prayer times are local."}</p>
