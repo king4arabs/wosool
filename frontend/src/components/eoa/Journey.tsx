@@ -11,25 +11,25 @@ export function EoaJourney({ program }: { program: EoaProgram | null }) {
   const steps = ar
     ? [
         ['اكتشف البرنامج', 'اعرف ما ستدرسه، ومن ستلتقيه، وما يتطلبه الالتزام بالدفعة.'],
-        ['تحقق من الأهلية', 'راجع متطلبات المؤسس والشركة والإيراد السنوي والرسوم.'],
-        ['قدّم طلبك', 'أنشئ حساباً ووثّق بريدك، ثم أكمل طلبك واحفظ تقدمك.'],
-        ['المراجعة', 'تابع طلبات المعلومات والمقابلة وقرار اللجنة من حسابك.'],
-        ['القبول', 'تؤكد قيادة البرنامج قرار القبول والمسار المناسب.'],
-        ['الانضمام والتسجيل', 'استكمل متطلبات المشاركة وتأكيد الرسوم والتسجيل الرسمي.'],
-        ['التعلم والمساءلة', 'شارك في أيام التعلم الربع سنوية ومجموعات المساءلة الشهرية، وراجع تطبيق المنهج على مدى عامين.'],
-        ['التخرج والخريجون', 'راجع تقدمك مع القيادة، ثم استكمل التخرج المعتمد وخطة المتابعة عند تحقق متطلباتك.'],
-        ['التقديم لعضوية EO', 'عند استيفاء شروط العضوية، قدّم طلباً مستقلاً يراجعه الفرع.'],
+        ['تحقق من الأهلية', 'المؤسس والشركة والإيراد والرسوم.'],
+        ['قدّم طلبك', 'أنشئ حساباً وأكمل طلبك.'],
+        ['المراجعة', 'تابع المقابلة وقرار اللجنة من حسابك.'],
+        ['القبول', 'تؤكد القيادة قبولك ومسارك.'],
+        ['الانضمام والتسجيل', 'أكمل المتطلبات والرسوم والتسجيل.'],
+        ['التعلم والمساءلة', 'أيام تعلم ربع سنوية ومجموعات مساءلة شهرية على مدى عامين.'],
+        ['التخرج والخريجون', 'تخرّج معتمد وخطة متابعة عند استيفاء المتطلبات.'],
+        ['التقديم لعضوية EO', 'عند الأهلية، قدّم طلباً مستقلاً يراجعه الفرع.'],
       ]
     : [
-        ['Discover', 'See what you’ll study, who you’ll meet and what joining a cohort involves.'],
-        ['Check eligibility', 'Review founder, company, annual revenue and fee requirements.'],
-        ['Apply', 'Create an account, verify your email, and complete or resume your application.'],
-        ['Review', 'Follow information requests, interviews and committee decisions in your account.'],
-        ['Acceptance', 'Program leadership confirms your admission decision and track.'],
-        ['Onboarding', 'Complete participation requirements, fee confirmation and official enrollment.'],
-        ['Learn & apply', 'Follow the two-year curriculum through quarterly Learning Days and monthly accountability groups, with annual participation and renewal.'],
-        ['Graduation & alumni', 'Review progress with leadership; record approved graduation and a follow-up plan when the requirements are met.'],
-        ['EO membership application', 'When eligible, apply separately for membership through the chapter’s review process.'],
+        ['Discover', 'See what you’ll study and who you’ll meet.'],
+        ['Check eligibility', 'Founder, company, revenue and fees.'],
+        ['Apply', 'Create an account and complete your application.'],
+        ['Review', 'Track interviews and decisions in your account.'],
+        ['Acceptance', 'Leadership confirms your admission and track.'],
+        ['Onboarding', 'Complete requirements, fees and enrollment.'],
+        ['Learn & apply', 'Quarterly Learning Days and monthly accountability groups over two years.'],
+        ['Graduation & alumni', 'Approved graduation and a follow-up plan once requirements are met.'],
+        ['EO membership application', 'When eligible, apply separately through the chapter.'],
       ]
 
   return (
@@ -51,13 +51,13 @@ export function EoaJourney({ program }: { program: EoaProgram | null }) {
             </div>
             <p>
               {ar
-                ? 'يستهدف البرنامج مؤسسي ومالكي الشركات القائمة بإيرادات سنوية بين 250 ألفاً و999,999 دولار أمريكي، ممن يسعون للنمو إلى مليون دولار وأكثر.'
-                : 'The program serves owners and founders of operating businesses with annual revenue from US$250,000 to US$999,999, aiming to reach US$1 million and beyond.'}
+                ? 'لمؤسسي ومالكي الشركات القائمة بإيرادات سنوية بين 250 ألفاً و999,999 دولار أمريكي، الساعين إلى مليون دولار وأكثر.'
+                : 'For owners and founders of operating businesses with annual revenue from US$250,000 to US$999,999, aiming for US$1 million and beyond.'}
             </p>
             <p>
               {ar
-                ? 'المنهج لمدة عامين، والمشاركة سنوية. قد تُفتح دفعات كل ستة أشهر وفق الجاهزية؛ يستمر الدعم بعد التخرج المعتمد.'
-                : 'The curriculum spans two years with annual participation. Intakes may open every six months when ready; follow-up continues after approved graduation.'}
+                ? 'منهج لعامين بمشاركة سنوية، وتستمر المتابعة بعد التخرج المعتمد.'
+                : 'Two-year curriculum with annual participation. Follow-up continues after approved graduation.'}
             </p>
             <Link className="eoa-text-link" href="/eoa/eligibility">
               {ar ? 'تحقق من الأهلية والرسوم' : 'Check eligibility & fees'} ↗

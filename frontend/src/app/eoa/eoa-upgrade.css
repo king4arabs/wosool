@@ -371,3 +371,18 @@
 @media (max-width: 380px) {
   .eoa-ig-scale { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }
+
+/* Colour coding for the Accelerator infographics (owner request, 11 Dec 2026). */
+.eoa-ig-rhythm li { --ig: var(--brand-blue); }
+.eoa-ig-rhythm li:nth-child(2) { --ig: var(--brand-dark-pink); }
+.eoa-ig-rhythm li:nth-child(3) { --ig: var(--brand-dark-green); }
+.eoa-ig-rhythm li:nth-child(4) { --ig: var(--brand-dark-orange); }
+.eoa-ig-rhythm .eoa-ig-node,.eoa-ig-rhythm li:last-child .eoa-ig-node { background: var(--ig); }
+.eoa-ig-rhythm .eoa-eyebrow { color: var(--ig); }
+.eoa-ig-steps li { --ig: var(--brand-blue); }
+.eoa-ig-steps li:nth-child(n+4) { --ig: var(--brand-dark-pink); }
+.eoa-ig-steps li:nth-child(n+7) { --ig: var(--brand-dark-green); }
+.eoa-ig-steps li > span { background: var(--ig); }
+.eoa-ig-steps li::before { border-color: color-mix(in srgb, var(--ig) 35%, var(--eoa-border)); }
+.eoa-ig-steps h3 { color: var(--ig); }
+.eoa-ig-roles li:first-child { --ig: var(--brand-blue); }
