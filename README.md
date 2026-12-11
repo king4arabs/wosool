@@ -19,7 +19,7 @@ Wosool is an Arabic/English founders platform connecting Saudi Arabia, the GCC, 
 
 | Area | Entry point |
 | --- | --- |
-| Founder and company directory | [Founders](https://wosool.org/founders) · [Identity review](docs/MEMBER-IDENTITY-REVIEW.md) |
+| Founder and company directory (new founders shown on each visit) | [Founders](https://wosool.org/founders) · [How the visit order works](docs/PUBLIC-FOUNDER-DIRECTORY.md) · [Identity review](docs/MEMBER-IDENTITY-REVIEW.md) |
 | Community account | [Registration](https://wosool.org/register) · [Registration QA](docs/REGISTRATION-QA.md) |
 | Events | [Calendar and events](https://wosool.org/events) · [EO Riyadh at a Glance](https://wosool.org/events/eo-riyadh-wow-2026) · [Event artwork and release checks](docs/WOW-EVENT-ARTWORK.md) (hero: [Misk City evening view](docs/WOW-EVENT-ARTWORK.md#misk-city-hero-background--8-december-2026), 8 December 2026; [Hena Experience Center venue, speakers and schedule](docs/WOW-EVENT-ARTWORK.md#hena-experience-center-speakers-and-schedule--10-december-2026), 10 December 2026) |
 | Accelerator | [EOA](https://wosool.org/eoa) · [Operations](docs/EOA.md) |
@@ -41,6 +41,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 - [Owner founder list review, Saudi section](docs/research/FOUNDER-LIST-REVIEW-2026-12-10.md): 24 founders added, names not confirmed and the reasons.
 - [Owner founder list review, UAE and Gulf rows](docs/research/FOUNDER-LIST-REVIEW-2026-12-11.md): 27 founders added, 8 held, and the rows not confirmed or not yet checked.
 - [Owner sector list review](docs/research/FOUNDER-LIST-REVIEW-2026-12-11B.md): 19 founders added, and the supplied names that differ from the sources.
+- [Founder research, Saudi companies not yet listed](docs/research/FOUNDER-RESEARCH-2026-12-11C.md): 11 founders added and the companies still to research.
 - [Documentation update standard](docs/DOCUMENTATION-STANDARD.md): requirements for every material change.
 
 Use the linked records for dated figures and release evidence. Source catalog totals are not member counts or proof of production imports. Do not infer production deployment from a commit, merge or successful CI run.

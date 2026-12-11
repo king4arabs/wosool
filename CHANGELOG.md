@@ -1,3 +1,11 @@
+## Founder directory: 11 more Saudi founders — 2026-12-11
+
+- **Owner request:** research more founders and update the list; keep the homepage cards changing so they always show new founders.
+- **Added:** 11 founders at 6 Saudi companies new to the directory: Malaa, Nearpay, Hakbah, Sabbar, Intella and Qoyod. Totals move from 551 founders / 292 companies to 562 / 298. Sources, single-source records and the companies not yet researched are in the [research record](docs/research/FOUNDER-RESEARCH-2026-12-11C.md).
+- **Homepage cards:** delivered by the "new founders on every visit" change in the same pull request (entry below in this file): each visit starts after the founders the previous visit showed, and the existing shuffle button reorders the cards on the page.
+- **Logos and portraits:** none added.
+- **Checks (local, source only):** content check reports 562 founders, 298 companies and 0 integrity problems; content tests 14/14; frontend unit tests 542/542 and type-check passed; backend founder tests passed. The full backend suite, production build and browser checks were not re-run for this addition. Not deployed: new records appear only after release and an operator run of `php artisan wosool:import-founders`.
+
 ## Accelerator pages: Arabic term for the groups and coaches — 2026-12-11
 
 - **Owner request:** on the [Accelerator pages](https://wosool.org/eoa), the Arabic wording "مجموعات المساءلة" and "مدربو المساءلة" now reads "مجموعات المسرّعة" and "مدربو المسرّعة".
@@ -22,6 +30,17 @@
 - **Artwork:** the owner's image (white wordmark on black, 1000×600 JPEG) was cropped to the wordmark and the black background made transparent: `frontend/public/company-logos/barq.png` (510×214). The wordmark itself is unaltered and stays white, so the card shows it on the dark logo surface.
 - **Registration:** `frontend/src/data/company-logos.json` maps `barq.com` to the file with the dark tone. No database change is needed; cards for that website pick it up.
 - **Checks (local, source only):** frontend unit tests and type-check passed, including a new assertion for the Barq mapping; the file was inspected on a dark background. The card was not viewed in a browser. Not deployed.
+## Founders: new founders on every visit, on the homepage and in the directory — 2026-12-10
+
+- **Review correction (2026-12-11):** the directory retains its rotation UUID and next page locally instead of using the last UUID as a new rotation point. This continues across regional boundaries and preserves the furthest loaded page through filter resets and locale changes. The sequence wraps after its last page; directory changes between visits can shift page boundaries. No API or schema change; not deployed. See [directory behavior](docs/PUBLIC-FOUNDER-DIRECTORY.md).
+- **Review checks (local, source only):** `npm --prefix frontend test` passed 541 tests; frontend type-check and targeted eslint passed. A loopback `build:local` and `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium npm run test:founders:browser` passed with synthetic API responses, including repeated mixed-region visits, filter and locale resets, outage, empty and stale-page recovery. Firefox, Safari and production were not checked.
+- **Owner request:** make the [founder directory](https://wosool.org/founders) and its cards random on each visit, do the same on the [homepage](https://wosool.org/), and try to show completely new founders each time.
+- **Before:** each visit started at a random point in the list, so two visits could overlap by chance, and featured founders always led their region in the directory.
+- **Now:** the homepage stores the last founder identifier locally; the directory stores its rotation and next page locally. Returning visits continue through their respective sequences and then start again. A first visit, private browsing, or blocked storage starts at a random point, as before.
+- **Directory order:** when a visit rotates the list, featured founders take their turn instead of leading every visit. Saudi Arabia still comes first, then GCC, MENA and the rest. Search results and exact card links are unchanged (featured first, no rotation). Filtered views do not move the visitor's place.
+- **Limits:** "new" is per browser. A different device, a cleared browser, or a first visit starts at a random point, so two such visits can still overlap. The homepage shows 24 founders per visit; with about 500 published profiles the cycle is roughly 21 visits.
+- **Code:** `frontend/src/lib/founder-discovery.ts`, `frontend/src/app/founders/page.tsx`, `frontend/src/components/sections/HomeFounderSpotlight.tsx`, `backend/app/Http/Controllers/Api/FounderController.php`. No migration and no new API parameter.
+- **Checks (local, source only):** frontend unit tests 539/539, type-check and lint of the changed files passed; backend founder discovery, directory, search and anti-scraping tests passed. On a local dev server with stubbed API responses in Chromium, a second visit to each page requested the start directly after the last founder of the first visit, with no page errors. Not checked against the production database, not run in Safari or Firefox, and the production build and full backend suite were not run. Not deployed; the backend and frontend both need releasing.
 
 ## EO Riyadh Accelerator page: reorganised, shortened and colour-coded infographics — 2026-12-11
 

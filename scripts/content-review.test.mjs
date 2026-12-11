@@ -99,8 +99,8 @@ test('news parity, duplicate URL and publication guards are preserved', () => {
 test('checked-in report covers the exact frontend and importer catalog paths', async () => {
   const result = await loadContentReport()
   assert.deepEqual(result.problems, [])
-  assert.deepEqual(result.totals, { founders: 551, companies: 292, news: 184 })
-  assert.equal(result.upcoming_reviews.length + result.reviews_due.length, 551)
+  assert.deepEqual(result.totals, { founders: 562, companies: 298, news: 184 })
+  assert.equal(result.upcoming_reviews.length + result.reviews_due.length, 562)
   assert.equal([...result.upcoming_reviews, ...result.reviews_due].filter(row => row.catalog === catalogs[1].backend).length, 100)
   assert.equal([...result.upcoming_reviews, ...result.reviews_due].filter(row => row.catalog === catalogs[4].backend).length, 153)
   for (const [path, field, prefix] of [

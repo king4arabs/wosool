@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { api } from "@/lib/api"
 import { mapFounder, type ApiFounder } from "@/lib/content-api"
 import { isDirectoryRecordVisible } from "@/lib/directory-geography"
+import { founderVisitStartFor, rememberFounderVisitEnd } from "@/lib/founder-discovery"
 import { linkedFounderSlug } from "@/lib/founder-card-links"
 import { readFounderSpotlight } from "@/lib/founder-spotlight-request"
 import { useLocale } from "@/lib/locale"
@@ -22,12 +23,15 @@ export function HomeFounderSpotlight() {
     // Hydration starts with an empty server snapshot. An exact card link must not request a random mix first.
     if (linkedSlug !== linkedFounderSlug(window.location.search)) return
     const controller = new AbortController()
-    visit.current ||= crypto.randomUUID()
+    // Continue directly after the founders this browser saw last time, so each visit meets new ones.
+    visit.current ||= founderVisitStartFor("home")
     readFounderSpotlight(visit.current, controller.signal, (path, params) =>
       api.get<{data: ApiFounder[]}>(path, { params, headers: { "X-Locale": locale }, signal: controller.signal, cache: "no-store" }), linkedSlug)
       .then(({ data }) => {
         if (!Array.isArray(data)) throw new Error("Invalid discovery response")
-        if (!controller.signal.aborted) setResult({ key, rows: data.filter(row => row.is_public === true && row.status === "active" && isDirectoryRecordVisible(row)), failed: false })
+        if (controller.signal.aborted) return
+        if (!linkedSlug) rememberFounderVisitEnd("home", data[data.length - 1]?.founder_uid)
+        setResult({ key, rows: data.filter(row => row.is_public === true && row.status === "active" && isDirectoryRecordVisible(row)), failed: false })
       }).catch(() => { if (!controller.signal.aborted) setResult({ key, rows: [], failed: true }) })
     return () => controller.abort()
   }, [key, linkedSlug, locale])

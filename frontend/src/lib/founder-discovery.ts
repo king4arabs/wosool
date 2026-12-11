@@ -70,3 +70,77 @@ export function editorialFounders<T extends Pick<Founder, 'slug'>>(profiles: T[]
   const visible = new Set(publicFounders.map(founder => founder.slug))
   return profiles.filter(profile => !visible.has(profile.slug))
 }
+
+type VisitStorage = Pick<Storage, 'getItem' | 'setItem'>
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+const visitKey = (list: string) => `wosool-founders-next-${list}`
+function browserStorage(): VisitStorage | undefined {
+  try { return window.localStorage } catch { return undefined }
+}
+
+/** The identifier directly after `uid` in the API's order; the last possible one wraps to the first. */
+export function founderUidAfter(uid: string): string {
+  const hex = uid.toLowerCase().replace(/-/g, '').split('')
+  let index = hex.length - 1
+  while (index >= 0 && hex[index] === 'f') hex[index--] = '0'
+  if (index >= 0) hex[index] = (parseInt(hex[index], 16) + 1).toString(16)
+  const value = hex.join('')
+  return `${value.slice(0, 8)}-${value.slice(8, 12)}-${value.slice(12, 16)}-${value.slice(16, 20)}-${value.slice(20)}`
+}
+
+/**
+ * Start point for this visit. A returning browser continues directly after the last founder
+ * it was shown, so it meets new founders until it has been through the whole list. A first
+ * visit, or a browser without storage, starts at a random point.
+ */
+export function founderVisitStartFor(list: string, storage: VisitStorage | undefined = browserStorage(), random: () => string = () => crypto.randomUUID()): string {
+  let last: string | null = null
+  try { last = storage?.getItem(visitKey(list)) ?? null } catch { last = null }
+  return last && UUID.test(last) ? founderUidAfter(last) : random().toLowerCase()
+}
+
+/** Record the last founder shown on this visit. Only this identifier is kept, in this browser. */
+export function rememberFounderVisitEnd(list: string, uid: string | null | undefined, storage: VisitStorage | undefined = browserStorage()): void {
+  if (!uid || !UUID.test(uid.toLowerCase())) return
+  try { storage?.setItem(visitKey(list), uid.toLowerCase()) } catch { /* storage full or blocked: next visit starts at random */ }
+}
+
+/** One start point per page view, chosen on subscription (after hydration), never during rendering. */
+export function createFounderVisitStartStore(list: string, pick: (list: string) => string = founderVisitStartFor) {
+  let start = ''
+  return {
+    getSnapshot: () => start,
+    getServerSnapshot: () => '',
+    subscribe: () => { start ||= pick(list); return () => {} },
+  }
+}
+
+type DirectoryVisit = { start: string; page: number }
+const directoryProgressKey = 'wosool-founders-directory-progress'
+
+export function createFounderDirectoryVisitStore(storage: VisitStorage | undefined = browserStorage(), random: () => string = () => crypto.randomUUID()) {
+  let visit: DirectoryVisit | null = null
+  let furthest = 0
+  let recovered = false
+  return {
+    getSnapshot: () => visit,
+    getServerSnapshot: () => null,
+    subscribe: () => {
+      if (!visit) {
+        try {
+          const saved = JSON.parse(storage?.getItem(directoryProgressKey) ?? 'null')
+          if (typeof saved?.start === 'string' && UUID.test(saved.start) && Number.isSafeInteger(saved.page) && saved.page > 0) visit = saved
+        } catch { /* Start a fresh rotation when storage is unavailable or invalid. */ }
+        visit ||= { start: random().toLowerCase(), page: 1 }
+      }
+      return () => {}
+    },
+    advance: (page: number, lastPage: number) => {
+      if (!visit || !Number.isSafeInteger(page) || !Number.isSafeInteger(lastPage) || page < 1 || page > lastPage) return
+      if (visit.page > lastPage && !recovered) { furthest = 0; recovered = true }
+      if (page <= furthest) return
+      furthest = page
+      try { storage?.setItem(directoryProgressKey, JSON.stringify({ start: visit.start, page: page < lastPage ? page + 1 : 1 })) } catch { /* Storage is optional. */ }
+    },
+  }
+}

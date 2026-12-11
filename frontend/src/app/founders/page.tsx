@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, Search } from "lucide-react"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { FounderShowcase } from "@/components/sections/CommunityShowcase"
 import { type FounderRegionFilter } from "@/lib/founder-filters"
-import { createFounderMixStore, founderVisitStart } from "@/lib/founder-discovery"
+import { createFounderDirectoryVisitStore, createFounderMixStore } from "@/lib/founder-discovery"
 import { programStageLabel } from "@/lib/program-labels"
 import { countryRegion, directoryCountryGroups, isDirectoryRecordVisible } from '@/lib/directory-geography'
 import { type FounderCardProfile } from "@/components/sections/FounderCard"
@@ -23,10 +23,12 @@ export default function FoundersPage() {
   const { locale } = useLocale()
   const [visitStore] = useState(createFounderMixStore)
   const visitSeed = useSyncExternalStore(visitStore.subscribe, visitStore.getSnapshot, visitStore.getServerSnapshot)
-  return <FounderDirectory key={locale} visitSeed={visitSeed} />
+  const [progress] = useState(createFounderDirectoryVisitStore)
+  const visit = useSyncExternalStore(progress.subscribe, progress.getSnapshot, progress.getServerSnapshot)
+  return <FounderDirectory key={locale} visitSeed={visitSeed} visit={visit} progress={progress} />
 }
 
-function FounderDirectory({ visitSeed }: { visitSeed: number }) {
+function FounderDirectory({ visitSeed, visit, progress }: { visitSeed: number; visit: { start: string; page: number } | null; progress: ReturnType<typeof createFounderDirectoryVisitStore> }) {
   const { locale, direction } = useLocale()
   const ar = locale === "ar"
   const copy = foundersPageCopy[locale]
@@ -43,11 +45,15 @@ function FounderDirectory({ visitSeed }: { visitSeed: number }) {
   const params = new URLSearchParams({ facets: '1' })
   if (linkedSlug) params.set('slug', linkedSlug)
   else for (const [key, value] of Object.entries({ search: settledSearch, sector, stage, country: location, region: region === 'all' ? '' : region })) if (value) params.set(key, value)
-  // Each visit opens the directory at its own start point, so different founders lead every time.
-  // Search results and exact card links keep the API's default order.
   const rotates = !linkedSlug && !settledSearch
-  if (rotates && visitSeed) params.set('start', founderVisitStart(visitSeed))
-  const collection = usePublicCollection<ApiFounder>(`/founders?${params}`, 24, {}, !rotates || Boolean(visitSeed))
+  if (rotates && visit) params.set('start', visit.start)
+  const unfiltered = rotates && !searchPending && Boolean(visit) && !sector && !stage && !location && region === 'all'
+  const collection = usePublicCollection<ApiFounder>(`/founders?${params}`, 24, {}, !rotates || Boolean(visit), unfiltered ? visit?.page : 1)
+  const currentPage = collection.meta.current_page
+  const lastPage = collection.meta.last_page
+  useEffect(() => {
+    if (unfiltered && !collection.loading && !collection.error && collection.items.length && currentPage && lastPage) progress.advance(currentPage, lastPage)
+  }, [unfiltered, collection.loading, collection.error, collection.items.length, currentPage, lastPage, progress])
   const founders: FounderCardProfile[] = collection.items.filter(row => row.is_public === true && row.status === "active" && isDirectoryRecordVisible(row)).map(mapFounder)
   const countries = directoryCountryGroups(locale)
   const Arrow = ar ? ArrowLeft : ArrowRight
