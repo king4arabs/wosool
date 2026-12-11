@@ -1,3 +1,10 @@
+## Backend Composer security refresh — 2026-12-11
+
+- **Reproduced:** the current lock reports 20 advisories across Guzzle 7.15.5, Laravel 13.44.1, CommonMark 2.10.3 and Carbon 3.14.2. The same audit blocks all three backend jobs on PHP 8.3, 8.4 and 8.5.
+- **Bounded resolution:** Composer minimal-change mode updates Guzzle to 7.18.0 plus Promises 2.6.2 and PSR-7 2.13.7, Laravel to 13.46.0, CommonMark to 2.10.12 and Carbon to 3.15.2, adding only Carbon's required Symfony time polyfill. Existing Symfony 7.4 packages remain unchanged.
+- **Local verification:** strict lock validation and the unsuppressed audit pass with zero advisories. The exact lock installs on isolated PHP 8.5.13, and the 413 tests that do not spawn the frontend validator pass with 3,793 assertions. The remaining four API-contract classes (24 tests) require native PHP process spawning and are reserved for the authoritative hosted PHP 8.3–8.5 matrix.
+- **Release boundary:** this changes no manifest range, application code, schema, record, privilege, import, deployment or hosting setting. Merge requires fresh exact-head CI, independent approval and the two required model holdouts. Backend deployment and serving-revision verification remain separate. [Evidence and rollback](docs/verification/BACKEND-DEPENDENCIES-2026-12-11.md).
+
 ## Founder directory: UAE and Gulf rows of the owner's list — 2026-12-11
 
 - **Owner request:** update the founders list and cards. This continues the 220-founder list: the United Arab Emirates rows (76–140) and the Kuwait, Bahrain, Qatar and Oman rows (186–205), 85 rows in all.
