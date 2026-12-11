@@ -1,3 +1,13 @@
+## Footer: shorter and organised on phones — 2026-12-11
+
+- **Owner request:** make the site footer friendly, short and organised in mobile browsers.
+- **Phones (up to 720px):** the logo and the three social icons share one row; the four link groups are an accordion that opens one group at a time, with links in two columns; the copyright, legal links and "Back to top" sit in one compact centred block. The long description paragraph is hidden on phones only.
+- **Wider screens:** unchanged. Every link list is always visible and the accordion buttons are not rendered to assistive technology.
+- **Accessibility:** accordion buttons are 52px tall with `aria-expanded` and `aria-controls`; social icons keep their accessible names and 44px targets; links keep 44px targets.
+- **Not changed:** the newsletter and "Join Wosool" blocks above the footer links, and all link destinations and labels.
+- **Code:** `frontend/src/components/layout/Footer.tsx`, `frontend/src/components/layout/footer.module.css`.
+- **Checks (local, source only):** frontend unit tests 536/536, type-check and lint passed. Viewed on a local dev server in Chromium: English and Arabic at 390px, Arabic at 320px on an Accelerator page, and English at 768px and 1280px — no horizontal scroll and no page errors; a group opened and closed by tap. Safari and Firefox were not run; the production build was not run. Not deployed.
+
 ## WOW event: "Mr." for three English names — 2026-12-11
 
 - **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the English names now read "Mr. Sami Al-Jasser" (was "Eng. Sami Al-Jasser"), "Mr. Loay Al Alfi" and "Mr. Nabil Alnoor Borhanu".
