@@ -3,6 +3,34 @@
 - **Owner update:** the 3:00 PM agenda slot on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) no longer repeats the moderator and speaker names. It keeps the session line, the special discussion panel title and the short description; the people remain in the Speakers and Moderator cards below.
 - **Checks (local, source only):** frontend unit tests, type-check and lint of the changed file passed; the agenda was viewed on a local dev server. The production build was not run. Not deployed.
 
+## Footer: shorter and organised on phones — 2026-12-11
+
+- **Owner request:** make the site footer friendly, short and organised in mobile browsers.
+- **Phones (up to 720px):** the logo and the three social icons share one row; the four link groups are an accordion that opens one group at a time, with links in two columns; the copyright, legal links and "Back to top" sit in one compact centred block. The long description paragraph is hidden on phones only.
+- **Wider screens:** unchanged. Every link list is always visible and the accordion buttons are not rendered to assistive technology.
+- **Accessibility:** accordion buttons are 52px tall with `aria-expanded` and `aria-controls`; social icons keep their accessible names and 44px targets; links keep 44px targets.
+- **Not changed:** the newsletter and "Join Wosool" blocks above the footer links, and all link destinations and labels.
+- **Code:** `frontend/src/components/layout/Footer.tsx`, `frontend/src/components/layout/footer.module.css`.
+- **Checks (local, source only):** frontend unit tests 536/536, type-check and lint passed. Viewed on a local dev server in Chromium: English and Arabic at 390px, Arabic at 320px on an Accelerator page, and English at 768px and 1280px — no horizontal scroll and no page errors; a group opened and closed by tap. Safari and Firefox were not run; the production build was not run. Not deployed.
+
+## WOW event: "Mr." for three English names — 2026-12-11
+
+- **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the English names now read "Mr. Sami Al-Jasser" (was "Eng. Sami Al-Jasser"), "Mr. Loay Al Alfi" and "Mr. Nabil Alnoor Borhanu".
+- **Scope:** `frontend/src/lib/glance-speakers.ts` only. Arabic names, roles and photos are unchanged.
+- **Checks (local, source only):** frontend unit tests and type-check passed. Not viewed in a browser. Not deployed.
+
+## WOW event: panel title on two lines with a larger question — 2026-12-11
+
+- **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the session title now shows "من الفرصة الأولى إلى الإنجاز:" on the first line and "من فتح الباب؟" on its own line in larger type.
+- **Scope:** the panel card in the Speakers section, in Arabic and English (the English title breaks the same way: "Who Opened the Door?"). The wording is unchanged. The short title inside the 3:00 PM agenda row stays on one line.
+- **Checks (local, source only):** frontend unit tests, type-check and lint passed; the card was viewed on a local dev server in Chromium in Arabic at 390px and 1280px and English at 1280px, with no horizontal scroll. Safari and Firefox were not run. Not deployed.
+
+## WOW event: Arabic title for Sami Al-Jasser — 2026-12-11
+
+- **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the Arabic thanks line now reads "الأستاذ سامي الجاسر" instead of "م. سامي الجاسر".
+- **Scope:** `frontend/src/lib/glance-speakers.ts` only. The English name ("Eng. Sami Al-Jasser"), role and photo are unchanged.
+- **Checks (local, source only):** frontend unit tests and type-check passed. Not viewed in a browser. Not deployed.
+
 ## Founder directory: UAE and Gulf rows of the owner's list — 2026-12-11
 
 - **Owner request:** update the founders list and cards. This continues the 220-founder list: the United Arab Emirates rows (76–140) and the Kuwait, Bahrain, Qatar and Oman rows (186–205), 85 rows in all.

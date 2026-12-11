@@ -93,7 +93,7 @@ export default function WowEventPage() {
  <h2 id="speakers" className="mt-10 scroll-mt-28 text-2xl font-extrabold text-indigo-950">{ar?"المتحدثون":"Speakers"}</h2>
  <div className="mt-4 rounded-2xl border border-[#d9b36a] bg-indigo-950 px-5 py-5 shadow-sm">
   <p className="text-xs font-bold uppercase tracking-wide text-[#f1d9a0]">{ar?panel.labelAr:panel.labelEn}</p>
-  <h3 className="mt-1 break-words text-xl font-extrabold leading-snug text-white sm:text-2xl">{ar?panel.titleAr:panel.titleEn}</h3>
+  <h3 className="mt-1 break-words font-extrabold text-white">{(()=>{const [lead,...rest]=(ar?panel.titleAr:panel.titleEn).split(/:\s*/);const question=rest.join(": ");return question?<><span className="block text-lg leading-snug sm:text-xl">{lead}:</span><span className="mt-1 block text-3xl leading-tight sm:text-4xl">{question}</span></>:<span className="block text-xl leading-snug sm:text-2xl">{lead}</span>})()}</h3>
   <p className="mt-2 text-sm leading-6 text-indigo-100">{ar?panel.subtitleAr:panel.subtitleEn}</p>
  </div>
  <ul aria-labelledby="speakers" className="mt-4 grid gap-3 sm:grid-cols-2">{speakers.map(s=><li key={s.slug} className="flex min-w-0 items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
