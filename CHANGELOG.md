@@ -1,3 +1,27 @@
+## Accelerator pages: Arabic term for the groups and coaches — 2026-12-11
+
+- **Owner request:** on the [Accelerator pages](https://wosool.org/eoa), the Arabic wording "مجموعات المساءلة" and "مدربو المساءلة" now reads "مجموعات المسرّعة" and "مدربو المسرّعة".
+- **Scope (confirmed with the owner):** only where the word names the groups or the coaches — 22 places in 16 files, including the landing page, program guide, FAQ defaults, application and participant consent lines, contact topics, calendar labels, the knowledge hub entry and the internal admin labels. Where "المساءلة" means accountability as a concept (for example "الثقافة والمساءلة", "التعلم والمساءلة") it is unchanged. English keeps "Accountability groups" and "Accountability coaches".
+- **Not covered:** FAQ or program text that editors saved in the database overrides the defaults and is not changed by this release.
+- **Checks (local, source only):** frontend unit tests and type-check passed; a search finds no remaining "مجموعات/مدربو المساءلة" in the frontend source. Not viewed in a browser. Not deployed.
+
+## Founder directory: owner's sector list — 2026-12-11
+
+- **Owner request:** update the founder cards and list from a second list of about 25 companies grouped by sector.
+- **Added:** 19 founders at 11 companies. Nine companies are new (Tarabut, Fuze, PetroApp, Cura, Labayh, Noon Academy, Altibbi, Baims, Speero); Mark Tester joins iyris and Hussein Alsarabi joins Abwaab. Totals move from 532 founders / 283 companies to 551 / 292.
+- **Already listed:** Lendo, Rewaa, Gathern, Floward, Tamatem, TruKKer, Nitx, Jisr, Ejari, Spare and Barq; no change.
+- **Names recorded as the sources give them:** several supplied names differ from the sources (for example Fuze's Arpit Mehta, Cura's Mohammad Zekrallah, Labayh's Basim Albeladi, Speero's Abdullah Bin Shamlan and Ameen Mahfouz). The supplied "Barq" line describes a delivery business, not the payments company already listed; nothing was changed there. All differences are in the [review](docs/research/FOUNDER-LIST-REVIEW-2026-12-11B.md).
+- **Not added:** Mismar (founders not confirmed) and the cybersecurity line (no single company or founder named).
+- **Logos and portraits:** none added; the nine new companies use the name fallback.
+- **Code:** new catalog `founder-directory-expansion-2026-12-11b.json` and its frontend mirror, registered in the importer, the spotlight source and the content review.
+- **Checks (local, source only):** content check reports 551 founders, 292 companies and 0 integrity problems; content tests 14/14; frontend unit tests 536/536 and type-check passed; backend founder activation, directory, discovery, identity and copy tests passed. The full backend suite, production build and browser checks were not run. Not deployed: the records appear only after release and an operator run of `php artisan wosool:import-founders`.
+
+## Founder directory: Barq logo — 2026-12-11
+
+- **Owner request:** add the supplied Barq logo to Ahmed Alenazi's company (برق) in the [founder directory](https://wosool.org/founders).
+- **Artwork:** the owner's image (white wordmark on black, 1000×600 JPEG) was cropped to the wordmark and the black background made transparent: `frontend/public/company-logos/barq.png` (510×214). The wordmark itself is unaltered and stays white, so the card shows it on the dark logo surface.
+- **Registration:** `frontend/src/data/company-logos.json` maps `barq.com` to the file with the dark tone. No database change is needed; cards for that website pick it up.
+- **Checks (local, source only):** frontend unit tests and type-check passed, including a new assertion for the Barq mapping; the file was inspected on a dark background. The card was not viewed in a browser. Not deployed.
 ## Founders: new founders on every visit, on the homepage and in the directory — 2026-12-10
 
 - **Review correction (2026-12-11):** the directory retains its rotation UUID and next page locally instead of using the last UUID as a new rotation point. This continues across regional boundaries and preserves the furthest loaded page through filter resets and locale changes. The sequence wraps after its last page; directory changes between visits can shift page boundaries. No API or schema change; not deployed. See [directory behavior](docs/PUBLIC-FOUNDER-DIRECTORY.md).

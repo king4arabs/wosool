@@ -48,7 +48,7 @@ export function DeliveryModel({ ar }: { ar: boolean }) {
       </div>
       <p>
         {ar
-          ? 'تجتمع مجموعات المساءلة شهرياً مع مدرب عضو في EO، ويتراوح عدد أفراد المجموعة بين 4 و6.'
+          ? 'تجتمع مجموعات المسرّعة شهرياً مع مدرب عضو في EO، ويتراوح عدد أفراد المجموعة بين 4 و6.'
           : 'Accountability groups of 4–6 meet monthly with an EO-member coach.'}
       </p>
     </section>
@@ -58,7 +58,7 @@ export function CoachOverview({ ar }: { ar: boolean }) {
   return (
     <section className="eoa-card eoa-space">
       <h2>
-        {ar ? 'مدربو المساءلة في الرياض' : 'Riyadh accountability coaches'}
+        {ar ? 'مدربو المسرّعة في الرياض' : 'Riyadh accountability coaches'}
       </h2>
       <p>
         {ar

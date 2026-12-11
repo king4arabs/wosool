@@ -29,7 +29,7 @@ export const eoaGlobalSessions: EoaGlobalSession[] = [
   },
   {
     kind: 'coach',
-    name: ['تدريب مدربي المساءلة', 'Accountability coach training'],
+    name: ['تدريب مدربي المسرّعة', 'Accountability coach training'],
     startsAt: '2027-01-20T06:00:00Z',
     hours: 2,
     registration: coach,
@@ -50,7 +50,7 @@ export const eoaGlobalSessions: EoaGlobalSession[] = [
   },
   {
     kind: 'coach',
-    name: ['تدريب مدربي المساءلة', 'Accountability coach training'],
+    name: ['تدريب مدربي المسرّعة', 'Accountability coach training'],
     startsAt: '2027-04-21T06:00:00Z',
     hours: 2,
     registration: coach,

@@ -439,7 +439,7 @@ export function Landing({ home = false }: { home?: boolean }) {
                 "What does the learning experience include?",
               ),
               text(
-                "تصف EO البرنامج بأنه رحلة تعلّم لسنتين تتضمن أربعة أيام تعلّم ربع سنوية ومجموعات مساءلة شهرية. جدول الرياض المحلي يُؤكد عند إعلانه.",
+                "تصف EO البرنامج بأنه رحلة تعلّم لسنتين تتضمن أربعة أيام تعلّم ربع سنوية ومجموعات المسرّعة الشهرية. جدول الرياض المحلي يُؤكد عند إعلانه.",
                 "EO describes a two-year learning program with four quarterly full-day learning events and monthly accountability groups. Riyadh’s local schedule will be confirmed when announced.",
               ),
             ],

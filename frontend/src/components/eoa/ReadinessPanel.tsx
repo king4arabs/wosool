@@ -147,7 +147,7 @@ export function ReadinessPanel({
             )
           })}
         </div>
-        <h3>{ar ? 'مدربو المساءلة' : 'Accountability coaches'}</h3>
+        <h3>{ar ? 'مدربو المسرّعة' : 'Accountability coaches'}</h3>
         <p>
           {ar
             ? 'تدريب قبل بدء المهام، وعضوية EO سارية، ومدة تكليف 12 شهراً؛ يجري التحقق قبل إسناد مجموعة.'
