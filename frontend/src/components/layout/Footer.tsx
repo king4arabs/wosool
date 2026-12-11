@@ -3,7 +3,8 @@
 import Image from "next/image"
 import { NewsletterSignup } from "./NewsletterSignup"
 import Link from "next/link"
-import { ArrowUp, ArrowUpRight } from "lucide-react"
+import { useState } from "react"
+import { ArrowUp, ArrowUpRight, ChevronDown } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { useLocale } from "@/lib/locale"
 import { footerPromotions, publicJourney } from "@/lib/navigation"
@@ -91,6 +92,8 @@ export function Footer() {
   const { isEoa } = publicJourney(pathname)
   const promotions = footerPromotions(pathname)
   const ar = locale === "ar"
+  // Phones show the link groups as an accordion; wider screens always show every list.
+  const [openGroup, setOpenGroup] = useState<number | null>(null)
   const footerColumns: Array<[string, Array<{ href: string; label: string }>]> = isEoa ? [
     [ar ? "المسرّعة" : "Accelerator", [
       { href: "/eoa/about", label: ar ? "عن البرنامج" : "About the program" },
@@ -157,10 +160,13 @@ export function Footer() {
           </div>
 
           <nav className={styles.navigation} aria-label={ar ? "روابط التذييل" : "Footer navigation"}>
-          {footerColumns.map(([category, links]) => (
-            <div key={category} className={styles.linkGroup}>
-              <h3 className={styles.groupTitle}>{category}</h3>
-              <ul className={styles.linkList}>
+          {footerColumns.map(([category, links], index) => (
+            <div key={category} className={styles.linkGroup} data-open={openGroup === index ? "true" : undefined}>
+              <h3 className={styles.groupTitle}>
+                <span className={styles.groupLabel}>{category}</span>
+                <button type="button" className={styles.groupToggle} aria-expanded={openGroup === index} aria-controls={`footer-group-${index}`} onClick={() => setOpenGroup(openGroup === index ? null : index)}>{category}<ChevronDown size={18} aria-hidden="true" /></button>
+              </h3>
+              <ul className={styles.linkList} id={`footer-group-${index}`}>
                 {links.map((link) => (
                   <li key={link.href}><Link href={link.href} prefetch={false} aria-current={pathname === link.href ? "page" : undefined} className={`text-sm ${styles.muted}`}>{link.label}</Link></li>
                 ))}
