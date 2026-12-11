@@ -1,3 +1,14 @@
+## EO Riyadh Accelerator page: reorganised, shortened and colour-coded infographics — 2026-12-11
+
+- **Owner requests:** reorganise the [Accelerator page](https://wosool.org/eoa), shorten the long content, and present it as friendly, colourful infographics on every browser and screen size.
+- **New order:** why join → the four areas → how the program runs → who it is for → the nine steps → EO and EO Riyadh → who runs what. Mentors, the EO network, program details and the board follow as before.
+- **Infographics:** colour-coded benefit tiles; a four-colour program rhythm timeline with its note in a callout; a revenue scale in "who it is for" ($250K–$999K target, $1M+ goal, figures already in the page header); the nine steps as a numbered path coloured in three rows; the three program roles as a linked icon list.
+- **Shorter copy (Arabic and English):** the descriptions under the benefits, rhythm, nine steps, roles, the EO introduction and the section introductions are cut to one short line each. Headings, figures, links and the governance statements are kept: EO membership has its own requirements and admission; a progress review is not graduation or EO membership; the curriculum stays two years; admission and EO membership require separate review.
+- **Also affected:** the rhythm timeline and its shorter text appear on the Accelerator program, about and alumni pages, which share the component.
+- **Not changed:** the hero, the four area cards and their expandable questions, the EO network, program details, board and closing sections, and the other Accelerator pages (eligibility, FAQ, leadership, mentors, partners, contact).
+- **Code:** `frontend/src/components/eoa/Landing.tsx`, `CohortModel.tsx`, `Journey.tsx`, `Pillars.tsx` and `.eoa-ig-*` rules in `frontend/src/app/eoa/eoa-upgrade.css`.
+- **Checks (local, source only):** frontend unit tests 536/536, type-check and lint of the Accelerator components passed. Viewed on a local dev server in Chromium: English at 1280, 1024 and 320px and Arabic at 1440, 768 and 390px — no horizontal scroll and no page errors. Safari and Firefox were not run; the production build and accessibility browser gate were not run. Not deployed.
+
 ## Footer: shorter and organised on phones — 2026-12-11
 
 - **Owner request:** make the site footer friendly, short and organised in mobile browsers.
