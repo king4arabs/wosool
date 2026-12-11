@@ -131,7 +131,7 @@ export function EoaLanding() {
             <div><span className="eoa-eyebrow">{ar ? "اعمل على شركتك، لا على أفكار مجردة" : "WORK ON THE BUSINESS YOU RUN"}</span><h2 id="eoa-overview-title">{ar ? "أحضر تحديات شركتك إلى الطاولة." : "Bring your business questions to the table."}</h2></div>
             <p>{ar ? "كيف تدير السيولة؟ من تحتاج في فريقك؟ وأين تركز وقتك؟ ناقش هذه الأسئلة مع دفعتك، ثم جرّب ما تعلمته في شركتك." : "Cash is tight. The team needs to grow. Where do you focus first? Bring those questions to your cohort, then test what you learn in your business."}</p>
           </div>
-          <ul className="eoa-ig-values">
+          <ul className="eoa-ig-values" role="list">
             {valueCards.map(({ icon: Icon, title, body }) => <li key={title}><span className="eoa-ig-icon" aria-hidden="true"><Icon size={24} /></span><div><h3>{title}</h3><p>{body}</p></div></li>)}
           </ul>
         </div>
@@ -167,7 +167,7 @@ export function EoaLanding() {
             <p>{ar ? "يقود EO الرياض البرنامج محلياً، ويقدّم إطار EO للتعلّم نقطة انطلاق للعمل على تحديات الشركة. يدير وصول التقديم ومتابعة المشاركين." : "EO Riyadh leads the local program. EO’s learning framework gives founders a place to start on business challenges; Wosool handles applications and participant follow-up."}</p>
             <Link className="eoa-text-link" href="/eoa/about">{ar ? "تعرف على البرنامج" : "Meet the program"}<Arrow size={18} /></Link>
           </div>
-          <div className="eoa-card"><ol className="eoa-ig-roles">
+          <div className="eoa-card"><ol className="eoa-ig-roles" role="list">
             {([
               [Building2, ar ? "EO الرياض" : "EO Riyadh", ar ? "قيادة الفرع وحوكمة البرنامج والقرارات المعتمدة." : "Chapter leadership, program governance and authorized decisions."],
               [GraduationCap, "EO Accelerator", ar ? "إطار التعلّم ومتطلبات البرنامج والمسار نحو النمو." : "The learning framework, program requirements and growth pathway."],

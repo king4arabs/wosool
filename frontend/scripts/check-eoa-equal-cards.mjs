@@ -1,4 +1,4 @@
-/** Browser geometry check for balanced EO Accelerator value and cohort cards; no production writes. */
+/** Browser geometry check for EO Accelerator value tiles and rhythm timeline; no production writes. */
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -30,11 +30,17 @@ try {
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(origin + '/eoa')
-    await eventually(async () => await page.locator('.eoa-four-grid').count() >= 2)
-    const grids = page.locator('.eoa-four-grid')
-    for (let index = 0; index < 2; index++) {
-      const cards = grids.nth(index).locator(':scope > .eoa-pillar')
-      assert.equal(await cards.count(), 4, 'Expected four value or cohort cards')
+    await page.getByRole('heading', { name: locale === 'ar' ? 'أحضر تحديات شركتك إلى الطاولة.' : 'Bring your business questions to the table.' }).waitFor()
+    await page.locator('.eoa-ig-values > li').first().waitFor({ state: 'visible' })
+    await page.locator('.eoa-ig-rhythm > li').first().waitFor({ state: 'visible' })
+    await page.evaluate(() => document.fonts.ready)
+    await eventually(async () => await page.locator('.eoa-ig-values > li').count() === 4 && await page.locator('.eoa-ig-rhythm > li').count() === 4)
+    for (const [selector, expectedRows] of [
+      ['.eoa-ig-values', width <= 640 ? 4 : width <= 1000 ? 2 : 1],
+      ['.eoa-ig-rhythm', width <= 1000 ? 4 : 1],
+    ]) {
+      const cards = page.locator(`${selector} > li`)
+      assert.equal(await cards.count(), 4, `Expected four items in ${selector}`)
       const geometry = await cards.evaluateAll(items => items.map(element => {
         const card = element.getBoundingClientRect()
         const heading = element.querySelector('h3, h2')?.getBoundingClientRect()
@@ -48,19 +54,23 @@ try {
         }
       }))
       assert.ok(geometry.every(g => g.width > 0 && g.height > 0 && g.headingInside && g.paragraphInside && g.scrollHeight <= g.clientHeight + 1),
-        JSON.stringify({ locale, width, index, geometry }))
+        JSON.stringify({ locale, width, selector, geometry }))
       const tops = [...new Set(geometry.map(g => Math.round(g.top)))]
-      const expectedRows = width <= 560 ? 4 : width <= 1000 ? 2 : 1
-      assert.equal(tops.length, expectedRows, JSON.stringify({ locale, width, index, tops }))
+      assert.equal(tops.length, expectedRows, JSON.stringify({ locale, width, selector, tops }))
       for (const top of tops) {
         const row = geometry.filter(g => Math.abs(g.top - top) <= 1)
         const heights = row.map(g => g.height)
-        assert.ok(Math.max(...heights) - Math.min(...heights) < 2, JSON.stringify({ locale, width, index, heights }))
+        assert.ok(Math.max(...heights) - Math.min(...heights) < 2, JSON.stringify({ locale, width, selector, heights }))
       }
+    }
+    for (const [selector, count] of [['.eoa-ig-values', 4], ['.eoa-ig-rhythm', 4], ['.eoa-ig-steps', 9], ['.eoa-ig-roles', 3]]) {
+      const list = page.locator(selector)
+      assert.equal(await list.getAttribute('role'), 'list', `${selector} must retain list semantics`)
+      assert.equal(await list.getByRole('listitem').count(), count, `${selector} item count`)
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, 'EO page overflow')
     assert.deepEqual(errors, [], 'EO layout script errors')
-    console.log(`PASS EO value/cohort card balance ${locale}/${width}px`)
+    console.log(`PASS EO values/rhythm layout and lists ${locale}/${width}px`)
     await context.close()
   }
 } finally {

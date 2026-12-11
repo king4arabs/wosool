@@ -116,7 +116,7 @@ export function EoaJourney({ program }: { program: EoaProgram | null }) {
               {ar ? 'افتح لوحة EOA' : 'Open your EOA dashboard'} ↗
             </Link>
           </div>
-          <ol className="eoa-ig-steps">
+          <ol className="eoa-ig-steps" role="list">
             {steps.map(([title, body], index) => (
               <li key={title}>
                 <span aria-hidden="true">0{index + 1}</span>
