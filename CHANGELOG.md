@@ -1,3 +1,13 @@
+## EO Riyadh Accelerator page: sections reorganised as infographics — 2026-12-11
+
+- **Owner request:** reorganise the listed sections of the [Accelerator page](https://wosool.org/eoa) with better UX, present them as infographics, and keep them usable on every browser and screen size.
+- **New order:** why join → the four areas → how the program runs → who it is for → the nine steps → EO and EO Riyadh → who runs what. Fit and steps now come before the organisational background; mentors, the EO network, program details and the board follow as before.
+- **Infographics:** the four benefits are colour-coded icon tiles; the program rhythm (two years, quarterly, monthly, when qualified) is a four-point timeline with its note in a callout; "who it is for" gains a revenue scale ($250K–$999K target, $1M+ goal, the figures already shown in the page header); the nine steps are a numbered path instead of nine cards; the three program roles are a linked icon list.
+- **Copy:** unchanged in Arabic and English. No new headings or claims were added; the revenue scale reuses existing labels.
+- **Also affected:** the program rhythm timeline appears on the Accelerator program, about and alumni pages, which share the component.
+- **Code:** `frontend/src/components/eoa/Landing.tsx`, `CohortModel.tsx`, `Journey.tsx` and new `.eoa-ig-*` rules in `frontend/src/app/eoa/eoa-upgrade.css` (grid, flex and logical properties; phones get vertical timelines; Arabic follows reading direction).
+- **Checks (local, source only):** frontend unit tests 535/535, type-check and lint of the changed files passed. Viewed on a local dev server in Chromium: English at 1280, 1024 and 320px, Arabic at 1440, 768 and 390px, plus the program and about pages — no horizontal scroll and no page errors. Safari and Firefox were not run; the production build and accessibility browser gate were not run. Not deployed.
+
 ## Homepage: reasons and membership steps as one short infographic — 2026-12-10
 
 - **Owner request:** make the "What brings us together" and "How membership works" sections of the [homepage](https://wosool.org/) very simple, short and infographic-like on every browser and screen size.

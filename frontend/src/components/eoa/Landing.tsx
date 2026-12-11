@@ -5,8 +5,10 @@ import type { LucideIcon } from "lucide-react"
 import {
   ArrowLeft,
   ArrowUpRight,
-  Check,
+  Building2,
   Globe2,
+  GraduationCap,
+  LayoutDashboard,
   MoveUpRight,
   Network,
   ShieldCheck,
@@ -129,13 +131,18 @@ export function EoaLanding() {
             <div><span className="eoa-eyebrow">{ar ? "اعمل على شركتك، لا على أفكار مجردة" : "WORK ON THE BUSINESS YOU RUN"}</span><h2 id="eoa-overview-title">{ar ? "أحضر تحديات شركتك إلى الطاولة." : "Bring your business questions to the table."}</h2></div>
             <p>{ar ? "كيف تدير السيولة؟ من تحتاج في فريقك؟ وأين تركز وقتك؟ ناقش هذه الأسئلة مع دفعتك، ثم جرّب ما تعلمته في شركتك." : "Cash is tight. The team needs to grow. Where do you focus first? Bring those questions to your cohort, then test what you learn in your business."}</p>
           </div>
-          <div className="eoa-four-grid">
-            {valueCards.map(({ icon: Icon, title, body }) => <article className="eoa-pillar" key={title}><Icon size={24} aria-hidden="true" /><h3>{title}</h3><p>{body}</p></article>)}
-          </div>
+          <ul className="eoa-ig-values">
+            {valueCards.map(({ icon: Icon, title, body }) => <li key={title}><span className="eoa-ig-icon" aria-hidden="true"><Icon size={24} /></span><div><h3>{title}</h3><p>{body}</p></div></li>)}
+          </ul>
         </div>
       </section>
 
-      <section className="eoa-section eoa-network" id="about-eo" aria-labelledby="about-eo-title">
+      <EoaPillars />
+
+      <section className="eoa-section eoa-light" id="rhythm"><div className="eoa-container"><CohortModel ar={ar} /></div></section>
+      <EoaJourney program={program} />
+
+      <section className="eoa-section" id="about-eo" aria-labelledby="about-eo-title">
         <div className="eoa-container eoa-two-grid">
           <div>
             <span className="eoa-eyebrow">{ar ? 'مجتمع يجمعك بمن يفهم رحلتك' : 'PEOPLE WHO UNDERSTAND THE JOURNEY'}</span>
@@ -152,8 +159,6 @@ export function EoaLanding() {
         </div>
       </section>
 
-      <EoaPillars />
-
       <section className="eoa-section eoa-light" id="governance">
         <div className="eoa-container eoa-two-grid">
           <div>
@@ -162,18 +167,16 @@ export function EoaLanding() {
             <p>{ar ? "يقود EO الرياض البرنامج محلياً، ويقدّم إطار EO للتعلّم نقطة انطلاق للعمل على تحديات الشركة. يدير وصول التقديم ومتابعة المشاركين." : "EO Riyadh leads the local program. EO’s learning framework gives founders a place to start on business challenges; Wosool handles applications and participant follow-up."}</p>
             <Link className="eoa-text-link" href="/eoa/about">{ar ? "تعرف على البرنامج" : "Meet the program"}<Arrow size={18} /></Link>
           </div>
-          <div className="eoa-card">
-            {[
-              [ar ? "EO الرياض" : "EO Riyadh", ar ? "قيادة الفرع وحوكمة البرنامج والقرارات المعتمدة." : "Chapter leadership, program governance and authorized decisions."],
-              ["EO Accelerator", ar ? "إطار التعلّم ومتطلبات البرنامج والمسار نحو النمو." : "The learning framework, program requirements and growth pathway."],
-              [ar ? "وصول" : "Wosool", ar ? "الاكتشاف والتقديم والتنسيق وخدمات المشاركين والتشغيل الرقمي." : "Discovery, applications, coordination, participant services and digital operations."],
-            ].map(([name, body]) => <div className="eoa-role-row" key={name}><Check size={18} /><div><h3>{name}</h3><p>{body}</p></div></div>)}
-          </div>
+          <div className="eoa-card"><ol className="eoa-ig-roles">
+            {([
+              [Building2, ar ? "EO الرياض" : "EO Riyadh", ar ? "قيادة الفرع وحوكمة البرنامج والقرارات المعتمدة." : "Chapter leadership, program governance and authorized decisions."],
+              [GraduationCap, "EO Accelerator", ar ? "إطار التعلّم ومتطلبات البرنامج والمسار نحو النمو." : "The learning framework, program requirements and growth pathway."],
+              [LayoutDashboard, ar ? "وصول" : "Wosool", ar ? "الاكتشاف والتقديم والتنسيق وخدمات المشاركين والتشغيل الرقمي." : "Discovery, applications, coordination, participant services and digital operations."],
+            ] as Array<[LucideIcon, string, string]>).map(([Icon, name, body]) => <li key={name}><span className="eoa-ig-icon" aria-hidden="true"><Icon size={22} /></span><div><h3>{name}</h3><p>{body}</p></div></li>)}
+          </ol></div>
         </div>
       </section>
 
-      <div className="eoa-container eoa-section"><CohortModel ar={ar} /></div>
-      <EoaJourney program={program} />
       {!!program?.mentors?.length && <EoaMentors key={ar ? "ar" : "en"} mentors={program.mentors} ar={ar} compact />}
       <div className="eoa-container eoa-section"><EoGlobalNetwork key={ar ? "ar" : "en"} ar={ar} /></div>
       <EoaProgramDetails program={program} />
