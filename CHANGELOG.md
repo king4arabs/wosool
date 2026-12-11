@@ -1,3 +1,10 @@
+## Accelerator pages: Arabic term for the groups and coaches — 2026-12-11
+
+- **Owner request:** on the [Accelerator pages](https://wosool.org/eoa), the Arabic wording "مجموعات المساءلة" and "مدربو المساءلة" now reads "مجموعات المسرّعة" and "مدربو المسرّعة".
+- **Scope (confirmed with the owner):** only where the word names the groups or the coaches — 22 places in 16 files, including the landing page, program guide, FAQ defaults, application and participant consent lines, contact topics, calendar labels, the knowledge hub entry and the internal admin labels. Where "المساءلة" means accountability as a concept (for example "الثقافة والمساءلة", "التعلم والمساءلة") it is unchanged. English keeps "Accountability groups" and "Accountability coaches".
+- **Not covered:** FAQ or program text that editors saved in the database overrides the defaults and is not changed by this release.
+- **Checks (local, source only):** frontend unit tests and type-check passed; a search finds no remaining "مجموعات/مدربو المساءلة" in the frontend source. Not viewed in a browser. Not deployed.
+
 ## EO Riyadh Accelerator page: reorganised, shortened and colour-coded infographics — 2026-12-11
 
 - **Owner requests:** reorganise the [Accelerator page](https://wosool.org/eoa), shorten the long content, and present it as friendly, colourful infographics on every browser and screen size.

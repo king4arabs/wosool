@@ -94,7 +94,7 @@ export function ParticipantWorkspace({
               <label className="eoa-check">
                 <input type="checkbox" required />
                 {ar
-                  ? 'ألتزم بأيام التعلم ومجموعات المساءلة والسرية.'
+                  ? 'ألتزم بأيام التعلم ومجموعات المسرّعة والسرية.'
                   : 'I commit to learning days, accountability groups and confidentiality.'}
               </label>
               <button className="eoa-btn" disabled={busy}>

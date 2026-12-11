@@ -78,7 +78,7 @@ export function EoaLanding() {
               </h1>
               <p className="eoa-hero-message">
                 {ar
-                  ? "طوّر شركتك عبر منهج تعلم لمدة عامين، وأيام تعلم ربع سنوية، ومجموعات مساءلة شهرية مع مؤسسين ومدربين من EO. المشاركة والتجديد سنويان؛ تُعلن مواعيد الدفعات عند تأكيدها."
+                  ? "طوّر شركتك عبر منهج تعلم لمدة عامين، وأيام تعلم ربع سنوية، ومجموعات المسرّعة الشهرية مع مؤسسين ومدربين من EO. المشاركة والتجديد سنويان؛ تُعلن مواعيد الدفعات عند تأكيدها."
                   : "Grow your business through a two-year curriculum, quarterly Learning Days and monthly accountability groups with founders and EO-member coaches. Participation and renewal are annual; intake dates are announced when confirmed."}
               </p>
 

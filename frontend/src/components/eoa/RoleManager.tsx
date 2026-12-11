@@ -39,7 +39,7 @@ const roles = [
     'eoa_coach',
     'مدرب',
     'Coach',
-    'المشاركون ومجموعات المساءلة المسندة إليه',
+    'المشاركون ومجموعات المسرّعة المسندة إليه',
     'Assigned participants and accountability groups',
   ],
 ]
