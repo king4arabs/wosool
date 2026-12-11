@@ -41,6 +41,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 - [Owner founder list review, Saudi section](docs/research/FOUNDER-LIST-REVIEW-2026-12-10.md): 24 founders added, names not confirmed and the reasons.
 - [Owner founder list review, UAE and Gulf rows](docs/research/FOUNDER-LIST-REVIEW-2026-12-11.md): 27 founders added, 8 held, and the rows not confirmed or not yet checked.
 - [Owner sector list review](docs/research/FOUNDER-LIST-REVIEW-2026-12-11B.md): 19 founders added, and the supplied names that differ from the sources.
+- [Founder research, Saudi companies not yet listed](docs/research/FOUNDER-RESEARCH-2026-12-11C.md): 11 founders added and the companies still to research.
 - [Documentation update standard](docs/DOCUMENTATION-STANDARD.md): requirements for every material change.
 
 Use the linked records for dated figures and release evidence. Source catalog totals are not member counts or proof of production imports. Do not infer production deployment from a commit, merge or successful CI run.

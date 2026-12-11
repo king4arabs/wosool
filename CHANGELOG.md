@@ -1,3 +1,11 @@
+## Founder directory: 11 more Saudi founders — 2026-12-11
+
+- **Owner request:** research more founders and update the list; keep the homepage cards changing so they always show new founders.
+- **Added:** 11 founders at 6 Saudi companies new to the directory: Malaa, Nearpay, Hakbah, Sabbar, Intella and Qoyod. Totals move from 551 founders / 292 companies to 562 / 298. Sources, single-source records and the companies not yet researched are in the [research record](docs/research/FOUNDER-RESEARCH-2026-12-11C.md).
+- **Homepage cards:** delivered by the "new founders on every visit" change in the same pull request (entry below in this file): each visit starts after the founders the previous visit showed, and the existing shuffle button reorders the cards on the page.
+- **Logos and portraits:** none added.
+- **Checks (local, source only):** content check reports 562 founders, 298 companies and 0 integrity problems; content tests 14/14; frontend unit tests 542/542 and type-check passed; backend founder tests passed. The full backend suite, production build and browser checks were not re-run for this addition. Not deployed: new records appear only after release and an operator run of `php artisan wosool:import-founders`.
+
 ## Accelerator pages: Arabic term for the groups and coaches — 2026-12-11
 
 - **Owner request:** on the [Accelerator pages](https://wosool.org/eoa), the Arabic wording "مجموعات المساءلة" and "مدربو المساءلة" now reads "مجموعات المسرّعة" and "مدربو المسرّعة".
