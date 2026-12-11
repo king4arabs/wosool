@@ -5,8 +5,10 @@ import type { LucideIcon } from "lucide-react"
 import {
   ArrowLeft,
   ArrowUpRight,
-  Check,
+  Building2,
   Globe2,
+  GraduationCap,
+  LayoutDashboard,
   MoveUpRight,
   Network,
   ShieldCheck,
@@ -50,16 +52,16 @@ export function EoaLanding() {
 
   const valueCards: Array<{ icon: LucideIcon; title: string; body: string }> = ar
     ? [
-        { icon: TrendingUp, title: "قرارات أوضح لشركتك", body: "حدّد ما تريد تغييره في عملك، وكيف ستعرف إن كنت تتقدم." },
-        { icon: Network, title: "مؤسسون يشاركونك التحديات", body: "تحدّث عن قرارات التوظيف والسيولة والنمو مع من يواجهون مثلها." },
-        { icon: Globe2, title: "تجارب من شبكة EO", body: "تعرّف على خبرات مؤسسين من شبكة EO، وفق فرص المشاركة المتاحة." },
-        { icon: ShieldCheck, title: "خبرة قابلة للتطبيق", body: "استمع إلى تجارب رواد أعمال، ثم اختر ما يناسب شركتك." },
+        { icon: TrendingUp, title: "قرارات أوضح لشركتك", body: "اعرف ما تغيّره وكيف تقيس أثره." },
+        { icon: Network, title: "مؤسسون يشاركونك التحديات", body: "ناقش التوظيف والسيولة والنمو مع أقرانك." },
+        { icon: Globe2, title: "تجارب من شبكة EO", body: "استمع إلى مؤسسين من EO عند توفر الفرص." },
+        { icon: ShieldCheck, title: "خبرة قابلة للتطبيق", body: "خذ من التجارب ما يناسب شركتك." },
       ]
     : [
-        { icon: TrendingUp, title: "Clearer business decisions", body: "Name what needs to change in your business and how you’ll know it’s working." },
-        { icon: Network, title: "Founders facing similar decisions", body: "Talk through hiring, cash and growth with people who have been there." },
-        { icon: Globe2, title: "Experience from the EO network", body: "Hear from founders across EO when participation opportunities are available." },
-        { icon: ShieldCheck, title: "Advice you can put to work", body: "Learn from entrepreneurs’ experiences and decide what fits your company." },
+        { icon: TrendingUp, title: "Clearer business decisions", body: "Know what to change and how to measure it." },
+        { icon: Network, title: "Founders facing similar decisions", body: "Talk hiring, cash and growth with peers." },
+        { icon: Globe2, title: "Experience from the EO network", body: "Hear from EO founders when opportunities open." },
+        { icon: ShieldCheck, title: "Advice you can put to work", body: "Take what fits your company." },
       ]
 
   return (
@@ -127,53 +129,54 @@ export function EoaLanding() {
         <div className="eoa-container">
           <div className="eoa-section-head">
             <div><span className="eoa-eyebrow">{ar ? "اعمل على شركتك، لا على أفكار مجردة" : "WORK ON THE BUSINESS YOU RUN"}</span><h2 id="eoa-overview-title">{ar ? "أحضر تحديات شركتك إلى الطاولة." : "Bring your business questions to the table."}</h2></div>
-            <p>{ar ? "كيف تدير السيولة؟ من تحتاج في فريقك؟ وأين تركز وقتك؟ ناقش هذه الأسئلة مع دفعتك، ثم جرّب ما تعلمته في شركتك." : "Cash is tight. The team needs to grow. Where do you focus first? Bring those questions to your cohort, then test what you learn in your business."}</p>
+            <p>{ar ? "أحضر أسئلتك عن السيولة والفريق والتركيز، وجرّب الإجابات في شركتك." : "Bring your questions on cash, team and focus. Test the answers in your business."}</p>
           </div>
-          <div className="eoa-four-grid">
-            {valueCards.map(({ icon: Icon, title, body }) => <article className="eoa-pillar" key={title}><Icon size={24} aria-hidden="true" /><h3>{title}</h3><p>{body}</p></article>)}
-          </div>
+          <ul className="eoa-ig-values" role="list">
+            {valueCards.map(({ icon: Icon, title, body }) => <li key={title}><span className="eoa-ig-icon" aria-hidden="true"><Icon size={24} /></span><div><h3>{title}</h3><p>{body}</p></div></li>)}
+          </ul>
         </div>
       </section>
 
-      <section className="eoa-section eoa-network" id="about-eo" aria-labelledby="about-eo-title">
+      <EoaPillars />
+
+      <section className="eoa-section eoa-light" id="rhythm"><div className="eoa-container"><CohortModel ar={ar} /></div></section>
+      <EoaJourney program={program} />
+
+      <section className="eoa-section" id="about-eo" aria-labelledby="about-eo-title">
         <div className="eoa-container eoa-two-grid">
           <div>
             <span className="eoa-eyebrow">{ar ? 'مجتمع يجمعك بمن يفهم رحلتك' : 'PEOPLE WHO UNDERSTAND THE JOURNEY'}</span>
             <h2 id="about-eo-title">{ar ? 'عالم من الخبرات. مجتمعك في الرياض.' : 'A world of experience. Your community in Riyadh.'}</h2>
-            <p>{ar ? 'منظمة رواد الأعمال EO شبكة عالمية تجمع أصحاب الشركات للتعلم من التجربة وتبادل الخبرات وبناء علاقات موثوقة. يجمع فرع الرياض هذا المجتمع محلياً ويفتح آفاق التواصل عبر الشبكة العالمية.' : 'Entrepreneurs’ Organization brings business owners together through shared experience, peer learning and trusted relationships. EO Riyadh connects that community locally, with opportunities to learn across the global network.'}</p>
+            <p>{ar ? 'تجمع منظمة رواد الأعمال EO أصحاب الشركات للتعلم من التجربة. وفرع الرياض مجتمعها المحلي المتصل بالشبكة العالمية.' : 'Entrepreneurs’ Organization brings business owners together to learn from experience. EO Riyadh is that community locally, connected to the global network.'}</p>
             <a className="eoa-text-link" href="https://eonetwork.org/" target="_blank" rel="noopener noreferrer">{ar ? 'اكتشف منظمة رواد الأعمال' : 'Explore Entrepreneurs’ Organization'} ↗</a>
           </div>
           <div className="eoa-card">
             <EoaLogo />
             <h3 className="eoa-space">{ar ? 'لا تحتاج إلى اتخاذ كل قرار وحدك.' : 'You don’t have to make every decision alone.'}</h3>
-            <p>{ar ? 'تجمع المسرّعة مؤسسين لتبادل التجارب ومراجعة التقدم في شركاتهم. ولعضوية EO متطلبات وقرار قبول مستقلان.' : 'Accelerator brings founders together to share experience and check progress in their companies. EO membership has its own requirements and admission process.'}</p>
+            <p>{ar ? 'شارك التجارب وراجع تقدم شركتك مع مؤسسين آخرين. ولعضوية EO متطلبات وقرار قبول مستقلان.' : 'Share experience and check progress with other founders. EO membership has its own requirements and admission process.'}</p>
             <a className="eoa-text-link" href="https://eoriyadh.org/" target="_blank" rel="noopener noreferrer">{ar ? 'تعرف على EO الرياض' : 'Meet EO Riyadh'} ↗</a>
           </div>
         </div>
       </section>
-
-      <EoaPillars />
 
       <section className="eoa-section eoa-light" id="governance">
         <div className="eoa-container eoa-two-grid">
           <div>
             <span className="eoa-eyebrow">{ar ? "بقيادة المؤسسين" : "FOUNDER LED"}</span>
             <h2>{ar ? "محلي في جذوره.\nعالمي في علاقاته." : "Rooted in Riyadh.\nConnected to the world."}</h2>
-            <p>{ar ? "يقود EO الرياض البرنامج محلياً، ويقدّم إطار EO للتعلّم نقطة انطلاق للعمل على تحديات الشركة. يدير وصول التقديم ومتابعة المشاركين." : "EO Riyadh leads the local program. EO’s learning framework gives founders a place to start on business challenges; Wosool handles applications and participant follow-up."}</p>
+            <p>{ar ? "يقود EO الرياض البرنامج، وتقدّم EO إطار التعلّم، ويدير وصول التقديم والمتابعة." : "EO Riyadh leads the program, EO provides the learning framework, and Wosool runs applications and follow-up."}</p>
             <Link className="eoa-text-link" href="/eoa/about">{ar ? "تعرف على البرنامج" : "Meet the program"}<Arrow size={18} /></Link>
           </div>
-          <div className="eoa-card">
-            {[
-              [ar ? "EO الرياض" : "EO Riyadh", ar ? "قيادة الفرع وحوكمة البرنامج والقرارات المعتمدة." : "Chapter leadership, program governance and authorized decisions."],
-              ["EO Accelerator", ar ? "إطار التعلّم ومتطلبات البرنامج والمسار نحو النمو." : "The learning framework, program requirements and growth pathway."],
-              [ar ? "وصول" : "Wosool", ar ? "الاكتشاف والتقديم والتنسيق وخدمات المشاركين والتشغيل الرقمي." : "Discovery, applications, coordination, participant services and digital operations."],
-            ].map(([name, body]) => <div className="eoa-role-row" key={name}><Check size={18} /><div><h3>{name}</h3><p>{body}</p></div></div>)}
-          </div>
+          <div className="eoa-card"><ol className="eoa-ig-roles" role="list">
+            {([
+              [Building2, ar ? "EO الرياض" : "EO Riyadh", ar ? "القيادة والحوكمة والقرارات المعتمدة." : "Leadership, governance and authorized decisions."],
+              [GraduationCap, "EO Accelerator", ar ? "إطار التعلّم ومتطلبات البرنامج." : "Learning framework and program requirements."],
+              [LayoutDashboard, ar ? "وصول" : "Wosool", ar ? "التقديم والتنسيق وخدمات المشاركين." : "Applications, coordination and participant services."],
+            ] as Array<[LucideIcon, string, string]>).map(([Icon, name, body]) => <li key={name}><span className="eoa-ig-icon" aria-hidden="true"><Icon size={22} /></span><div><h3>{name}</h3><p>{body}</p></div></li>)}
+          </ol></div>
         </div>
       </section>
 
-      <div className="eoa-container eoa-section"><CohortModel ar={ar} /></div>
-      <EoaJourney program={program} />
       {!!program?.mentors?.length && <EoaMentors key={ar ? "ar" : "en"} mentors={program.mentors} ar={ar} compact />}
       <div className="eoa-container eoa-section"><EoGlobalNetwork key={ar ? "ar" : "en"} ar={ar} /></div>
       <EoaProgramDetails program={program} />
@@ -183,7 +186,7 @@ export function EoaLanding() {
         <div className="eoa-container eoa-two-grid">
           <div><span className="eoa-eyebrow">{ar ? "قبل أن تتقدم" : "BEFORE YOU APPLY"}</span><h2>{ar ? "ابدأ بالأهلية.\nثم أخبرنا عن شركتك." : "Check the criteria.\nThen tell us about your business."}</h2></div>
           <div>
-            <p>{ar ? "ابدأ بتقييم الأهلية، ثم جهز طلبك واحفظ تقدمك. تراجع اللجنة جاهزية شركتك والتزامك بالنمو." : "Start with an eligibility check, then prepare your application and save your progress. The committee reviews company readiness and your commitment to growth."}</p>
+            <p>{ar ? "تحقق من الأهلية ثم جهّز طلبك. تراجع اللجنة جاهزية شركتك والتزامك." : "Check eligibility, then prepare your application. The committee reviews readiness and commitment."}</p>
             <div className="eoa-actions"><Link className="eoa-btn" href="/eoa/apply">{ar ? "جهّز طلبك" : "Prepare your application"}<Arrow size={18} /></Link><Link className="eoa-text-link" href="/eoa/contact">{ar ? "تحدث مع الفريق" : "Ask the team"}</Link></div>
             <p className="eoa-muted">{ar ? "التقديم لا يضمن القبول أو عضوية EO. تُدار مناقشات الاستثمار بشكل مستقل عن البرنامج." : "Admission and EO membership require separate review. Investment discussions are independent of program participation."}</p>
           </div>

@@ -303,3 +303,86 @@
 .eoa-policy-table th { font-weight: 800; background: var(--surface-soft, #f1f5f9); }
 .eoa-policy-table small { display: block; margin-top: .35rem; }
 .eoa-policy-table a { text-decoration: underline; font-weight: 700; }
+
+/* Infographic layouts on the Accelerator landing page (owner request, 11 Dec 2026). */
+.eoa-ig-values,.eoa-ig-rhythm,.eoa-ig-roles,.eoa-ig-steps { list-style: none; margin: 0; padding: 0; }
+.eoa-ig-values h3,.eoa-ig-rhythm h3,.eoa-ig-roles h3,.eoa-ig-steps h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.35; }
+.eoa-ig-values p,.eoa-ig-rhythm p,.eoa-ig-roles p,.eoa-ig-steps p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--text-muted); }
+.eoa-ig-icon { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--surface-soft); background: color-mix(in srgb, var(--ig, var(--brand-blue)) 12%, var(--surface)); color: var(--ig, var(--brand-blue)); }
+:is(.eoa-ig-values,.eoa-ig-roles) li:nth-child(2) { --ig: var(--brand-dark-pink); }
+:is(.eoa-ig-values,.eoa-ig-roles) li:nth-child(3) { --ig: var(--brand-dark-green); }
+.eoa-ig-values li:nth-child(4) { --ig: var(--brand-dark-orange); }
+
+.eoa-ig-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.eoa-ig-values li { min-width: 0; padding: 26px 22px; background: var(--surface); border: 1px solid var(--eoa-border); border-top: 3px solid var(--ig, var(--brand-blue)); border-radius: var(--radius-card); }
+.eoa-ig-values .eoa-ig-icon { margin-bottom: 18px; }
+
+.eoa-ig-rhythm { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 22px; }
+.eoa-ig-rhythm li { position: relative; min-width: 0; }
+.eoa-ig-rhythm li::before { content: ""; position: absolute; top: 28px; inset-inline-start: 64px; inset-inline-end: -14px; border-top: 2px dashed var(--eoa-border); }
+.eoa-ig-rhythm li:last-child::before { display: none; }
+.eoa-ig-node { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--brand-navy); color: #fff; }
+.eoa-ig-rhythm li:last-child .eoa-ig-node { background: var(--brand-blue); }
+.eoa-ig-rhythm .eoa-eyebrow { margin: 20px 0 8px; }
+.eoa-ig-note { margin-top: 34px; padding: 18px 22px; background: var(--surface); border: 1px solid var(--eoa-border); border-inline-start: 3px solid var(--brand-blue); border-radius: 12px; }
+.eoa .eoa-ig-note p { margin: 0 0 10px; font-size: 13px; line-height: 1.8; color: var(--text-muted); }
+
+.eoa-ig-roles li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; padding-bottom: 28px; }
+.eoa-ig-roles li:last-child { padding-bottom: 0; }
+.eoa-ig-roles li::before { content: ""; position: absolute; top: 58px; bottom: 6px; inset-inline-start: 25px; border-inline-start: 2px dashed var(--eoa-border); }
+.eoa-ig-roles li:last-child::before { display: none; }
+.eoa-ig-roles h3 { margin-top: 4px; }
+
+.eoa-ig-scale { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 6px; margin: 26px 0 28px; }
+.eoa-ig-scale > div { min-width: 0; }
+.eoa-ig-scale i { display: block; height: 10px; margin-bottom: 14px; border-radius: 999px; background: var(--brand-blue); }
+.eoa-ig-scale > div:last-child i { background: var(--brand-dark-green); }
+.eoa-ig-scale strong { display: block; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.2; color: var(--text-strong); }
+[dir="rtl"] .eoa-ig-scale strong { text-align: right; }
+.eoa-ig-scale span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--text-muted); }
+
+.eoa-ig-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 0; }
+.eoa-ig-steps li { position: relative; min-width: 0; padding-inline-end: 28px; }
+.eoa-ig-steps li::before { content: ""; position: absolute; top: 21px; inset-inline: 0; border-top: 2px solid var(--eoa-border); }
+.eoa-ig-steps li > span { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 50%; background: var(--brand-blue); color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 0 0 6px var(--surface-soft); }
+.eoa-ig-steps + .eoa-actions { margin-top: 38px; }
+
+@media (max-width: 1000px) {
+  .eoa-ig-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eoa-ig-rhythm { grid-template-columns: minmax(0, 1fr); }
+  .eoa-ig-rhythm li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; padding-bottom: 28px; }
+  .eoa-ig-rhythm li:last-child { padding-bottom: 0; }
+  .eoa-ig-rhythm li::before { top: 62px; bottom: 6px; inset-inline-start: 27px; inset-inline-end: auto; border-top: 0; border-inline-start: 2px dashed var(--eoa-border); }
+  .eoa-ig-rhythm .eoa-eyebrow { margin-top: 4px; }
+  .eoa-ig-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .eoa-ig-values { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .eoa-ig-values li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding: 20px 18px; border-top-width: 1px; border-inline-start: 3px solid var(--ig, var(--brand-blue)); }
+  .eoa-ig-values .eoa-ig-icon { margin-bottom: 0; }
+  .eoa-ig-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .eoa-ig-steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding: 0 0 26px; }
+  .eoa-ig-steps li:last-child { padding-bottom: 0; }
+  .eoa-ig-steps li::before { top: 48px; bottom: 4px; inset-inline: 21px auto; border-top: 0; border-inline-start: 2px solid var(--eoa-border); }
+  .eoa-ig-steps li:last-child::before { display: none; }
+  .eoa-ig-steps li > span { margin-bottom: 0; }
+  .eoa-ig-steps h3 { margin-top: 9px; }
+}
+@media (max-width: 380px) {
+  .eoa-ig-scale { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+
+/* Colour coding for the Accelerator infographics (owner request, 11 Dec 2026). */
+.eoa-ig-rhythm li { --ig: var(--brand-blue); }
+.eoa-ig-rhythm li:nth-child(2) { --ig: var(--brand-dark-pink); }
+.eoa-ig-rhythm li:nth-child(3) { --ig: var(--brand-dark-green); }
+.eoa-ig-rhythm li:nth-child(4) { --ig: var(--brand-dark-orange); }
+.eoa-ig-rhythm .eoa-ig-node,.eoa-ig-rhythm li:last-child .eoa-ig-node { background: var(--ig); }
+.eoa-ig-rhythm .eoa-eyebrow { color: var(--ig); }
+.eoa-ig-steps li { --ig: var(--brand-blue); }
+.eoa-ig-steps li:nth-child(n+4) { --ig: var(--brand-dark-pink); }
+.eoa-ig-steps li:nth-child(n+7) { --ig: var(--brand-dark-green); }
+.eoa-ig-steps li > span { background: var(--ig); }
+.eoa-ig-steps li::before { border-color: color-mix(in srgb, var(--ig) 35%, var(--eoa-border)); }
+.eoa-ig-steps h3 { color: var(--ig); }
+.eoa-ig-roles li:first-child { --ig: var(--brand-blue); }
