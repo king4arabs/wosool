@@ -1,3 +1,9 @@
+## WOW event: panel title on two lines with a larger question — 2026-12-11
+
+- **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the session title now shows "من الفرصة الأولى إلى الإنجاز:" on the first line and "من فتح الباب؟" on its own line in larger type.
+- **Scope:** the panel card in the Speakers section, in Arabic and English (the English title breaks the same way: "Who Opened the Door?"). The wording is unchanged. The short title inside the 3:00 PM agenda row stays on one line.
+- **Checks (local, source only):** frontend unit tests, type-check and lint passed; the card was viewed on a local dev server in Chromium in Arabic at 390px and 1280px and English at 1280px, with no horizontal scroll. Safari and Firefox were not run. Not deployed.
+
 ## WOW event: Arabic title for Sami Al-Jasser — 2026-12-11
 
 - **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the Arabic thanks line now reads "الأستاذ سامي الجاسر" instead of "م. سامي الجاسر".
