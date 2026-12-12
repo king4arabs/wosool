@@ -1,3 +1,11 @@
+## Opportunities page: one-line introduction — 2026-12-12
+
+- **Owner request:** on the [opportunities page](https://wosool.org/opportunities), replace the long introduction that named STV, Impact46, RAED, Merak, Monsha'at Mazaya, NTDP, AWS and Google Cloud with one short line.
+- **Now:** "Supportive opportunities for the entrepreneurship ecosystem." / "فرص داعمة لمنظومة ريادة الأعمال." The heading, filters and the listings themselves are unchanged; each provider still appears in its own card.
+- **Wording:** the owner's phrase read "to entrepreneurship ecosystem"; it is published as "for the entrepreneurship ecosystem".
+- **Code:** `frontend/src/lib/opportunity-catalog.ts`; the test that tied the introduction to named providers now checks that the line is short and names none.
+- **Checks (local, source only):** frontend unit tests and type-check passed. Not viewed in a browser. Not deployed.
+
 ## Founder directory: 11 more Saudi founders — 2026-12-11
 
 - **Owner request:** research more founders and update the list; keep the homepage cards changing so they always show new founders.
