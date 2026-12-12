@@ -3,7 +3,7 @@
   "project": "wosool",
   "repository": "king4arabs/wosool",
   "trust_stage": "local-observed-partial",
-  "scope_note": "Database-operation entry points, the Arabic/English public event-display journey, and regional hero source/server rendering and public outage headings/recovery on /apply and profiles are mapped. Client interaction, cloud eval promotion and protected auto-merge remain unverified where noted.",
+  "scope_note": "Database operations and changed About, calendar, partner, founder-directory, event social-link, bilingual event, regional metrics and outage-recovery journeys are mapped. Remaining public product and production promotion stay partial.",
   "features": [
     {
       "id": "DB-READINESS-ADMIN-001",
@@ -71,10 +71,18 @@
       "id": "EVENT-BILINGUAL-DISPLAY-001",
       "status": "verified-source-pending-hosted-test",
       "description": "A visitor can load, search and open public events in Arabic or English; Arabic title, description and venue fields fall back independently to the stored English text.",
-      "platforms": ["web"],
-      "locales": ["ar", "en"],
+      "platforms": [
+        "web"
+      ],
+      "locales": [
+        "ar",
+        "en"
+      ],
       "role": "visitor",
-      "requirements": ["A public event API response", "Optional translations.ar title, description and location fields"],
+      "requirements": [
+        "A public event API response",
+        "Optional translations.ar title, description and location fields"
+      ],
       "entry_point": {
         "type": "http",
         "method": "GET",
@@ -104,7 +112,15 @@
         }
       ],
       "keyboard": "Tab reaches the search box and matching event links; Enter opens the selected event.",
-      "states": ["loading", "error", "empty", "english_fallback", "arabic_display", "filtered", "detail"],
+      "states": [
+        "loading",
+        "error",
+        "empty",
+        "english_fallback",
+        "arabic_display",
+        "filtered",
+        "detail"
+      ],
       "synthetic_data": "An isolated public event fixture with English canonical text and partial Arabic translations",
       "evidence": {
         "implementation": "frontend/src/lib/event-text.ts",
@@ -135,23 +151,38 @@
       "selectors": [
         {
           "role": "complementary",
-          "name": { "en": "Ecosystem indicators", "ar": "مؤشرات المنظومة" }
+          "name": {
+            "en": "Ecosystem indicators",
+            "ar": "مؤشرات المنظومة"
+          }
         },
         {
           "role": "button",
-          "name": { "en": "Saudi Arabia", "ar": "السعودية" }
+          "name": {
+            "en": "Saudi Arabia",
+            "ar": "السعودية"
+          }
         },
         {
           "role": "button",
-          "name": { "en": "GCC", "ar": "الخليج" }
+          "name": {
+            "en": "GCC",
+            "ar": "الخليج"
+          }
         },
         {
           "role": "button",
-          "name": { "en": "MENA", "ar": "الشرق الأوسط وشمال أفريقيا" }
+          "name": {
+            "en": "MENA",
+            "ar": "الشرق الأوسط وشمال أفريقيا"
+          }
         },
         {
           "role": "button",
-          "name": { "en": "World", "ar": "العالم" }
+          "name": {
+            "en": "World",
+            "ar": "العالم"
+          }
         }
       ],
       "steps": [
@@ -358,6 +389,327 @@
         "implementation": "frontend/src/components/eoa/Contact.tsx",
         "test": "frontend/src/lib/form-autocomplete.test.ts",
         "unverified": "Submission is not automated in CI; it was checked once in a local browser in Arabic and English at 390px and 1366px on 8 December 2026. The source test covers the autocomplete and direction attributes only. Hosted CI pending."
+      }
+    },
+    {
+      "id": "ABOUT-BILINGUAL-PARITY-001",
+      "status": "verified-source-pending-hosted-test",
+      "description": "A visitor reads the same purpose, participation process and trust commitments on Arabic and English About pages without internal editorial notes.",
+      "platforms": [
+        "web"
+      ],
+      "locales": [
+        "ar",
+        "en"
+      ],
+      "role": "visitor",
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/about",
+        "source": "frontend/src/app/about/AboutEnglish.tsx"
+      },
+      "steps": [
+        "Open /about in Arabic or English",
+        "Read the gap Wosool addresses",
+        "Read the apply, review and participation steps",
+        "Confirm governance and privacy commitments in the selected language"
+      ],
+      "selectors": [
+        {
+          "role": "heading",
+          "name": {
+            "ar": "الفجوة التي نعمل على سدّها",
+            "en": "The gap we work to close"
+          }
+        },
+        {
+          "role": "heading",
+          "name": {
+            "ar": "كيف تعمل شبكة وصول",
+            "en": "How the Wosool network works"
+          }
+        },
+        {
+          "role": "heading",
+          "name": {
+            "ar": "مجتمع مبني على المساءلة",
+            "en": "A community built on accountability"
+          }
+        }
+      ],
+      "keyboard": "Native headings and links remain reachable in document order.",
+      "states": [
+        "arabic_content",
+        "english_content",
+        "section_parity",
+        "responsive"
+      ],
+      "synthetic_data": "No API or user data; checked-in public copy only",
+      "evidence": {
+        "implementation": "frontend/src/app/about/AboutEnglish.tsx",
+        "test": "frontend/src/lib/about-parity.test.ts",
+        "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"
+      }
+    },
+    {
+      "id": "ECOSYSTEM-CALENDAR-FILTER-001",
+      "status": "verified-source-pending-hosted-test",
+      "description": "A visitor browses sourced ecosystem dates and filters Riyadh investment invitations without depending on one reschedulable event.",
+      "platforms": [
+        "web"
+      ],
+      "locales": [
+        "ar",
+        "en"
+      ],
+      "role": "visitor",
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/events",
+        "source": "frontend/src/app/events/page.tsx"
+      },
+      "steps": [
+        "Open /events and find the founder calendar",
+        "Select a year and reveal additional dates",
+        "Choose ecosystem activity and switch calendar view",
+        "Apply Riyadh, investment and invitation filters and confirm shown entries match source data"
+      ],
+      "selectors": [
+        {
+          "role": "heading",
+          "name": {
+            "ar": "اختر ما يلهم خطوتك القادمة",
+            "en": "Make room for what’s next"
+          }
+        },
+        {
+          "role": "combobox",
+          "name": {
+            "ar": "السنة",
+            "en": "Year"
+          }
+        },
+        {
+          "role": "combobox",
+          "name": {
+            "ar": "نوع النشاط",
+            "en": "Activity type"
+          }
+        },
+        {
+          "role": "button",
+          "name": {
+            "ar": "الأجندة",
+            "en": "Agenda"
+          }
+        }
+      ],
+      "keyboard": "Native comboboxes and buttons support keyboard selection and activation.",
+      "states": [
+        "agenda",
+        "calendar",
+        "filtered",
+        "empty_month",
+        "next_matching_date",
+        "sourced_result"
+      ],
+      "synthetic_data": "Checked-in ecosystem events; API collections isolated to empty responses",
+      "evidence": {
+        "implementation": "frontend/src/components/events/FounderCalendar.tsx",
+        "test": "frontend/scripts/check-ecosystem-calendar.mjs",
+        "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"
+      }
+    },
+    {
+      "id": "PARTNER-DIRECTORY-NAVIGATION-001",
+      "status": "verified-source-pending-hosted-test",
+      "description": "A visitor searches partners, changes language and returns from Contact through responsive header navigation with a fresh visit order.",
+      "platforms": [
+        "web"
+      ],
+      "locales": [
+        "ar",
+        "en"
+      ],
+      "role": "visitor",
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/partners",
+        "source": "frontend/src/app/partners/page.tsx"
+      },
+      "steps": [
+        "Open /partners and wait for partners",
+        "Search and confirm one accessible match",
+        "Change language while preserving visit order",
+        "Open Contact and return through responsive header navigation to a fresh order"
+      ],
+      "selectors": [
+        {
+          "role": "heading",
+          "name": {
+            "ar": "فرص الشراكة",
+            "en": "Partnership opportunities"
+          }
+        },
+        {
+          "role": "button",
+          "name": {
+            "ar": "فتح قائمة التنقل",
+            "en": "Open navigation menu"
+          }
+        },
+        {
+          "role": "link",
+          "name": {
+            "ar": "الشركاء",
+            "en": "Partners"
+          }
+        }
+      ],
+      "keyboard": "Tab reaches search, language, partner links and header navigation.",
+      "states": [
+        "loading",
+        "ready",
+        "filtered",
+        "language_changed",
+        "reduced_motion",
+        "fresh_visit"
+      ],
+      "synthetic_data": "External requests blocked; public API collections return empty fixtures",
+      "evidence": {
+        "implementation": "frontend/src/app/partners/page.tsx",
+        "test": "frontend/scripts/check-partner-ecosystem.mjs",
+        "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"
+      }
+    },
+    {
+      "id": "FOUNDER-DIRECTORY-DISCOVERY-001",
+      "status": "verified-source-pending-hosted-test",
+      "description": "A visitor searches founders by bilingual identity, opens the approved grid and returns through responsive navigation without restoring withdrawn snapshot identities.",
+      "platforms": [
+        "web"
+      ],
+      "locales": [
+        "ar",
+        "en"
+      ],
+      "role": "visitor",
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/founders",
+        "source": "frontend/src/app/founders/page.tsx"
+      },
+      "steps": [
+        "Open /founders and wait for public fixtures",
+        "Search by Arabic or English founder and company names",
+        "Open and close the complete grid",
+        "Open Contact and return through responsive header navigation",
+        "Simulate an API outage and confirm saved identities are not republished"
+      ],
+      "selectors": [
+        {
+          "role": "heading",
+          "name": {
+            "ar": "دليل المؤسسين",
+            "en": "Founder directory"
+          }
+        },
+        {
+          "role": "button",
+          "name": {
+            "ar": "عرض جميع المؤسسين",
+            "en": "View all founders"
+          }
+        },
+        {
+          "role": "button",
+          "name": {
+            "ar": "إغلاق الشبكة",
+            "en": "Close grid"
+          }
+        },
+        {
+          "role": "button",
+          "name": {
+            "ar": "فتح قائمة التنقل",
+            "en": "Open navigation menu"
+          }
+        }
+      ],
+      "keyboard": "Search, grid controls, founder links and navigation use native keyboard semantics.",
+      "states": [
+        "loading",
+        "ready",
+        "filtered",
+        "empty",
+        "expanded",
+        "reduced_motion",
+        "fresh_visit",
+        "api_outage"
+      ],
+      "synthetic_data": "24 disposable founder/company records and an outage fixture; no production data",
+      "evidence": {
+        "implementation": "frontend/src/components/sections/CommunityShowcase.tsx",
+        "test": "frontend/scripts/check-founder-directory-discovery.mjs",
+        "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"
+      }
+    },
+    {
+      "id": "WOW-SOCIAL-LINK-LABEL-001",
+      "status": "verified-source-pending-hosted-test",
+      "description": "A visitor identifies speaker and moderator X links by the same visible @handle in Arabic and English.",
+      "platforms": [
+        "web"
+      ],
+      "locales": [
+        "ar",
+        "en"
+      ],
+      "role": "visitor",
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/events/eo-riyadh-wow-2026",
+        "source": "frontend/src/app/events/eo-riyadh-wow-2026/page.tsx"
+      },
+      "steps": [
+        "Open the EO Riyadh event page",
+        "Move to Speakers",
+        "Focus a speaker or moderator X link",
+        "Confirm its accessible name begins with the visible @handle"
+      ],
+      "selectors": [
+        {
+          "role": "heading",
+          "name": {
+            "ar": "المتحدثون",
+            "en": "Speakers"
+          }
+        },
+        {
+          "role": "link",
+          "name": {
+            "ar": "@NabilAlnoor، الأستاذ نبيل النور برهانو على X",
+            "en": "@NabilAlnoor, Mr. Nabil Alnoor Borhanu on X"
+          }
+        }
+      ],
+      "keyboard": "Tab reaches every X link and Enter opens it.",
+      "states": [
+        "arabic_label",
+        "english_label",
+        "speaker",
+        "moderator"
+      ],
+      "synthetic_data": "Checked-in public event speakers; no API or member data",
+      "evidence": {
+        "implementation": "frontend/src/app/events/eo-riyadh-wow-2026/page.tsx",
+        "test": "frontend/src/lib/glance-agenda.test.ts",
+        "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"
       }
     }
   ]
