@@ -1,3 +1,10 @@
+## Integrated CI recovery candidate — 2026-12-12
+
+- Combined the current-main frontend browser repairs and English About parity from PR #367 with the minimal Composer security lock independently verified in PR #370. No application/API schema, migration, catalog, moderation or production-data change was added by the integration.
+- Reproduced evidence before integration: PR #367's hosted frontend, pnpm and production-guardrail jobs passed, while all three backend jobs stopped only at the inherited Composer audit; PR #370's PHP 8.3–8.5 jobs passed with a zero-advisory audit and 437 tests / 4,222 assertions on PHP 8.5, while its frontend exposed the calendar assertion repaired in PR #367.
+- Latest hosted content review: 562 founders, 298 companies and 184 stories; zero integrity problems; 365 founder reviews due. Review dates and public records were not changed.
+- Acceptance remains exact-head hosted CI, two different-model 10/10 holdouts and independent GitHub approval. Not merged, deployed or imported. Production OpenAPI and serving revisions remain separate verification.
+
 ## Nightly loop: CI browser checks and English About page — 2026-12-12
 
 - **CI fix (frontend job red on `main`):** since the 11 December footer change, the footer link groups are a collapsed accordion on screens up to 720px. The partner ecosystem browser check (`frontend/scripts/check-partner-ecosystem.mjs`) returned to `/partners` by clicking a visible footer link, so it timed out at 320px. The founder directory check that runs after it (`check-founder-directory-discovery.mjs`) had not run yet and failed the same way for `/founders`. Both now open the header navigation menu below 1024px and use the header link. The site is unchanged.
