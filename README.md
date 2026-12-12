@@ -30,6 +30,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 
 ## Updates and release status
 
+- Database access-boundary checks now have a dedicated `composer test:database-assurance` command and required PHP 8.3–8.5 CI step using synthetic fixtures only. It does not grant production access, run a live migration or establish backup/restore evidence; see [database assurance](docs/verification/DATABASE-ASSURANCE-2026-11-28.md).
 - [12 December integrated CI recovery](docs/verification/CI-RECOVERY-INTEGRATION-2026-12-12.md): combines the current frontend journey repairs with the zero-advisory Composer lock for exact-head hosted verification. This is pushed source only; merge, deployment and production import remain separate gates.
 - [Changelog](CHANGELOG.md): chronological record of changes and verification evidence.
 - [Version register](VERSION.md): project release numbering and policy.

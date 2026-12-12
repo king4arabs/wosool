@@ -6,6 +6,10 @@ This record covers the first local-observed database slice under the project-man
 
 The separately referenced `/user_notes/long_form/database_assurance_2026_11_27.md` was not present in this execution environment. This record therefore uses the acceptance criteria supplied in the owner direction and the repository's existing security, deployment and administration guides.
 
+## Deterministic hosted gate — 12 December 2026
+
+The backend now exposes `composer test:database-assurance`, which runs only `DataReadinessTest` and `ScopedAgentDataCorrectionTest` against disposable Laravel fixtures. The required CI matrix calls this command on PHP 8.3, 8.4 and 8.5 before the full backend suite, so a regression in named-human readiness, Agent preview/apply boundaries, adjacent-project denial, expiry, audit redaction or rollback is reported as a distinct gate. This change does not enable the Agent, grant a role, apply a migration or access a production database. Exact-head hosted results remain required before promotion.
+
 ## Source-inspected architecture
 
 | Criterion | Observed evidence | Status |

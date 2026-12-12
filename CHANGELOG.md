@@ -1,3 +1,9 @@
+## Database assurance CI gate — 2026-12-12
+
+- Added `composer test:database-assurance` for the named-human readiness and scoped Agent correction fixtures, and made the required PHP 8.3–8.5 jobs run it as a distinct step before the full backend suite.
+- The fixtures cover disabled-by-default access, exact project/identity scope, preview and one-row apply, privileged/export/destructive-field denial, expiry, optimistic locking, redacted audit hashes and transaction rollback. No production identity, privilege, migration, data correction or hosting setting changed.
+- Acceptance remains exact-head hosted CI, two different-model 10/10 holdouts and independent GitHub approval. Staging rehearsal, production engine/version, MFA/private entry and backup/restore proof remain separate blockers.
+
 ## Integrated CI recovery candidate — 2026-12-12
 
 - Combined the current-main frontend browser repairs and English About parity from PR #367 with the minimal Composer security lock independently verified in PR #370. No application/API schema, migration, catalog, moderation or production-data change was added by the integration.
