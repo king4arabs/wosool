@@ -468,7 +468,7 @@
         "type": "http",
         "method": "GET",
         "value": "/events",
-        "source": "frontend/src/components/sections/FounderCalendar.tsx"
+        "source": "frontend/src/app/events/page.tsx"
       },
       "steps": [
         "Open /events and find the founder calendar",
@@ -517,7 +517,7 @@
       ],
       "synthetic_data": "Checked-in ecosystem events; API collections isolated to empty responses",
       "evidence": {
-        "implementation": "frontend/src/components/sections/FounderCalendar.tsx",
+        "implementation": "frontend/src/components/events/FounderCalendar.tsx",
         "test": "frontend/scripts/check-ecosystem-calendar.mjs",
         "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"
       }
@@ -653,7 +653,7 @@
       ],
       "synthetic_data": "24 disposable founder/company records and an outage fixture; no production data",
       "evidence": {
-        "implementation": "frontend/src/components/sections/FounderDirectory.tsx",
+        "implementation": "frontend/src/components/sections/CommunityShowcase.tsx",
         "test": "frontend/scripts/check-founder-directory-discovery.mjs",
         "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"
       }
@@ -693,8 +693,8 @@
         {
           "role": "link",
           "name": {
-            "ar": "@<handle>، <الاسم> على X",
-            "en": "@<handle>, <name> on X"
+            "ar": "@NabilAlnoor، الأستاذ نبيل النور برهانو على X",
+            "en": "@NabilAlnoor, Mr. Nabil Alnoor Borhanu on X"
           }
         }
       ],
