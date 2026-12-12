@@ -11,7 +11,7 @@ It does not include the older runner-pin PR #369 because the exact PR #367 front
 
 ## Reproduced failures
 
-PR #367 completed the frontend, pnpm and production-guardrail jobs, but all PHP 8.3, 8.4 and 8.5 jobs stopped at `composer audit` on the inherited lock. PR #370 proved the replacement lock removes the 20 advisories and passes 437 backend tests / 4,222 assertions on hosted PHP 8.5, but its frontend job exposed the calendar assertion fixed by PR #367.
+PR #367 completed the frontend, pnpm and production-guardrail jobs, but all PHP 8.3, 8.4 and 8.5 jobs stopped at `composer audit` on the inherited lock. The earlier base observation reported 20 advisories across four packages; PR #367 later reported 21 across five after a new PSR-7 advisory appeared. PR #370 proved the replacement lock removes both observed sets and passes 437 backend tests / 4,222 assertions on hosted PHP 8.5, but its frontend job exposed the calendar assertion fixed by PR #367. The immutable dependency record is preserved in [the backend dependency evidence](BACKEND-DEPENDENCIES-2026-12-11.md).
 
 ## Candidate acceptance
 
