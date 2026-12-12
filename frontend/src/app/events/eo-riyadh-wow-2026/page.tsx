@@ -99,14 +99,14 @@ export default function WowEventPage() {
  <ul aria-labelledby="speakers" className="mt-4 grid gap-3 sm:grid-cols-2">{speakers.map(s=><li key={s.slug} className="flex min-w-0 items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
   <Image src={s.image} width={96} height={96} unoptimized alt={ar?s.nameAr:s.nameEn} className="h-24 w-24 shrink-0 rounded-full object-cover ring-2 ring-[#d9b36a]"/>
   <div className="min-w-0"><h3 className="break-words font-bold leading-snug text-indigo-950">{ar?s.nameAr:s.nameEn}</h3><p className="mt-1 text-sm leading-5 text-slate-700">{ar?s.roleAr:s.roleEn}</p>
-  <a dir="ltr" href={"https://x.com/"+s.xHandle} target="_blank" rel="noopener noreferrer" aria-label={(ar?s.nameAr+" على X":s.nameEn+" on X")} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-indigo-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">@{s.xHandle}</a></div>
+  <a dir="ltr" href={"https://x.com/"+s.xHandle} target="_blank" rel="noopener noreferrer" aria-label={"@"+s.xHandle+(ar?"، ":", ")+(ar?s.nameAr+" على X":s.nameEn+" on X")} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-indigo-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">@{s.xHandle}</a></div>
  </li>)}</ul>
  <p className="mt-2 text-xs text-slate-600">{ar?"… وأعضاء EO":"… and EO Members"}</p>
  <h3 id="moderator" className="mt-6 text-lg font-extrabold text-indigo-950">{ar?"مدير الجلسة":"Moderator"}</h3>
  <div className="mt-3 flex min-w-0 items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:max-w-md">
   <Image src={moderator.image} width={96} height={96} unoptimized alt={ar?moderator.nameAr:moderator.nameEn} className="h-24 w-24 shrink-0 rounded-full object-cover object-top ring-2 ring-[#d9b36a]"/>
   <div className="min-w-0"><p className="break-words font-bold leading-snug text-indigo-950">{ar?moderator.nameAr:moderator.nameEn}</p><p className="mt-1 text-sm leading-5 text-slate-700">{ar?moderator.roleAr:moderator.roleEn}</p>
-  <a dir="ltr" href={"https://x.com/"+moderator.xHandle} target="_blank" rel="noopener noreferrer" aria-label={(ar?moderator.nameAr+" على X":moderator.nameEn+" on X")} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-indigo-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">@{moderator.xHandle}</a></div>
+  <a dir="ltr" href={"https://x.com/"+moderator.xHandle} target="_blank" rel="noopener noreferrer" aria-label={"@"+moderator.xHandle+(ar?"، ":", ")+(ar?moderator.nameAr+" على X":moderator.nameEn+" on X")} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-indigo-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">@{moderator.xHandle}</a></div>
  </div>
  <h2 id="short-talks" className="mt-10 scroll-mt-28 text-2xl font-extrabold text-indigo-950">{ar?"كلمات قصيرة":"Short talks"}</h2>
  <div className="mt-4 space-y-3" role="group" aria-labelledby="short-talks">

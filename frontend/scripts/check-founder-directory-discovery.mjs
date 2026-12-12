@@ -102,7 +102,10 @@ try {
     assert.notDeepEqual(reloaded, original, 'Reload creates a fresh shuffle')
     await page.locator('a[href="/contact"]:visible').first().click()
     await page.waitForURL('**/contact')
-    await page.locator('a[href="/founders"]:visible').first().click()
+    // On phones and tablets the footer link groups are collapsed, so return via the header menu.
+    // The reload re-applies the visit's original language from the init script.
+    if (width < 1024) await page.getByRole('button', { name: locale === 'ar' ? 'فتح قائمة التنقل' : 'Open navigation menu', exact: true }).click()
+    await page.locator('header a[href="/founders"]:visible').first().click()
     await page.waitForURL('**/founders')
     await eventually(async () => (await ids()).length === 24)
     assert.notDeepEqual(await ids(), reloaded, 'Returning by client navigation creates a fresh shuffle')
