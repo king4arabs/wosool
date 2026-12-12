@@ -13,7 +13,7 @@
 
 Wosool is an Arabic/English founders platform connecting Saudi Arabia, the GCC, MENA and the world. It brings founder and company profiles, events, news, introductions and community services together, with a dedicated EO Riyadh Accelerator experience.
 
-**Project version:** 0.6.0 (root package and [version register](VERSION.md)). **Documentation revision:** 5 December 2026. Source versions, CI and serving deployment revisions are separate.
+**Project version:** 0.6.0 (root package and [version register](VERSION.md)). **Documentation revision:** 12 December 2026. Source versions, CI and serving deployment revisions are separate.
 
 ## Platform
 
@@ -30,6 +30,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 
 ## Updates and release status
 
+- [12 December integrated CI recovery](docs/verification/CI-RECOVERY-INTEGRATION-2026-12-12.md): combines the current frontend journey repairs with the zero-advisory Composer lock for exact-head hosted verification. This is pushed source only; merge, deployment and production import remain separate gates.
 - [Changelog](CHANGELOG.md): chronological record of changes and verification evidence.
 - [Version register](VERSION.md): project release numbering and policy.
 - [Roadmap](ROADMAP.md): priorities and work not yet completed.
