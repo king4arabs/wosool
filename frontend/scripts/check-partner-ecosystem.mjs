@@ -67,7 +67,9 @@ try {
     assert.notDeepEqual(reloaded, original, 'A full reload creates a fresh visit order')
     await page.locator('#become-partner a').click()
     await page.waitForURL('**/contact')
-    await page.locator('a[href="/partners"]:visible').first().click()
+    // On phones and tablets the footer link groups are collapsed, so return via the header menu.
+    if (width < 1024) await page.getByRole('button', { name: ar ? 'فتح قائمة التنقل' : 'Open navigation menu', exact: true }).click()
+    await page.locator('header a[href="/partners"]:visible').first().click()
     await page.waitForURL('**/partners')
     await section.locator('[data-visit-ready="true"]').waitFor()
     assert.notDeepEqual(await ids(), reloaded, 'Returning through client navigation creates a fresh order')
