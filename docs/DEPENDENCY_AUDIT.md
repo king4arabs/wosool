@@ -1,12 +1,12 @@
 # Dependency audit
 
-Last reviewed: **11 December 2026**. Exact package versions are recorded in the committed npm, pnpm and Composer lockfiles; manifest ranges are not an installed-version inventory.
+Last reviewed: **12 December 2026**. Exact package versions are recorded in the committed npm, pnpm and Composer lockfiles; manifest ranges are not an installed-version inventory.
 
 | Scope | Result | Evidence |
 | --- | --- | --- |
 | Frontend production dependencies | No reported vulnerabilities | `npm audit --omit=dev --audit-level=high` passed in PR #93 CI |
 | Frontend including development tools | 5 high-severity dependency entries, all tracing to one advisory | Full `npm audit --json` on 23 October 2026 |
-| Backend PHP dependencies | Current `main` lock: 20 advisories; bounded candidate: zero locally, hosted matrix pending | Unsuppressed `composer audit --locked`; [11 December evidence](verification/BACKEND-DEPENDENCIES-2026-12-11.md) |
+| Backend PHP dependencies | Main-lock observations: 20 advisories across four packages in run 1063, then 21 across five after a new PSR-7 advisory in run 1086; candidate: zero in hosted PHP 8.3–8.5 | Unsuppressed `composer audit --locked`; [11–12 December evidence](verification/BACKEND-DEPENDENCIES-2026-12-11.md) |
 | Backend asset-build dependencies | Audit passed | `npm audit --audit-level=high` in PR #93 CI |
 
 ## Patched backend validation advisories: Laravel (4 December 2026)
