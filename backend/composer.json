@@ -53,6 +53,11 @@
             "@php artisan config:clear --ansi",
             "@php artisan test"
         ],
+        "test:database-assurance": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan config:clear --ansi",
+            "@php artisan test tests/Feature/DataReadinessTest.php tests/Feature/ScopedAgentDataCorrectionTest.php"
+        ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
