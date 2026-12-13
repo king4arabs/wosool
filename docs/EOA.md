@@ -184,6 +184,6 @@ Run frontend unit tests, lint, type checks and production build, and all backend
 
 ## Accelerator landing page review, 13 December 2026
 
-The hero, application journey, track links and final action follow the public application status. When applications are closed or the status is unknown, the primary action leads to the program team. Eligibility and account access remain available. Five section links and three quick answers support both languages. Selecting a quick answer clears filtering, expands the answer and focuses the question. The standalone FAQ retains its existing shortcut menu.
+The footer links to applications and dates regardless of intake status. The hero, application journey, track links and final action follow the public application status. When applications are closed or the status is unknown, the primary action leads to the program team. Eligibility and account access remain available. Five section links and three quick answers support both languages. Selecting a quick answer clears filtering, expands the answer and focuses the question. The standalone FAQ retains its existing shortcut menu.
 
 The browser checks in frontend/scripts/check-faq-experience.mjs cover the section targets, touch sizes, question focus and viewport overflow in Arabic and English at 390 and 1440 pixels. Local unit tests and targeted lint passed. The browser suite needs a Chromium executable. No changes to fees, application settings, data or permissions. Revert the frontend change to roll back.

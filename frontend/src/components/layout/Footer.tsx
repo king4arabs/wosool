@@ -102,7 +102,7 @@ export function Footer() {
       { href: "/eoa/faq", label: ar ? "الأسئلة الشائعة" : "FAQs" },
     ]],
     [ar ? "ابدأ رحلتك" : "Your journey", [
-      { href: "/eoa/apply", label: ar ? "قدّم طلبك" : "Apply" },
+      { href: "/eoa/apply", label: ar ? "التقديم والمواعيد" : "Applications & dates" },
       { href: "/eoa/account", label: ar ? "حسابي" : "My account" },
       { href: "/dashboard/eoa", label: ar ? "لوحة المشارك" : "Participant dashboard" },
       { href: "/eoa/privacy", label: ar ? "الخصوصية والبيانات" : "Privacy & data" },
