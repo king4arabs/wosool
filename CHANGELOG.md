@@ -1,3 +1,7 @@
+## Independent public founder cards — 13 December 2026
+
+The [directory and homepage](docs/PUBLIC-FOUNDER-DIRECTORY.md) combine 532 public editorial cards with 30 live founder profiles. No member permissions or database counts change.
+
 ## Founder search — 13 December 2026
 
 [Founder search](docs/PUBLIC-FOUNDER-DIRECTORY.md) adds a single-row toolbar, bilingual company and role filters, location, verification and measured engagement on the homepage and directory.

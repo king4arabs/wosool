@@ -4,11 +4,11 @@
 
 | Surface | Read path |
 | --- | --- |
-| Homepage and directory | Read every page of the moderated founders API using one stable start per visit. Shuffle all eligible cards together. The grid defaults to all matches with optional pagination. Exact shared links request only their slug. |
+| Homepage and directory | Combine the independently published editorial list with every moderated API page using one stable start per visit. Shuffle all eligible cards together. The grid defaults to all matches with optional pagination. Exact shared links request only their slug. |
 | Founders on company profiles | The moderated many-to-many `founder_company_links` relationship. |
 | News articles | Up to ten exact company names/slugs, matched against public linked companies in either language. No match means no founder links. The news grid makes no per-card founder requests. |
 
-A listing is not an account or an endorsement. Only the existing activation rules allow a member indicator or messaging. Empty lists, access denials and outages do not restore identities from the source catalog. News stories and revenue evidence retain their own publication policies.
+A listing is not an account or an endorsement. Only the existing activation rules allow a member indicator or messaging. The 30 existing live identities remain API-only. The separate editorial list has no account permissions. News stories and revenue evidence retain their own publication policies.
 
 ## Database and operations
 
@@ -33,3 +33,9 @@ The homepage and directory share one row for search, filters and reset. The pane
 Escape closes the panel and restores focus to Filters. Reset returns focus to search. Controls target 48 CSS pixels and retain accessible names at compact widths. While pages are still arriving, the button counts available records. The final count follows the public results.
 
 Local checks covered 83 founder tests, type checking, targeted lint and server rendering 562 source profiles. A 100-run local filter benchmark after ten warmups measured a 3.2 ms median and 11.4 ms p95 for Unifonic, CEO and Saudi. These timings exclude network and rendering. Browser layout and production publication remain unverified. No migration or API change is required for the controls. Revert the frontend commit to roll back.
+
+## Independent public cards, 13 December 2026
+
+The owner authorized publication of the 562-card directory without an administrator login. The two public API pages contained 29 matching slugs and one active RABEH identity matched by founder name and company domain. These 30 are excluded from the 532-slug editorial publication list in frontend/src/data/public-editorial-founders.json. The Next.js routes /api/founder-cards/en and /api/founder-cards/ar serve only this list. Live cards win on slug or matching name and company domain. Editorial cards link to public sources and confer no membership, score or messaging access.
+
+For a removal or transfer to account management, remove the editorial slug and redeploy the frontend. Backend moderation alone does not edit the separate publication list. Revert this frontend change to return to API-only discovery. Local rendering with both public pages produced 562 unique cards for each language. No database writes or migrations.

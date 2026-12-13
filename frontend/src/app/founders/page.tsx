@@ -9,7 +9,7 @@ import Link from "next/link"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { FounderShowcase } from "@/components/sections/CommunityShowcase"
-import { type FounderRegionFilter } from "@/lib/founder-filters"
+import { filterFounders, type FounderRegionFilter } from "@/lib/founder-filters"
 import { founderVisitStart, createFounderMixStore } from "@/lib/founder-discovery"
 import { programStageLabel } from "@/lib/program-labels"
 import { countryRegion, directoryCountryGroups, isDirectoryRecordVisible } from '@/lib/directory-geography'
@@ -17,6 +17,8 @@ import { type FounderCardProfile } from "@/components/sections/FounderCard"
 import { foundersPageCopy } from "@/data/localized-seed"
 import { type ApiFounder, mapFounder } from "@/lib/content-api"
 import { useLocale } from "@/lib/locale"
+import { combinePublicFounders } from "@/lib/public-founder-cards"
+import { useEditorialDirectory } from "@/lib/use-editorial-directory"
 import { usePublicCollection } from "@/lib/use-public-collection"
 import { useLinkedFounderSlug } from "@/lib/use-linked-founder-slug"
 import { exactLinkedFounderCards } from "@/lib/founder-card-links"
@@ -42,6 +44,7 @@ function FounderDirectory({ visitSeed }: { visitSeed: number }) {
   const [stage, setStage] = useState("")
   const [location, setLocation] = useState("")
   const linkedSlug = useLinkedFounderSlug()
+  const editorial = useEditorialDirectory(locale, !linkedSlug)
   const [region, setRegion] = useState<FounderRegionFilter>("all")
   const params = new URLSearchParams({ facets: '1' })
   if (linkedSlug) params.set('slug', linkedSlug)
@@ -49,7 +52,8 @@ function FounderDirectory({ visitSeed }: { visitSeed: number }) {
   const rotates = !linkedSlug && !settledSearch
   if (rotates && visitSeed) params.set('start', founderVisitStart(visitSeed))
   const collection = usePublicCollection<ApiFounder>(`/founders?${params}`, linkedSlug ? 1 : 24, {}, Boolean(visitSeed) && !searchPending, 1, !linkedSlug)
-  const founders: FounderCardProfile[] = collection.items.filter(row => row.is_public === true && row.status === "active" && isDirectoryRecordVisible(row)).map(mapFounder)
+  const live: FounderCardProfile[] = collection.items.filter(row => row.is_public === true && row.status === "active" && isDirectoryRecordVisible(row)).map(mapFounder)
+  const founders = combinePublicFounders(live, editorial.data)
   const countries = directoryCountryGroups(locale)
   const Arrow = ar ? ArrowLeft : ArrowRight
   const hasFilters = Boolean(Object.values(details).some(Boolean) || linkedSlug || search || sector || stage || location || region !== 'all')
@@ -59,7 +63,10 @@ function FounderDirectory({ visitSeed }: { visitSeed: number }) {
   // the new slug parameter, but must never present an unrelated founder card.
   const filtered = searchPending ? [] : linkedSlug
     ? exactLinkedFounderCards(founders, linkedSlug)
-    : filterFounderDetails(founders, details)
+    : filterFounderDetails(combinePublicFounders(live,
+        filterFounders(editorial.data, { search, sector, region }, locale)
+          .filter(row => (!location || row.countryCode === location) && (!stage || row.stage === stage))
+      ), details)
   const featured = hasFilters ? [] : filtered.filter(founder => founder.isFeatured)
   const options = (key: 'sector' | 'stage') => [...new Set([
     ...(key === 'sector' ? collection.meta.sectors?.map(item => item[locale]) ?? [] : collection.meta.stages ?? []),
@@ -77,6 +84,7 @@ function FounderDirectory({ visitSeed }: { visitSeed: number }) {
       description={copy.description}
       actions={<><a href="#founder-directory" className={heroPrimary}>{ar ? 'تصفّح المؤسسين' : 'Browse founders'}<Arrow size={17} aria-hidden="true" /></a><Link href="/apply" className={heroSecondary}>{ar ? 'قدّم طلب العضوية' : 'Apply for membership'}</Link></>}
     />
+    {editorial.failed && <button className="min-h-12 underline" onClick={editorial.retry}>{ar ? "إعادة تحميل بطاقات المؤسسين" : "Retry loading founder cards"}</button>}
     {collection.error && <div className={`${styles.container} ${styles.availability}`} role="status"><span>{ar ? 'تعذر تحميل ملفات المؤسسين.' : 'Founder profiles are temporarily unavailable.'}</span><button type="button" disabled={collection.loading} onClick={collection.retry}>{ar ? 'إعادة المحاولة' : 'Try again'}</button></div>}
 
     {featured.length > 0 && <section className={`${styles.container} ${styles.section}`} aria-labelledby="featured-founders-title">
@@ -103,7 +111,7 @@ function FounderDirectory({ visitSeed }: { visitSeed: number }) {
         </div>
       </FounderSearchBar>}
       {(searchPending || collection.loading && founders.length === 0) && <p role="status" className="py-8 text-center">{ar ? 'جارٍ تحميل الملفات العامة…' : 'Loading public profiles…'}</p>}
-      <FounderShowcase key={linkedSlug} founders={filtered} showFilters={false} region={region} onRegionChange={changeRegion} visitSeed={visitSeed} allRegions loading={searchPending || Boolean(collection.error) || collection.loading || collection.hasMore} />
+      <FounderShowcase key={linkedSlug} founders={filtered} showFilters={false} region={region} onRegionChange={changeRegion} visitSeed={visitSeed} allRegions loading={searchPending || editorial.loading || Boolean(editorial.failed || collection.error) || collection.loading || collection.hasMore} />
     </section>
 
     <section className="border-t border-[var(--border-soft)] bg-[var(--surface-soft)] px-4 py-14" aria-labelledby="founder-join-title"><div className="mx-auto max-w-3xl text-center"><p className={styles.eyebrow}>{ar ? 'مجتمع من المؤسسين إلى المؤسسين' : 'A FOUNDER-TO-FOUNDER COMMUNITY'}</p><h2 id="founder-join-title">{copy.ctaTitle}</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[var(--text-muted)]">{copy.ctaBody}</p><div className={`${styles.actions} justify-center`}><Link className={styles.primary} href="/apply">{copy.apply}</Link><Link className={styles.secondary} href="/contact">{copy.contact}</Link></div></div></section>
