@@ -4,11 +4,10 @@ The [event page](https://wosool.org/events/eo-riyadh-wow-2026) uses an original 
 
 | Asset | Placement |
 | --- | --- |
-| `frontend/public/events/wow-2026/hero-misk-city-day.jpg` | Full-bleed hero background on the event page (owner-supplied Misk City daytime rendering, 10 December 2026; replaces `hero-misk-city.jpg`) |
-| `frontend/public/events/wow-2026/hero-winter-evening.jpg` | Events index feature, card fallback and Open Graph image |
+| `frontend/public/events/wow-2026/hero-visitor-center.webp` | Owner-supplied 2048 × 1367 WebP for the hero, events feature and first card image (13 December 2026) |
 | `frontend/public/events/wow-2026/dress-winter.jpg` | Shared sprite for four full-body dress-code options |
 
-Both artwork files are locally served JPEGs resized to at most 1600 pixels on the long edge, so no temporary asset hosting URL is required. The hero uses the existing official EO Riyadh logo and text contrast overlays. The avatars retain head-to-toe views with bilingual HTML captions. Original generated artwork is illustrative. No new sponsorship claims are introduced.
+The venue photograph is served locally without re-encoding. The hero uses the existing official EO Riyadh logo and text contrast overlays. The avatars retain head-to-toe views with bilingual HTML captions. Original generated artwork is illustrative. No new sponsorship claims are introduced.
 
 ## Acceptance checks
 

@@ -38,8 +38,8 @@ export function eventArtworkSources({ entry, event: standalone }: ArtworkSubject
   const id = event?.slug ?? entry?.id.replace(/^ecosystem-/, "") ?? ""
   const sources: Artwork[] = []
   const cover = coverSource(event?.imageUrl)
+  if (id === "eo-riyadh-wow-2026") sources.push({ src: "/events/wow-2026/hero-visitor-center.webp", mode: "photo" })
   if (cover) sources.push({ src: cover, mode: "photo" })
-  if (id === "eo-riyadh-wow-2026") sources.push({ src: "/events/wow-2026/hero-winter-evening.jpg", mode: "photo" })
   const curated = Object.prototype.hasOwnProperty.call(eventDestinationArtwork, id) ? eventDestinationArtwork[id] : undefined
   if (curated) sources.push(curated)
   const city = !event?.isVirtual && (cityPhoto(event?.city) ?? cityPhoto(event?.location) ?? cityPhoto(entry?.location?.en) ?? cityPhoto(entry?.location?.ar))

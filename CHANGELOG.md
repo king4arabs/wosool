@@ -1,3 +1,7 @@
+## EO Riyadh venue photograph — 2026-12-13
+
+The event hero, events feature and card now use the supplied [Visitor Center photograph](docs/WOW-EVENT-ARTWORK.md). Source change only. The asset hash matches the upload.
+
 ## WOW event: Musaad Alkadi's title in the short talks — 2026-12-13
 
 - **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the "About EO Riyadh" short talk now shows Musaad Alkadi as "President, EO Riyadh" / "رئيس EO الرياض", without "Partner, Graphene Ventures".
