@@ -45,3 +45,5 @@ Once the production API recovered it returned an empty partner list, which hid t
 ## 13 December 2026
 
 The homepage includes the supplied Misk City logo alongside published partners or the fallback list. Misk Foundation retains its own entry.
+
+The EO Accelerator slider also includes Misk City and links to https://miskcity.sa/ independently of Misk Foundation.

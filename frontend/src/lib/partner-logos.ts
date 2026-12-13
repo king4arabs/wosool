@@ -23,8 +23,13 @@ const cipherVentures: PartnerLogo = { id: 'cipher-ventures', name_ar: 'سايف�
 const rdia: PartnerLogo = { id: 'rdia', name_ar: 'هيئة تنمية البحث والتطوير والابتكار', name_en: 'Research, Development and Innovation Authority', website: 'https://www.rdia.gov.sa/', logo_path: '/partners/rdia.svg' }
 export const monshaatPartnerLogo: PartnerLogo = { id: 'monshaat', name_ar: 'منشآت', name_en: 'Monsha’at', website: 'https://www.monshaat.gov.sa/en', logo_path: '/partner-ecosystem/monshaat-official.png' }
 
+const miskCity: PartnerLogo = {
+  id: 'misk-city', name_ar: 'مدينة محمد بن سلمان غير الربحية', name_en: 'Mohammed Bin Salman Nonprofit City',
+  website: 'https://miskcity.sa/', logo_path: '/events/wow-2026/partners/misk-city.webp',
+}
+
 export const communityPartnerLogos = [eo, garage, misk, code, cipherVentures, rdia]
-export const acceleratorPartnerLogos = [eo, garage, misk, code, lamarka, humain, cipherVentures, rdia, monshaatPartnerLogo]
+export const acceleratorPartnerLogos = [eo, garage, misk, miskCity, code, lamarka, humain, cipherVentures, rdia, monshaatPartnerLogo]
 
 /** Keep the owner's Monsha’at placement alongside the published EOA partners. */
 export function acceleratorPartnersToDisplay(published?: PartnerLogo[] | null): PartnerLogo[] {
@@ -53,11 +58,6 @@ export function uniquePartnerLogos(partners: PartnerLogo[], includeEo = false): 
 /** Published partners when there are any; otherwise the owner's display list, so the strip is never empty. */
 export function partnersToDisplay(published: PartnerLogo[] | null | undefined, fallback: PartnerLogo[]): PartnerLogo[] {
   return published && published.some(partner => partner.logo_path) ? published : fallback
-}
-
-const miskCity: PartnerLogo = {
-  id: 'misk-city', name_ar: 'مدينة محمد بن سلمان غير الربحية', name_en: 'Mohammed Bin Salman Nonprofit City',
-  website: 'https://miskcity.sa/', logo_path: '/events/wow-2026/partners/misk-city.webp',
 }
 
 export function homePartnerLogos(published: PartnerLogo[] | null): PartnerLogo[] {
