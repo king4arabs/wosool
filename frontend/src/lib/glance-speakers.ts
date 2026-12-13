@@ -91,11 +91,11 @@ export const glanceShortTalks: GlanceShortTalk[] = [
 export const glanceHostPartner = {
   nameEn: "Misk City",
   nameAr: "مدينة مسك",
-  roleEn: "Host Sponsor",
+  roleEn: "Hosting Partner",
   roleAr: "الشريك المستضيف",
-  logo: "/events/wow-2026/partners/misk-city-full.png",
-  logoWidth: 458,
-  logoHeight: 110,
+  logo: "/events/wow-2026/partners/misk-city.webp",
+  logoWidth: 492,
+  logoHeight: 142,
   logoAltEn: "Mohammed Bin Salman Nonprofit City (Misk City) logo",
   logoAltAr: "شعار مدينة محمد بن سلمان غير الربحية (مدينة مسك)",
 }

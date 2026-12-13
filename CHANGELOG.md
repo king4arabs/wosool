@@ -1,3 +1,7 @@
+## EO Riyadh hosting partner — 2026-12-13
+
+Removed the repeated city name above the bilingual logo and updated both [event logo placements](docs/WOW-EVENT-ARTWORK.md) to use the supplied WebP.
+
 ## EO Riyadh directions — 2026-12-13
 
 Updated the map, QR code, calendar and registration email. The database migration replaces only the previous published URL. The rendered QR decoded to the supplied link.

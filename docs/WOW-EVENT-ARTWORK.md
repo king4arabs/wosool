@@ -79,7 +79,7 @@ The organizer moved the event to **Almashtal, Riyadh** (المشتل، الري�
 
 The owner moved the event to **Misk City, Riyadh** (مدينة مسك، الرياض; Mohammed Bin Salman Nonprofit City), superseding Almashtal above. Date, hours, agenda, dress code and artwork are unchanged. Directions: <https://maps.app.goo.gl/ehQBpNZwBrGZ62Ln7> (also encoded in `location.svg`).
 
-- `partners/misk-city.png` is the owner-supplied Mohammed Bin Salman Nonprofit City logo with its white background removed, cropped and scaled to 340×88. It replaces the Riyadh Golf Club logo in the roster; `riyadh-golf-club.png` is kept unused until the production roster no longer references it.
+- `partners/misk-city.webp` is the supplied transparent 492 × 142 logo used for Hosting Partner and the partner carousel. The carousel also resolves the previous PNG URL to this asset.
 - Migration `2026_12_08_150000_move_wow_event_to_misk_city.php` changes venue fields only where the Almashtal values are still present and swaps the roster entry in place. The ICS sequence is 7.
 - The Luma listing must be updated by the organizer. The hero background changed the same day; see [Misk City hero background](#misk-city-hero-background--8-december-2026).
 

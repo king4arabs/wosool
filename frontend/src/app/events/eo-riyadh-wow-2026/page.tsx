@@ -69,7 +69,6 @@ export default function WowEventPage() {
   <ul className="mx-auto mt-5 grid max-w-3xl gap-3 sm:grid-cols-2">{thanks.map(t=><li key={t.nameEn} className="flex min-w-0 items-center gap-4 rounded-2xl border border-[#d9b36a] bg-white px-4 py-4 text-start shadow-sm"><Image src={t.image} width={88} height={88} unoptimized alt={ar?t.nameAr:t.nameEn} className="h-[5.5rem] w-[5.5rem] shrink-0 rounded-full object-cover ring-2 ring-[#d9b36a]"/><div className="min-w-0"><p className="break-words text-lg font-extrabold leading-snug text-[#2b1f06]">{ar?t.nameAr:t.nameEn}</p><p className="mt-1 text-sm leading-5 text-[#5a4516]">{ar?t.roleAr:t.roleEn}</p></div></li>)}</ul>
   <div className="mx-auto mt-6 max-w-3xl rounded-3xl border-2 border-[#d9b36a] bg-white px-5 py-6 shadow-md sm:px-8 sm:py-8">
    <p className="text-xs font-bold uppercase tracking-wide text-[#6b4a0f]">{ar?host.roleAr:host.roleEn}</p>
-   <p className="mt-1 text-xl font-extrabold text-[#2b1f06] sm:text-2xl">{ar?host.nameAr:host.nameEn}</p>
    <Image src={host.logo} width={host.logoWidth} height={host.logoHeight} unoptimized alt={ar?host.logoAltAr:host.logoAltEn} className="mx-auto mt-4 h-auto w-full max-w-[26rem]"/>
   </div>
  </div></section>

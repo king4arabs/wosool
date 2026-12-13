@@ -12,11 +12,13 @@ const reviewedPaths = new Set([
  ...acceleratorPartnerLogos.flatMap(p => p.logo_path ? [p.logo_path] : []),
  "/events/wow-2026/partners/picnic.png",
  "/events/wow-2026/partners/axn-events.png",
- "/events/wow-2026/partners/misk-city.png",
+ "/events/wow-2026/partners/misk-city.webp",
 ])
 
 function reviewedEventLogo(url: string): string | undefined {
  const source = brandLogoSource(url.startsWith("https://wosool.org/") ? url.slice("https://wosool.org".length) : url)
+ // Existing event records still reference the previous city artwork.
+ if (source === "/events/wow-2026/partners/misk-city.png") return "/events/wow-2026/partners/misk-city.webp"
  return source && reviewedPaths.has(source) ? source : undefined
 }
 
