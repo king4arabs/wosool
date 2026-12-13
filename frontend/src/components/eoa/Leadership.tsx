@@ -40,8 +40,8 @@ const programLeaders = [
     name: ['بشاير عبدالله', 'Bashaier Abdullah'],
     role: ['قائدة مكتب إدارة مشاريع مسرّعة EO الرياض', 'EOA Riyadh PMO Leader'],
     detail: ['مديرة فرع EO الرياض', 'EO Riyadh Chapter Manager'],
-    image: '/wosool/leadership/bashaier-abdullah.png',
-    imageSize: 447,
+    image: '/wosool/leadership/bashaier-abdullah-eo.webp',
+    imageSize: 300,
     links: [
       { href: '/eoa/contact', label: ['تواصل مع الفريق', 'Contact the team'] },
       { href: 'https://sa.linkedin.com/in/bashaier-abdullah-685190283', label: ['LinkedIn', 'LinkedIn'] },
@@ -63,7 +63,7 @@ export function EoaLeadership({ program, ar }: { program: EoaProgram | null; ar:
       <div className={styles.leaders} data-program-leaders>
         {programLeaders.map(leader => <article className={styles.leader} key={leader.id} aria-labelledby={`${leader.id}-name`}>
           <div className={styles.leaderPortrait}>
-            <Image src={leader.image} alt={leader.id === 'bashaier-abdullah' ? (ar ? 'شعار بشاير عبدالله' : 'Bashaier Abdullah monogram') : leader.name[language]} width={leader.imageSize} height={leader.imageSize} sizes="160px" />
+            <Image src={leader.image} unoptimized={leader.id === 'bashaier-abdullah'} alt={leader.id === 'bashaier-abdullah' ? (ar ? 'شعار منظمة رواد الأعمال EO' : 'Entrepreneurs’ Organization logo') : leader.name[language]} width={leader.imageSize} height={leader.imageSize} sizes="160px" />
           </div>
           <p className={styles.leaderRole}>{leader.role[language]}</p>
           <h2 id={`${leader.id}-name`}><bdi>{leader.name[language]}</bdi></h2>
