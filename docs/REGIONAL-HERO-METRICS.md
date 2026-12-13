@@ -1,6 +1,10 @@
 # Regional hero indicators
 
-## Current review
+## World founders — 13 December 2026
+
+[UrFU research using Crunchbase data](https://expert-ural.com/download-block-file663.pdf#page=11) reports about one million founders for roughly 350,000 startups founded globally in 2011–2020. Display the approximate count with the cohort years. It does not measure all founders active today. The adjacent GSER company count covers a different population.
+
+## Previous review
 
 See [1 December 2026 evidence and verification](research/REGIONAL-METRICS-2026-12-01.md) for the current values and gaps. It supersedes the snapshot below, including the now-sourced MENA listed-company sales benchmark.
 

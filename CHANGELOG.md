@@ -1,3 +1,7 @@
+## World founders — 13 December 2026
+
+Added the approximate [worldwide founder cohort](docs/REGIONAL-HERO-METRICS.md) with founding years and source in English and Arabic.
+
 ## EO Accelerator partners — 2026-12-13
 
 Added the supplied bilingual Misk City logo to the [Accelerator carousel](docs/PARTNER-CAROUSEL-2026-10-11.md).
