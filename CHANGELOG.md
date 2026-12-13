@@ -1,3 +1,7 @@
+## WOW event: Musaad Alkadi's title in the short talks — 2026-12-13
+
+- **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the "About EO Riyadh" short talk now shows Musaad Alkadi as "President, EO Riyadh" / "رئيس EO الرياض", without "Partner, Graphene Ventures".
+- **Scope:** `frontend/src/lib/glance-speakers.ts` only.
 ## Opportunities page: one-line introduction — 2026-12-12
 
 - **Owner request:** on the [opportunities page](https://wosool.org/opportunities), replace the long introduction that named STV, Impact46, RAED, Merak, Monsha'at Mazaya, NTDP, AWS and Google Cloud with one short line.
