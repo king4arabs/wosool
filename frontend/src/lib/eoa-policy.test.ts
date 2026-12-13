@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { eoaIntakeAction, eoaPolicy, eoaDeliveryStage } from './eoa-policy'
+import { eoaApplyAccountCard, eoaIntakeAction, eoaPolicy, eoaDeliveryStage } from './eoa-policy'
 import { eoaGlobalSessions, registrationOpen } from './eoa-calendar'
 import { eoaFaqs } from './eoa-editorial'
 import { eligibility } from './eoa'
@@ -57,4 +57,17 @@ test('published legacy fees and six-month completion cannot override current pol
   assert.equal(eligibility(1000000, 'USD', true, 'funding'), 'review')
   assert.equal(eoaAdminTab('finance', { lead: false }, true), 'overview')
   assert.equal(eoaAdminTab('finance', { lead: true }, true), 'finance')
+})
+test('the signed-out apply card only invites an account when registration is open', () => {
+  for (const ar of [true, false]) {
+    const closed = eoaApplyAccountCard({ registration_open: false, data_collection_open: false }, ar)
+    assert.equal(closed.href, '/eoa/contact')
+    assert.doesNotMatch(closed.body, /Create an account|أنشئ حساباً/)
+    assert.equal(eoaApplyAccountCard(null, ar).href, '/eoa/contact')
+    const open = eoaApplyAccountCard({ registration_open: true, data_collection_open: false }, ar)
+    assert.equal(open.href, '/eoa/account')
+    assert.match(open.body, ar ? /أنشئ حساباً/ : /Create an account/)
+    // Older API responses without registration_open fall back to data collection.
+    assert.equal(eoaApplyAccountCard({ data_collection_open: true }, ar).href, '/eoa/account')
+  }
 })

@@ -13,7 +13,7 @@
 
 Wosool is an Arabic/English founders platform connecting Saudi Arabia, the GCC, MENA and the world. It brings founder and company profiles, events, news, introductions and community services together, with a dedicated EO Riyadh Accelerator experience.
 
-**Project version:** 0.6.0 (root package and [version register](VERSION.md)). **Documentation revision:** 5 December 2026. Source versions, CI and serving deployment revisions are separate.
+**Project version:** 0.6.0 (root package and [version register](VERSION.md)). **Documentation revision:** 13 December 2026. Source versions, CI and serving deployment revisions are separate.
 
 ## Platform
 
@@ -30,6 +30,8 @@ Account identity, community membership, Accelerator admission, event attendance 
 
 ## Updates and release status
 
+- [13 December CI and database-gate integration](docs/verification/CI-RECOVERY-INTEGRATION-2026-12-13.md): current `main` plus the bounded browser/journey repairs, audited Composer lock, route-bound Feature Map evidence and synthetic database-assurance gate. This is source-only acceptance evidence; hosted CI, independent evaluation/review, deployment and production data remain separate.
+- Database access-boundary checks now have a dedicated `composer test:database-assurance` command and required PHP 8.3–8.5 CI step using synthetic fixtures only. It does not grant production access, run a live migration or establish backup/restore evidence; see [database assurance](docs/verification/DATABASE-ASSURANCE-2026-11-28.md).
 - [Changelog](CHANGELOG.md): chronological record of changes and verification evidence.
 - [Version register](VERSION.md): project release numbering and policy.
 - [Roadmap](ROADMAP.md): priorities and work not yet completed.
@@ -42,6 +44,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 - [Owner founder list review, UAE and Gulf rows](docs/research/FOUNDER-LIST-REVIEW-2026-12-11.md): 27 founders added, 8 held, and the rows not confirmed or not yet checked.
 - [Owner sector list review](docs/research/FOUNDER-LIST-REVIEW-2026-12-11B.md): 19 founders added, and the supplied names that differ from the sources.
 - [Founder research, Saudi companies not yet listed](docs/research/FOUNDER-RESEARCH-2026-12-11C.md): 11 founders added and the companies still to research.
+- [Backend dependency security candidate](docs/verification/BACKEND-DEPENDENCIES-2026-12-11.md): bounded Composer lock update for the 20 advisories blocking PHP 8.3–8.5 CI.
 - [Documentation update standard](docs/DOCUMENTATION-STANDARD.md): requirements for every material change.
 
 Use the linked records for dated figures and release evidence. Source catalog totals are not member counts or proof of production imports. Do not infer production deployment from a commit, merge or successful CI run.
@@ -49,6 +52,8 @@ Use the linked records for dated figures and release evidence. Source catalog to
 The EOA browser gate validates each organization card by its stable public result: loaded artwork, framed reviewed artwork, or a readable organization-name fallback. Pending, broken and empty logo spaces remain failures; one isolated fixture deliberately rejects a local logo so the fallback path cannot regress silently.
 
 The standalone frontend artifact gate also starts the production build and requires `/api/openapi.json` to serve OpenAPI 3.1.0 contract 1.9.0 with all ten public GET operation IDs. This protects the deployable artifact; it does not prove that Hostinger activated it. The 5 December production check still receives HTTP 404 from the live OpenAPI URL and reports no serving revisions.
+
+The backend security candidate updates only the Composer lock for Laravel, Guzzle and its two direct protocol dependencies, CommonMark, Carbon, Carbon's required time polyfill and the Pint development tool. First integrated hosted run 1096 exposed Pint 1.32.1's newer arbitrary-file-write advisory; the follow-up locks the signed immutable 1.32.3 release. The refreshed native PHP 8.3, 8.4 and 8.5 audit and full hosted matrix remain required before merge. No application code, schema, production data or hosting configuration changes in that dependency candidate.
 
 ## Architecture
 
@@ -120,7 +125,7 @@ Run these commands from the repository root:
 | `npm run type-check` | Validate TypeScript |
 | `npm test` | Run frontend and backend tests |
 | `npm run content:check` | Validate source catalogs and snapshot consistency |
-| `npm run content:test` | Check catalog parity and Feature Map drift, including mapped web-journey steps and selectors |
+| `npm run content:test` | Check catalog parity and Feature Map drift, including owning routes, feature-scoped selector sources, ordered bilingual names and critical role/name pairs |
 | `npm run verify` | Run the complete verification pipeline, including builds |
 | `npm run smoke:production` | Check live website/API health and critical route availability |
 
