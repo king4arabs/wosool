@@ -275,6 +275,14 @@ try {
           // WebKit can reserve scrollbar space inside the requested viewport.
           // Assert against the CSS viewport that actually selects the layout.
           const viewport = await page.evaluate(() => ({ width: innerWidth, threeColumns: matchMedia('(min-width: 761px)').matches }))
+          const roles = page.locator('#eoa-board:visible article[data-role]')
+          await assertRows(roles)
+          const positions = await roles.evaluateAll(cards => cards.map(card =>
+            ['h3', 'strong', 'p'].map(selector => card.querySelector(selector).getBoundingClientRect().top)))
+          assert.equal(positions.length, 3)
+          if (viewport.threeColumns) {
+            assert.ok(positions.every(row => row.every((top, i) => Math.abs(top - positions[0][i]) < 2)), 'Board text rows align across role cards')
+          }
           assert.equal(boxes.every(box => Math.abs(box.top - boxes[0].top) < 2), viewport.threeColumns, `Leadership shares one desktop row and stacks on small screens: ${JSON.stringify({ viewport, boxes })}`)
           for (const image of await cards.locator('img').all()) {
             await image.scrollIntoViewIfNeeded()

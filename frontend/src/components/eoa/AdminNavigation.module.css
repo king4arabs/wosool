@@ -17,3 +17,16 @@
 .navigation :is(a,button,summary,input):focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 @media(max-width:900px) { .groups { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:480px) { .groups { grid-template-columns: minmax(0,1fr); } .content { padding-inline: 16px; } }
+
+.groups section { min-width: 0; padding: 14px; border-radius: 14px; border-block-start: 3px solid var(--tone,#254cc0); background: var(--surface-soft); }
+.groups section[data-group=readiness] { --tone: #007266; }
+.groups section[data-group=partners] { --tone: #92265f; }
+.groups section[data-group=accounts] { --tone: #985000; }
+.groups section h2 { color: var(--text-strong); font-size: .96rem; }
+.groups section button { min-height: 44px; overflow-wrap: anywhere; }
+.navigation .search:focus-within { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .navigation .quickLinks { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .navigation .quickLinks > * { overflow-wrap: anywhere; padding: .65rem; }
+  .navigation .quickLinks > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

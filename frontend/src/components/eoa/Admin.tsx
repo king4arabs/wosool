@@ -1,4 +1,5 @@
 'use client'
+import { SectionIntro } from './SectionIntro'
 import { Suspense, useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { eoaAdminTab } from '@/lib/eoa-admin-navigation'
@@ -193,6 +194,8 @@ function AdminSession() {
   if (!user || !user.email_verified_at)
     return (
       <div className="eoa-container eoa-section">
+        <SectionIntro page="admin" ar={ar} title={ar ? 'إدارة البرنامج' : 'Program administration'} />
+        <p>{ar ? 'يتطلب الدخول بريدًا موثقًا وصلاحية ضمن فريق البرنامج.' : 'Use a verified account with program team access.'}</p>
         <Link className="eoa-btn" href="/eoa/account?mode=login&redirect=%2Feoa%2Fadmin">
           {ar ? 'ادخل بحساب موثق' : 'Sign in with a verified account'}
         </Link>
@@ -201,10 +204,7 @@ function AdminSession() {
   return (
     <section className="eoa-section admin-workspace">
       <div className="eoa-container">
-        <div className="eoa-page-heading">
-          <span className="eoa-eyebrow">EOA / OPERATIONS</span>
-          <h1>{ar ? 'مساحة إدارة البرنامج' : 'Program administration'}</h1>
-        </div>
+        <SectionIntro page="admin" ar={ar} title={ar ? 'مساحة إدارة البرنامج' : 'Program administration'} />
         {loading && <Notice>{ar ? 'جارٍ تحميل بيانات الإدارة…' : 'Loading administration data…'}</Notice>}
         {error && <Notice error>{error} <button type="button" className="eoa-text-link" disabled={loading || busy} onClick={() => {
           setSelected(null)

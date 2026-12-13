@@ -1,0 +1,30 @@
+.intro {
+  --tone: #254cc0;
+  --pale: #eaf0ff;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 26px);
+  padding: clamp(22px, 3vw, 38px);
+  margin-block-end: clamp(22px, 3vw, 36px);
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--tone) 18%, white);
+  background: linear-gradient(118deg, var(--pale), #fff 120%);
+}
+.intro[data-tone=teal] { --tone: #006b61; --pale: #dcf7ef; }
+.intro[data-tone=berry] { --tone: #92265f; --pale: #ffeaf4; }
+.icon { flex: none; width: 62px; height: 62px; display: grid; place-items: center; border-radius: 18px; background: var(--tone); color: white; }
+.copy { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.label { display: inline-block; font-size: 11px; line-height: 1.5; font-weight: 800; letter-spacing: .075em; color: var(--tone); }
+.intro .copy h1 { font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.32; letter-spacing: normal; margin: .25rem 0 .45rem; color: #121639; }
+.intro .copy p { color: #37415d; font-size: 1rem; line-height: 1.65; margin: 0; max-width: 68ch; }
+.intro .action { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 18px; min-height: 48px; border-radius: 12px; font-size: .92rem; color: white; background: var(--tone); font-weight: 700; text-decoration: none; }
+.action:hover { filter: brightness(.9); }
+.action:focus-visible { outline: 3px solid var(--tone); outline-offset: 4px; }
+@media(max-width: 840px) {
+  .intro { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; padding: 20px; }
+  .icon { height: 42px; width: 42px; border-radius: 12px; }
+  .icon svg { width: 23px; }
+  .copy { display: contents; }
+  .intro .copy :is(h1,p), .action { grid-column: 1 / -1; }
+  .intro .copy h1 { margin: 0; }
+}

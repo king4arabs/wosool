@@ -1,3 +1,7 @@
+## Accelerator pages and board — 13 December 2026
+
+[EO Accelerator](docs/EOA.md) adds bilingual page guidance, color-coded board roles, mobile session layouts and clearer navigation for participants and administrators.
+
 ## Compact Accelerator FAQ — 13 December 2026
 
 The [Accelerator landing page](docs/EOA.md) now shows five questions initially with bilingual search, a topic selector and access to the full list.

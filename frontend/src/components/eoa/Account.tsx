@@ -1,4 +1,5 @@
 'use client'
+import { SectionIntro } from './SectionIntro'
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -135,34 +136,23 @@ function AccountSession({ initialMode, redirectTo }: { initialMode: 'login' | 'r
       </div>
     )
   return (
-    <section className="eoa-section">
+    <section className="eoa-section" data-eoa-page="account">
       <div className="eoa-container">
-        <div className="eoa-page-heading">
-          <span className="eoa-eyebrow">
-            {ar ? 'رحلتك نحو النمو' : 'YOUR GROWTH JOURNEY'}
-          </span>
-          <h1>
-            {user
-              ? ar
-                ? `مرحباً، ${user.name}`
-                : `Welcome, ${user.name}`
-              : ar
-                ? 'حساب EO Accelerator'
-                : 'Your EO Accelerator account'}
-          </h1>
-        </div>
+        <SectionIntro page="account" ar={ar} title={user
+          ? (ar ? `مرحبًا، ${user.name}` : `Welcome, ${user.name}`)
+          : (ar ? 'حساب مسرّعة EO' : 'Your EO Accelerator account')} />
         {error && <Notice error>{error}</Notice>}
         {notice && <Notice>{notice}</Notice>}
         {!user ? (
           <div className="eoa-two-grid">
             <div>
               <h2>
-                {ar ? 'خطوتك الأولى تبدأ هنا.' : 'Your next step starts here.'}
+                {ar ? 'من التحقق إلى الانضمام' : 'From verification to enrollment'}
               </h2>
               <p>
                 {ar
-                  ? 'أنشئ حسابك، وثّق بريدك، واحفظ طلبك حتى يصبح جاهزاً للمراجعة. تبقى معلومات شركتك المالية خاصة.'
-                  : 'Create an account, verify your email and save your application until it is ready for review. Your company’s financial information stays private.'}
+                  ? 'إذا كان لديك حساب، سجّل الدخول لاستكمال طلبك. عند فتح التسجيل، يمكنك إنشاء حساب وتأكيد بريدك قبل إرسال الطلب للمراجعة.'
+                  : 'Already have an account? Sign in to resume your application. When registration is open, new applicants can create an account and verify their email before submitting.'}
               </p>
               <ol className="eoa-numbered">
                 <li>{ar ? 'حساب موثق' : 'Verified account'}</li>
@@ -176,6 +166,7 @@ function AccountSession({ initialMode, redirectTo }: { initialMode: 'login' | 'r
                 {(['register', 'login'] as const).map((m) => (
                   <button
                     key={m}
+                    aria-pressed={mode === m}
                     type="button"
                     className={mode === m ? 'active' : ''}
                     onClick={() => {

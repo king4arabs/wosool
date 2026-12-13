@@ -191,3 +191,9 @@ The browser checks in frontend/scripts/check-faq-experience.mjs cover the sectio
 ## Compact landing FAQ, 13 December 2026
 
 The landing FAQ now shows five questions initially. Search and topic filtering cover all questions, and a disclosure button reveals the rest. One answer opens at a time. Direct links beyond the first five reveal their target. The dedicated /eoa/faq page retains the full explorer. This replaces the previous landing page shortcut cards. The production build, targeted lint and 554 frontend tests passed. No intake, fee or database changes. Revert the frontend commit to roll back.
+
+## Accelerator page design and board roles, 13 December 2026
+
+About, Program, Eligibility, Perks, Learning and Alumni use bilingual introductions with a next step for each page. The calendar stacks labeled fields on smaller screens. The leadership page uses three aligned role cards with distinct icons and colors, preserving the live roster and pending appointment text. Account and admin entry screens share the same visual hierarchy. The admin menu resets search and restores focus after a selection. Existing authentication, administrator capabilities, enrollment gates, fees and API contracts remain unchanged.
+
+The responsive leadership check covers equal card sizes and aligned titles, names and descriptions in both languages. Local Chromium was unavailable. Check the member and administrative views with authorized sessions. Revert this frontend change to roll back.

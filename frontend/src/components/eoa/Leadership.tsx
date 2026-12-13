@@ -55,6 +55,7 @@ export function EoaLeadership({ program, ar }: { program: EoaProgram | null; ar:
   return <div className={styles.page}>
     <nav className={styles.jumpLinks} aria-label={ar ? 'أقسام القيادة' : 'Leadership sections'}>
       <a href="#program-lead">{ar ? 'قائد البرنامج' : 'Program lead'}</a>
+      <a href="#eoa-board">{ar ? 'مجلس المسرّعة' : 'Accelerator board'}</a>
       {board.length > 0 && <a href="#board">{ar ? 'مجلس الإدارة' : 'Board members'}</a>}
       <a href="#operator">{ar ? 'الشريك المشغّل' : 'Operating partner'}</a>
     </nav>

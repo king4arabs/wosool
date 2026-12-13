@@ -1,0 +1,37 @@
+.board { margin-block: clamp(2rem, 5vw, 4.5rem); min-width: 0; }
+.board > h2 { margin: 0 auto .6rem; text-align: center; text-wrap: balance; font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.35; }
+.board > p { margin: 0 auto 1.5rem; max-width: 68ch; text-align: center; text-wrap: balance; font-size: 1rem; line-height: 1.7; color: var(--text-muted); }
+.roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(.9rem, 2vw, 1.5rem);
+  row-gap: .85rem;
+}
+.role {
+  --accent: #254cc0;
+  --tint: #eaf0ff;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  padding: clamp(1.1rem, 2vw, 1.65rem);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, white);
+  border-block-start: 4px solid var(--accent);
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--tint), #fff 85%);
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.role[data-role="learning"] { --accent: #007266; --tint: #dff8f2; }
+.role[data-role="membership"] { --accent: #92265f; --tint: #ffebf4; }
+.icon { display: grid; place-items: center; width: 46px; height: 46px; color: white; background: var(--accent); border-radius: 14px; }
+.role h3 { margin: 0; font-size: clamp(1.06rem, 1.5vw, 1.28rem); line-height: 1.45; font-weight: 800; color: var(--accent); text-wrap: balance; }
+.role strong { display: block; font-size: 1.05rem; line-height: 1.55; color: #121639; }
+.role strong[data-pending="true"] { font-size: .93rem; font-weight: 600; color: #464966; }
+.role p { margin: 0; padding-block-start: .85rem; border-block-start: 1px solid color-mix(in srgb, var(--accent) 18%, white); font-size: .95rem; line-height: 1.7; color: #383e59; }
+@media (max-width: 760px) {
+  .roles { grid-template-columns: minmax(0, 1fr); }
+  .role { grid-row: auto; grid-template-rows: auto; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: .65rem .8rem; }
+  .role strong, .role p { grid-column: 1 / -1; }
+  .icon { width: 40px; height: 40px; border-radius: 12px; }
+}

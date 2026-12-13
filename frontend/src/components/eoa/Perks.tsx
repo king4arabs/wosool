@@ -46,13 +46,15 @@ export function EoaPerks() {
   }, [isLoading, user])
 
   return <section aria-labelledby="eoa-perks-title">
-    <p className="eoa-lead">{ar
-      ? 'تختلف عروض الشركاء حسب الدفعة.'
-      : 'Partner offers vary by cohort.'}</p>
-    <div className="eoa-card eoa-space"><h2>{ar?'ما تتضمنه المشاركة':'Included in participation'}</h2><p>{ar?'أيام تعلم ربع سنوية، ومجموعات المسرّعة الشهرية، وأدوات تحديد الأهداف ومتابعتها، وفرص EO المتاحة لدفعتك. تختلف العروض الإضافية للشركاء عن هذه الخدمات الأساسية.':'Quarterly Learning Days, monthly accountability groups, goal-setting and tracking tools, and EO opportunities available to your cohort. Additional partner offers are separate from these core services.'}</p></div>
-    <h2 id="eoa-perks-title">{ar ? 'عروض الشركاء المعتمدة' : 'Approved partner perks'}</h2>
+    <h2>{ar ? 'ما تتضمنه المشاركة' : 'Included in participation'}</h2>
+    <ul className="eoa-inclusions" role="list">
+      {(ar ? ['أيام تعلّم ربع سنوية', 'لقاءات شهرية مع المجموعة', 'أدوات تحديد الأهداف ومتابعتها', 'فرص EO المتاحة لدفعتك']
+        : ['Quarterly Learning Days', 'Monthly accountability groups', 'Goal setting and tracking tools', 'EO opportunities for your cohort']
+      ).map(item => <li key={item}>{item}</li>)}
+    </ul>
+    <h2 id="eoa-perks-title" tabIndex={-1}>{ar ? 'عروض الشركاء المعتمدة' : 'Approved partner perks'}</h2>
     {(isLoading || (user && (loadedFor !== user.id || state === 'loading'))) && <Notice>{ar ? 'جارٍ تحميل المزايا…' : 'Loading perks…'}</Notice>}
-    {!isLoading && !user && <div className="eoa-card"><p>{ar ? 'سجّل الدخول للاطلاع على المزايا بعد اعتماد مشاركتك.' : 'Sign in to view perks once your participation is approved.'}</p><Link className="eoa-btn" href="/eoa/account?mode=login&redirect=%2Feoa%2Fperks">{ar ? 'تسجيل الدخول أو إنشاء حساب' : 'Sign in or create an account'}</Link></div>}
+    {!isLoading && !user && <div className="eoa-card"><p>{ar ? 'بعد اعتماد مشاركتك وإتمام التسجيل، سجّل الدخول للاطلاع على العروض المتاحة وشروط كل شريك.' : 'Approved, enrolled participants can sign in to see available offers and check each partner’s terms.'}</p><Link className="eoa-btn" href="/eoa/account?mode=login&redirect=%2Feoa%2Fperks">{ar ? 'تسجيل الدخول أو إنشاء حساب' : 'Sign in or create an account'}</Link></div>}
     {state === 'restricted' && user && loadedFor === user.id && <Notice>{ar ? 'هذه العروض متاحة فقط للمشاركين المعتمدين والمسجلين في البرنامج.' : 'These offers are available only to approved, enrolled participants.'}</Notice>}
     {state === 'error' && user && loadedFor === user.id && <Notice error>{ar ? 'تعذر تحميل المزايا.' : 'Perks could not load.'} <button type="button" className="eoa-text-link" onClick={() => load(user.id)}>{ar ? 'إعادة المحاولة' : 'Try again'}</button></Notice>}
     {state === 'ready' && user && loadedFor === user.id && (!perks.length

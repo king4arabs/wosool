@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useLocale } from '@/lib/locale'
-import { eoaPolicy } from '@/lib/eoa-policy'
+import { eoaPolicy, eoaIntakeAction } from '@/lib/eoa-policy'
 import { eligibility } from '@/lib/eoa'
 import { Field, Notice, useEoaProgram } from './Shared'
 import styles from './PublicDetails.module.css'
@@ -10,6 +10,7 @@ export function Eligibility() {
   const { locale } = useLocale()
   const ar = locale === 'ar'
   const { program, failed, retry } = useEoaProgram()
+  const intake = eoaIntakeAction(program?.applications_open, ar)
   const [amount, setAmount] = useState('')
   const [currency, setCurrency] = useState('USD')
   const [owner, setOwner] = useState(false)
@@ -57,6 +58,7 @@ export function Eligibility() {
         </div>
       </div>
       <form
+        id="eligibility-assessment" tabIndex={-1}
         className={`eoa-card ${styles.assessment}`}
         aria-labelledby="eligibility-assessment-title"
         onSubmit={(e) => {
@@ -67,6 +69,7 @@ export function Eligibility() {
         }}
       >
         <h2 id="eligibility-assessment-title">{ar ? 'تقييم أولي للأهلية' : 'Eligibility self-assessment'}</h2>
+        <p>{ar ? 'اختر أساس التقييم والعملة المطابقة للمبلغ. يُحسب التقدير هنا دون إرسال بياناتك.' : 'Choose the basis and currency that match your figures. This estimate runs on your device.'}</p>
         <Field label={ar?'أساس التقييم':'Eligibility basis'}><select value={basis} onChange={e=>{setBasis(e.target.value);setResult('')}}><option value="revenue">{ar?'الإيرادات السنوية':'Annual gross revenue'}</option><option value="funding">{ar?'تمويل خاص لشركة مدعومة استثمارياً':'Privately raised funds — venture-backed business'}</option></select></Field><div className={styles.fields}>
           <Field label={basis === 'funding' ? (ar?'التمويل الخاص المحصل':'Privately raised funds') : (ar ? 'الإيراد السنوي الإجمالي' : 'Gross annual revenue')}>
             <input
@@ -127,8 +130,8 @@ export function Eligibility() {
           <button className="eoa-btn" type="submit">
             {ar ? 'تحقق من الأهلية' : 'Check eligibility'}
           </button>
-          <Link className="eoa-btn eoa-btn-outline" href="/eoa/apply">
-            {ar ? 'جهز طلبك' : 'Prepare your application'} ↗
+          <Link className="eoa-btn eoa-btn-outline" href={intake.href}>
+            {intake.label} ↗
           </Link>
         </div>
         {result && <Notice>{messages[result]}</Notice>}

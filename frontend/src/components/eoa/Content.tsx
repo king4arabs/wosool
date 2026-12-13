@@ -1,4 +1,6 @@
 'use client'
+import { SectionIntro } from './SectionIntro'
+import { eoaIntakeAction } from '@/lib/eoa-policy'
 import Link from 'next/link'
 import { useEffect } from 'react'
 import { useLocale } from '@/lib/locale'
@@ -36,30 +38,42 @@ export function EoaContent({ section }: { section: string }) {
   const { locale } = useLocale()
   const ar = locale === 'ar'
   const { program } = useEoaProgram()
+  const guided = ['about', 'program', 'eligibility', 'perks', 'learning', 'alumni'].includes(section)
+  const intake = eoaIntakeAction(program?.applications_open, ar)
   useEffect(() => { document.title = `EO Riyadh Accelerator — ${titles[section]?.[ar ? 0 : 1] ?? ''}` }, [ar, section])
 
   return (
-    <section className={`eoa-section ${section === 'faq' ? styles.faqPage : ''}`}>
+    <section data-eoa-page={guided ? section : undefined} className={`eoa-section ${section === 'faq' ? styles.faqPage : ''}`}>
       <div className="eoa-container">
+        {guided ? <SectionIntro page={section} title={titles[section][ar ? 0 : 1]} ar={ar} /> :
         <header className={`eoa-page-heading ${section === 'faq' ? 'mx-auto text-center' : ''}`}>
           <span className="eoa-eyebrow">EO RIYADH ACCELERATOR</span>
           <h1>{titles[section]?.[ar ? 0 : 1]}</h1>
           {section === 'faq' && <p>{ar ? 'إجابات واضحة عن الأهلية، والتقديم، وتجربة التعلم، وما بعد التخرج.' : 'Clear answers about eligibility, applying, the learning experience and life after graduation.'}</p>}
-        </header>
-        {['program', 'alumni'].includes(section) && <CohortModel ar={ar} />}
+        </header>}
+        {section === 'alumni' && <div className="eoa-alumni-steps">
+          {(ar ? [
+            ['هدف الربع القادم', 'اختر مؤشرًا واحدًا للنمو وسجّل قيمته اليوم والنتيجة التي تستهدفها.'],
+            ['لقاء المتابعة', 'حدّد قرارًا تريد مراجعته مع مدرّبك وجهّز مثالًا من شركتك.'],
+            ['الخطوة التالية', 'تواصل مع فرع الرياض لمعرفة متطلبات العضوية عند استيفاء الشروط.'],
+          ] : [
+            ['Set a quarterly goal', 'Choose one growth metric. Record its value today and the result you want next quarter.'],
+            ['Plan your follow-up', 'Bring one decision and a real example from your business to your next coaching conversation.'],
+            ['Review membership', 'Ask the Riyadh chapter which requirements to document when you are ready to apply.'],
+          ]).map(([title, body], index) => <article className="eoa-card" key={title}><span aria-hidden="true">0{index + 1}</span><h2>{title}</h2><p>{body}</p></article>)}
+        </div>}
         {section === 'alumni' && <section className="eoa-card eoa-space"><h2>{ar?'الانتقال إلى عضوية EO':'Progressing to EO membership'}</h2><p>{ar?'بعد تحقق الأهلية، يراجع الفرع طلب عضويتك بصورة مستقلة. قد يستفيد خريجو EOA المؤهلون من تخفيض 50% على رسم الانضمام الأولي إلى EO وفق الشروط السارية؛ يختلف هذا الرسم عن رسوم المشاركة السنوية. يؤكد الفرع أهليتك والمبلغ قبل الدفع.':'The chapter reviews your EO membership application separately once you qualify. Eligible EOA graduates may receive a 50% reduction in the EO initiation fee under the applicable terms. This is separate from annual participation dues; the chapter confirms your eligibility and amount before payment.'}</p></section>}
-        {section === 'alumni' && <div className="eoa-card eoa-space"><h2>{ar?'تستمر الرحلة بعد التخرج':'Your journey continues after graduation'}</h2><p>{ar?'تابع أهداف شركتك وتواصل مع مدربك وراجع الأنشطة ومواعيد المتابعة من حسابك. يسجل فريق البرنامج التخرج وخطة المتابعة، وتُقيّم أهلية EO بصورة مستقلة عند استيفاء شروطها.':'Keep tracking company goals, connect with your coach and review activities and follow-up dates in your account. The program team records graduation and follow-up plans; EO eligibility is assessed separately against its membership requirements.'}</p><Link href="/dashboard/eoa" className="eoa-btn">{ar?'افتح مساحة الخريجين':'Open your alumni workspace'}</Link></div>}
+        {section === 'alumni' && <div className="eoa-card eoa-space"><h2>{ar?'تستمر الرحلة بعد التخرج':'Your journey continues after graduation'}</h2><p>{ar?'تابع أهداف شركتك وتواصل مع مدربك وراجع الأنشطة ومواعيد المتابعة من حسابك. يسجل فريق البرنامج التخرج وخطة المتابعة، وتُقيّم أهلية EO بصورة مستقلة عند استيفاء شروطها.':'Keep tracking company goals, connect with your coach and review activities and follow-up dates in your account. The program team records graduation and follow-up plans; EO eligibility is assessed separately against its membership requirements.'}</p><Link href="/eoa/contact" className="eoa-btn">{ar?'تواصل مع الفريق':'Contact the team'}</Link></div>}
         {section === 'eligibility' && <><Eligibility /><ParticipationTerms ar={ar} program={program} /></>}
         {section === 'perks' && <EoaPerks />}
         {section === 'privacy' && <EoaPrivacy />}
-        {section === 'about' && <CohortModel ar={ar} />}
         {section === 'about' && (
           <div className="eoa-two-grid">
             <div>
               <p className="eoa-lead">
                 {ar
-                  ? 'إذا كنت تدير شركة قائمة، فالبرنامج مساحة للعمل على القرارات التي تشغلك الآن.'
-                  : 'If you run a business, this is a place to work on the decisions in front of you.'}
+                  ? 'هل توظّف الآن أم تنتظر تحسّن التدفقات النقدية؟'
+                  : 'Should you hire now or wait for cash flow to improve?'}
               </p>
               <p>
                 {ar
@@ -69,7 +83,7 @@ export function EoaContent({ section }: { section: string }) {
               <div className="eoa-actions"><Link href="/eoa/eligibility" className="eoa-btn">{ar ? 'تحقق من الأهلية' : 'Check your eligibility'}</Link><Link href="/eoa/program" className="eoa-text-link">{ar ? 'استكشف رحلة التعلم' : 'Explore the learning journey'}</Link></div>
             </div>
             <div className="eoa-card">
-              <h3>{ar ? 'من الرياض، مع مؤسسين آخرين' : 'Start with founders in Riyadh'}</h3>
+              <h3>{ar ? 'تعلّم من مؤسس واجه القرار نفسه' : 'Learn from a founder who faced the same decision'}</h3>
               <p>
                 {ar
                   ? 'في الدفعة، ستسمع كيف تعامل مؤسسون آخرون مع تحديات تشبه تحدياتك. وقد تتاح فرص للتعلم من تجارب عبر شبكة EO؛ تتحدد المشاركة وفق البرنامج.'
@@ -81,17 +95,14 @@ export function EoaContent({ section }: { section: string }) {
             </div>
           </div>
         )}
+        {section === 'about' && <div className="eoa-space"><CohortModel ar={ar} /></div>}
         {section === 'program' && (
           <>
-            <p className="eoa-lead">
-              {ar
-                ? 'يقدم البرنامج منهجاً لمدة عامين مع مشاركة وتجديد سنويين وأيام تعلم ربع سنوية ومساءلة شهرية. مواعيد الدفعات مستقلة عن مدة المنهج، وتُنشر عند تأكيدها.'
-                : 'The program follows a two-year curriculum with annual participation and renewal, quarterly Learning Days and monthly accountability. Intake dates are separate from curriculum duration and are published when confirmed.'}
-            </p>
+            <h2>{ar ? 'أربعة محاور للعمل على شركتك' : 'Four areas to work on'}</h2>
             <div className="eoa-four-grid">
               {(ar
-                ? [['النقد', 'افهم دورة النقد وحدد ما يساعد شركتك على تمويل نموها.'], ['الاستراتيجية', 'وضح موقع شركتك وأولوياتها وفرص تميزها.'], ['الأفراد', 'طوّر فريقك ووضوح الأدوار وثقافة المسؤولية.'], ['التنفيذ', 'حوّل الاستراتيجية إلى أولويات ومقاييس ومتابعة منتظمة.']]
-                : [['Cash', 'Understand your cash cycle and what supports sustainable growth.'], ['Strategy', 'Clarify your position, priorities and opportunities to stand out.'], ['People', 'Build your team, clear roles and a culture of accountability.'], ['Execution', 'Turn strategy into priorities, measures and a steady review rhythm.']]
+                ? [['النقد', 'حدّد المدة بين دفع تكاليف الطلب وتحصيل قيمته. أين يمكن تقصيرها؟'], ['الاستراتيجية', 'اختر شريحة عملاء وحدّد سبب اختيارهم شركتك بدلًا من المنافسين.'], ['الأفراد', 'حدّد من يتخذ قرارًا متكررًا في فريقك ومتى يحتاج إلى الرجوع إليك.'], ['التنفيذ', 'حوّل هدف الربع إلى خطوة أسبوعية لها مسؤول ومؤشر تقيسه.']]
+                : [['Cash', 'Measure the gap between paying for an order and collecting payment. Where can you shorten it?'], ['Strategy', 'Choose a customer segment and identify why those buyers choose you over competitors.'], ['People', 'Pick a recurring decision. Agree who owns it and when they need your input.'], ['Execution', 'Turn a quarterly goal into a weekly action with an owner and a measure of progress.']]
               ).map(([title, body], i) => (
                 <div className="eoa-pillar" key={title}>
                   <span>0{i + 1}</span>
@@ -118,7 +129,8 @@ export function EoaContent({ section }: { section: string }) {
                 </p>
               </div>
             </div>
-            <DeliveryModel ar={ar} /><div className="eoa-actions eoa-space"><Link className="eoa-btn" href="/eoa/apply">{ar ? 'ابدأ طلبك' : 'Start your application'}</Link><Link className="eoa-text-link" href="/eoa/mentors">{ar ? 'استكشف الإرشاد' : 'Explore mentoring'}</Link></div>
+            <div className="eoa-space"><CohortModel ar={ar} /></div>
+            <DeliveryModel ar={ar} /><div className="eoa-actions eoa-space"><Link className="eoa-btn" href={intake.href}>{intake.label}</Link><Link className="eoa-text-link" href="/eoa/mentors">{ar ? 'استكشف الإرشاد' : 'Explore mentoring'}</Link></div>
           </>
         )}
         {section === 'learning' && <LearningCalendar ar={ar} />}
@@ -127,13 +139,13 @@ export function EoaContent({ section }: { section: string }) {
             <div>
               <p className="eoa-lead">
                 {ar
-                  ? 'إيقاع ثابت للتعلم والتطبيق.'
-                  : 'A steady rhythm of learning and action.'}
+                  ? 'كيف تستعد ليوم التعلّم؟'
+                  : 'What to bring to a Learning Day'}
               </p>
               <p>
                 {ar
-                  ? 'تعرف على ركائز البرنامج الآن. ستظهر مواعيد جلسات دفعتك وموادها والتسجيل فيها في حسابك بعد تفعيل المشاركة.'
-                  : 'Explore the program pillars now. Your cohort calendar, materials and session registration appear in your account after enrollment.'}
+                  ? 'اختر قرارًا تحتاج إلى اتخاذه، وجهّز الأرقام المرتبطة به وسؤالًا لزملائك. اتفق على خطوة تراجعها في لقائك الشهري المقبل.'
+                  : 'Choose a business decision you need to make. Bring the relevant figures and a question for your peers. After the session, agree on one action to review at your next monthly meeting.'}
               </p>
             </div>
             <div className="eoa-card">

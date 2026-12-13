@@ -115,7 +115,8 @@ export function LearningCalendar({ ar }: { ar: boolean }) {
           ))}
         </select>
       </label>
-      <div className="eoa-policy-table">
+      <p className="eoa-session-count" role="status">{ar ? `عدد الجلسات المعروضة: ${sessions.length}` : `Sessions shown: ${sessions.length}`}</p>
+      <div className="eoa-policy-table eoa-session-table">
         <table>
           <thead>
             <tr>
@@ -123,14 +124,14 @@ export function LearningCalendar({ ar }: { ar: boolean }) {
                 ? ['الجلسة', 'الموعد — الرياض', 'المدة', 'التسجيل']
                 : ['Session', 'Date — Riyadh', 'Duration', 'Registration']
               ).map((h) => (
-                <th key={h}>{h}</th>
+                <th scope="col" key={h}>{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {sessions.map((s) => (
               <tr key={s.startsAt}>
-                <td>
+                <td data-label={ar ? 'الجلسة' : 'Session'}>
                   {s.name[ar ? 0 : 1]}
                   <small className="eoa-muted">
                     {s.kind === 'learning'
@@ -146,7 +147,7 @@ export function LearningCalendar({ ar }: { ar: boolean }) {
                           : ' — new participants'}
                   </small>
                 </td>
-                <td>
+                <td data-label={ar ? 'الموعد بتوقيت الرياض' : 'Riyadh time'}>
                   <time dateTime={s.startsAt}>
                     {new Intl.DateTimeFormat(eoaDateLocale(ar), {
                       dateStyle: 'medium',
@@ -156,10 +157,10 @@ export function LearningCalendar({ ar }: { ar: boolean }) {
                     }).format(new Date(s.startsAt))}
                   </time>
                 </td>
-                <td>
+                <td data-label={ar ? 'المدة' : 'Duration'}>
                   {s.hours} {ar ? 'ساعات' : 'hours'}
                 </td>
-                <td>
+                <td data-label={ar ? 'التسجيل' : 'Registration'}>
                   {now !== null && registrationOpen(s, now) ? (
                     <a
                       href={s.registration}

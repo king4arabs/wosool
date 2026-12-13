@@ -442,3 +442,57 @@
 .eoa .eoa-compact-faq { padding-block: clamp(1.5rem, 3vw, 2.75rem); background: var(--surface-soft); }
 .eoa .eoa-compact-faq #eoa-faq-title { margin: 0; text-align: center; font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.35; }
 .eoa .eoa-compact-faq .eoa-space { margin-top: 1rem; }
+
+/* Accelerator public pages and member workspaces */
+.eoa [data-eoa-page], .eoa .admin-workspace { padding-block: clamp(1.5rem, 3vw, 3rem) 3.5rem; }
+[data-eoa-page] :is(#eligibility-assessment, #eoa-perks-title) { scroll-margin-block-start: 10rem; }
+[data-eoa-page] :is(.eoa-card, .eoa-pillar) { overflow-wrap: anywhere; }
+[data-eoa-page] .eoa-two-grid { align-items: stretch; gap: clamp(1rem,2vw,1.6rem); }
+[data-eoa-page] .eoa-two-grid > * { min-width: 0; }
+[data-eoa-page] :is(.eoa-card, .eoa-pillar, .eoa-inclusions li) { --accent: #254cc0; }
+[data-eoa-page] :is(.eoa-card,.eoa-pillar,.eoa-inclusions li):nth-child(2) { --accent: #007266; }
+[data-eoa-page] :is(.eoa-card,.eoa-pillar,.eoa-inclusions li):nth-child(3) { --accent: #92265f; }
+[data-eoa-page] :is(.eoa-pillar,.eoa-inclusions li):nth-child(4) { --accent: #985000; }
+[data-eoa-page] :is(.eoa-two-grid > .eoa-card,.eoa-pillar,.eoa-alumni-steps > article,[data-eoa-eligibility] > .eoa-card) {
+  border-block-start: 4px solid var(--accent);
+  background: linear-gradient(155deg, color-mix(in srgb,var(--accent) 7%,var(--surface)), var(--surface) 75%);
+}
+[data-eoa-page] :is(.eoa-pillars,.eoa-four-grid,.eoa-alumni-steps,.eoa-inclusions) { gap: 1rem; margin-block: 1.25rem 2rem; }
+[data-eoa-page] .eoa-four-grid > .eoa-pillar h2 { min-height: 0; }
+[data-eoa-page] :is(.eoa-pillar,.eoa-alumni-steps article) > span:first-child {
+  display: inline-grid; place-items: center; background: var(--accent); color: white; border-radius: 12px;
+  font-weight: 800; width: 40px; height: 40px; font-size: .95rem; margin: 0;
+}
+.eoa-alumni-steps, .eoa-inclusions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0; list-style: none; }
+.eoa-alumni-steps article h2 { font-size: 1.25rem; margin-block: 1rem .5rem; line-height: 1.5; }
+.eoa-alumni-steps article p { margin: 0; font-size: .96rem; }
+[data-eoa-page] .eoa-inclusions { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.eoa-inclusions li { padding: 1.25rem; border-radius: 16px; background: color-mix(in srgb,var(--accent) 8%,white); color: var(--accent); font-weight: 700; line-height: 1.55; }
+.eoa-inclusions li::before { content: ""; display: block; height: 4px; width: 32px; margin-bottom: .75rem; background: currentColor; border-radius: 2px; }
+[data-eoa-page=account] .eoa-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .35rem; border: 0; padding: .35rem; background: var(--surface-soft); border-radius: 14px; }
+[data-eoa-page=account] .eoa-tabs button { min-height: 46px; white-space: normal; padding: .5rem; border: none; border-radius: 10px; }
+[data-eoa-page=account] .eoa-tabs button[aria-pressed=true] { background: #254cc0; color: white; }
+[data-eoa-page=account] form > .eoa-btn { width: 100%; }
+[data-eoa-page] :is(input, select, textarea):focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+[data-eoa-page=learning] .eoa-session-table th { background: #e4f6f2; color: #005c55; }
+[data-eoa-page=learning] .eoa-session-table td { vertical-align: middle; }
+[data-eoa-page=learning] .eoa-session-table a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+[data-eoa-page=learning] .eoa-session-count { margin: .6rem 0; color: var(--text-muted); font-size: .9rem; }
+[data-eoa-page=learning] .eoa-two-grid { margin-top: 1.5rem; }
+@media (max-width: 960px) {
+  [data-eoa-page] .eoa-inclusions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .eoa-session-table thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+  .eoa-session-table :is(table,tbody,tr) { display: block; width: 100%; }
+  .eoa-session-table tr { border: 1px solid var(--border-soft); border-radius: 14px; margin-block: 1rem; overflow: hidden; }
+  .eoa .eoa-session-table td { display: block; padding: .65rem 1rem; overflow-wrap: anywhere; }
+  .eoa-session-table td:first-child { background: var(--surface-soft); font-weight: 700; }
+  .eoa-session-table td:last-child { border: 0; }
+  .eoa-session-table td::before { content: attr(data-label); display: block; color: var(--link); font-size: .8rem; font-weight: 700; margin-bottom: .2rem; }
+}
+@media (max-width: 760px) {
+  .eoa-alumni-steps, [data-eoa-page] .eoa-two-grid { grid-template-columns: minmax(0,1fr); }
+  [data-eoa-page] :is(.eoa-btn, .eoa-field input, .eoa-field select) { max-width: 100%; font-size: 16px; }
+  [data-eoa-page] .eoa-actions .eoa-btn { width: 100%; }
+  [data-eoa-page] .eoa-inclusions { gap: .65rem; }
+  .eoa-inclusions li { padding: .9rem; overflow-wrap: anywhere; font-size: .92rem; }
+}
