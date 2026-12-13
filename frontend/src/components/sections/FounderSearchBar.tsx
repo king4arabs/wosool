@@ -33,6 +33,6 @@ export function FounderSearchBar({ ar, search, onSearch, label, active, reset, c
         <RotateCcw size={18} aria-hidden /><span className="hidden md:inline">{clear}</span>
       </button>
     </div>
-    <div id={panel} hidden={!open}>{children}</div>
+    <div id={panel} hidden={!open}>{open && children}</div>
   </div>
 }

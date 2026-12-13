@@ -28,6 +28,27 @@ try {
     assert.ok(data.every(row => row.externalProfileOnly && !row.canCommunicate && !row.isVerified))
   }
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined })
+  {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
+    const page = await context.newPage()
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url())
+      if (url.origin !== origin) return route.abort()
+      if (url.pathname.startsWith('/api/')) return route.fulfill({ json: { data: [] } })
+      return route.continue()
+    })
+    await page.goto(origin)
+    const rail = page.locator('#founder-spotlight [aria-roledescription]')
+    const slots = rail.locator('li[aria-setsize="532"]')
+    await eventually(async () => await slots.count() === 532)
+    assert.ok(await rail.locator('article').count() <= 15)
+    await rail.focus()
+    await rail.press('End')
+    await eventually(async () => await slots.last().locator('article').isVisible() && await rail.evaluate(el => el.scrollLeft < 5))
+    await rail.press('Home')
+    await eventually(async () => await slots.first().locator('article').isVisible() && await rail.evaluate(el => el.scrollLeft > 5))
+    await context.close()
+  }
   for (const locale of ['ar', 'en']) for (const width of [390, 1366]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
     await context.addInitScript(value => {

@@ -3,12 +3,13 @@
 import { FounderSearchBar } from "@/components/sections/FounderSearchBar"
 import { FounderDetailFilters } from "@/components/sections/FounderDetailFilters"
 import { emptyFounderDetails, filterFounderDetails } from "@/lib/founder-filters"
-import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react"
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, LayoutGrid, Pause, Play, Shuffle } from "lucide-react"
 import { PartnerCarousel } from "@/components/eoa/PartnerCarousel"
 import { homePartnerLogos } from "@/lib/partner-logos"
 import { useLocale } from "@/lib/locale"
+import { renderRailCard } from "@/lib/founder-window"
 import { FounderCard, type FounderCardProfile } from "./FounderCard"
 import { filterFounders, regionOptions, sectorOptions, type FounderRegionFilter } from "@/lib/founder-filters"
 import { createFounderMixStore, founderVisitOrder } from "@/lib/founder-discovery"
@@ -24,6 +25,8 @@ function subscribeMotion(callback: () => void) {
 }
 function motionSnapshot() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches }
 
+const RailCard = memo(FounderCard)
+
 function FounderRow({ founders, suspended, onShuffle }: { founders: FounderCardProfile[]; suspended: boolean; onShuffle?: () => void }) {
   const { locale, direction } = useLocale()
   const ar = locale === 'ar'
@@ -35,7 +38,9 @@ function FounderRow({ founders, suspended, onShuffle }: { founders: FounderCardP
   const [focused, setFocused] = useState(false)
   const [overflow, setOverflow] = useState(false)
   const [inView, setInView] = useState(false)
-  const collectionKey = JSON.stringify(founders.map(founder => founder.id))
+  const collectionKey = useMemo(() => JSON.stringify(founders.map(founder => founder.id)), [founders])
+  const [start, setStart] = useState(0)
+  const windowed = founders.length > 72
 
   useEffect(() => {
     const element = rail.current
@@ -43,14 +48,28 @@ function FounderRow({ founders, suspended, onShuffle }: { founders: FounderCardP
     // Use a positive LTR offset and reversed visual order in both languages.
     // Reducing this offset moves the visible cards physically to the right.
     element.scrollLeft = element.scrollWidth - element.clientWidth
-    const measure = () => setOverflow(element.scrollWidth > element.clientWidth + 2)
+    // Keep one lightweight snap target per founder. Only mount nearby cards.
+    let step = 0
+    const updateWindow = () => {
+      if (!windowed || !step) return
+      const offset = element.scrollWidth - element.clientWidth - element.scrollLeft
+      setStart(Math.max(0, Math.min(founders.length - 1, Math.floor(offset / step))))
+    }
+    const measure = () => {
+      const track = element.firstElementChild
+      const width = track?.firstElementChild?.getBoundingClientRect().width
+      if (track && width) step = width + (parseFloat(getComputedStyle(track).columnGap) || 0)
+      setOverflow(element.scrollWidth > element.clientWidth + 2)
+      updateWindow()
+    }
+    element.addEventListener('scroll', updateWindow, { passive: true })
     measure()
     const resize = new ResizeObserver(measure)
     resize.observe(element)
     const visibility = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .1 })
     visibility.observe(element)
-    return () => { resize.disconnect(); visibility.disconnect() }
-  }, [collectionKey])
+    return () => { resize.disconnect(); visibility.disconnect(); element.removeEventListener('scroll', updateWindow) }
+  }, [collectionKey, founders.length, windowed])
 
   const move = useCallback((towards: 'left' | 'right') => {
     const element = rail.current
@@ -91,7 +110,12 @@ function FounderRow({ founders, suspended, onShuffle }: { founders: FounderCardP
       </div>
     </div>
     <div id={id} ref={rail} className={styles.founderRail} dir="ltr" role="region" aria-roledescription={ar ? 'عارض بطاقات' : 'carousel'} tabIndex={overflow ? 0 : undefined} onKeyDown={keyboard} aria-label={ar ? 'صف بطاقات المؤسسين. استخدم الأسهم للتنقل.' : 'Founder card row. Use arrow keys to browse.'} onPointerEnter={event => { if (event.pointerType !== 'touch') setHovered(true) }} onPointerLeave={() => setHovered(false)} onPointerDown={event => { if (event.pointerType === 'touch') setPaused(true) }} onWheel={() => setPaused(true)} onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}>
-      <ul className={styles.founderTrack}>{founders.map(founder => <li key={founder.id} dir={direction}><FounderCard founder={founder} /></li>)}</ul>
+      <ul className={styles.founderTrack}>{founders.map((founder, index) => {
+        const mounted = renderRailCard(index, founders.length, start)
+        return <li key={founder.id} dir={direction} aria-hidden={!mounted || undefined} aria-posinset={index + 1} aria-setsize={founders.length}>
+          {mounted && <RailCard founder={founder} />}
+        </li>
+      })}</ul>
     </div>
   </div>
 }

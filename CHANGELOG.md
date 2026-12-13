@@ -1,3 +1,7 @@
+## Homepage speed — 13 December 2026
+
+[Founder carousel rendering](docs/PUBLIC-FOUNDER-DIRECTORY.md) now follows the visible cards. The homepage skips the news archive and defers filter controls until opened.
+
 ## Public card delivery — 13 December 2026
 
 Moved the [bilingual public card feeds](docs/PUBLIC-FOUNDER-DIRECTORY.md) outside the backend API proxy path. Browser checks now verify both packaged feeds before loading isolated fixtures. No backend or database changes.

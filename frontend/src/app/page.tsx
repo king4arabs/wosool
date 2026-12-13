@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { ArrowUpRight, Handshake, Lightbulb, Users } from "lucide-react"
 import { getLocalizedNewsContent } from "@/lib/news-content"
-import { categoryLabel } from "@/lib/news-feed"
+import { categoryLabel } from "@/lib/news-category"
 import { HomeFounderSpotlight } from "@/components/sections/HomeFounderSpotlight"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { UpcomingEvents } from "@/components/sections/UpcomingEvents"
