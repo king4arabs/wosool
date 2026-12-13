@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:eo-riyadh-wow-2026@wosool.org
 DTSTAMP:20261210T141000Z
-SEQUENCE:11
+SEQUENCE:12
 DTSTART:20261219T113000Z
 DTEND:20261219T153000Z
 SUMMARY:EO Riyadh at a Glance
@@ -13,7 +13,7 @@ LOCATION:Visitors Center\, Mohammed Bin Salman Nonprofit City
   “Misk City”\, Riyadh
 DESCRIPTION:Saturday\, December 19\, 2026\, 2:30-6:30 PM Riyadh time. Offic
  ial program 3:00-5:00 PM. RSVP and organizer approval required.\nDirection
- s: https://maps.app.goo.gl/ixQDoptVQPPJrTvn9\nhttps://wosool.org/events/eo
+ s: https://maps.app.goo.gl/i9NnbjgV14UZ3g537\nhttps://wosool.org/events/eo
  -riyadh-wow-2026
 URL:https://wosool.org/events/eo-riyadh-wow-2026
 END:VEVENT

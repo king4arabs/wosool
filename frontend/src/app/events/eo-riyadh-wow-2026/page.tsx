@@ -16,7 +16,7 @@ import { glanceSpeakers as speakers, glanceModerator as moderator, glanceThanks 
 const eventUrl = "https://wosool.org/events/eo-riyadh-wow-2026"
 const venueEn = "Visitors Center, Mohammed Bin Salman Nonprofit City “Misk City”"
 const venueAr = "مركز الزوار، مدينة محمد بن سلمان غير الربحية \"مدينة مسك\""
-const map = "https://maps.app.goo.gl/ixQDoptVQPPJrTvn9"
+const map = "https://maps.app.goo.gl/i9NnbjgV14UZ3g537"
 
 const agendaStyles: Record<AgendaTone, {row:string; time:string; label:string; detail:string}> = {
  regular: {row:"bg-white border-s-slate-200",time:"text-indigo-800",label:"text-slate-800",detail:"text-slate-600"},
@@ -78,7 +78,7 @@ export default function WowEventPage() {
  <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]"><div className="min-w-0">
  <a href={map} target="_blank" rel="noopener noreferrer" className="mb-7 flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:border-indigo-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">
  <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wide text-indigo-700">{ar?"الموقع":"Venue"}</p><p className="mt-1 font-bold text-indigo-950">{ar?venueAr:venueEn}</p><span className="mt-1 inline-flex items-center gap-1 text-sm text-slate-600">{ar?"الاتجاهات عبر خرائط Google":"Directions on Google Maps"}<ArrowUpRight size={15} aria-hidden="true"/></span></div>
- <Image src="/events/wow-2026/location.svg" width={80} height={80} alt={ar?"رمز الاستجابة السريعة للموقع":"Venue directions QR code"} className="h-20 w-20 shrink-0"/>
+ <Image src="/events/wow-2026/location.svg?v=2" width={80} height={80} alt={ar?"رمز الاستجابة السريعة للموقع":"Venue directions QR code"} className="h-20 w-20 shrink-0"/>
  </a>
  <h2 id="agenda" className="scroll-mt-28 text-2xl font-extrabold text-indigo-950">{ar?"برنامج الفعالية":"Event agenda"}</h2>
  <ol aria-labelledby="agenda" className="mt-4 divide-y divide-slate-200/70 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">{agenda.map((item)=>{

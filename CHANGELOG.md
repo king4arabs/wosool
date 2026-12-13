@@ -1,3 +1,7 @@
+## EO Riyadh directions — 2026-12-13
+
+Updated the map, QR code, calendar and registration email. The database migration replaces only the previous published URL. The rendered QR decoded to the supplied link.
+
 ## EO Riyadh venue wording — 2026-12-13
 
 Updated the bilingual venue and weather labels, event listing, directions title and calendar location to use the full city name and quoted short name.

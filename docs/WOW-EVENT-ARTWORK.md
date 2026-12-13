@@ -87,7 +87,7 @@ The release checks below apply with the Misk City venue, map link and logo.
 
 ## Hena Experience Center, speakers and schedule — 10 December 2026
 
-The owner named the venue as **Misk City, Hena Experience Center** (مدينة مسك، مركز هنا للتجارب), superseding the "Misk City, Riyadh" wording above. Directions: <https://maps.app.goo.gl/ixQDoptVQPPJrTvn9> (also encoded in `location.svg`). Date and hours are unchanged.
+The owner named the venue as **Misk City, Hena Experience Center** (مدينة مسك، مركز هنا للتجارب), superseding the "Misk City, Riyadh" wording above. Directions: <https://maps.app.goo.gl/i9NnbjgV14UZ3g537> (also encoded in `location.svg`). Date and hours are unchanged.
 
 - Speakers: `speakers/nabil-alnoor.webp` and `speakers/meshari-alwashmi.webp` are owner-supplied portraits cropped square to 384×384; reuse permission was not independently verified. Names, roles and X handles are in `frontend/src/lib/glance-speakers.ts` and feed both the Speakers section and the 5:30 PM agenda slot.
 - Agenda: four slots (4:00–5:00 PM, 5:00 PM, 5:30 PM, 8:00 PM) in `frontend/src/lib/glance-agenda.ts`.
