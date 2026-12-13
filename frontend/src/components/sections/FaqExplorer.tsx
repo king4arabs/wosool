@@ -21,7 +21,7 @@ export function FaqExplorer({
   items,
   categories = FAQ_CATEGORIES.map(category => category.id),
   searchable = true,
-  featuredAnswers = false,
+  compact = false,
   grouped = true,
   jsonLd = true,
   footer = true,
@@ -32,7 +32,7 @@ export function FaqExplorer({
   items: FaqItem[]
   categories?: FaqCategory[]
   searchable?: boolean
-  featuredAnswers?: boolean
+  compact?: boolean
   grouped?: boolean
   jsonLd?: boolean
   footer?: boolean
@@ -42,6 +42,8 @@ export function FaqExplorer({
 }) {
   const { locale } = useLocale()
   const ar = locale === "ar"
+  const [showAll, setShowAll] = useState(false)
+  const previewSize = 5
   const [query, setQuery] = useState("")
   const [category, setCategory] = useState("")
   const [open, setOpen] = useState<Set<string>>(() => new Set())
@@ -51,7 +53,7 @@ export function FaqExplorer({
   const searchInput = useRef<HTMLInputElement>(null)
   const instance = useId()
   const searching = query.trim().length > 0
-  const isExpanded = (id: string) => searching ? !searchClosed.has(id) : open.has(id)
+  const isExpanded = (id: string) => searching && !compact ? !searchClosed.has(id) : open.has(id)
   const changeQuery = (value: string) => { setQuery(value); setSearchClosed(new Set()) }
 
   const categoryKey = categories.join(",")
@@ -64,6 +66,8 @@ export function FaqExplorer({
   }))
   const selectedTopic = shownTopics.find(entry => entry.id === category)
   const visible = scoped.filter(item => (!selectedTopic || selectedTopic.items.includes(item.id)) && matchesFaq(item, query))
+  const preview = compact && !searching && !category && scoped.length > previewSize
+  const displayed = preview && !showAll ? visible.slice(0, previewSize) : visible
   const counts = Object.fromEntries(shownTopics.map(entry => [entry.id, scoped.filter(item => entry.items.includes(item.id) && matchesFaq(item, query)).length]))
   const totalMatches = scoped.filter(item => matchesFaq(item, query)).length
 
@@ -74,15 +78,22 @@ export function FaqExplorer({
       if (!id || !scopedRef.current.some(item => item.id === id)) return
       setCategory("")
       setQuery("")
-      setOpen(previous => new Set(previous).add(id))
+      if (compact) setShowAll(scopedRef.current.findIndex(item => item.id === id) >= previewSize)
+      setOpen(previous => compact ? new Set([id]) : new Set(previous).add(id))
       requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }))
     }
     openFromHash()
     window.addEventListener("hashchange", openFromHash)
     return () => window.removeEventListener("hashchange", openFromHash)
-  }, [])
+  }, [compact])
 
   const toggle = (id: string) => {
+    if (compact) {
+      const closing = open.has(id)
+      setOpen(closing ? new Set() : new Set([id]))
+      try { window.history.replaceState(window.history.state, "", closing ? "#faq" : `#${id}`) } catch {}
+      return
+    }
     if (searching) {
       setSearchClosed(previous => {
         const next = new Set(previous)
@@ -133,7 +144,7 @@ export function FaqExplorer({
   }
   const sections = grouped && !searching && !category
     ? shownTopics.map(entry => ({ entry, rows: visible.filter(item => entry.items.includes(item.id)) })).filter(section => section.rows.length)
-    : [{ entry: null, rows: visible }]
+    : [{ entry: null, rows: displayed }]
   const resetFilters = () => {
     changeQuery("")
     setCategory("")
@@ -156,6 +167,7 @@ export function FaqExplorer({
   const contactHref = helpHref(searching ? query.trim() : undefined)
   const selectTopic = (value: string) => {
     setCategory(value)
+    if (compact) return
     requestAnimationFrame(() => document.getElementById(`${instance}-results`)?.scrollIntoView({ block: "nearest", behavior: "instant" }))
   }
 
@@ -170,13 +182,8 @@ export function FaqExplorer({
     })),
   } : null
 
-  return <div ref={root} className={styles.root} data-faq-explorer>
+  return <div ref={root} className={compact ? `${styles.root} ${styles.compact}` : styles.root} data-faq-explorer>
     {structured && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }} />}
-    {featuredAnswers && <nav className="eoa-answer-links" aria-label={ar ? "إجابات سريعة" : "Quick answers"}>
-      {scoped.slice(0, 3).map(item => <button type="button" key={item.id} onClick={() => openAnswer(item.id)}>
-        {item.q[locale]}<ArrowUpRight size={18} aria-hidden="true" className="rtl:-scale-x-100" />
-      </button>)}
-    </nav>}
     {searchable && <div className={styles.searchPanel}>
       <label className={styles.searchField}>
         <span className="sr-only">{ar ? "ابحث في الأسئلة" : "Search the questions"}</span>
@@ -188,7 +195,7 @@ export function FaqExplorer({
           placeholder={placeholder ?? (ar ? "ما الذي تود معرفته؟" : "What would you like to know?")} />
       </label>
       {query && <button type="button" onClick={() => { changeQuery(""); searchInput.current?.focus() }} aria-label={ar ? "مسح البحث" : "Clear search"} className={styles.clearSearch}><X size={19} aria-hidden="true" /></button>}
-      <p id={`${instance}-search-help`} className={styles.searchHint}>{ar ? "ابحث بالعربية أو الإنجليزية، أو تصفّح المواضيع أدناه." : "Search in Arabic or English, or browse the topics below."}</p>
+      <p id={`${instance}-search-help`} className={compact ? "sr-only" : styles.searchHint}>{ar ? "ابحث بالعربية أو الإنجليزية، أو تصفّح المواضيع أدناه." : "Search in Arabic or English, or browse the topics below."}</p>
     </div>}
 
     <div className={styles.layout}>
@@ -212,7 +219,7 @@ export function FaqExplorer({
             })}
           </div>
         </>}
-        {!featuredAnswers && searchable && !searching && !category && <details className={styles.shortcuts}>
+        {!compact && searchable && !searching && !category && <details className={styles.shortcuts}>
           <summary>{ar ? "إجابات سريعة" : "Quick answers"}<ChevronDown size={16} aria-hidden="true" /></summary>
           <nav aria-label={ar ? "إجابات سريعة" : "Quick answers"}>
             {scoped.slice(0, 3).map(item => <button type="button" key={item.id} onClick={() => openAnswer(item.id)}>{item.q[locale]}<ArrowUpRight size={15} aria-hidden="true" className="rtl:-scale-x-100" /></button>)}
@@ -227,7 +234,11 @@ export function FaqExplorer({
       </aside>
 
       <div className={styles.results} id={`${instance}-results`}>
-        <div className={styles.toolbar}>
+        {compact && <div className={styles.summary}>
+          <span role="status" aria-live="polite">{ar ? `${displayed.length} من ${scoped.length} سؤال` : `${displayed.length} of ${scoped.length} questions`}</span>
+          {(searching || category) && <button type="button" onClick={resetFilters}>{ar ? "مسح التصفية" : "Clear filters"}</button>}
+        </div>}
+        {!compact && <div className={styles.toolbar}>
           <div>
             <h2>{searching ? (ar ? "نتائج البحث" : "Search results") : selectedTopic ? (ar ? selectedTopic.ar : selectedTopic.en) : (ar ? "كل الأسئلة" : "All questions")}</h2>
             <p role="status" aria-live="polite">{ar ? `${visible.length} من ${scoped.length} سؤال` : `${visible.length} of ${scoped.length} questions`}</p>
@@ -236,7 +247,7 @@ export function FaqExplorer({
             {(searching || category) && <button type="button" onClick={resetFilters}><X size={14} aria-hidden="true" />{ar ? "مسح التصفية" : "Clear filters"}</button>}
             {visible.length > 1 && <button type="button" onClick={toggleAll}><ChevronDown size={15} aria-hidden="true" className={allOpen ? styles.rotated : ""} />{allOpen ? (ar ? "طيّ الكل" : "Collapse all") : (ar ? "توسيع الكل" : "Expand all")}</button>}
           </div>
-        </div>
+        </div>}
 
         {visible.length === 0 && <div className={styles.empty}>
           <Search size={28} aria-hidden="true" />
@@ -245,7 +256,7 @@ export function FaqExplorer({
           <div><button type="button" onClick={resetFilters}>{ar ? "عرض كل الأسئلة" : "Show all questions"}</button><Link href={contactHref}>{ar ? "اسأل الفريق" : "Ask the team"}<ArrowUpRight size={16} aria-hidden="true" /></Link></div>
         </div>}
 
-        <div className={styles.sections}>
+        <div id={`${instance}-list`} className={styles.sections}>
           {sections.map(({ entry, rows }) => <section key={entry?.id ?? "results"} aria-labelledby={entry ? `${instance}-faq-group-${entry.id}` : undefined}>
             {entry && <h3 id={`${instance}-faq-group-${entry.id}`} className={styles.groupTitle}>{ar ? entry.ar : entry.en}<span>{rows.length}</span></h3>}
             <ul className={styles.questionList}>
@@ -272,6 +283,22 @@ export function FaqExplorer({
             </ul>
           </section>)}
         </div>
+        {preview && <button type="button" className={styles.more} aria-expanded={showAll}
+          aria-controls={`${instance}-list`} onClick={() => {
+            setShowAll(!showAll)
+            if (showAll) {
+              setOpen(new Set())
+              try { window.history.replaceState(window.history.state, "", "#faq") } catch {}
+            }
+            requestAnimationFrame(() => {
+              const next = root.current?.querySelectorAll<HTMLButtonElement>("[data-faq-question]")[showAll ? 0 : previewSize]
+              next?.focus({ preventScroll: true })
+              next?.scrollIntoView({ block: "nearest" })
+            })
+          }}>
+          {showAll ? (ar ? "عرض أسئلة أقل" : "Show fewer questions") : (ar ? `عرض جميع الأسئلة (${scoped.length})` : `View all ${scoped.length} questions`)}
+          <ChevronDown size={17} aria-hidden="true" className={showAll ? styles.rotated : ""} />
+        </button>}
         {footer && visible.length > 0 && <footer className={styles.footer}>
           <div><h2>{ar ? "لم تجد إجابتك؟" : "Still have a question?"}</h2><p>{ar ? "اسأل فريق وصول، أو شارك سؤالك مع مجتمع المؤسسين." : "Ask the Wosool team or put your question to the founder community."}</p></div>
           <div><Link href={contactHref}>{ar ? "اسأل الفريق" : "Ask the team"}<ArrowUpRight size={16} aria-hidden="true" /></Link><Link href="/dashboard/help-requests">{ar ? "اسأل المجتمع" : "Ask the community"}</Link></div>

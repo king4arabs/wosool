@@ -1,3 +1,7 @@
+## Compact Accelerator FAQ — 13 December 2026
+
+The [Accelerator landing page](docs/EOA.md) now shows five questions initially with bilingual search, a topic selector and access to the full list.
+
 ## EO Accelerator navigation and FAQ — 13 December 2026
 
 [EO Riyadh Accelerator](docs/EOA.md) now follows application availability throughout the page, with mobile-friendly section links and direct answers to frequent questions.

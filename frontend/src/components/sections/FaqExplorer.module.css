@@ -108,3 +108,41 @@
   .results, .card { scroll-margin-top: 150px; }
 }
 @media (prefers-reduced-motion: reduce) { .card, .toggleIcon svg { transition: none; } .answer:not([hidden]) { animation: none; } }
+
+/* The embedded Accelerator FAQ shares the standalone search and answer controls. */
+.root.compact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 32%); gap: 0 12px; max-width: 900px; }
+.compact .layout { display: contents; }
+.compact .sidebar { position: static; grid-column: 2; }
+.compact .sidebarTitle, .compact .topics, .compact .sidebarHelp { display: none; }
+.compact .mobileTopics { display: block; }
+.compact .mobileTopics select {
+  width: 100%; min-width: 0; height: 48px; padding-inline: 12px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-strong); border-radius: 12px; font: inherit; font-size: 16px;
+}
+.compact .searchPanel { margin: 0; padding: 0; min-width: 0; max-width: none; }
+.compact .searchField { min-height: 48px; padding-inline: 14px; gap: 10px; border-radius: 12px; }
+.compact .searchField input { min-height: 46px; font-size: 16px; }
+.compact .clearSearch { top: 2px; inset-inline-end: 3px; }
+.compact .results { grid-column: 1 / -1; }
+.summary { display: flex; align-items: center; justify-content: space-between; min-height: 36px; color: var(--text-muted); font-size: 13px; }
+.compact .summary button, .compact .more {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  font-size: 14px; font-weight: 700; color: var(--link); background: transparent; border: 0;
+}
+.compact .more { margin: 12px auto 0; padding: 8px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; }
+.compact .more:hover { border-color: var(--link); }
+.compact .question { padding: 10px 18px; min-height: 54px; gap: 12px; scroll-margin-block: 170px 20px; }
+.compact .question > span:first-child { font-size: 16px; line-height: 1.55; }
+.compact .toggleIcon { width: 26px; height: 26px; }
+.compact .card[data-expanded=true] { box-shadow: inset 3px 0 var(--link); }
+.compact:dir(rtl) .card[data-expanded=true] { box-shadow: inset -3px 0 var(--link); }
+.compact .answer { padding: 0 18px 10px; }
+.compact .answerText p { max-width: 74ch; padding: 0; }
+.compact .answerActions { margin-top: 8px; padding-top: 4px; }
+.compact .answerActions :is(button,a) { font-size: 13px; }
+@media (max-width: 640px) {
+  .root.compact { grid-template-columns: minmax(0,1fr); }
+  .compact .sidebar { grid-column: 1; margin-top: 8px; }
+  .compact .question { padding: 12px 14px; }
+  .compact .answer { padding-inline: 14px; }
+}

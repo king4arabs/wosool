@@ -187,3 +187,7 @@ Run frontend unit tests, lint, type checks and production build, and all backend
 The footer links to applications and dates regardless of intake status. The hero, application journey, track links and final action follow the public application status. When applications are closed or the status is unknown, the primary action leads to the program team. Eligibility and account access remain available. Five section links and three quick answers support both languages. Selecting a quick answer clears filtering, expands the answer and focuses the question. The standalone FAQ retains its existing shortcut menu.
 
 The browser checks in frontend/scripts/check-faq-experience.mjs cover the section targets, touch sizes, question focus and viewport overflow in Arabic and English at 390 and 1440 pixels. Local unit tests and targeted lint passed. The browser suite needs a Chromium executable. No changes to fees, application settings, data or permissions. Revert the frontend change to roll back.
+
+## Compact landing FAQ, 13 December 2026
+
+The landing FAQ now shows five questions initially. Search and topic filtering cover all questions, and a disclosure button reveals the rest. One answer opens at a time. Direct links beyond the first five reveal their target. The dedicated /eoa/faq page retains the full explorer. This replaces the previous landing page shortcut cards. The production build, targeted lint and 554 frontend tests passed. No intake, fee or database changes. Revert the frontend commit to roll back.
