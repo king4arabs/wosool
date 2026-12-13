@@ -386,3 +386,61 @@
 .eoa-ig-steps li::before { border-color: color-mix(in srgb, var(--ig) 35%, var(--eoa-border)); }
 .eoa-ig-steps h3 { color: var(--ig); }
 .eoa-ig-roles li:first-child { --ig: var(--brand-blue); }
+
+/* Landing page shortcuts and intake status */
+.eoa :is(#pillars, #rhythm, #application-journey, #faq, #board) { scroll-margin-block-start: 10rem; }
+.eoa-hero .eoa-hero-join-row { display: grid; gap: .5rem; }
+.eoa-hero .eoa-secondary-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.eoa-hero .eoa-secondary-links a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; }
+.eoa-hero .eoa-hero-note[data-intake] {
+  display: flex; gap: .65rem; align-items: baseline; width: fit-content;
+  margin-top: .5rem; padding: .6rem .9rem; border-radius: 12px;
+  border: 1px solid #ffffff45; background: #0c0c31bd; color: white; line-height: 1.65;
+}
+.eoa-hero-note[data-intake]::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #ffda80; }
+.eoa-hero-note[data-intake=open]::before { background: #68edc0; }
+.eoa-hero-copy, .eoa-hero .eoa-path-card, .eoa-hero .eoa-actions > * { min-width: 0; }
+.eoa-hero:dir(rtl) .eoa-hero-title { letter-spacing: normal; line-height: 1.36; }
+.eoa-hero:dir(rtl) .eoa-hero-scrim { transform: scaleX(-1); }
+.eoa-hero :is(a,button):focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.eoa .eoa-shortcuts, .eoa .eoa-answer-links {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem;
+  padding-block: 1.25rem;
+}
+.eoa .eoa-shortcuts a, .eoa .eoa-answer-links button {
+  display: flex; align-items: center; gap: .6rem; justify-content: center;
+  min-height: 54px; min-width: 0; padding: .85rem; border-radius: 14px;
+  color: var(--text-strong); background: var(--surface); border: 1px solid var(--border-soft);
+  font-size: .9rem; line-height: 1.55; font-weight: 700; text-align: center; text-decoration: none;
+}
+.eoa .eoa-shortcuts svg, .eoa .eoa-answer-links svg { flex: none; color: var(--link); }
+.eoa .eoa-answer-links { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 1rem; }
+.eoa .eoa-answer-links button { justify-content: space-between; text-align: start; padding: 1rem 1.2rem; background: var(--surface-soft); border-inline-start: 4px solid var(--brand-blue); }
+.eoa .eoa-answer-links button:nth-child(2) { border-inline-start-color: var(--brand-green); }
+.eoa .eoa-answer-links button:nth-child(3) { border-inline-start-color: var(--brand-pink); }
+.eoa :is(.eoa-shortcuts a,.eoa-answer-links button):hover { border-color: var(--link); color: var(--link); }
+.eoa :is(.eoa-shortcuts a,.eoa-answer-links button):focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+@media (max-width: 980px) {
+  .eoa .eoa-shortcuts a { flex-direction: column; padding: .6rem .3rem; }
+  .eoa-hero .eoa-path-card { justify-self: center; }
+}
+@media (max-width: 640px) {
+  .eoa .eoa-hero-shell { padding-block: 1.6rem 4.5rem; }
+  .eoa .eoa-hero .eoa-hero-title { font-size: clamp(1.6rem, 7.5vw, 2.75rem); line-height: 1.24; }
+  .eoa .eoa-hero:dir(rtl) .eoa-hero-title { line-height: 1.42; }
+  .eoa .eoa-hero .eoa-hero-message { font-size: 1rem; line-height: 1.65; margin-bottom: 1rem; }
+  .eoa-hero .eoa-hero-join-row .eoa-actions { gap: .65rem; }
+  .eoa .eoa-hero .eoa-secondary-links { justify-content: space-between; gap: 0 .45rem; }
+  .eoa .eoa-hero .eoa-secondary-links a { font-size: .83rem; }
+  .eoa .eoa-path-card { padding: 1rem; }
+  .eoa .eoa-path-head { padding-bottom: 1rem; gap: .5rem; flex-wrap: wrap; }
+  .eoa .eoa-path-step { gap: .8rem; padding-block: .85rem; }
+  .eoa .eoa-hero-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 1.4rem; }
+  .eoa .eoa-hero-metric { padding: .9rem .55rem; text-align: center; }
+  .eoa .eoa-hero-metric strong { font-size: clamp(.91rem,4vw,1.2rem); overflow-wrap: anywhere; }
+  .eoa .eoa-shortcuts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
+  .eoa .eoa-shortcuts a { flex-direction: row; font-size: .82rem; }
+  .eoa .eoa-shortcuts a:last-child { grid-column: 1 / -1; }
+  .eoa .eoa-answer-links { grid-template-columns: 1fr; gap: .5rem; }
+  .eoa .eoa-answer-links button { padding: .8rem; }
+}

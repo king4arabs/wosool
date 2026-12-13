@@ -1,3 +1,7 @@
+## EO Accelerator navigation and FAQ — 13 December 2026
+
+[EO Riyadh Accelerator](docs/EOA.md) now follows application availability throughout the page, with mobile-friendly section links and direct answers to frequent questions.
+
 ## Homepage speed — 13 December 2026
 
 [Founder carousel rendering](docs/PUBLIC-FOUNDER-DIRECTORY.md) now follows the visible cards. The homepage skips the news archive and defers filter controls until opened.

@@ -1,5 +1,6 @@
 'use client'
 
+import { eoaIntakeAction } from '@/lib/eoa-policy'
 import Link from 'next/link'
 import type { EoaProgram } from '@/lib/eoa'
 import { useLocale } from '@/lib/locale'
@@ -8,6 +9,7 @@ export function EoaJourney({ program }: { program: EoaProgram | null }) {
   const { locale } = useLocale()
   const ar = locale === 'ar'
 
+  const intake = eoaIntakeAction(program?.applications_open, ar)
   const steps = ar
     ? [
         ['اكتشف البرنامج', 'اعرف ما ستدرسه، ومن ستلتقيه، وما يتطلبه الالتزام بالدفعة.'],
@@ -70,12 +72,12 @@ export function EoaJourney({ program }: { program: EoaProgram | null }) {
                 <div className="eoa-space" key={track.id}>
                   <h4>{ar ? track.name_ar : track.name_en}</h4>
                   <p>{ar ? track.description_ar : track.description_en}</p>
-                  <Link
+                  {program.applications_open && <Link
                     className="eoa-text-link"
                     href={`/eoa/apply?track=${track.id}`}
                   >
                     {ar ? 'التقديم لهذا المسار' : 'Apply for this track'} ↗
-                  </Link>
+                  </Link>}
                 </div>
               ))
             ) : (
@@ -128,11 +130,11 @@ export function EoaJourney({ program }: { program: EoaProgram | null }) {
             ))}
           </ol>
           <div className="eoa-actions">
-            <Link className="eoa-btn" href="/eoa/apply">
-              {ar ? 'ابدأ طلب الالتحاق' : 'Start your application'}
+            <Link className="eoa-btn" href={intake.href}>
+              {intake.label}
             </Link>
             <Link className="eoa-btn eoa-btn-outline" href="/eoa/account">
-              {ar ? 'إنشاء حساب أو الدخول' : 'Create account or sign in'}
+              {ar ? 'الدخول إلى حسابي' : 'Access my account'}
             </Link>
           </div>
         </div>

@@ -6,6 +6,10 @@ import {
   ArrowLeft,
   ArrowUpRight,
   Building2,
+  CalendarDays,
+  CircleHelp,
+  Route,
+  Users,
   Globe2,
   GraduationCap,
   LayoutDashboard,
@@ -34,6 +38,14 @@ export function EoaLanding() {
   const ar = locale === "ar"
   const { program, failed, retry } = useEoaProgram()
   const availability = programAvailability(program, failed)
+  const intake = eoaIntakeAction(availability === "open", ar)
+  const shortcuts: [string, string, LucideIcon][] = [
+    ["#pillars", ar ? "محاور التعلّم" : "Learning pillars", GraduationCap],
+    ["#rhythm", ar ? "جدول التعلّم" : "Schedule", CalendarDays],
+    ["#application-journey", ar ? "خطوات التقديم" : "Application steps", Route],
+    ["#faq", ar ? "الأسئلة الشائعة" : "FAQ", CircleHelp],
+    ["#board", ar ? "مجلس الإدارة" : "Board", Users],
+  ]
   const Arrow = ar ? ArrowLeft : ArrowUpRight
 
   const metrics = ar
@@ -78,27 +90,30 @@ export function EoaLanding() {
               </h1>
               <p className="eoa-hero-message">
                 {ar
-                  ? "طوّر شركتك عبر منهج تعلم لمدة عامين، وأيام تعلم ربع سنوية، ومجموعات المسرّعة الشهرية مع مؤسسين ومدربين من EO. المشاركة والتجديد سنويان؛ تُعلن مواعيد الدفعات عند تأكيدها."
-                  : "Grow your business through a two-year curriculum, quarterly Learning Days and monthly accountability groups with founders and EO-member coaches. Participation and renewal are annual; intake dates are announced when confirmed."}
+                  ? "اعمل على تحديات شركتك مع مؤسسين ومدرّبين من EO في أيام تعلّم ربع سنوية ولقاءات شهرية. يمتد المنهج لعامين وتُجدّد المشاركة سنويًا."
+                  : "Work through business challenges with fellow founders and EO coaches at quarterly Learning Days and monthly accountability groups. The curriculum spans two years, with annual renewal."}
               </p>
 
               <div className="eoa-hero-join-row">
                 <div className="eoa-actions">
-                  <Link className="eoa-btn" href={eoaIntakeAction(program?.applications_open, ar).href}>{eoaIntakeAction(program?.applications_open, ar).label}<Arrow size={18} /></Link>
-                  <Link className="eoa-btn eoa-btn-outline" href="/eoa/program">{ar ? "استكشف البرنامج" : "Explore the Program"}</Link>
+                  <Link className="eoa-btn" href={intake.href}>{intake.label}<Arrow size={18} /></Link>
+                  <Link className="eoa-btn eoa-btn-outline" href="/eoa/eligibility">{ar ? "الأهلية والرسوم" : "Eligibility & fees"}</Link>
+                </div>
+                <div className="eoa-secondary-links">
+                  <Link className="eoa-text-link" href="/eoa/program">{ar ? "البرنامج" : "Program"}</Link>
                   <Link className="eoa-text-link" href="/eoa/perks">{ar ? "مزايا المشاركين" : "Participant perks"}</Link>
-                  <a className="eoa-text-link" href="https://eonetwork.org/" target="_blank" rel="noopener noreferrer">{ar ? "اكتشف EO" : "Discover EO"}<Arrow size={18} /></a>
+                  <a className="eoa-text-link" href="#faq">{ar ? "الأسئلة الشائعة" : "FAQ"}</a>
                 </div>
               </div>
 
-              <p className="eoa-hero-note" role="status">
+              <p className="eoa-hero-note" role="status" data-intake={availability}>
                 {availability === "loading"
                   ? ar ? "جارٍ التحقق من حالة التقديم…" : "Checking application availability…"
                   : availability === "unavailable"
                     ? ar ? "تعذر التحقق من حالة التقديم." : "Application availability could not be verified."
                     : availability === "open"
                       ? ar ? "باب التقديم المحلي مفتوح." : "Local applications are open."
-                      : ar ? "التقديم مغلق حالياً. تابع الإعلانات المعتمدة أو تواصل مع فريق البرنامج." : "Applications are currently closed. Follow confirmed updates or contact the program team."}
+                      : ar ? "التقديم مغلق حاليًا. تواصل مع الفريق لمعرفة موعد الدفعة القادمة." : "Applications are closed. Contact the team for the next intake."}
               </p>
               {failed && <button type="button" className="eoa-btn eoa-btn-outline eoa-hero-retry" onClick={retry}>{ar ? "إعادة المحاولة" : "Try again"}</button>}
             </div>
@@ -120,6 +135,10 @@ export function EoaLanding() {
           </div>
         </div>
       </section>
+
+      <nav className="eoa-container eoa-shortcuts" aria-label={ar ? "أقسام المسرّعة" : "Accelerator sections"}>
+        {shortcuts.map(([href, label, Icon]) => <a key={href} href={href}><Icon aria-hidden="true" size={19} />{label}</a>)}
+      </nav>
 
       <PartnerStrip program={program} />
 
@@ -187,7 +206,10 @@ export function EoaLanding() {
           <div><span className="eoa-eyebrow">{ar ? "قبل أن تتقدم" : "BEFORE YOU APPLY"}</span><h2>{ar ? "ابدأ بالأهلية.\nثم أخبرنا عن شركتك." : "Check the criteria.\nThen tell us about your business."}</h2></div>
           <div>
             <p>{ar ? "تحقق من الأهلية ثم جهّز طلبك. تراجع اللجنة جاهزية شركتك والتزامك." : "Check eligibility, then prepare your application. The committee reviews readiness and commitment."}</p>
-            <div className="eoa-actions"><Link className="eoa-btn" href="/eoa/apply">{ar ? "جهّز طلبك" : "Prepare your application"}<Arrow size={18} /></Link><Link className="eoa-text-link" href="/eoa/contact">{ar ? "تحدث مع الفريق" : "Ask the team"}</Link></div>
+            <div className="eoa-actions">
+              <Link className="eoa-btn" href={intake.href}>{intake.label}<Arrow size={18} aria-hidden="true" /></Link>
+              <Link className="eoa-text-link" href="/eoa/eligibility">{ar ? "الأهلية والرسوم" : "Eligibility & fees"}</Link>
+            </div>
             <p className="eoa-muted">{ar ? "التقديم لا يضمن القبول أو عضوية EO. تُدار مناقشات الاستثمار بشكل مستقل عن البرنامج." : "Admission and EO membership require separate review. Investment discussions are independent of program participation."}</p>
           </div>
         </div>

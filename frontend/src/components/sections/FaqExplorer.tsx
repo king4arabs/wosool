@@ -21,6 +21,7 @@ export function FaqExplorer({
   items,
   categories = FAQ_CATEGORIES.map(category => category.id),
   searchable = true,
+  featuredAnswers = false,
   grouped = true,
   jsonLd = true,
   footer = true,
@@ -31,6 +32,7 @@ export function FaqExplorer({
   items: FaqItem[]
   categories?: FaqCategory[]
   searchable?: boolean
+  featuredAnswers?: boolean
   grouped?: boolean
   jsonLd?: boolean
   footer?: boolean
@@ -170,6 +172,11 @@ export function FaqExplorer({
 
   return <div ref={root} className={styles.root} data-faq-explorer>
     {structured && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }} />}
+    {featuredAnswers && <nav className="eoa-answer-links" aria-label={ar ? "إجابات سريعة" : "Quick answers"}>
+      {scoped.slice(0, 3).map(item => <button type="button" key={item.id} onClick={() => openAnswer(item.id)}>
+        {item.q[locale]}<ArrowUpRight size={18} aria-hidden="true" className="rtl:-scale-x-100" />
+      </button>)}
+    </nav>}
     {searchable && <div className={styles.searchPanel}>
       <label className={styles.searchField}>
         <span className="sr-only">{ar ? "ابحث في الأسئلة" : "Search the questions"}</span>
@@ -205,7 +212,7 @@ export function FaqExplorer({
             })}
           </div>
         </>}
-        {searchable && !searching && !category && <details className={styles.shortcuts}>
+        {!featuredAnswers && searchable && !searching && !category && <details className={styles.shortcuts}>
           <summary>{ar ? "إجابات سريعة" : "Quick answers"}<ChevronDown size={16} aria-hidden="true" /></summary>
           <nav aria-label={ar ? "إجابات سريعة" : "Quick answers"}>
             {scoped.slice(0, 3).map(item => <button type="button" key={item.id} onClick={() => openAnswer(item.id)}>{item.q[locale]}<ArrowUpRight size={15} aria-hidden="true" className="rtl:-scale-x-100" /></button>)}
