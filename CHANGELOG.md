@@ -1,3 +1,7 @@
+## EO Riyadh at a Glance: agenda slot without the names list — 2026-12-10
+
+- **Owner update:** the 3:00 PM agenda slot on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) no longer repeats the moderator and speaker names. It keeps the session line, the special discussion panel title and the short description; the people remain in the Speakers and Moderator cards below.
+- **Checks (local, source only):** frontend unit tests, type-check and lint of the changed file passed; the agenda was viewed on a local dev server. The production build was not run. Not deployed.
 ## Integrated CI and database-gate candidate — 2026-12-13
 
 - Combined current `main` with the five latest PR #367 journey/CI repairs, PR #370's audited backend lock, PR #380's synthetic database-assurance gate and PR #379's corrected Feature Map. PR #381 remains a separate copy-only candidate.
