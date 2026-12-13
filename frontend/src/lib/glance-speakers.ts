@@ -9,6 +9,10 @@ export type GlanceSpeaker = {
   xHandle: string
 }
 
+export function glanceSpeakerXLabel(speaker: GlanceSpeaker, ar: boolean) {
+  return `@${speaker.xHandle}${ar ? "، " : ", "}${ar ? `${speaker.nameAr} على X` : `${speaker.nameEn} on X`}`
+}
+
 export const glanceSpeakers: GlanceSpeaker[] = [
   {
     slug: "nabil-alnoor",

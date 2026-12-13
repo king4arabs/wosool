@@ -23,56 +23,85 @@ const requiredFeatureIds = new Set([
   "WOW-SOCIAL-LINK-LABEL-001",
 ])
 
-const frontendSourceCache = new Map()
-
-function frontendSource(root) {
-  if (frontendSourceCache.has(root)) return frontendSourceCache.get(root)
-
-  const extensions = new Set([".js", ".json", ".mjs", ".ts", ".tsx"])
-  const contents = []
-  for (const relativeRoot of ["frontend/src", "frontend/scripts"]) {
-    const directory = path.join(root, relativeRoot)
-    const pending = fs.existsSync(directory) ? [directory] : []
-    while (pending.length > 0) {
-      const current = pending.pop()
-      for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
-        const absolute = path.join(current, entry.name)
-        if (entry.isDirectory()) pending.push(absolute)
-        else if (extensions.has(path.extname(entry.name))) contents.push(fs.readFileSync(absolute, "utf8"))
-      }
-    }
-  }
-
-  const joined = contents.join("\n")
-  frontendSourceCache.set(root, joined)
-  return joined
-}
-
 function selectorNameExists(name, source) {
   const tokens = name
     .replace(/<[^>]+>/gu, " ")
     .split(/[^\p{L}\p{N}@]+/u)
-    .map((token) => token.trim().replace(/^@/u, ""))
+    .map((token) => token.trim().replace(/^@/u, "").toLocaleLowerCase())
     .filter((token) => token.length >= 2)
-  return tokens.length > 0 && tokens.every((token) => source.includes(token))
+  if (tokens.length === 0) return false
+
+  const haystack = source.toLocaleLowerCase()
+  const occurrences = tokens.flatMap((token, tokenIndex) => {
+    const matches = []
+    let offset = 0
+    while (offset < haystack.length) {
+      const index = haystack.indexOf(token, offset)
+      if (index === -1) break
+      matches.push({ index, tokenIndex, length: token.length })
+      offset = index + 1
+    }
+    return matches
+  }).sort((left, right) => left.index - right.index)
+
+  const counts = Array(tokens.length).fill(0)
+  let covered = 0
+  let left = 0
+  for (let right = 0; right < occurrences.length; right += 1) {
+    if (counts[occurrences[right].tokenIndex]++ === 0) covered += 1
+    while (covered === tokens.length) {
+      const width = occurrences[right].index + occurrences[right].length - occurrences[left].index
+      if (width <= 512) return true
+      if (--counts[occurrences[left].tokenIndex] === 0) covered -= 1
+      left += 1
+    }
+  }
+  return false
 }
 
-function nextRouteExists(root, value) {
-  if (!value.startsWith("/") || value.includes("..")) return false
-  const segments = value.split("/").filter(Boolean)
-  let candidates = [path.join(root, "frontend/src/app")]
+const rolePatterns = {
+  button: /<button\b|getByRole\(\s*["']button["']/u,
+  combobox: /<select\b|role\s*=\s*["']combobox["']|getByRole\(\s*["']combobox["']/u,
+  complementary: /<aside\b|role\s*=\s*["']complementary["']|getByRole\(\s*["']complementary["']/u,
+  heading: /<h[1-6]\b|getByRole\(\s*["']heading["']/u,
+  link: /<Link\b|<a\b|getByRole\(\s*["']link["']/u,
+  searchbox: /type\s*=\s*["']search["']|role\s*=\s*["']searchbox["']|getByRole\(\s*["']searchbox["']/u,
+  status: /role\s*=\s*(?:["']status["']|\{[^}]*["']status["'][^}]*\})|getByRole\(\s*["']status["']/u,
+  textbox: /<input\b|<textarea\b|getByRole\(\s*["']textbox["']/u,
+}
 
-  for (const segment of segments) {
-    candidates = candidates.flatMap((directory) => {
-      if (!fs.existsSync(directory)) return []
-      return fs
-        .readdirSync(directory, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && (entry.name === segment || /^\[[^\]]+\]$/.test(entry.name)))
-        .map((entry) => path.join(directory, entry.name))
-    })
+function selectorEvidence(feature, root, problems) {
+  const relativePaths = feature?.evidence?.selector_sources
+  if (!Array.isArray(relativePaths) || relativePaths.length === 0) {
+    problems.push(`selector evidence missing for ${feature?.id || "missing"}`)
+    return ""
   }
 
-  return candidates.some((directory) => fs.existsSync(path.join(directory, "page.tsx")))
+  const contents = []
+  for (const relative of relativePaths) {
+    if (typeof relative !== "string" || relative === "" || path.isAbsolute(relative) || relative.includes("..")) {
+      problems.push(`selector evidence path invalid for ${feature?.id || "missing"}`)
+    } else if (!fs.existsSync(path.join(root, relative))) {
+      problems.push(`selector evidence path missing for ${feature?.id || "missing"}: ${relative}`)
+    } else {
+      contents.push(fs.readFileSync(path.join(root, relative), "utf8"))
+    }
+  }
+  return contents.join("\n")
+}
+
+function routeSourceMatches(value, relative) {
+  if (typeof value !== "string" || !value.startsWith("/") || value.includes("..")) return false
+  if (typeof relative !== "string" || !relative.startsWith("frontend/src/app/") || !relative.endsWith("/page.tsx")) {
+    return false
+  }
+
+  const sourceSegments = relative.slice("frontend/src/app/".length, -"/page.tsx".length).split("/").filter(Boolean)
+  const valueSegments = value.split("/").filter(Boolean)
+  return (
+    sourceSegments.length === valueSegments.length &&
+    sourceSegments.every((segment, index) => /^\[[^\]]+\]$/.test(segment) || segment === valueSegments[index])
+  )
 }
 
 function hasDocumentedStates(states) {
@@ -107,6 +136,7 @@ export function validateFeatureMap(map, root) {
     if (!hasDocumentedStates(feature?.states)) problems.push(`states missing for ${feature?.id || "missing"}`)
 
     if (feature?.platforms?.includes("web")) {
+      const selectorSource = selectorEvidence(feature, root, problems)
       if (
         !Array.isArray(feature?.steps) ||
         feature.steps.length < 2 ||
@@ -120,11 +150,13 @@ export function validateFeatureMap(map, root) {
         for (const selector of feature.selectors) {
           if (typeof selector?.role !== "string" || selector.role.trim() === "") {
             problems.push(`selector role missing for ${feature?.id || "missing"}`)
+          } else if (!rolePatterns[selector.role]?.test(selectorSource)) {
+            problems.push(`selector role drift for ${feature?.id || "missing"}: ${selector.role}`)
           }
           for (const locale of requiredWebLocales) {
             if (typeof selector?.name?.[locale] !== "string" || selector.name[locale].trim() === "") {
               problems.push(`selector name ${locale} missing for ${feature?.id || "missing"}`)
-            } else if (!selectorNameExists(selector.name[locale], frontendSource(root))) {
+            } else if (!selectorNameExists(selector.name[locale], selectorSource)) {
               problems.push(`selector name ${locale} drift for ${feature?.id || "missing"}: ${selector.name[locale]}`)
             }
           }
@@ -152,7 +184,14 @@ export function validateFeatureMap(map, root) {
       if (!contents.includes(token)) problems.push(`entry point drift for ${feature.id}: ${value}`)
 
       if (feature.entry_point.type === "http" && feature?.platforms?.includes("web")) {
-        if (!nextRouteExists(root, value)) {
+        const routeSource = feature?.entry_point?.route_source
+        if (
+          typeof routeSource !== "string" ||
+          path.isAbsolute(routeSource) ||
+          routeSource.includes("..") ||
+          !fs.existsSync(path.join(root, routeSource)) ||
+          !routeSourceMatches(value, routeSource)
+        ) {
           problems.push(`entry point route missing for ${feature.id}: ${value}`)
         }
       }

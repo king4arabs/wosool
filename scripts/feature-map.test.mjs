@@ -78,4 +78,30 @@ test("feature map drift gate rejects duplicate identities, missing evidence and 
     validateFeatureMap(inventedRoute, root).join("\n"),
     /entry point route missing for ECOSYSTEM-CALENDAR-FILTER-001/,
   )
+
+  const crossFeatureSelector = structuredClone(source)
+  crossFeatureSelector.features.find(
+    (feature) => feature.id === "ECOSYSTEM-CALENDAR-FILTER-001",
+  ).selectors[0].name.en = "The gap we work to close"
+  assert.match(
+    validateFeatureMap(crossFeatureSelector, root).join("\n"),
+    /selector name en drift for ECOSYSTEM-CALENDAR-FILTER-001/,
+  )
+
+  const wrongRole = structuredClone(source)
+  wrongRole.features.find((feature) => feature.id === "ECOSYSTEM-CALENDAR-FILTER-001").selectors[0].role =
+    "checkbox"
+  assert.match(
+    validateFeatureMap(wrongRole, root).join("\n"),
+    /selector role drift for ECOSYSTEM-CALENDAR-FILTER-001/,
+  )
+
+  const unrelatedExistingRoute = structuredClone(source)
+  unrelatedExistingRoute.features.find(
+    (feature) => feature.id === "ECOSYSTEM-CALENDAR-FILTER-001",
+  ).entry_point.value = "/"
+  assert.match(
+    validateFeatureMap(unrelatedExistingRoute, root).join("\n"),
+    /entry point route missing for ECOSYSTEM-CALENDAR-FILTER-001/,
+  )
 })

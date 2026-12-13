@@ -30,7 +30,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 
 ## Updates and release status
 
-- [13 December CI and database-gate integration](docs/verification/CI-RECOVERY-INTEGRATION-2026-12-13.md): current `main` plus the bounded browser/journey repairs, audited Composer lock, corrected Feature Map and synthetic database-assurance gate. This is source-only acceptance evidence; hosted CI, independent evaluation/review, deployment and production data remain separate.
+- [13 December CI and database-gate integration](docs/verification/CI-RECOVERY-INTEGRATION-2026-12-13.md): current `main` plus the bounded browser/journey repairs, audited Composer lock, route-bound Feature Map evidence and synthetic database-assurance gate. This is source-only acceptance evidence; hosted CI, independent evaluation/review, deployment and production data remain separate.
 - Database access-boundary checks now have a dedicated `composer test:database-assurance` command and required PHP 8.3–8.5 CI step using synthetic fixtures only. It does not grant production access, run a live migration or establish backup/restore evidence; see [database assurance](docs/verification/DATABASE-ASSURANCE-2026-11-28.md).
 - [Changelog](CHANGELOG.md): chronological record of changes and verification evidence.
 - [Version register](VERSION.md): project release numbering and policy.
@@ -125,7 +125,7 @@ Run these commands from the repository root:
 | `npm run type-check` | Validate TypeScript |
 | `npm test` | Run frontend and backend tests |
 | `npm run content:check` | Validate source catalogs and snapshot consistency |
-| `npm run content:test` | Check catalog parity and Feature Map drift, including mapped web-journey steps and selectors |
+| `npm run content:test` | Check catalog parity and Feature Map drift, including owning routes, feature-scoped selector sources, roles and bilingual names |
 | `npm run verify` | Run the complete verification pipeline, including builds |
 | `npm run smoke:production` | Check live website/API health and critical route availability |
 

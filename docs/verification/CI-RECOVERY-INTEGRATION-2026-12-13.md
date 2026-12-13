@@ -40,7 +40,9 @@ Two independent holdouts also identified that the Feature Map omitted the change
 - a route with no matching static or dynamic Next.js page; and
 - an accessible name whose tokens do not exist in frontend source or browser checks.
 
-The refreshed content/Feature Map suite passes 14 / 14 locally. These corrections require a new exact-head hosted run and new independent evaluations; no result from the failed head is carried forward.
+The first corrected head still allowed a selector name borrowed from another feature, a wrong role and an unrelated but existing route. The second bounded correction gives each web entry point an owning `route_source`, limits selector checks to explicit feature-owned sources, requires all accessible-name tokens inside one 512-character evidence window and validates the documented role against that same evidence. Three additional regressions reproduce and reject those cases. The generated WOW speaker X-link label now uses one bilingual helper with exact English and Arabic assertions.
+
+The refreshed content/Feature Map suite passes 14 / 14 locally, including all seven deliberate mutations. These corrections require a new exact-head hosted run and new independent evaluations; no result from either superseded head is carried forward.
 
 ## Database and administrator boundary
 

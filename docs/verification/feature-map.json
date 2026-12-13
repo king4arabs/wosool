@@ -87,6 +87,7 @@
         "type": "http",
         "method": "GET",
         "value": "/events",
+        "route_source": "frontend/src/app/events/page.tsx",
         "source": "frontend/src/app/events/page.tsx"
       },
       "steps": [
@@ -123,6 +124,11 @@
       ],
       "synthetic_data": "An isolated public event fixture with English canonical text and partial Arabic translations",
       "evidence": {
+        "selector_sources": [
+          "frontend/src/app/events/page.tsx",
+          "frontend/src/components/sections/EventCard.tsx",
+          "frontend/src/lib/event-text.test.ts"
+        ],
         "implementation": "frontend/src/lib/event-text.ts",
         "test": "frontend/src/lib/event-text.test.ts"
       }
@@ -146,6 +152,7 @@
         "type": "http",
         "method": "GET",
         "value": "/",
+        "route_source": "frontend/src/app/page.tsx",
         "source": "frontend/src/app/page.tsx"
       },
       "selectors": [
@@ -202,6 +209,10 @@
       },
       "synthetic_data": "Browser fixture blocks external requests and returns empty API collections; no user data",
       "evidence": {
+        "selector_sources": [
+          "frontend/src/components/sections/RegionalHeroMetrics.tsx",
+          "frontend/scripts/check-regional-metrics.mjs"
+        ],
         "baseline_sha": "8376a56891a25c0f73d2a28774cd0a4466c4a78d",
         "implementation": "frontend/src/components/sections/RegionalHeroMetrics.tsx",
         "test": "frontend/scripts/check-regional-metrics.mjs",
@@ -228,6 +239,7 @@
         "type": "http",
         "method": "GET",
         "value": "/apply",
+        "route_source": "frontend/src/app/apply/page.tsx",
         "source": "frontend/src/components/layout/Footer.tsx"
       },
       "selectors": [
@@ -284,6 +296,11 @@
       },
       "synthetic_data": "Accessibility gate blocks every API and external request; profile slugs are qa-unavailable; no user data",
       "evidence": {
+        "selector_sources": [
+          "frontend/src/app/apply/page.tsx",
+          "frontend/src/components/sections/PublicProfile.tsx",
+          "frontend/scripts/check-accessibility.mjs"
+        ],
         "implementation": "frontend/src/app/apply/page.tsx",
         "profile_implementation": "frontend/src/components/sections/PublicProfile.tsx",
         "test": "frontend/scripts/check-accessibility.mjs",
@@ -306,6 +323,7 @@
         "type": "http",
         "method": "GET",
         "value": "/eoa/apply",
+        "route_source": "frontend/src/app/eoa/apply/page.tsx",
         "source": "frontend/src/components/eoa/Application.tsx"
       },
       "steps": [
@@ -355,6 +373,11 @@
       ],
       "synthetic_data": "Policy fixtures with registration_open and legacy data_collection_open combinations; no account or application data",
       "evidence": {
+        "selector_sources": [
+          "frontend/src/components/eoa/Application.tsx",
+          "frontend/src/lib/eoa-policy.ts",
+          "frontend/src/lib/eoa-policy.test.ts"
+        ],
         "implementation": "frontend/src/lib/eoa-policy.ts",
         "test": "frontend/src/lib/eoa-policy.test.ts",
         "hosted": "Exact integrated head rerun required"
@@ -379,6 +402,7 @@
         "type": "http",
         "method": "GET",
         "value": "/eoa/contact",
+        "route_source": "frontend/src/app/eoa/[section]/page.tsx",
         "source": "frontend/src/components/eoa/Landing.tsx"
       },
       "selectors": [
@@ -456,6 +480,11 @@
       },
       "synthetic_data": "Layla Test, layla.test@example.com, subject Program dates; local SQLite only",
       "evidence": {
+        "selector_sources": [
+          "frontend/src/components/eoa/Contact.tsx",
+          "frontend/src/components/eoa/Shared.tsx",
+          "frontend/src/lib/form-autocomplete.test.ts"
+        ],
         "implementation": "frontend/src/components/eoa/Contact.tsx",
         "test": "frontend/src/lib/form-autocomplete.test.ts",
         "unverified": "Submission is not automated in CI; it was checked once in a local browser in Arabic and English at 390px and 1366px on 8 December 2026. The source test covers the autocomplete and direction attributes only. Hosted CI pending."
@@ -477,6 +506,7 @@
         "type": "http",
         "method": "GET",
         "value": "/about",
+        "route_source": "frontend/src/app/about/page.tsx",
         "source": "frontend/src/app/about/AboutEnglish.tsx"
       },
       "steps": [
@@ -517,6 +547,11 @@
       ],
       "synthetic_data": "No API or user data; checked-in public copy only",
       "evidence": {
+        "selector_sources": [
+          "frontend/src/app/about/AboutEnglish.tsx",
+          "frontend/src/app/about/page.tsx",
+          "frontend/src/lib/about-parity.test.ts"
+        ],
         "implementation": "frontend/src/app/about/AboutEnglish.tsx",
         "test": "frontend/src/lib/about-parity.test.ts",
         "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"
@@ -538,6 +573,7 @@
         "type": "http",
         "method": "GET",
         "value": "/events",
+        "route_source": "frontend/src/app/events/page.tsx",
         "source": "frontend/src/app/events/page.tsx"
       },
       "steps": [
@@ -587,6 +623,10 @@
       ],
       "synthetic_data": "Checked-in ecosystem events; API collections isolated to empty responses",
       "evidence": {
+        "selector_sources": [
+          "frontend/src/components/events/FounderCalendar.tsx",
+          "frontend/scripts/check-ecosystem-calendar.mjs"
+        ],
         "implementation": "frontend/src/components/events/FounderCalendar.tsx",
         "test": "frontend/scripts/check-ecosystem-calendar.mjs",
         "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"
@@ -608,6 +648,7 @@
         "type": "http",
         "method": "GET",
         "value": "/partners",
+        "route_source": "frontend/src/app/partners/page.tsx",
         "source": "frontend/src/app/partners/page.tsx"
       },
       "steps": [
@@ -650,6 +691,11 @@
       ],
       "synthetic_data": "External requests blocked; public API collections return empty fixtures",
       "evidence": {
+        "selector_sources": [
+          "frontend/src/components/sections/PartnerEcosystem.tsx",
+          "frontend/src/components/layout/Header.tsx",
+          "frontend/scripts/check-partner-ecosystem.mjs"
+        ],
         "implementation": "frontend/src/app/partners/page.tsx",
         "test": "frontend/scripts/check-partner-ecosystem.mjs",
         "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"
@@ -671,6 +717,7 @@
         "type": "http",
         "method": "GET",
         "value": "/founders",
+        "route_source": "frontend/src/app/founders/page.tsx",
         "source": "frontend/src/app/founders/page.tsx"
       },
       "steps": [
@@ -723,6 +770,11 @@
       ],
       "synthetic_data": "24 disposable founder/company records and an outage fixture; no production data",
       "evidence": {
+        "selector_sources": [
+          "frontend/src/components/sections/CommunityShowcase.tsx",
+          "frontend/src/components/layout/Header.tsx",
+          "frontend/scripts/check-founder-directory-discovery.mjs"
+        ],
         "implementation": "frontend/src/components/sections/CommunityShowcase.tsx",
         "test": "frontend/scripts/check-founder-directory-discovery.mjs",
         "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"
@@ -744,6 +796,7 @@
         "type": "http",
         "method": "GET",
         "value": "/events/eo-riyadh-wow-2026",
+        "route_source": "frontend/src/app/events/eo-riyadh-wow-2026/page.tsx",
         "source": "frontend/src/app/events/eo-riyadh-wow-2026/page.tsx"
       },
       "steps": [
@@ -777,6 +830,11 @@
       ],
       "synthetic_data": "Checked-in public event speakers; no API or member data",
       "evidence": {
+        "selector_sources": [
+          "frontend/src/app/events/eo-riyadh-wow-2026/page.tsx",
+          "frontend/src/lib/glance-speakers.ts",
+          "frontend/src/lib/glance-agenda.test.ts"
+        ],
         "implementation": "frontend/src/app/events/eo-riyadh-wow-2026/page.tsx",
         "test": "frontend/src/lib/glance-agenda.test.ts",
         "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"

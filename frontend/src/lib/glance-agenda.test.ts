@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { agendaClockValues, glanceAgenda } from './glance-agenda'
 import { existsSync } from 'node:fs'
-import { glanceHostPartner, glanceModerator, glancePanel, glanceShortTalks, glanceSpeakers, glanceThanks } from './glance-speakers'
+import { glanceHostPartner, glanceModerator, glancePanel, glanceShortTalks, glanceSpeakers, glanceSpeakerXLabel, glanceThanks } from './glance-speakers'
 
 test('every agenda slot has Arabic text and an Arabic time without Latin letters or digits', () => {
   for (const item of glanceAgenda) {
@@ -41,6 +41,8 @@ test('the founder panel slot lists speakers with bilingual names, roles and loca
     assert.match(speaker.image, /^\/events\/wow-2026\/speakers\/[a-z-]+\.webp$/, speaker.slug)
     assert.match(speaker.xHandle, /^[A-Za-z0-9_]{1,15}$/, speaker.slug)
   }
+  assert.equal(glanceSpeakerXLabel(glanceSpeakers[0], false), '@NabilAlnoor, Mr. Nabil Alnoor Borhanu on X')
+  assert.equal(glanceSpeakerXLabel(glanceSpeakers[0], true), '@NabilAlnoor، الأستاذ نبيل النور برهانو على X')
 })
 
 test('moderator and special-thanks entries are bilingual and complete', () => {
@@ -88,6 +90,6 @@ test('speaker X links keep the visible handle at the start of their accessible n
   assert.ok(links.length >= 2, 'speaker and moderator X links')
   for (const link of links) {
     const person = link.match(/href=\{"https:\/\/x\.com\/"\+(\w+)\.xHandle\}/)![1]
-    assert.ok(link.includes(`aria-label={"@"+${person}.xHandle+`), link)
+    assert.ok(link.includes(`aria-label={glanceSpeakerXLabel(${person}, ar)}`), link)
   }
 })
