@@ -7,7 +7,7 @@ export function useEditorialDirectory(locale: "ar" | "en", enabled: boolean) {
   useEffect(() => {
     if (!enabled) return
     const controller = new AbortController()
-    fetch(`/api/founder-cards/${locale}`, { signal: controller.signal, credentials: "omit" })
+    fetch(`/founder-cards/${locale}`, { signal: controller.signal, credentials: "omit" })
       .then(async response => {
         if (!response.ok) throw Error()
         const { data } = await response.json()

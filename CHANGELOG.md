@@ -1,3 +1,7 @@
+## Public card delivery — 13 December 2026
+
+Moved the [bilingual public card feeds](docs/PUBLIC-FOUNDER-DIRECTORY.md) outside the backend API proxy path. Browser checks now verify both packaged feeds before loading isolated fixtures. No backend or database changes.
+
 ## Independent public founder cards — 13 December 2026
 
 The [directory and homepage](docs/PUBLIC-FOUNDER-DIRECTORY.md) combine 532 public editorial cards with 30 live founder profiles. No member permissions or database counts change.

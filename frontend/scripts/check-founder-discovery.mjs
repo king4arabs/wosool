@@ -19,6 +19,14 @@ async function eventually(check) {
 let browser
 try {
   await eventually(() => log.includes('Ready'))
+  // Check the real packaged routes before isolating the browser fixtures.
+  for (const locale of ['ar', 'en']) {
+    const response = await fetch(origin + '/founder-cards/' + locale)
+    assert.equal(response.status, 200)
+    const { data } = await response.json()
+    assert.equal(new Set(data.map(row => row.slug)).size, 532)
+    assert.ok(data.every(row => row.externalProfileOnly && !row.canCommunicate && !row.isVerified))
+  }
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined })
   for (const locale of ['ar', 'en']) for (const width of [390, 1366]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
@@ -33,6 +41,7 @@ try {
     await context.route('**/*', route => {
       const url = new URL(route.request().url())
       if (url.origin !== origin) return route.abort()
+      if (url.pathname.startsWith('/founder-cards/')) return route.fulfill({ json: { data: [] } })
       if (!url.pathname.startsWith('/api/')) return route.continue()
       if (url.pathname === '/api/v1/founders' && url.searchParams.has('slug')) {
         assert.equal(url.searchParams.get('per_page'), '1')
@@ -133,6 +142,7 @@ try {
     await context.route('**/*', route => {
       const url = new URL(route.request().url())
       if (url.origin !== origin) return route.abort()
+      if (url.pathname.startsWith('/founder-cards/')) return route.fulfill({ json: { data: [] } })
       if (!url.pathname.startsWith('/api/')) return route.continue()
       if (url.pathname === '/api/v1/founders') {
         const pageNumber = Number(url.searchParams.get('page') || 1)
