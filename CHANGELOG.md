@@ -1,3 +1,9 @@
+## WOW event: Musaad Alkadi's title in the short talks — 2026-12-13
+
+- **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the "About EO Riyadh" short talk now shows Musaad Alkadi as "President, EO Riyadh" / "رئيس EO الرياض", without "Partner, Graphene Ventures".
+- **Scope:** `frontend/src/lib/glance-speakers.ts` only.
+- **Checks (local, source only):** frontend unit tests and type-check passed. Not viewed in a browser. Not deployed.
+
 ## Founder directory: 11 more Saudi founders — 2026-12-11
 
 - **Owner request:** research more founders and update the list; keep the homepage cards changing so they always show new founders.
