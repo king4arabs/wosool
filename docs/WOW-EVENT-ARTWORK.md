@@ -132,3 +132,7 @@ The owner supplied an evening architectural rendering of Misk City for the event
 - The hero keeps its contrast overlays, logo, text and buttons. Focal point: `object-[62%_center]` on phones and `object-[center_60%]` from the `sm` breakpoint, so the building stays in view beside the text.
 - `hero-winter-evening.jpg` still serves the events index feature, the card fallback in `event-artwork.ts`, the Open Graph image and `cover_image_url`. Move those to the new file only on an owner decision.
 - Verify after deployment: `/events/wow-2026/hero-misk-city.jpg` returns HTTP 200 with image content; the hero is readable in Arabic and English at 320, 390, 768 and 1440 CSS pixels; buttons work. Only static composites at 1440px and 390px were reviewed at source publication.
+
+## 13 December 2026 — Hosting partner
+
+The hosting partner stands alone. The previous Special Thanks message and both portrait cards have been removed in both languages.

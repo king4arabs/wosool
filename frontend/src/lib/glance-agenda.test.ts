@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { agendaClockValues, glanceAgenda } from './glance-agenda'
 import { existsSync } from 'node:fs'
-import { glanceHostPartner, glanceModerator, glancePanel, glanceShortTalks, glanceSpeakers, glanceSpeakerXLabel, glanceThanks } from './glance-speakers'
+import { glanceHostPartner, glanceModerator, glancePanel, glanceShortTalks, glanceSpeakers, glanceSpeakerXLabel } from './glance-speakers'
 
 test('every agenda slot has Arabic text and an Arabic time without Latin letters or digits', () => {
   for (const item of glanceAgenda) {
@@ -45,18 +45,12 @@ test('the founder panel slot lists speakers with bilingual names, roles and loca
   assert.equal(glanceSpeakerXLabel(glanceSpeakers[0], true), '@NabilAlnoor، الأستاذ نبيل النور برهانو على X')
 })
 
-test('moderator and special-thanks entries are bilingual and complete', () => {
+test('moderator entry is bilingual and complete', () => {
   assert.ok(glanceModerator.nameEn.trim() && glanceModerator.roleEn.trim())
   assert.match(glanceModerator.nameAr + glanceModerator.roleAr, /[\u0600-\u06FF]/)
   assert.match(glanceModerator.xHandle, /^[A-Za-z0-9_]{1,15}$/)
   assert.match(glanceModerator.image, /^\/events\/wow-2026\/speakers\/[a-z-]+\.webp$/)
-  assert.equal(glanceThanks.length, 2)
-  for (const person of glanceThanks) {
-    assert.ok(person.nameEn.trim() && person.roleEn.trim(), person.nameEn)
-    assert.match(person.nameAr, /[\u0600-\u06FF]/, person.nameEn)
-    assert.match(person.roleAr, /[\u0600-\u06FF]/, person.nameEn)
-    assert.ok(existsSync(new URL(`../../public${person.image}`, import.meta.url)), person.nameEn)
-  }
+  assert.ok(existsSync(new URL(`../../public${glanceModerator.image}`, import.meta.url)))
 })
 
 test('the discussion panel has a bilingual title and subtitle', () => {

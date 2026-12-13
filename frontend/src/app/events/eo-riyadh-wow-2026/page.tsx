@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { CalendarDays, CalendarPlus, MessageCircle, Mail, Share2, Briefcase, MapPin, Clock, ArrowUpRight, Handshake } from "lucide-react"
+import { CalendarDays, CalendarPlus, MessageCircle, Mail, Share2, Briefcase, MapPin, Clock, ArrowUpRight } from "lucide-react"
 import { EventPartners } from "@/components/events/EventPartners"
 import { glanceEventPartners } from "@/lib/event-partner-roster"
 import { WowWeather } from "@/components/events/WowWeather"
@@ -11,7 +11,7 @@ import { EoaLogo } from "@/components/eoa/Logo"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { useLocale } from "@/lib/locale"
 import { glanceAgenda as agenda, type AgendaTone } from "@/lib/glance-agenda"
-import { glanceSpeakers as speakers, glanceModerator as moderator, glanceThanks as thanks, glanceHostPartner as host, glancePanel as panel, glanceShortTalks as shortTalks, glanceSpeakerXLabel, type GlanceShortTalk } from "@/lib/glance-speakers"
+import { glanceSpeakers as speakers, glanceModerator as moderator, glanceHostPartner as host, glancePanel as panel, glanceShortTalks as shortTalks, glanceSpeakerXLabel, type GlanceShortTalk } from "@/lib/glance-speakers"
 
 const eventUrl = "https://wosool.org/events/eo-riyadh-wow-2026"
 const venueEn = "Visitors Center, Mohammed Bin Salman Nonprofit City “Misk City”"
@@ -62,13 +62,9 @@ export default function WowEventPage() {
  <div className="mt-6 grid gap-2 sm:flex sm:flex-wrap sm:gap-3"><a className={action} href="#registration">{ar?"احجز مكانك":"Reserve your place"}</a><a className={action+" !border !border-white/40 !bg-[#12160d]/80 !text-white"} href={map} target="_blank" rel="noopener noreferrer">{ar?"الموقع والاتجاهات":"Location & directions"}</a></div>
  <p className="mt-3 text-xs leading-5 text-white sm:text-sm">{ar?"التسجيل المسبق وموافقة المنظمين مطلوبان.":"Advance RSVP and organizer approval required."}</p>
  </div></section>
- <section aria-labelledby="special-thanks" className="border-y border-[#d9b36a]/60 bg-gradient-to-b from-[#fbf6e9] to-[#f4ead0]"><div className="mx-auto max-w-6xl px-4 py-7 text-center sm:px-6 sm:py-9">
-  <p className="inline-flex items-center gap-2 rounded-full border border-[#b98a2f]/50 bg-white/70 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-[#6b4a0f]"><Handshake size={16} aria-hidden="true"/>{ar?"شراكة استراتيجية":"Strategic partnership"}</p>
-  <h2 id="special-thanks" className="mt-3 text-2xl font-extrabold text-[#3a2a08] sm:text-3xl">{ar?"شكر خاص":"Special thanks"}</h2>
-  <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-[#4d3a12] sm:text-base">{ar?"على الدعم الكبير والشراكة الاستراتيجية بين مسك و EO":"For the great support and the strategic partnership between Misk and EO"}</p>
-  <ul className="mx-auto mt-5 grid max-w-3xl gap-3 sm:grid-cols-2">{thanks.map(t=><li key={t.nameEn} className="flex min-w-0 items-center gap-4 rounded-2xl border border-[#d9b36a] bg-white px-4 py-4 text-start shadow-sm"><Image src={t.image} width={88} height={88} unoptimized alt={ar?t.nameAr:t.nameEn} className="h-[5.5rem] w-[5.5rem] shrink-0 rounded-full object-cover ring-2 ring-[#d9b36a]"/><div className="min-w-0"><p className="break-words text-lg font-extrabold leading-snug text-[#2b1f06]">{ar?t.nameAr:t.nameEn}</p><p className="mt-1 text-sm leading-5 text-[#5a4516]">{ar?t.roleAr:t.roleEn}</p></div></li>)}</ul>
-  <div className="mx-auto mt-6 max-w-3xl rounded-3xl border-2 border-[#d9b36a] bg-white px-5 py-6 shadow-md sm:px-8 sm:py-8">
-   <p className="text-xs font-bold uppercase tracking-wide text-[#6b4a0f]">{ar?host.roleAr:host.roleEn}</p>
+ <section aria-labelledby="hosting-partner" className="border-y border-[#d9b36a]/60 bg-gradient-to-b from-[#fbf6e9] to-[#f4ead0]"><div className="mx-auto max-w-6xl px-4 py-7 text-center sm:px-6 sm:py-9">
+  <div className="mx-auto max-w-3xl rounded-3xl border-2 border-[#d9b36a] bg-white px-5 py-6 shadow-md sm:px-8 sm:py-8">
+   <h2 id="hosting-partner" className="text-xs font-bold uppercase tracking-wide text-[#6b4a0f]">{ar?host.roleAr:host.roleEn}</h2>
    <Image src={host.logo} width={host.logoWidth} height={host.logoHeight} unoptimized alt={ar?host.logoAltAr:host.logoAltEn} className="mx-auto mt-4 h-auto w-full max-w-[26rem]"/>
   </div>
  </div></section>

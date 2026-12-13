@@ -1,5 +1,9 @@
 ## EO Riyadh hosting partner — 2026-12-13
 
+Removed the bilingual Special Thanks section and both profiles. The hosting partner and partner carousel remain.
+
+## EO Riyadh hosting partner — 2026-12-13
+
 Removed the repeated city name above the bilingual logo and updated both [event logo placements](docs/WOW-EVENT-ARTWORK.md) to use the supplied WebP.
 
 ## EO Riyadh directions — 2026-12-13

@@ -45,12 +45,6 @@ export const glanceModerator = {
   xHandle: "fouad99",
 }
 
-/** Special thanks for the Misk and EO strategic partnership: names and titles as supplied by the owner. */
-export const glanceThanks: { nameEn: string; nameAr: string; roleEn: string; roleAr: string; image: string }[] = [
-  { nameEn: "Mr. Sami Al-Jasser", nameAr: "الأستاذ سامي الجاسر", roleEn: "CEO, Misk City", roleAr: "الرئيس التنفيذي، مدينة مسك", image: "/events/wow-2026/speakers/sami-al-jasser.webp" },
-  { nameEn: "Mr. Loay Al Alfi", nameAr: "الأستاذ لؤي الألفي", roleEn: "CXO, Misk City", roleAr: "الرئيس التنفيذي للتجربة (CXO)، مدينة مسك", image: "/events/wow-2026/speakers/loay-al-alfi.webp" },
-]
-
 /** Founder discussion panel label and title; English and Arabic wording confirmed by the owner. */
 export const glancePanel = {
   labelEn: "Special discussion panel",
@@ -87,7 +81,7 @@ export const glanceShortTalks: GlanceShortTalk[] = [
   { slug: "suhail-tarabulsi", topicEn: "About EO Learning", topicAr: "عن التعلّم في EO", nameEn: "Suhail Tarabulsi", nameAr: "سهيل طرابلسي", roleEn: "Founder, Delta", roleAr: "مؤسس دلتا", image: "/eoa/board/suhail-tarabulsi.webp", initials: "ST" },
 ]
 
-/** Host sponsor shown under the special thanks; name, English and Arabic labels and logo as supplied by the owner. */
+/** Hosting partner labels and bilingual logo. */
 export const glanceHostPartner = {
   nameEn: "Misk City",
   nameAr: "مدينة مسك",
