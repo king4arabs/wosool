@@ -14,8 +14,8 @@ import { glanceAgenda as agenda, type AgendaTone } from "@/lib/glance-agenda"
 import { glanceSpeakers as speakers, glanceModerator as moderator, glanceThanks as thanks, glanceHostPartner as host, glancePanel as panel, glanceShortTalks as shortTalks, glanceSpeakerXLabel, type GlanceShortTalk } from "@/lib/glance-speakers"
 
 const eventUrl = "https://wosool.org/events/eo-riyadh-wow-2026"
-const venueEn = "Visitor Center, Misk City"
-const venueAr = "مركز الزوار، مدينة محمد بن سلمان غير الربحية (مدينة مسك)"
+const venueEn = "Visitors Center, Mohammed Bin Salman Nonprofit City “Misk City”"
+const venueAr = "مركز الزوار، مدينة محمد بن سلمان غير الربحية \"مدينة مسك\""
 const map = "https://maps.app.goo.gl/ixQDoptVQPPJrTvn9"
 
 const agendaStyles: Record<AgendaTone, {row:string; time:string; label:string; detail:string}> = {

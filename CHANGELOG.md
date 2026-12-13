@@ -1,3 +1,7 @@
+## EO Riyadh venue wording — 2026-12-13
+
+Updated the bilingual venue and weather labels, event listing, directions title and calendar location to use the full city name and quoted short name.
+
 ## EO Riyadh at a Glance: agenda slot without the names list — 2026-12-10
 
 - **Owner update:** the 3:00 PM agenda slot on the [event page](https://wosool.org/events/eo-riyadh-wow-2026) no longer repeats the moderator and speaker names. It keeps the session line, the special discussion panel title and the short description; the people remain in the Speakers and Moderator cards below.
