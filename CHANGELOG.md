@@ -1,3 +1,7 @@
+## Founder discovery — 13 December 2026
+
+The [homepage and directory](docs/PUBLIC-FOUNDER-DIRECTORY.md) now load all published pages, shuffle the complete set and show the result count. The 24-record API batch size is unchanged.
+
 ## World founders — 13 December 2026
 
 Added the approximate [worldwide founder cohort](docs/REGIONAL-HERO-METRICS.md) with founding years and source in English and Arabic.

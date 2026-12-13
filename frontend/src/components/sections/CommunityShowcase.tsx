@@ -8,7 +8,7 @@ import { homePartnerLogos } from "@/lib/partner-logos"
 import { useLocale } from "@/lib/locale"
 import { FounderCard, type FounderCardProfile } from "./FounderCard"
 import { filterFounders, regionOptions, sectorOptions, type FounderRegionFilter } from "@/lib/founder-filters"
-import { createFounderMixStore, founderDiscoveryOrder, founderVisitOrder } from "@/lib/founder-discovery"
+import { createFounderMixStore, founderVisitOrder } from "@/lib/founder-discovery"
 import { useLinkedFounderSlug } from "@/lib/use-linked-founder-slug"
 import type { Partner } from "@/types"
 import styles from "./community.module.css"
@@ -99,7 +99,7 @@ export function FounderShowcase({ founders: suppliedFounders, showFilters = true
   loading?: boolean
   focusLinkedFounder?: boolean
   showFilters?: boolean
-  /** Keep the homepage's regional mix; every surface still shuffles per visit. */
+  /** Offer a manual reshuffle in addition to the per-visit order. */
   randomize?: boolean
   /** Page-owned seed keeps carousel and grid stable through filter remounts. */
   visitSeed?: number
@@ -119,7 +119,7 @@ export function FounderShowcase({ founders: suppliedFounders, showFilters = true
   const [ownRegion, setOwnRegion] = useState<FounderRegionFilter>('all')
   const region = controlledRegion ?? ownRegion
   const [gridOverride, setGridOverride] = useState<boolean | null>(null)
-  const [pageSize, setPageSize] = useState(6)
+  const [limit, setPageSize] = useState(0)
   const [requestedPage, setRequestedPage] = useState<number | null>(null)
   const linkedSlug = useLinkedFounderSlug()
   const focusedSlug = focusLinkedFounder ? linkedSlug : ''
@@ -135,10 +135,7 @@ export function FounderShowcase({ founders: suppliedFounders, showFilters = true
   const filtered = useMemo(() => filterFounders(founders, { search, sector, region }, locale), [founders, locale, search, sector, region])
   const [mixStore] = useState(createFounderMixStore)
   const mixSeed = useSyncExternalStore(mixStore.subscribe, mixStore.getSnapshot, mixStore.getServerSnapshot)
-  const ordered = useMemo(() => randomize
-    ? founderDiscoveryOrder(filtered, mixSeed)
-    : founderVisitOrder(filtered, visitSeed ?? mixSeed), [filtered, randomize, mixSeed, visitSeed])
-  const carouselFounders = useMemo(() => ordered.slice(0, randomize || visitSeed !== undefined ? 36 : 18), [ordered, randomize, visitSeed])
+  const ordered = useMemo(() => founderVisitOrder(filtered, visitSeed ?? mixSeed), [filtered, mixSeed, visitSeed])
   const hasFilters = Boolean(search || sector || region !== 'all')
   function changeRegion(value: FounderRegionFilter) {
     setOwnRegion(value)
@@ -156,6 +153,7 @@ export function FounderShowcase({ founders: suppliedFounders, showFilters = true
   // Derive the open state and default page rather than synchronously setting state
   // in effects. Manual grid/pagination controls still work after a deep link.
   const gridOpen = gridOverride ?? (focusedIndex >= 0)
+  const pageSize = limit || Math.max(1, ordered.length)
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize))
   const current = Math.min(requestedPage ?? (focusedIndex >= 0 ? Math.floor(focusedIndex / pageSize) + 1 : 1), pages)
   const visible = ordered.slice((current - 1) * pageSize, current * pageSize)
@@ -198,14 +196,14 @@ export function FounderShowcase({ founders: suppliedFounders, showFilters = true
     </>}
     <div className={!loading && !filtered.length ? styles.founderResults : 'sr-only'}><p role="status" aria-live="polite">{!loading && !filtered.length ? ar ? 'لا توجد ملفات مطابقة. جرّب اسمًا أو قطاعًا أو منطقة أخرى.' : 'No matching profiles. Try another name, sector or region.' : ''}</p></div>
     {!!filtered.length && <>
-      <FounderRow key={`${locale}-${search}-${sector}-${region}`} founders={carouselFounders} suspended={gridOpen} onShuffle={randomize ? mixStore.shuffle : undefined} />
-      <div className={styles.gridInvitation}><button ref={gridToggle} type="button" className={styles.gridToggle} aria-expanded={gridOpen} aria-controls={gridId} onClick={toggleGrid}><LayoutGrid size={18} aria-hidden="true" />{gridOpen ? ar ? 'إخفاء شبكة المؤسسين' : 'Hide founder grid' : ar ? 'عرض جميع المؤسسين' : 'View all founders'}{gridOpen ? <ChevronUp size={18} aria-hidden="true" /> : <ChevronDown size={18} aria-hidden="true" />}</button></div>
+      <FounderRow key={`${locale}-${search}-${sector}-${region}`} founders={ordered} suspended={gridOpen} onShuffle={randomize ? mixStore.shuffle : undefined} />
+      <div className={styles.gridInvitation}><button ref={gridToggle} type="button" className={styles.gridToggle} aria-expanded={gridOpen} aria-controls={gridId} onClick={toggleGrid}><LayoutGrid size={18} aria-hidden="true" />{gridOpen ? ar ? 'إخفاء شبكة المؤسسين' : 'Hide founder grid' : ar ? 'عرض جميع المؤسسين' : 'View all founders'} ({ordered.length}){gridOpen ? <ChevronUp size={18} aria-hidden="true" /> : <ChevronDown size={18} aria-hidden="true" />}</button></div>
     </>}
     <section ref={grid} id={gridId} className={styles.founderGridSection} hidden={!gridOpen || !filtered.length} tabIndex={-1} aria-labelledby={`${gridId}-title`}>
-      <div className={styles.gridHead}><div><h3 id={`${gridId}-title`}>{ar ? 'جميع ملفات المؤسسين' : 'All founder profiles'}</h3><p>{ar ? 'تصفّح المؤسسين حسب الصفحة' : 'Browse founders by page'}</p></div><button type="button" className={styles.clearFilters} onClick={toggleGrid}>{ar ? 'إغلاق الشبكة' : 'Close grid'}<ChevronUp size={16} aria-hidden="true" /></button></div>
+      <div className={styles.gridHead}><div><h3 id={`${gridId}-title`}>{ar ? 'جميع ملفات المؤسسين' : 'All founder profiles'}</h3><p>{ordered.length} {ar ? 'ملفًا' : 'profiles'}</p></div><button type="button" className={styles.clearFilters} onClick={toggleGrid}>{ar ? 'إغلاق الشبكة' : 'Close grid'}<ChevronUp size={16} aria-hidden="true" /></button></div>
       {gridOpen && <ul className={styles.founderGrid}>{visible.map(founder => <li key={founder.id} data-founder-focus={founder.slug === focusedSlug ? 'true' : undefined} tabIndex={founder.slug === focusedSlug ? -1 : undefined} className={founder.slug === focusedSlug ? 'rounded-xl ring-2 ring-indigo-500 ring-offset-2' : undefined}><FounderCard founder={founder} layout="grid" /></li>)}</ul>}
       <div className={styles.founderPagination}>
-        <label>{ar ? 'ملفات في الصفحة' : 'Profiles per page'}<select value={pageSize} onChange={event => { setPageSize(Number(event.target.value)); setRequestedPage(1); revealGrid() }}>{[6, 12, 24].map(value => <option value={value} key={value}>{value}</option>)}</select></label>
+        <label>{ar ? 'ملفات في الصفحة' : 'Profiles per page'}<select value={limit} onChange={event => { setPageSize(Number(event.target.value)); setRequestedPage(1); revealGrid() }}><option value={0}>{ar ? "الكل" : "All"}</option>{[6, 12, 24].map(value => <option value={value} key={value}>{value}</option>)}</select></label>
         <nav aria-label={ar ? 'صفحات شبكة المؤسسين' : 'Founder grid pages'}>
           <button type="button" disabled={current === 1} onClick={() => changePage(current - 1)}>{ar ? 'السابق' : 'Previous'}</button>
           {pageNumbers.map((value, index) => <span className={styles.pageNumber} key={value}>{index > 0 && value - pageNumbers[index - 1] > 1 && <span aria-hidden="true">…</span>}<button type="button" aria-label={ar ? `الصفحة ${value}` : `Page ${value}`} aria-current={current === value ? 'page' : undefined} onClick={() => changePage(value)}>{value}</button></span>)}

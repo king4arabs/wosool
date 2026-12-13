@@ -102,3 +102,6 @@
   .founderPagination nav { gap:6px; width:100%; }
   .founderPagination button { padding-inline:10px; }
 }
+
+/* Skip offscreen card layout while keeping the full rail and grid searchable. */
+.founderTrack > li, .founderGrid > li { content-visibility: auto; contain-intrinsic-height: auto 360px; }

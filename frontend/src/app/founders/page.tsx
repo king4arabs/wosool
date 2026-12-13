@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, Search } from "lucide-react"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { FounderShowcase } from "@/components/sections/CommunityShowcase"
 import { type FounderRegionFilter } from "@/lib/founder-filters"
-import { createFounderDirectoryVisitStore, createFounderMixStore } from "@/lib/founder-discovery"
+import { founderVisitStart, createFounderMixStore } from "@/lib/founder-discovery"
 import { programStageLabel } from "@/lib/program-labels"
 import { countryRegion, directoryCountryGroups, isDirectoryRecordVisible } from '@/lib/directory-geography'
 import { type FounderCardProfile } from "@/components/sections/FounderCard"
@@ -23,12 +23,10 @@ export default function FoundersPage() {
   const { locale } = useLocale()
   const [visitStore] = useState(createFounderMixStore)
   const visitSeed = useSyncExternalStore(visitStore.subscribe, visitStore.getSnapshot, visitStore.getServerSnapshot)
-  const [progress] = useState(createFounderDirectoryVisitStore)
-  const visit = useSyncExternalStore(progress.subscribe, progress.getSnapshot, progress.getServerSnapshot)
-  return <FounderDirectory key={locale} visitSeed={visitSeed} visit={visit} progress={progress} />
+  return <FounderDirectory key={locale} visitSeed={visitSeed} />
 }
 
-function FounderDirectory({ visitSeed, visit, progress }: { visitSeed: number; visit: { start: string; page: number } | null; progress: ReturnType<typeof createFounderDirectoryVisitStore> }) {
+function FounderDirectory({ visitSeed }: { visitSeed: number }) {
   const { locale, direction } = useLocale()
   const ar = locale === "ar"
   const copy = foundersPageCopy[locale]
@@ -46,14 +44,8 @@ function FounderDirectory({ visitSeed, visit, progress }: { visitSeed: number; v
   if (linkedSlug) params.set('slug', linkedSlug)
   else for (const [key, value] of Object.entries({ search: settledSearch, sector, stage, country: location, region: region === 'all' ? '' : region })) if (value) params.set(key, value)
   const rotates = !linkedSlug && !settledSearch
-  if (rotates && visit) params.set('start', visit.start)
-  const unfiltered = rotates && !searchPending && Boolean(visit) && !sector && !stage && !location && region === 'all'
-  const collection = usePublicCollection<ApiFounder>(`/founders?${params}`, 24, {}, !rotates || Boolean(visit), unfiltered ? visit?.page : 1)
-  const currentPage = collection.meta.current_page
-  const lastPage = collection.meta.last_page
-  useEffect(() => {
-    if (unfiltered && !collection.loading && !collection.error && collection.items.length && currentPage && lastPage) progress.advance(currentPage, lastPage)
-  }, [unfiltered, collection.loading, collection.error, collection.items.length, currentPage, lastPage, progress])
+  if (rotates && visitSeed) params.set('start', founderVisitStart(visitSeed))
+  const collection = usePublicCollection<ApiFounder>(`/founders?${params}`, linkedSlug ? 1 : 24, {}, Boolean(visitSeed) && !searchPending, 1, !linkedSlug)
   const founders: FounderCardProfile[] = collection.items.filter(row => row.is_public === true && row.status === "active" && isDirectoryRecordVisible(row)).map(mapFounder)
   const countries = directoryCountryGroups(locale)
   const Arrow = ar ? ArrowLeft : ArrowRight
@@ -107,7 +99,6 @@ function FounderDirectory({ visitSeed, visit, progress }: { visitSeed: number; v
       </div>}
       {(searchPending || collection.loading && founders.length === 0) && <p role="status" className="py-8 text-center">{ar ? 'جارٍ تحميل الملفات العامة…' : 'Loading public profiles…'}</p>}
       <FounderShowcase key={filtersKey} founders={filtered} showFilters={false} region={region} onRegionChange={changeRegion} visitSeed={visitSeed} allRegions loading={searchPending || Boolean(collection.error) || collection.loading && !founders.length} />
-      {collection.hasMore && <div className="mt-7 text-center"><button type="button" className={styles.secondary} disabled={collection.loading} onClick={collection.loadMore}>{collection.loading ? ar ? 'جارٍ التحميل…' : 'Loading…' : ar ? 'تحميل المزيد من المؤسسين' : 'Load more founders'}</button></div>}
     </section>
 
     <section className="border-t border-[var(--border-soft)] bg-[var(--surface-soft)] px-4 py-14" aria-labelledby="founder-join-title"><div className="mx-auto max-w-3xl text-center"><p className={styles.eyebrow}>{ar ? 'مجتمع من المؤسسين إلى المؤسسين' : 'A FOUNDER-TO-FOUNDER COMMUNITY'}</p><h2 id="founder-join-title">{copy.ctaTitle}</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[var(--text-muted)]">{copy.ctaBody}</p><div className={`${styles.actions} justify-center`}><Link className={styles.primary} href="/apply">{copy.apply}</Link><Link className={styles.secondary} href="/contact">{copy.contact}</Link></div></div></section>

@@ -4,12 +4,11 @@
 
 | Surface | Read path |
 | --- | --- |
-| Homepage: Meet the founders | Normal visits use `/api/v1/founders/discover/cards?start={uuid}`. Up to 24 cards; a per-visit UUID selects an indexed slice of the entire published pool. A returning browser starts directly after the last founder it was shown (kept in its own local storage), so each visit shows new founders until the whole pool has been seen; a first visit starts at a random point. Language changes reuse the slice. A shared `?founder={slug}` link resolves only the exact public card via the directory API. |
-| Founder directory and profile | The existing paginated `/founders` and exact `/founders/{slug}` API routes. The full directory retains bilingual search, region/sector filters, and deep links. A browser keeps the rotation's `start` UUID and next page locally, so returning visits continue across regions (Saudi Arabia, then GCC, MENA and the rest); featured profiles take their turn in the rotation. "Load more" advances that position, while filters and locale changes cannot move it backwards. After the last page, the sequence starts again; a first visit or unavailable storage starts at a random point. Additions or removals between visits can shift page boundaries and cause repeats or skips. Search results and exact card links keep the default order. |
+| Homepage and directory | Read every page of the moderated founders API using one stable start per visit. Shuffle all eligible cards together. The grid defaults to all matches with optional pagination. Exact shared links request only their slug. |
 | Founders on company profiles | The moderated many-to-many `founder_company_links` relationship. |
 | News articles | Up to ten exact company names/slugs, matched against public linked companies in either language. No match means no founder links. The news grid makes no per-card founder requests. |
 
-A listing is not an account or an endorsement. Only the existing activation rules allow a member indicator or messaging. Empty lists, access denials and outages do not restore identities from the source catalog. If an older Laravel router explicitly reports that the discovery route does not exist, the homepage can still read one bounded page from the existing public founder API. Generic 404s and access errors do not trigger this compatibility path. News stories and revenue evidence retain their own publication policies.
+A listing is not an account or an endorsement. Only the existing activation rules allow a member indicator or messaging. Empty lists, access denials and outages do not restore identities from the source catalog. News stories and revenue evidence retain their own publication policies.
 
 ## Database and operations
 

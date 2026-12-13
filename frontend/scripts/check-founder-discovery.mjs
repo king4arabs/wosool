@@ -39,17 +39,18 @@ try {
         // An older backend that ignores the slug filter must never substitute a different founder.
         return route.fulfill({ json: { data: [{ id: 50, slug: 'shared-founder', name: 'Linked founder', country_code: 'SA', status: 'active', is_public: true, companies: [] }] } })
       }
-      if (url.pathname === '/api/v1/founders/discover/cards') {
+      if (url.pathname === '/api/v1/founders') {
         starts.push(url.searchParams.get('start'))
         if (outage) return route.fulfill({ status: 503, json: { message: 'Fixture outage' } })
         const ar = route.request().headers()['x-locale'] === 'ar'
-        const rows = Array.from({ length: 24 }, (_, i) => ({
+        const rows = Array.from({ length: 49 }, (_, i) => ({
           id: i + 1, slug: 'database-founder-' + i, name: i === 0 ? (ar ? 'مؤسس الاختبار' : 'Fixture Founder') : 'Person ' + i,
           sector: i < 3 ? (ar ? 'تقنيات السفر' : 'Travel technology') : (ar ? 'التعليم' : 'Education'),
           country_code: i < 12 ? 'SA' : i < 17 ? 'AE' : i < 20 ? 'EG' : 'US',
           is_public: true, status: 'active', can_communicate: false, companies: [],
         }))
-        return route.fulfill({ json: { data: rows } })
+        const number = Number(url.searchParams.get('page'))
+        return route.fulfill({ json: { data: rows.slice((number - 1) * 24, number * 24), meta: { current_page: number, last_page: 3, total: rows.length } } })
       }
       return route.fulfill({ json: { data: [], meta: { last_page: 1, total: 0 } } })
     })
@@ -57,10 +58,10 @@ try {
     await eventually(() => page.evaluate(value => document.documentElement.lang === value, locale))
     const spotlight = page.locator('#founder-spotlight')
     const rail = spotlight.locator('[aria-roledescription]')
-    await eventually(async () => await rail.locator('article').count() === 24)
+    await eventually(async () => await rail.locator('article').count() === 49)
     const ids = () => rail.locator('h3 a').evaluateAll(links => links.map(link => link.getAttribute('href')))
     const first = await ids()
-    assert.equal(new Set(first).size, 24)
+    assert.equal(new Set(first).size, 49)
     assert.ok(first.every(href => href.startsWith('/founders/database-founder-')), 'Only the published API fixture supplies cards')
     const shuffle = spotlight.getByRole('button', { name: locale === 'ar' ? 'اعرض مجموعة أخرى من المؤسسين' : 'Show another founder mix', exact: true })
     await shuffle.click()
@@ -70,10 +71,12 @@ try {
     await search.fill(locale === 'ar' ? 'مؤسس الاختبار' : 'Fixture Founder')
     await eventually(async () => await rail.locator('article').count() === 1)
     await search.fill('')
-    await eventually(async () => await rail.locator('article').count() === 24)
+    await eventually(async () => await rail.locator('article').count() === 49)
     assert.deepEqual(await ids(), shuffled, 'Clearing search restores this visit’s order')
-    await spotlight.getByRole('button', { name: locale === 'ar' ? 'عرض جميع المؤسسين' : 'View all founders', exact: true }).click()
+    await spotlight.getByRole('button', { name: locale === 'ar' ? 'عرض جميع المؤسسين' : 'View all founders', exact: false }).click()
     const grid = spotlight.locator('section[id]')
+    await eventually(async () => await grid.locator('article').count() === 49)
+    await grid.locator('select').selectOption('6')
     await eventually(async () => await grid.locator('article').count() === 6)
     assert.deepEqual(await grid.locator('h3 a').evaluateAll(links => links.map(link => link.getAttribute('href'))), shuffled.slice(0, 6), 'The expanded grid shares the carousel visit order')
     await grid.getByRole('button', { name: locale === 'ar' ? 'التالي' : 'Next', exact: true }).click()
@@ -86,13 +89,13 @@ try {
     await page.locator('header select:visible').selectOption(nextLocale)
     await eventually(() => page.evaluate(value => document.documentElement.lang === value, nextLocale))
     if (width < 1024) await page.getByRole('button', { name: nextLocale === 'ar' ? 'إغلاق قائمة التنقل' : 'Close navigation menu', exact: true }).click()
-    await eventually(async () => await sector.inputValue() === '' && await rail.locator('article').count() === 24)
+    await eventually(async () => await sector.inputValue() === '' && await rail.locator('article').count() === 49)
     assert.deepEqual(await ids(), shuffled, 'Locale changes preserve the visit mix while clearing translated sector filters')
     assert.equal(await grid.getByRole('button', { name: nextLocale === 'ar' ? 'الصفحة 1' : 'Page 1', exact: true }).getAttribute('aria-current'), 'page')
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${locale} ${width}: no page overflow`)
     assert.deepEqual(errors, [], `${locale} ${width}: no hydration/runtime errors`)
     await page.reload()
-    await eventually(async () => await page.locator('#founder-spotlight [aria-roledescription] article').count() === 24)
+    await eventually(async () => await page.locator('#founder-spotlight [aria-roledescription] article').count() === 49)
     assert.notDeepEqual(await ids(), first, 'A new visit gets a fresh selection')
     assert.notEqual(starts.at(-1), starts[0], 'Reload requests a fresh database rotation')
     outage = true
@@ -101,7 +104,7 @@ try {
     assert.deepEqual(await ids(), [], 'No bundled or stale founder survives a discovery failure')
     outage = false
     await spotlight.getByRole('button').first().click()
-    await eventually(async () => (await ids()).length === 24)
+    await eventually(async () => (await ids()).length === 49)
     const randomRequestsBeforeLinks = starts.length
     await page.goto(origin + '/?founder=shared-founder#founder-community')
     await spotlight.locator('[data-founder-focus="true"] a[href="/founders/shared-founder"]').first().waitFor()
@@ -141,47 +144,29 @@ try {
       return route.fulfill({ json: { data: [], meta: { last_page: 1, total: 0 } } })
     })
     const cards = page.locator('#founder-directory [aria-roledescription] article')
-    const progress = () => page.evaluate(() => JSON.parse(localStorage.getItem('wosool-founders-directory-progress') || 'null'))
     await page.goto(origin + '/founders')
-    await eventually(async () => await cards.count() === 24 && (await progress())?.page === 2)
-    const start = (await progress()).start
+    await eventually(async () => await cards.count() === 70)
+    assert.ok(requests.some(request => request.page === 3))
+    const before = await cards.allTextContents()
     await page.reload()
-    await eventually(async () => await cards.count() === 24 && (await progress())?.page === 3)
-    assert.ok(requests.some(request => request.start === start && request.page === 2 && !request.country))
-    assert.ok(await cards.locator('a[href="/founders/directory-fixture-30"]').count() > 0, 'Second visit reaches GCC')
-    await page.reload()
-    await eventually(async () => await cards.count() === 22 && (await progress())?.page === 1)
-    assert.ok(requests.some(request => request.start === start && request.page === 3 && !request.country))
-    await page.reload()
-    await eventually(async () => await cards.count() === 24 && (await progress())?.page === 2)
-    await page.getByRole('button', { name: 'Load more founders' }).click()
-    await eventually(async () => (await progress())?.page === 3)
+    await eventually(async () => await cards.count() === 70)
+    assert.notDeepEqual(await cards.allTextContents(), before)
     await page.getByRole('combobox', { name: 'Country' }).selectOption('AE')
     await eventually(() => requests.some(request => request.country === 'AE'))
     await page.getByRole('button', { name: 'Clear filters' }).click()
-    await eventually(async () => await cards.count() === 24)
-    assert.equal((await progress()).page, 3, 'Clearing filters preserves the furthest page')
-    await page.locator('header select:visible').selectOption('ar')
-    await eventually(async () => await page.evaluate(() => document.documentElement.lang === 'ar') && await cards.count() === 24)
-    assert.equal((await progress()).page, 3, 'Changing locale preserves the furthest page')
-    await page.reload()
-    await eventually(async () => (await progress())?.page === 1 && await cards.count() === 22)
+    await eventually(async () => await cards.count() === 70)
     responseMode = 'error'
     await page.reload()
     await page.getByText('Founder profiles are temporarily unavailable.').waitFor()
-    assert.equal((await progress()).page, 1, 'An outage does not advance progress')
     responseMode = 'normal'
     await page.getByRole('button', { name: 'Try again' }).click()
-    await eventually(async () => (await progress())?.page === 2 && await cards.count() === 24)
+    await eventually(async () => await cards.count() === 70)
     responseMode = 'empty'
     await page.reload()
     await page.getByText('No matching profiles. Try another name, sector or region.').waitFor()
-    assert.equal((await progress()).page, 2, 'An empty result does not advance progress')
     responseMode = 'normal'
-    await page.evaluate(value => localStorage.setItem('wosool-founders-directory-progress', JSON.stringify(value)), { start, page: 10 })
     await page.reload()
-    await eventually(async () => (await progress())?.page === 2 && await cards.count() === 24)
-    assert.ok(requests.some(request => request.start === start && request.page === 10), 'An obsolete page is retried from the beginning')
+    await eventually(async () => await cards.count() === 70)
     assert.deepEqual(errors, [])
     await context.close()
     console.log('Directory discovery passed: repeated regional visits, filter reset and locale remount')
