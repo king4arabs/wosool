@@ -2,7 +2,7 @@
 
 - Combined current `main` with the five latest PR #367 journey/CI repairs, PR #370's audited backend lock, PR #380's synthetic database-assurance gate and PR #379's corrected Feature Map. PR #381 remains a separate copy-only candidate.
 - Local acceptance passes: 546 frontend tests, 14 content/Feature Map tests, 23 production-operations tests, lint, type-check and a 99/99-page loopback production build. `content:check` reports 562 founders / 298 companies / 184 stories with zero integrity problems; `content:review` reports 371 reviews due on the 30-day clock.
-- PHP and Composer are unavailable in this local environment, so the exact integrated head still requires the complete native PHP 8.3–8.5 hosted matrix, both different-model 10/10 evaluations and an independent GitHub approval. No catalog record, moderation state, membership, schema, migration, privilege, production import, deployment or hosting configuration changed.
+- First hosted run 1096 found the newly published Pint arbitrary-file-write advisory on locked `laravel/pint` 1.32.1 before the database/full-Laravel steps. The follow-up locks the signed immutable 1.32.3 release, maps the changed `/eoa/apply` journey and makes the Feature Map reject a missing required journey, adjacent repository, invented route or invented accessible name. PHP and Composer remain unavailable locally, so the refreshed exact head still requires the complete native PHP 8.3–8.5 hosted matrix, both different-model 10/10 evaluations and an independent GitHub approval. No catalog record, moderation state, membership, schema, migration, privilege, production import, deployment or hosting configuration changed.
 
 ## Nightly loop: date-dependent backend test and the Accelerator apply card — 2026-12-13
 

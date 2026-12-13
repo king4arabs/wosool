@@ -53,7 +53,7 @@ The EOA browser gate validates each organization card by its stable public resul
 
 The standalone frontend artifact gate also starts the production build and requires `/api/openapi.json` to serve OpenAPI 3.1.0 contract 1.9.0 with all ten public GET operation IDs. This protects the deployable artifact; it does not prove that Hostinger activated it. The 5 December production check still receives HTTP 404 from the live OpenAPI URL and reports no serving revisions.
 
-The backend security candidate updates only the Composer lock for Laravel, Guzzle and its two direct protocol dependencies, CommonMark, Carbon and Carbon's required time polyfill. Local strict validation and an unsuppressed audit report zero advisories; the complete native PHP 8.3, 8.4 and 8.5 hosted matrix remains required before merge. No application code, schema, production data or hosting configuration changes in that candidate.
+The backend security candidate updates only the Composer lock for Laravel, Guzzle and its two direct protocol dependencies, CommonMark, Carbon, Carbon's required time polyfill and the Pint development tool. First integrated hosted run 1096 exposed Pint 1.32.1's newer arbitrary-file-write advisory; the follow-up locks the signed immutable 1.32.3 release. The refreshed native PHP 8.3, 8.4 and 8.5 audit and full hosted matrix remain required before merge. No application code, schema, production data or hosting configuration changes in that dependency candidate.
 
 ## Architecture
 

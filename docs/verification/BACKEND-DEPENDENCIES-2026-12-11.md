@@ -41,6 +41,8 @@ PR #370 exact head `538d0235be229b38313cdf89aee68b884e9030f6` completed its nati
 
 A later observation on PR #367's inherited main lock, [CI run 1086](https://github.com/king4arabs/wosool/actions/runs/48925375581), reported 21 advisories across five packages because a newer `guzzlehttp/psr7` advisory had joined the original 20/four-package observation. The candidate already locks PSR-7 2.13.7, above the affected range.
 
+The first integrated run, [CI run 1096](https://github.com/king4arabs/wosool/actions/runs/49070762789), then found the 18 November `laravel/pint` arbitrary-file-write advisory affecting versions before 1.32.2. All three native jobs stopped at the unsuppressed audit before database assurance or the full Laravel suite. The follow-up lock uses the signed immutable [Pint 1.32.3 release](https://github.com/laravel/pint/releases/tag/v1.32.3), commit `1cf8e0320bed4b3c6e51df92039a5636c3887728`; refreshed exact-head CI is required before acceptance.
+
 ## Promotion, release and rollback
 
 Promotion requires a clean exact-head install, strict validation, zero-advisory audit and all 437 tests on each supported native PHP version: 8.3.36, 8.4.27 and 8.5.12. It also requires the normal frontend/guardrail jobs, independent GitHub approval and two different-model 10/10 holdouts. A red, missing or inconclusive job blocks merge.

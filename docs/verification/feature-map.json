@@ -291,6 +291,76 @@
       }
     },
     {
+      "id": "EOA-APPLY-AVAILABILITY-001",
+      "status": "verified-source-pending-hosted-test",
+      "description": "A signed-out visitor on /eoa/apply is invited to create an account only when registration is open; otherwise the bilingual card and button both direct the visitor to the next-intake inquiry.",
+      "platforms": [
+        "web"
+      ],
+      "locales": [
+        "ar",
+        "en"
+      ],
+      "role": "signed-out-visitor",
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/eoa/apply",
+        "source": "frontend/src/components/eoa/Application.tsx"
+      },
+      "steps": [
+        "Open /eoa/apply while signed out",
+        "When registration is open, confirm the account card invites account creation and links to /eoa/account",
+        "When registration is closed or unavailable, confirm the card says registration is not open and links to /eoa/contact",
+        "Repeat in Arabic and English and confirm the heading, explanation and button agree"
+      ],
+      "selectors": [
+        {
+          "role": "heading",
+          "name": {
+            "ar": "ابدأ بحسابك",
+            "en": "Start with your account"
+          }
+        },
+        {
+          "role": "link",
+          "name": {
+            "ar": "إنشاء حساب أو الدخول",
+            "en": "Create account or sign in"
+          }
+        },
+        {
+          "role": "heading",
+          "name": {
+            "ar": "التسجيل غير متاح حالياً",
+            "en": "Registration is not open yet"
+          }
+        },
+        {
+          "role": "link",
+          "name": {
+            "ar": "استفسر عن الدفعة القادمة",
+            "en": "Ask about the next intake"
+          }
+        }
+      ],
+      "keyboard": "Tab reaches the account or inquiry link and Enter follows the state-appropriate destination.",
+      "states": [
+        "loading",
+        "registration_open",
+        "registration_closed",
+        "legacy_data_collection_fallback",
+        "arabic",
+        "english"
+      ],
+      "synthetic_data": "Policy fixtures with registration_open and legacy data_collection_open combinations; no account or application data",
+      "evidence": {
+        "implementation": "frontend/src/lib/eoa-policy.ts",
+        "test": "frontend/src/lib/eoa-policy.test.ts",
+        "hosted": "Exact integrated head rerun required"
+      }
+    },
+    {
       "id": "EOA-CONTACT-001",
       "status": "verified-source-pending-hosted-test",
       "description": "A visitor on /eoa/contact sends an inquiry to the EO Accelerator program team; browsers can fill name, email and organisation, and after sending the visitor sees that the inquiry arrived and when and where the team will reply.",

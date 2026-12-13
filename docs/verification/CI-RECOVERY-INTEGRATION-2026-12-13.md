@@ -27,6 +27,21 @@ PR #381 is a separate copy-only candidate and is deliberately not included. Issu
 
 The first local build invocation correctly refused to run without explicit loopback origins. Re-running with `NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3000`, `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000` and `NEXT_PUBLIC_ENABLE_DEMO_CONTENT=false` passed. This is a local artifact check, not deployment evidence.
 
+## First hosted attempt and bounded follow-up
+
+[CI run 1096](https://github.com/king4arabs/wosool/actions/runs/49070762789) ran against the first pushed integration head. Packaging and production guardrails passed, but all three PHP jobs stopped at `composer audit`: the advisory feed now flags locked `laravel/pint` 1.32.1 for `GHSA-x3fj-vxgr-g763`, an arbitrary-file-write issue affecting versions before 1.32.2. Database assurance and the full Laravel suite did not run and are not accepted from that head.
+
+The bounded dependency follow-up locks the upstream signed immutable [Pint 1.32.3 release](https://github.com/laravel/pint/releases/tag/v1.32.3), commit `1cf8e0320bed4b3c6e51df92039a5636c3887728`. No root constraint or runtime application package changes.
+
+Two independent holdouts also identified that the Feature Map omitted the changed `/eoa/apply` card and did not reject four deliberate mutations. The follow-up adds the bilingual open/closed apply-card journey and regression cases that reject:
+
+- removal of a required mapped journey;
+- a repository identity outside `king4arabs/wosool`;
+- a route with no matching static or dynamic Next.js page; and
+- an accessible name whose tokens do not exist in frontend source or browser checks.
+
+The refreshed content/Feature Map suite passes 14 / 14 locally. These corrections require a new exact-head hosted run and new independent evaluations; no result from the failed head is carried forward.
+
 ## Database and administrator boundary
 
 The integrated database gate exercises disabled-by-default access, exact project and identity scope, dry-run preview, a bounded one-row correction, optimistic locking, rollback and separately hashed/redacted audit evidence. It denies adjacent-project access, export, grant/role changes, sensitive fields and destructive operations; it also exercises expiry. The fixtures do not create a production service identity, a human Super Admin, MFA/private entry, a live privilege grant or a production mutation.
