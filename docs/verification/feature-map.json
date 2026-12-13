@@ -552,6 +552,9 @@
           "frontend/src/app/about/page.tsx",
           "frontend/src/lib/about-parity.test.ts"
         ],
+        "selector_pair_sources": [
+          "frontend/src/lib/about-parity.test.ts"
+        ],
         "implementation": "frontend/src/app/about/AboutEnglish.tsx",
         "test": "frontend/src/lib/about-parity.test.ts",
         "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"
@@ -625,6 +628,9 @@
       "evidence": {
         "selector_sources": [
           "frontend/src/components/events/FounderCalendar.tsx",
+          "frontend/scripts/check-ecosystem-calendar.mjs"
+        ],
+        "selector_pair_sources": [
           "frontend/scripts/check-ecosystem-calendar.mjs"
         ],
         "implementation": "frontend/src/components/events/FounderCalendar.tsx",

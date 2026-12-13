@@ -96,6 +96,42 @@ test("feature map drift gate rejects duplicate identities, missing evidence and 
     /selector role drift for ECOSYSTEM-CALENDAR-FILTER-001/,
   )
 
+  const mismatchedExistingRole = structuredClone(source)
+  mismatchedExistingRole.features.find(
+    (feature) => feature.id === "ECOSYSTEM-CALENDAR-FILTER-001",
+  ).selectors[0].role = "button"
+  assert.match(
+    validateFeatureMap(mismatchedExistingRole, root).join("\n"),
+    /selector pair drift for ECOSYSTEM-CALENDAR-FILTER-001/,
+  )
+
+  const mismatchedExistingName = structuredClone(source)
+  mismatchedExistingName.features.find(
+    (feature) => feature.id === "ECOSYSTEM-CALENDAR-FILTER-001",
+  ).selectors[0].name.en = "Year"
+  assert.match(
+    validateFeatureMap(mismatchedExistingName, root).join("\n"),
+    /selector pair drift for ECOSYSTEM-CALENDAR-FILTER-001/,
+  )
+
+  const aboutWrongExistingRole = structuredClone(source)
+  aboutWrongExistingRole.features.find(
+    (feature) => feature.id === "ABOUT-BILINGUAL-PARITY-001",
+  ).selectors[0].role = "link"
+  assert.match(
+    validateFeatureMap(aboutWrongExistingRole, root).join("\n"),
+    /selector pair drift for ABOUT-BILINGUAL-PARITY-001/,
+  )
+
+  const reorderedExistingName = structuredClone(source)
+  reorderedExistingName.features.find(
+    (feature) => feature.id === "ABOUT-BILINGUAL-PARITY-001",
+  ).selectors[0].name.en = "close to work we gap The"
+  assert.match(
+    validateFeatureMap(reorderedExistingName, root).join("\n"),
+    /selector name en drift for ABOUT-BILINGUAL-PARITY-001/,
+  )
+
   const unrelatedExistingRoute = structuredClone(source)
   unrelatedExistingRoute.features.find(
     (feature) => feature.id === "ECOSYSTEM-CALENDAR-FILTER-001",

@@ -22,6 +22,10 @@ const requiredFeatureIds = new Set([
   "FOUNDER-DIRECTORY-DISCOVERY-001",
   "WOW-SOCIAL-LINK-LABEL-001",
 ])
+const requiredSelectorPairFeatureIds = new Set([
+  "ABOUT-BILINGUAL-PARITY-001",
+  "ECOSYSTEM-CALENDAR-FILTER-001",
+])
 
 function selectorNameExists(name, source) {
   const tokens = name
@@ -32,29 +36,22 @@ function selectorNameExists(name, source) {
   if (tokens.length === 0) return false
 
   const haystack = source.toLocaleLowerCase()
-  const occurrences = tokens.flatMap((token, tokenIndex) => {
-    const matches = []
-    let offset = 0
-    while (offset < haystack.length) {
-      const index = haystack.indexOf(token, offset)
-      if (index === -1) break
-      matches.push({ index, tokenIndex, length: token.length })
-      offset = index + 1
+  let startOffset = 0
+  while (startOffset < haystack.length) {
+    const start = haystack.indexOf(tokens[0], startOffset)
+    if (start === -1) return false
+    let end = start + tokens[0].length
+    let complete = true
+    for (const token of tokens.slice(1)) {
+      const index = haystack.indexOf(token, end)
+      if (index === -1) {
+        complete = false
+        break
+      }
+      end = index + token.length
     }
-    return matches
-  }).sort((left, right) => left.index - right.index)
-
-  const counts = Array(tokens.length).fill(0)
-  let covered = 0
-  let left = 0
-  for (let right = 0; right < occurrences.length; right += 1) {
-    if (counts[occurrences[right].tokenIndex]++ === 0) covered += 1
-    while (covered === tokens.length) {
-      const width = occurrences[right].index + occurrences[right].length - occurrences[left].index
-      if (width <= 512) return true
-      if (--counts[occurrences[left].tokenIndex] === 0) covered -= 1
-      left += 1
-    }
+    if (complete && end - start <= 512) return true
+    startOffset = start + 1
   }
   return false
 }
@@ -88,6 +85,36 @@ function selectorEvidence(feature, root, problems) {
     }
   }
   return contents.join("\n")
+}
+
+function selectorPairEvidence(feature, root, problems) {
+  const relativePaths = feature?.evidence?.selector_pair_sources
+  if (!Array.isArray(relativePaths) || relativePaths.length === 0) {
+    if (requiredSelectorPairFeatureIds.has(feature?.id)) {
+      problems.push(`selector pair evidence missing for ${feature.id}`)
+    }
+    return ""
+  }
+
+  const contents = []
+  for (const relative of relativePaths) {
+    if (typeof relative !== "string" || relative === "" || path.isAbsolute(relative) || relative.includes("..")) {
+      problems.push(`selector pair evidence path invalid for ${feature?.id || "missing"}`)
+    } else if (!fs.existsSync(path.join(root, relative))) {
+      problems.push(`selector pair evidence path missing for ${feature?.id || "missing"}: ${relative}`)
+    } else {
+      contents.push(fs.readFileSync(path.join(root, relative), "utf8"))
+    }
+  }
+  return contents.join("\n")
+}
+
+function selectorPairExists(selector, source) {
+  if (!source) return true
+  return source.split("\n").some((line) =>
+    (rolePatterns[selector.role]?.test(line) || new RegExp(`\\brole\\s*:\\s*["']${selector.role}["']`, "u").test(line)) &&
+    requiredWebLocales.every((locale) => selectorNameExists(selector.name[locale], line)),
+  )
 }
 
 function routeSourceMatches(value, relative) {
@@ -137,6 +164,7 @@ export function validateFeatureMap(map, root) {
 
     if (feature?.platforms?.includes("web")) {
       const selectorSource = selectorEvidence(feature, root, problems)
+      const pairSource = selectorPairEvidence(feature, root, problems)
       if (
         !Array.isArray(feature?.steps) ||
         feature.steps.length < 2 ||
@@ -159,6 +187,9 @@ export function validateFeatureMap(map, root) {
             } else if (!selectorNameExists(selector.name[locale], selectorSource)) {
               problems.push(`selector name ${locale} drift for ${feature?.id || "missing"}: ${selector.name[locale]}`)
             }
+          }
+          if (!selectorPairExists(selector, pairSource)) {
+            problems.push(`selector pair drift for ${feature?.id || "missing"}: ${selector.role}`)
           }
         }
       }

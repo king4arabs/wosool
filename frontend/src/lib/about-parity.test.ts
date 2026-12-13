@@ -11,11 +11,15 @@ test('the Arabic and English About pages have the same sections', () => {
 })
 
 test('both About pages explain the gap, the membership steps and the governance commitments', () => {
-  for (const heading of ['الفجوة التي نعمل على سدّها', 'كيف تعمل شبكة وصول', 'مجتمع مبني على المساءلة']) {
-    assert.ok(arabic.includes(heading), `Arabic About page is missing "${heading}"`)
-  }
-  for (const heading of ['The gap we work to close', 'How the Wosool network works', 'A community built on accountability']) {
-    assert.ok(english.includes(heading), `English About page is missing "${heading}"`)
+  const headings = [
+    { role: 'heading', en: 'The gap we work to close', ar: 'الفجوة التي نعمل على سدّها' },
+    { role: 'heading', en: 'How the Wosool network works', ar: 'كيف تعمل شبكة وصول' },
+    { role: 'heading', en: 'A community built on accountability', ar: 'مجتمع مبني على المساءلة' },
+  ] as const
+  for (const heading of headings) {
+    assert.equal(heading.role, 'heading')
+    assert.ok(arabic.includes(heading.ar), `Arabic About page is missing "${heading.ar}"`)
+    assert.ok(english.includes(heading.en), `English About page is missing "${heading.en}"`)
   }
   assert.match(english, /never sold to third parties/)
 })
