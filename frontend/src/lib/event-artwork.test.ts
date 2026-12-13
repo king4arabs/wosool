@@ -13,9 +13,9 @@ const event: Event = {
   isVirtual: false, isPublic: true, tags: [], imageUrl: "/uploads/cover.jpg",
 }
 
-test("event cover, event artwork and city cover are tried in editorial order", () => {
+test("EO Riyadh venue photo takes precedence over the uploaded cover and city photo", () => {
   assert.deepEqual(eventArtworkSources({ event }).sources.map(art => art.src), [
-    "/uploads/cover.jpg", "/events/wow-2026/hero-winter-evening.jpg", cityArtwork["الرياض"],
+    "/events/wow-2026/hero-visitor-center.webp", "/uploads/cover.jpg", cityArtwork["الرياض"],
   ])
 })
 

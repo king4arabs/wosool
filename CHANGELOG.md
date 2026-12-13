@@ -31,6 +31,15 @@
 - **Not fixed here, needs the owner:** CI `composer audit` fails on all three PHP versions with 19 advisories for `laravel/framework` (fixed in 13.46.0), `guzzlehttp/guzzle` (7.17.4) and `nesbot/carbon` (after 3.15.1). The lock was not updated because this session could not reach the Packagist registry. Production monitoring still fails on `/api/openapi.json` (404, needs a Hostinger rebuild from `main`); the 00:10 UTC run on 11 December also reported one same-origin registration verify probe returning 307 instead of 401, not seen in earlier runs.
 - **Rebased 12 December:** `main` had already rewritten `check-eoa-equal-cards.mjs` for the new Accelerator infographics (it waits for the requested language heading), so this branch's earlier change to that check was dropped in favour of `main`.
 - **Checks (local, source only):** `npm run verify` passed (frontend 536 unit tests, Laravel 437 tests with 4,216 assertions on the session's PHP 8.3.6 with composer scripts skipped, lint, types, data checks and both builds). The calendar browser check passed in Arabic and English at 320, 390, 768 and 1366px. The full QA crawl (478 visits, visitor and admin, Arabic and English, desktop and mobile) found only the link-name problem above; after the fix the event page re-crawl had 0 problems. Not deployed.
+## EO Riyadh venue photograph — 2026-12-13
+
+The event hero, events feature and card now use the supplied [Visitor Center photograph](docs/WOW-EVENT-ARTWORK.md). Source change only. The asset hash matches the upload.
+
+## WOW event: Musaad Alkadi's title in the short talks — 2026-12-13
+
+- **Owner request:** on the [event page](https://wosool.org/events/eo-riyadh-wow-2026), the "About EO Riyadh" short talk now shows Musaad Alkadi as "President, EO Riyadh" / "رئيس EO الرياض", without "Partner, Graphene Ventures".
+- **Scope:** `frontend/src/lib/glance-speakers.ts` only.
+- **Checks (local, source only):** frontend unit tests and type-check passed. Not viewed in a browser. Not deployed.
 
 ## Founder directory: 11 more Saudi founders — 2026-12-11
 
