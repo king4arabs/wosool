@@ -44,7 +44,7 @@ export const defaultEoaFaqs: EoaFaq[] = [
     question_en: 'What will I work on in EO Accelerator?',
     question_ar: 'ما الذي سأعمل عليه في برنامج EO Accelerator؟',
     answer_en: 'The learning framework covers Cash, Strategy, People and Execution, with learning days and accountability groups to help you apply the ideas in your business.',
-    answer_ar: 'يغطي إطار التعلم النقد والاستراتيجية والأفراد والتنفيذ، من خلال أيام تعلم ومجموعات مساءلة تساعدك على تطبيق الأفكار في شركتك.',
+    answer_ar: 'يغطي إطار التعلم النقد والاستراتيجية والأفراد والتنفيذ، من خلال أيام تعلم ومجموعات المسرّعة التي تساعدك على تطبيق الأفكار في شركتك.',
     visible: true,
   },
   {
@@ -58,7 +58,7 @@ export const defaultEoaFaqs: EoaFaq[] = [
     question_en: 'How long is the program and what is the time commitment?',
     question_ar: 'ما مدة البرنامج والالتزام الزمني؟',
     answer_en: 'EO Accelerator follows a two-year curriculum with annual participation and renewal. Expect four quarterly Learning Days each year and monthly accountability groups of 4–6 participants. Riyadh may admit new intakes every six months when confirmed; intake frequency does not shorten the program.',
-    answer_ar: 'يقدم EO Accelerator منهجاً لمدة عامين مع مشاركة وتجديد سنويين، وأربعة أيام تعلم سنوياً ومجموعات مساءلة شهرية تضم 4–6 مشاركين. قد تستقبل الرياض دفعات كل ستة أشهر عند تأكيدها؛ ولا يختصر ذلك مدة البرنامج.',
+    answer_ar: 'يقدم EO Accelerator منهجاً لمدة عامين مع مشاركة وتجديد سنويين، وأربعة أيام تعلم سنوياً ومجموعات المسرّعة الشهرية التي تضم 4–6 مشاركين. قد تستقبل الرياض دفعات كل ستة أشهر عند تأكيدها؛ ولا يختصر ذلك مدة البرنامج.',
     visible: true,
   },
   {
@@ -86,7 +86,7 @@ export const defaultEoaFaqs: EoaFaq[] = [
     question_en: 'Where will I find my cohort activities?',
     question_ar: 'أين أجد أنشطة دفعتي؟',
     answer_en: 'After enrollment, your account provides the assigned learning sessions, accountability group, resources and progress milestones.',
-    answer_ar: 'بعد تفعيل مشاركتك، يعرض حسابك جلسات التعلم ومجموعة المساءلة والموارد ومراحل التقدم المخصصة لك.',
+    answer_ar: 'بعد تفعيل مشاركتك، يعرض حسابك جلسات التعلم ومجموعة المسرّعة والموارد ومراحل التقدم المخصصة لك.',
     visible: true,
   },
   {
@@ -114,7 +114,7 @@ export const defaultEoaFaqs: EoaFaq[] = [
     "question_en": "Are sessions in person or online?",
     "question_ar": "هل الجلسات حضورية أم عبر الإنترنت؟",
     "answer_en": "Below 10 paid participants, programs use global virtual Learning Days. At 10–14, an assigned trainer delivers virtual Learning Days; at 15 or more, the program becomes eligible for in-person Learning Days. Local accountability groups meet monthly; check the confirmed calendar for venues and access.",
-    "answer_ar": "أقل من 10 مشاركين مسددين: أيام تعلم افتراضية عالمية. من 10 إلى 14: أيام تعلم افتراضية مع مدرب مخصص. من 15 فأكثر: تأهل لأيام تعلم حضورية. تجتمع مجموعات المساءلة المحلية شهرياً؛ راجع التقويم المؤكد للمقار وروابط الحضور.",
+    "answer_ar": "أقل من 10 مشاركين مسددين: أيام تعلم افتراضية عالمية. من 10 إلى 14: أيام تعلم افتراضية مع مدرب مخصص. من 15 فأكثر: تأهل لأيام تعلم حضورية. تجتمع مجموعات المسرّعة المحلية شهرياً؛ راجع التقويم المؤكد للمقار وروابط الحضور.",
     "visible": true
   },
   {
@@ -148,7 +148,7 @@ export const defaultEoaFaqs: EoaFaq[] = [
   {"question_en": "Can a sponsor pay my participation fees?", "question_ar": "هل يمكن للراعي دفع رسوم مشاركتي؟", "answer_en": "Yes. A confirmed sponsor can cover the agreed contribution. Sponsorship pays the dues; global dues are not waived. The team confirms coverage and any remaining participant payment before activation.", "answer_ar": "نعم، يغطي الراعي المؤكد المساهمة المتفق عليها. الرعاية تسدد الرسوم ولا تعفي من الرسوم العالمية. يؤكد الفريق التغطية والمبلغ المتبقي قبل التفعيل.", "visible": true},
   {"question_en": "When does paid participation begin?", "question_ar": "متى تبدأ المشاركة المدفوعة؟", "answer_en": "Local acceptance, EO approval, payment and participation activation are separate steps. Your approved start date should align with a ready program and available learning. Do not pay from an unverified link.", "answer_ar": "القبول المحلي واعتماد EO والسداد وتفعيل المشاركة خطوات منفصلة. تتوافق البداية المعتمدة مع جاهزية البرنامج والتعلم. لا تسدد عبر رابط غير موثق.", "visible": true},
   {"question_en": "Can business partners both join?", "question_ar": "هل يمكن للشركاء في الشركة الانضمام؟", "answer_en": "Each owner or business partner applies separately and pays individual participant fees. Venture-backed businesses may request review of the official privately raised funding criterion of US$250,000–999,999.", "answer_ar": "يتقدم كل مالك أو شريك بطلب منفصل ويسدد رسوم مشاركته. ويمكن للشركات المدعومة استثمارياً طلب مراجعة معيار التمويل الخاص البالغ 250,000–999,999 دولار.", "visible": true},
-  {"question_en": "How are accountability coaches selected?", "question_ar": "كيف يتم اختيار مدربي المساءلة؟", "answer_en": "Coaches are current EO members with business-scaling experience, a 12-month commitment, training and regular check-ins. Published global network profiles are not appointments to your group.", "answer_ar": "المدربون أعضاء حاليون في EO لديهم خبرة في تنمية الأعمال والتزام لمدة 12 شهراً وتدريب ومتابعة منتظمة. الملفات المنشورة للشبكة العالمية لا تعني التعيين لمجموعتك.", "visible": true},
+  {"question_en": "How are accountability coaches selected?", "question_ar": "كيف يتم اختيار مدربي المسرّعة؟", "answer_en": "Coaches are current EO members with business-scaling experience, a 12-month commitment, training and regular check-ins. Published global network profiles are not appointments to your group.", "answer_ar": "المدربون أعضاء حاليون في EO لديهم خبرة في تنمية الأعمال والتزام لمدة 12 شهراً وتدريب ومتابعة منتظمة. الملفات المنشورة للشبكة العالمية لا تعني التعيين لمجموعتك.", "visible": true},
 ]
 
 /** Explicitly import missing suggestions without changing existing answers or visibility. */

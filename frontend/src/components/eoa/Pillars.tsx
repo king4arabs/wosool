@@ -83,7 +83,7 @@ export function EoaPillars() {
             <span className="eoa-eyebrow">{ar ? "ما الذي ستناقشه؟" : "WHAT YOU’LL DISCUSS"}</span>
             <h2 id="eoa-pillars-title">{ar ? "أربع زوايا للنظر في شركتك." : "Four ways to look at your business."}</h2>
           </div>
-          <p>{ar ? "افتح كل محور لترى الأسئلة التي ستعمل عليها. يحدد فريق البرنامج تفاصيل الجلسات لكل دفعة مع ميسّريها المعتمدين." : "Open each area to see the questions you’ll work through. The program team sets session details with each cohort’s approved facilitators."}</p>
+          <p>{ar ? "افتح أي محور لترى أسئلته. تُحدَّد تفاصيل الجلسات لكل دفعة." : "Open an area to see its questions. Session details are set for each cohort."}</p>
         </div>
 
         <div className={styles.pillarGrid}>

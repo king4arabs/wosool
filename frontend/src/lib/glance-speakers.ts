@@ -9,6 +9,10 @@ export type GlanceSpeaker = {
   xHandle: string
 }
 
+export function glanceSpeakerXLabel(speaker: GlanceSpeaker, ar: boolean) {
+  return `@${speaker.xHandle}${ar ? "، " : ", "}${ar ? `${speaker.nameAr} على X` : `${speaker.nameEn} on X`}`
+}
+
 export const glanceSpeakers: GlanceSpeaker[] = [
   {
     slug: "nabil-alnoor",
@@ -75,7 +79,7 @@ export type GlanceShortTalk = {
 }
 
 export const glanceShortTalks: GlanceShortTalk[] = [
-  { slug: "musaad-alkadi", topicEn: "About EO Riyadh", topicAr: "عن EO الرياض", nameEn: "Musaad Alkadi", nameAr: "مساعد القاضي", roleEn: "Partner, Graphene Ventures · President, EO Riyadh", roleAr: "شريك، Graphene Ventures · رئيس EO الرياض", image: "/eoa/board/musaad-alkadi.webp", initials: "MA" },
+  { slug: "musaad-alkadi", topicEn: "About EO Riyadh", topicAr: "عن EO الرياض", nameEn: "Musaad Alkadi", nameAr: "مساعد القاضي", roleEn: "President, EO Riyadh", roleAr: "رئيس EO الرياض", image: "/eoa/board/musaad-alkadi.webp", initials: "MA" },
   { slug: "mohammed-alsolami", topicEn: "About EO Riyadh Accelerator", topicAr: "عن مسرّعة EO الرياض", nameEn: "Mohammed Alsolami", nameAr: "محمد السلمي", roleEn: "Founder, RABEH", roleAr: "مؤسس رابح", image: "/eoa/board/mohammed-alsolami.webp", initials: "MA" },
   { slug: "aiman-said", topicEn: "About the EO experience", topicAr: "عن تجربة EO", nameEn: "Aiman Said", nameAr: "أيمن سعيد", roleEn: "Partner, KPMG", roleAr: "شريك، KPMG", image: "/events/wow-2026/speakers/aiman-said.webp", initials: "AS" },
   { slug: "mohamed-balsharaf", topicEn: "About EO partnerships", topicAr: "عن شراكات EO", nameEn: "Mohamed Balsharaf", nameAr: "محمد بالشرف", roleEn: "Founder, Nawel", roleAr: "مؤسس ناول", image: "/eoa/board/mohamed-balsharaf.webp", initials: "MB" },

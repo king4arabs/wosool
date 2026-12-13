@@ -20,6 +20,31 @@ export function eoaIntakeAction(open: boolean | undefined, ar: boolean) {
         label: ar ? 'استفسر عن الدفعة القادمة' : 'Ask about the next intake',
       }
 }
+// The signed-out card on /eoa/apply. Its text must match its button: invite
+// an account only when the account page accepts registrations (the same rule
+// as Account.tsx), otherwise point to the team about the next intake.
+export function eoaApplyAccountCard(
+  program: { registration_open?: boolean; data_collection_open?: boolean } | null | undefined,
+  ar: boolean,
+) {
+  return program?.registration_open ?? program?.data_collection_open
+    ? {
+        heading: ar ? 'ابدأ بحسابك' : 'Start with your account',
+        body: ar
+          ? 'أنشئ حساباً ووثّق بريدك قبل تجهيز الطلب.'
+          : 'Create an account and verify your email before preparing an application.',
+        href: '/eoa/account',
+        label: ar ? 'إنشاء حساب أو الدخول' : 'Create account or sign in',
+      }
+    : {
+        heading: ar ? 'التسجيل غير متاح حالياً' : 'Registration is not open yet',
+        body: ar
+          ? 'يمكنك استكشاف البرنامج أو التواصل مع الفريق حول الدفعة القادمة.'
+          : 'Explore the program or contact the team about the next intake.',
+        href: '/eoa/contact',
+        label: ar ? 'استفسر عن الدفعة القادمة' : 'Ask about the next intake',
+      }
+}
 export function eoaDeliveryStage(paid: number) {
   return paid >= 15
     ? 'in_person'

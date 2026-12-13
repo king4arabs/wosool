@@ -185,10 +185,16 @@ class EventRsvpTest extends TestCase
         $user = User::factory()->member()->create();
         $this->makeEvent(['slug' => 'catalog-event']);
 
-        $this->actingAs($user)->getJson('/api/v1/member/events/catalog')
+        // Migrations also publish the real EO Riyadh WOW event, which can sort
+        // ahead of this one depending on today's date, so find it by slug.
+        $events = collect($this->actingAs($user)->getJson('/api/v1/member/events/catalog')
             ->assertOk()
-            ->assertJsonPath('data.0.slug', 'catalog-event')
-            ->assertJsonPath('data.0.relevance_score', 0)
-            ->assertJsonPath('data.0.why_recommended', null);
+            ->json('data'));
+        $event = $events->firstWhere('slug', 'catalog-event');
+
+        $this->assertNotNull($event);
+        $this->assertSame(0, $event['relevance_score']);
+        $this->assertArrayHasKey('why_recommended', $event);
+        $this->assertNull($event['why_recommended']);
     }
 }

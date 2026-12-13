@@ -59,11 +59,11 @@ test('newsroom keeps search while hiding category controls and decorative numeri
   assert.match(page, /No matching stories\. Try a different search\./)
 })
 
-test('EO value and cohort cards retain the separately validated equal-height layout', () => {
-  const css = read('../app/globals.css')
+test('EO value tiles and rhythm retain the separately validated responsive layout', () => {
+  const css = read('../app/eoa/eoa-upgrade.css')
   const browser = read('../../scripts/check-eoa-equal-cards.mjs')
-  assert.match(css, /\.eoa-four-grid \{[^}]*grid-auto-rows:1fr;/)
-  assert.match(css, /\.eoa-four-grid > \.eoa-pillar \{/)
-  assert.match(browser, /EO value\/cohort card balance/)
+  assert.match(css, /\.eoa-ig-values \{[^}]*grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/)
+  assert.match(css, /\.eoa-ig-rhythm \{[^}]*grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/)
+  assert.match(browser, /EO values\/rhythm layout and lists/)
   assert.match(browser, /scrollHeight <= g.clientHeight/)
 })

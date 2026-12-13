@@ -52,7 +52,7 @@ export default function EventsPage() {
           </div>
           {showGlance ? (
             <section aria-labelledby="featured-event-title" className={styles.feature}>
-              <Image src="/events/wow-2026/hero-winter-evening.jpg" alt="" fill preload unoptimized sizes="(min-width: 850px) 50vw, 100vw" className={styles.picture} />
+              <Image src="/events/wow-2026/hero-visitor-center.webp" alt="" fill preload unoptimized sizes="(min-width: 850px) 50vw, 100vw" className={styles.picture} />
               <time className={styles.date} dateTime="2026-12-19" aria-label={ar ? "19 ديسمبر 2026" : "19 December 2026"}>
                 <strong>{ar ? "١٩" : "19"}</strong><span>{ar ? "ديسمبر" : "Dec"}</span>
               </time>

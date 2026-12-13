@@ -6,7 +6,6 @@ import {
   arrangeOpportunities,
   opportunityGroups,
   opportunityIntro,
-  opportunityIntroProviders,
 } from "./opportunity-catalog";
 test("catalog has short bilingual titles, unique slugs and HTTPS sources", () => {
   assert.equal(
@@ -53,18 +52,12 @@ test("frontend and independently deployed API have identical opportunity destina
     opportunityCatalog,
   );
 });
-test("directory heading names only providers that are in the catalog, in both languages", () => {
-  for (const provider of opportunityIntroProviders) {
-    assert.ok(
-      opportunityCatalog.some(
-        (row) => row.brand === provider.brand && row.group === provider.group,
-      ),
-      `${provider.brand} (${provider.group}) is named in the heading but missing from the catalog`,
-    );
-    assert.ok(opportunityIntro.ar.lead.includes(provider.ar), provider.ar);
-    assert.ok(opportunityIntro.en.lead.includes(provider.en), provider.en);
-  }
+test("directory heading is one short line in each language and names no provider", () => {
+  assert.equal(opportunityIntro.en.lead, "Supportive opportunities for the entrepreneurship ecosystem.");
+  assert.equal(opportunityIntro.ar.lead, "فرص داعمة لمنظومة ريادة الأعمال.");
   for (const copy of [opportunityIntro.ar, opportunityIntro.en]) {
+    assert.ok(copy.lead.split(/\s+/).length <= 8, copy.lead);
+    for (const row of opportunityCatalog) assert.ok(!copy.lead.includes(row.brand), row.brand);
     assert.doesNotMatch(
       `${copy.title} ${copy.lead}`,
       /open doors|move your business forward|تفتح لك الأبواب|تدفع شركتك للأمام/,

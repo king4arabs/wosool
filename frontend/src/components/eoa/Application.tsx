@@ -14,6 +14,7 @@ import {
 } from '@/lib/eoa'
 import { Field, Notice, useEoaProgram } from './Shared'
 import { eoaDateLocale } from "@/lib/date-locale"
+import { eoaApplyAccountCard } from '@/lib/eoa-policy'
 
 export function Application() {
   const { user } = useAuth()
@@ -192,20 +193,17 @@ function ApplicationSession() {
         {(isLoading || (user && !loaded)) && !error && (
           <Notice>{ar ? 'جارٍ التحميل…' : 'Loading…'}</Notice>
         )}
-        {program && !program.applications_open && <Notice>{ar?'التقديم غير مفتوح حالياً. تواصل مع الفريق عن الدفعة القادمة؛ القبول المحلي والسداد والتسجيل الرسمي خطوات منفصلة.':'Applications are not currently open. Ask the team about the next intake; local acceptance, payment and official enrollment are separate steps.'} <Link href="/eoa/contact">{ar?'تواصل معنا':'Contact us'}</Link></Notice>}
-        {!isLoading && !user && (
-          <div className="eoa-card">
-            <h2>{ar ? 'ابدأ بحسابك' : 'Start with your account'}</h2>
-            <p>
-              {ar
-                ? 'أنشئ حساباً ووثّق بريدك قبل تجهيز الطلب.'
-                : 'Create an account and verify your email before preparing an application.'}
-            </p>
-            <Link className="eoa-btn" href={program?.data_collection_open ? '/eoa/account' : '/eoa/contact'}>
-              {program?.data_collection_open ? (ar ? 'إنشاء حساب أو الدخول' : 'Create account or sign in') : (ar?'استفسر عن الدفعة القادمة':'Ask about the next intake')}
-            </Link>
-          </div>
-        )}
+        {program && !program.applications_open && <Notice>{ar?'التقديم غير مفتوح حالياً. تواصل مع الفريق عن الدفعة القادمة؛ القبول المحلي والسداد والتسجيل الرسمي خطوات منفصلة.':'Applications are not currently open. Ask the team about the next intake; local acceptance, payment and official enrollment are separate steps.'} <Link href="/eoa/contact" className="eoa-text-link">{ar?'تواصل معنا':'Contact us'}</Link></Notice>}
+        {!isLoading && !user && (() => {
+          const card = eoaApplyAccountCard(program, ar)
+          return (
+            <div className="eoa-card">
+              <h2>{card.heading}</h2>
+              <p>{card.body}</p>
+              <Link className="eoa-btn" href={card.href}>{card.label}</Link>
+            </div>
+          )
+        })()}
         {user && !user.email_verified_at && (
           <Notice>
             <Link href="/eoa/account">
@@ -544,7 +542,7 @@ function ApplicationSession() {
                               [
                                 'attendance_commitment',
                                 ar
-                                  ? 'ألتزم بالمشاركة في أيام التعلم ومجموعات المساءلة وتطبيق التعلم في شركتي.'
+                                  ? 'ألتزم بالمشاركة في أيام التعلم ومجموعات المسرّعة وتطبيق التعلم في شركتي.'
                                   : 'I commit to learning days, accountability meetings and applying the learning in my company.',
                               ],
                             ] as [keyof ApplicationFields, string][]

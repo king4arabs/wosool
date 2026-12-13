@@ -49,4 +49,95 @@ test("feature map drift gate rejects duplicate identities, missing evidence and 
   const undocumentedState = structuredClone(source)
   undocumentedState.features.find((feature) => feature.id === "HOME-REGIONAL-METRICS-001").states.success = ""
   assert.match(validateFeatureMap(undocumentedState, root).join("\n"), /states missing for HOME-REGIONAL-METRICS-001/)
+
+  const adjacentRepository = structuredClone(source)
+  adjacentRepository.repository = "another/project"
+  assert.match(validateFeatureMap(adjacentRepository, root).join("\n"), /repository must be king4arabs\/wosool/)
+
+  const removedJourney = structuredClone(source)
+  removedJourney.features = removedJourney.features.filter(
+    (feature) => feature.id !== "ECOSYSTEM-CALENDAR-FILTER-001",
+  )
+  assert.match(
+    validateFeatureMap(removedJourney, root).join("\n"),
+    /required feature missing: ECOSYSTEM-CALENDAR-FILTER-001/,
+  )
+
+  const inventedSelector = structuredClone(source)
+  inventedSelector.features.find((feature) => feature.id === "ECOSYSTEM-CALENDAR-FILTER-001").selectors[0].name.en =
+    "Deliberately nonexistent accessible heading"
+  assert.match(
+    validateFeatureMap(inventedSelector, root).join("\n"),
+    /selector name en drift for ECOSYSTEM-CALENDAR-FILTER-001/,
+  )
+
+  const inventedRoute = structuredClone(source)
+  inventedRoute.features.find((feature) => feature.id === "ECOSYSTEM-CALENDAR-FILTER-001").entry_point.value =
+    "/not-a-real-route/events"
+  assert.match(
+    validateFeatureMap(inventedRoute, root).join("\n"),
+    /entry point route missing for ECOSYSTEM-CALENDAR-FILTER-001/,
+  )
+
+  const crossFeatureSelector = structuredClone(source)
+  crossFeatureSelector.features.find(
+    (feature) => feature.id === "ECOSYSTEM-CALENDAR-FILTER-001",
+  ).selectors[0].name.en = "The gap we work to close"
+  assert.match(
+    validateFeatureMap(crossFeatureSelector, root).join("\n"),
+    /selector name en drift for ECOSYSTEM-CALENDAR-FILTER-001/,
+  )
+
+  const wrongRole = structuredClone(source)
+  wrongRole.features.find((feature) => feature.id === "ECOSYSTEM-CALENDAR-FILTER-001").selectors[0].role =
+    "checkbox"
+  assert.match(
+    validateFeatureMap(wrongRole, root).join("\n"),
+    /selector role drift for ECOSYSTEM-CALENDAR-FILTER-001/,
+  )
+
+  const mismatchedExistingRole = structuredClone(source)
+  mismatchedExistingRole.features.find(
+    (feature) => feature.id === "ECOSYSTEM-CALENDAR-FILTER-001",
+  ).selectors[0].role = "button"
+  assert.match(
+    validateFeatureMap(mismatchedExistingRole, root).join("\n"),
+    /selector pair drift for ECOSYSTEM-CALENDAR-FILTER-001/,
+  )
+
+  const mismatchedExistingName = structuredClone(source)
+  mismatchedExistingName.features.find(
+    (feature) => feature.id === "ECOSYSTEM-CALENDAR-FILTER-001",
+  ).selectors[0].name.en = "Year"
+  assert.match(
+    validateFeatureMap(mismatchedExistingName, root).join("\n"),
+    /selector pair drift for ECOSYSTEM-CALENDAR-FILTER-001/,
+  )
+
+  const aboutWrongExistingRole = structuredClone(source)
+  aboutWrongExistingRole.features.find(
+    (feature) => feature.id === "ABOUT-BILINGUAL-PARITY-001",
+  ).selectors[0].role = "link"
+  assert.match(
+    validateFeatureMap(aboutWrongExistingRole, root).join("\n"),
+    /selector pair drift for ABOUT-BILINGUAL-PARITY-001/,
+  )
+
+  const reorderedExistingName = structuredClone(source)
+  reorderedExistingName.features.find(
+    (feature) => feature.id === "ABOUT-BILINGUAL-PARITY-001",
+  ).selectors[0].name.en = "close to work we gap The"
+  assert.match(
+    validateFeatureMap(reorderedExistingName, root).join("\n"),
+    /selector name en drift for ABOUT-BILINGUAL-PARITY-001/,
+  )
+
+  const unrelatedExistingRoute = structuredClone(source)
+  unrelatedExistingRoute.features.find(
+    (feature) => feature.id === "ECOSYSTEM-CALENDAR-FILTER-001",
+  ).entry_point.value = "/"
+  assert.match(
+    validateFeatureMap(unrelatedExistingRoute, root).join("\n"),
+    /entry point route missing for ECOSYSTEM-CALENDAR-FILTER-001/,
+  )
 })
