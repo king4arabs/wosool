@@ -41,3 +41,7 @@ The available WebKit runtime cannot launch because required native libraries are
 ## Update — October 13, 2026
 
 Once the production API recovered it returned an empty partner list, which hid the logos. On the owner's instruction the strips now fall back to the display lists above whenever the API has no published partners with artwork (`partnersToDisplay` in `frontend/src/lib/partner-logos.ts`). Published API partners still take priority.
+
+## 13 December 2026
+
+The homepage includes the supplied Misk City logo alongside published partners or the fallback list. Misk Foundation retains its own entry.

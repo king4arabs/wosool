@@ -1,3 +1,7 @@
+## Homepage partners — 2026-12-13
+
+Added Misk City to the [homepage carousel](docs/PARTNER-CAROUSEL-2026-10-11.md) using the supplied bilingual WebP.
+
 ## EO Riyadh hosting partner — 2026-12-13
 
 Removed the bilingual Special Thanks section and both profiles. The hosting partner and partner carousel remain.

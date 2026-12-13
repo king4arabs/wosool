@@ -54,3 +54,17 @@ export function uniquePartnerLogos(partners: PartnerLogo[], includeEo = false): 
 export function partnersToDisplay(published: PartnerLogo[] | null | undefined, fallback: PartnerLogo[]): PartnerLogo[] {
   return published && published.some(partner => partner.logo_path) ? published : fallback
 }
+
+const miskCity: PartnerLogo = {
+  id: 'misk-city', name_ar: 'مدينة محمد بن سلمان غير الربحية', name_en: 'Mohammed Bin Salman Nonprofit City',
+  website: 'https://miskcity.sa/', logo_path: '/events/wow-2026/partners/misk-city.webp',
+}
+
+export function homePartnerLogos(published: PartnerLogo[] | null): PartnerLogo[] {
+  const partners = partnersToDisplay(published, communityPartnerLogos)
+  return [miskCity, ...partners.filter(p =>
+    !/^https?:\/\/(www\.)?miskcity\.sa(?:[/?#]|$)/i.test(p.website ?? '') &&
+    !p.logo_path?.endsWith('/partners/misk-city.webp') &&
+    !p.logo_path?.endsWith('/partners/misk-city.png')
+  )]
+}
