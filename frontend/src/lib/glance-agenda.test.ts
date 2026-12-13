@@ -80,3 +80,14 @@ test('the host partner has bilingual labels and a local logo with its real propo
   assert.ok(existsSync(new URL(`../../public${glanceHostPartner.logo}`, import.meta.url)))
   assert.ok(glanceHostPartner.logoWidth > glanceHostPartner.logoHeight)
 })
+
+test('speaker X links keep the visible handle at the start of their accessible name (WCAG 2.5.3)', async () => {
+  const { readFileSync } = await import('node:fs')
+  const page = readFileSync(new URL('../app/events/eo-riyadh-wow-2026/page.tsx', import.meta.url), 'utf8')
+  const links = page.match(/<a [^>]*href=\{"https:\/\/x\.com\/"\+\w+\.xHandle\}[^>]*>@\{\w+\.xHandle\}<\/a>/g) ?? []
+  assert.ok(links.length >= 2, 'speaker and moderator X links')
+  for (const link of links) {
+    const person = link.match(/href=\{"https:\/\/x\.com\/"\+(\w+)\.xHandle\}/)![1]
+    assert.ok(link.includes(`aria-label={"@"+${person}.xHandle+`), link)
+  }
+})

@@ -232,6 +232,8 @@ jobs:
         shell: bash
         run: find app bootstrap config database routes tests -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
       - run: composer audit
+      - name: Verify project-scoped database access boundaries on synthetic fixtures
+        run: composer run test:database-assurance
       - name: Install shared OpenAPI contract validator
         run: npm --prefix ../frontend ci --ignore-scripts
       - run: composer run test
