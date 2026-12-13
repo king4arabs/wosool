@@ -17,9 +17,9 @@ The initial edition covers the Madinah Entrepreneurship and Innovation Award, KA
 
 ## Editorial focus and source priority
 
-Set by the owner on 8 December 2026. Every daily refresh and weekly edition follows these rules.
+Updated 13 December 2026. Every daily refresh and weekly edition follows these rules.
 
-1. **Three pillars only.** A story is published when it is about entrepreneurship (founders, SMEs, programmes, operating lessons), private investment (funding rounds, funds, acquisitions, corporate and strategic stakes) or community (talent, events, awards, networks). Tag each story with at least one of `Entrepreneurship`, `Private investment` or `Community`; `frontend/src/lib/news-feed.test.ts` fails for any story dated from 1 December 2026 without one. General macro, sovereign or consumer news is left out unless it changes a founder's decision.
+1. Cover founders, companies of every size and stage, entrepreneurship, private investment and community. Include leadership changes, founder interviews, company results, operations, product launches, expansion and practical lessons. Tag each daily story with at least one of `Founders`, `Companies`, `Entrepreneurship`, `Private investment` or `Community`. The bilingual practical insights in `frontend/src/lib/news-insights.ts` are searchable guidance displayed separately from dated reporting.
 2. **Saudi first, then GCC, MENA and the world.** Fill the day's coverage with qualifying Saudi stories before adding regional ones. The same test fails if recent Saudi stories are outnumbered by GCC stories.
 3. **Priority Saudi sources, checked on every refresh:**
 

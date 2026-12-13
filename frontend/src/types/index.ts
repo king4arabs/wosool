@@ -1,4 +1,5 @@
 export interface Founder {
+  directoryCompanies?: { name: string; aliases: string[]; role?: string; primary: boolean }[]
   founderUid?: string
   communityEngagementScore?: number | null
   activationStatus?: "active" | "unclaimed" | "suspended"

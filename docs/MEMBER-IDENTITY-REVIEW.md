@@ -3,7 +3,7 @@
 ## Default journey
 
 1. A member registers and proves control of their email using the existing one-time code.
-2. The system privately searches unclaimed, public, active directory records. It repeats the search when verified registration details are submitted and when an incomplete community registration resumes.
+2. Matching starts after email verification and submission of the complete profile with publication consent. Invitation acceptance alone does not start a review. Administrator review refreshes the candidates before linking.
 3. `/admin/users` lists both actual accounts and unclaimed founder records. Account registration determines the **Registered member data / بيانات عضو مسجل** marker; records without an account are **Invited member data / بيانات عضو مدعو**. These labels and matching evidence are administrator-only.
 4. An administrator compares the application with the suggested founder identities, explicitly selects a canonical profile, or confirms that none belongs to the applicant. Name similarity alone never transfers ownership.
 5. Approval binds the account to that existing profile or publishes one new profile when no match applies, grants membership, and marks **Verified / تم التحقق**. Email verification and administrator verification remain separate indicators in the owner and administrator views.

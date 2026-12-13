@@ -68,7 +68,7 @@ test("new stories carry an editorial pillar and a reference, with Saudi coverage
   const recent = curatedNews.filter(item => item.publishedAt >= NEWS_PILLARS_SINCE)
   assert.ok(recent.length >= 10)
   for (const item of recent) {
-    assert.ok(newsPillars(item).length >= 1, `${item.slug} needs an Entrepreneurship, Private investment or Community tag`)
+    assert.ok(newsPillars(item).length >= 1, `${item.slug} needs a newsroom topic tag`)
     assert.ok(safeNewsUrl(item.sourceUrl) && item.sourceName, item.slug)
   }
   const regions = recent.map(item => item.region)
@@ -462,4 +462,8 @@ test('December 5 news retains source dates and bilingual facts without fabricate
     assert.equal(row.imageUrl, '')
   }
   assert.ok(newsFounders(curatedNews.find(n => n.slug === 'reme-d-africa-business-heroes-prize-december-2026')!).some(p => p.slug === 'salma-tammam-reme-d'))
+})
+
+test("founder and company stories qualify independently of funding or startup status", () => {
+  for (const tag of ["Founders", "Companies"]) assert.deepEqual(newsPillars({ tags: [tag] }), [tag])
 })

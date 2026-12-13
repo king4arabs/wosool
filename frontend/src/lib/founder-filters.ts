@@ -1,5 +1,5 @@
 import type { Founder } from '../types'
-import { countryRegion, founderCountry, isDirectoryRecordVisible } from './directory-geography'
+import { countryName, countryRegion, founderCountry, isDirectoryRecordVisible } from './directory-geography'
 import { normalizeSearch } from './faq-search'
 
 export type FounderRegion = 'saudi' | 'gcc' | 'mena' | 'other'
@@ -66,4 +66,40 @@ export function arabicProfileCount(count: number, { genitive = false } = {}) {
   if (lastTwo >= 3 && lastTwo <= 10) return `${count} ملفات`
   if (lastTwo >= 11) return `${count} ملفًا`
   return `${count} ملف`
+}
+
+export const emptyFounderDetails: FounderDetails = { company: '', role: '', location: '' }
+export type FounderDetails = { company: string; role: string; location: string; verified?: string; minimum?: string }
+
+export function founderFields(founder: FilterableFounder & Pick<Founder, 'directoryCompanies'>) {
+  const code = founderCountry(founder)
+  const companies = founder.directoryCompanies ?? []
+  return {
+    company: [founder.companyName, founder.primaryCompany?.name, ...companies.flatMap(item => [item.name, ...item.aliases])],
+    role: [founder.position, ...companies.map(item => item.role)],
+    location: [founder.location, founder.primaryCompany?.location, code, ...(code ? [countryName(code, 'en'), countryName(code, 'ar')] : [])],
+  }
+}
+
+export function filterFounderDetails<T extends FilterableFounder & Pick<Founder, 'directoryCompanies' | 'activationStatus' | 'communityEngagementScore'> & { isVerified?: boolean }>(rows: T[], details: FounderDetails) {
+  const active = (['company', 'role', 'location'] as const).filter(key => details[key].trim())
+  if (!active.length && !details.minimum && !details.verified) return rows
+  const matches = (values: (string | undefined)[], query: string) => {
+    const terms = normalizeSearch(query).split(' ')
+    return values.some(value => value && terms.every(term => normalizeSearch(value).includes(term)))
+  }
+  return rows.filter(row => {
+    if (details.verified && !row.isVerified) return false
+    const score = row.communityEngagementScore
+    if (details.minimum && (row.activationStatus !== 'active' || typeof score !== 'number' ||
+      !Number.isInteger(score) || score > 100 || score < Number(details.minimum))) return false
+    const fields = founderFields(row)
+    if (!active.every(key => matches(fields[key], details[key]))) return false
+    // A role at a different company must not satisfy a combined company and role search.
+    if (details.company.trim() && details.role.trim() && row.directoryCompanies?.length) {
+      return row.directoryCompanies.some(item => matches([item.name, ...item.aliases], details.company) &&
+        matches([item.role, item.primary ? row.position : undefined], details.role))
+    }
+    return true
+  })
 }

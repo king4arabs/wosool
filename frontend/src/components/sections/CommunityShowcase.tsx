@@ -1,8 +1,11 @@
 "use client"
 
+import { FounderSearchBar } from "@/components/sections/FounderSearchBar"
+import { FounderDetailFilters } from "@/components/sections/FounderDetailFilters"
+import { emptyFounderDetails, filterFounderDetails } from "@/lib/founder-filters"
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, LayoutGrid, Pause, Play, Search, Shuffle } from "lucide-react"
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, LayoutGrid, Pause, Play, Shuffle } from "lucide-react"
 import { PartnerCarousel } from "@/components/eoa/PartnerCarousel"
 import { homePartnerLogos } from "@/lib/partner-logos"
 import { useLocale } from "@/lib/locale"
@@ -110,11 +113,12 @@ export function FounderShowcase({ founders: suppliedFounders, showFilters = true
   const { locale } = useLocale()
   const ar = locale === 'ar'
   const founders = useMemo(() => suppliedFounders.filter(isDirectoryRecordVisible), [suppliedFounders])
-  const searchId = useId()
   const gridId = useId()
   const grid = useRef<HTMLElement>(null)
   const gridToggle = useRef<HTMLButtonElement>(null)
   const [search, setSearch] = useState('')
+  const [details, setDetails] = useState(emptyFounderDetails)
+  const [stage, setStage] = useState('')
   const [sector, setSector] = useState('')
   const [ownRegion, setOwnRegion] = useState<FounderRegionFilter>('all')
   const region = controlledRegion ?? ownRegion
@@ -127,16 +131,22 @@ export function FounderShowcase({ founders: suppliedFounders, showFilters = true
   // Sector values are translated strings; reset them without remounting the visit's mix store.
   if (filterLocale !== locale) {
     setFilterLocale(locale)
+    setStage('')
+    setDetails(emptyFounderDetails)
     setSector('')
     setRequestedPage(1)
   }
   const sectors = sectorOptions(founders, region, locale)
   const regions = regionOptions(founders, region, locale, allRegions)
-  const filtered = useMemo(() => filterFounders(founders, { search, sector, region }, locale), [founders, locale, search, sector, region])
+  const stages = [...new Set(founders.map(item => item.stage || item.primaryCompany?.stage).filter(Boolean))].sort()
+  const filtered = useMemo(() => {
+    const matches = filterFounderDetails(filterFounders(founders, { search, sector, region }, locale), details)
+    return stage ? matches.filter(item => (item.stage || item.primaryCompany?.stage) === stage) : matches
+  }, [founders, locale, search, sector, region, details, stage])
   const [mixStore] = useState(createFounderMixStore)
   const mixSeed = useSyncExternalStore(mixStore.subscribe, mixStore.getSnapshot, mixStore.getServerSnapshot)
   const ordered = useMemo(() => founderVisitOrder(filtered, visitSeed ?? mixSeed), [filtered, mixSeed, visitSeed])
-  const hasFilters = Boolean(search || sector || region !== 'all')
+  const hasFilters = Boolean(search || sector || region !== 'all') || Boolean(stage) || Object.values(details).some(Boolean)
   function changeRegion(value: FounderRegionFilter) {
     setOwnRegion(value)
     onRegionChange?.(value)
@@ -145,6 +155,8 @@ export function FounderShowcase({ founders: suppliedFounders, showFilters = true
     setRequestedPage(1)
   }
   function clearFilters() {
+    setStage('')
+    setDetails(emptyFounderDetails)
     setSearch('')
     setSector('')
     changeRegion('all')
@@ -183,11 +195,19 @@ export function FounderShowcase({ founders: suppliedFounders, showFilters = true
   function changePage(value: number) { setRequestedPage(value); revealGrid() }
 
   return <div className={styles.showcase} data-visit-ready={visitSeed === undefined ? undefined : Boolean(visitSeed)}>
-    {showFilters && <div className={styles.founderFilters}>
-      <label className={styles.search} htmlFor={searchId}><span>{ar ? 'ابحث عن مؤسس أو شركة' : 'Find a founder or company'}</span><div><Search size={18} aria-hidden="true" /><input id={searchId} type="search" value={search} onChange={event => { setSearch(event.target.value); setRequestedPage(1) }} placeholder={ar ? 'الاسم، الشركة أو الخبرة' : 'Name, company or expertise'} /></div></label>
+    {showFilters && <FounderSearchBar ar={ar} search={search} onSearch={value => { setSearch(value); setRequestedPage(1) }}
+      label={ar ? 'ابحث عن مؤسس أو شركة' : 'Find a founder or company'} active={hasFilters} reset={clearFilters}>
+      <div className={styles.founderFilters}>
       <label className={styles.sectorFilter}><span>{ar ? 'القطاع' : 'Sector'}</span><select value={sector} onChange={event => { setSector(event.target.value); setRequestedPage(1) }}><option value="">{ar ? 'جميع القطاعات' : 'All sectors'}</option>{sectors.map(value => <option key={value} value={value}>{value}</option>)}</select></label>
-      {hasFilters && <button type="button" className={styles.clearFilters} onClick={clearFilters}>{ar ? 'مسح الفلاتر' : 'Clear filters'}</button>}
-    </div>}
+      {stages.length > 0 && <label className={styles.sectorFilter}><span>{ar ? 'المرحلة' : 'Stage'}</span>
+        <select value={stage} onChange={event => { setStage(event.target.value); setRequestedPage(1) }}>
+          <option value="">{ar ? 'جميع المراحل' : 'All stages'}</option>
+          {stages.map(value => <option key={value} value={value}>{value}</option>)}
+        </select>
+      </label>}
+      <FounderDetailFilters founders={founders} value={details} onChange={next => { setDetails(next); setRequestedPage(1) }} ar={ar} />
+      </div>
+    </FounderSearchBar>}
     {regions.length > 1 && <>
     <div className={styles.regionFilters} role="group" aria-label={ar ? "تصفية المؤسسين حسب المنطقة" : "Filter founders by region"}>
       <button type="button" aria-pressed={region === 'all'} onClick={() => changeRegion('all')}>{ar ? 'الكل' : 'All'}</button>
@@ -197,7 +217,7 @@ export function FounderShowcase({ founders: suppliedFounders, showFilters = true
     <div className={!loading && !filtered.length ? styles.founderResults : 'sr-only'}><p role="status" aria-live="polite">{!loading && !filtered.length ? ar ? 'لا توجد ملفات مطابقة. جرّب اسمًا أو قطاعًا أو منطقة أخرى.' : 'No matching profiles. Try another name, sector or region.' : ''}</p></div>
     {!!filtered.length && <>
       <FounderRow key={`${locale}-${search}-${sector}-${region}`} founders={ordered} suspended={gridOpen} onShuffle={randomize ? mixStore.shuffle : undefined} />
-      <div className={styles.gridInvitation}><button ref={gridToggle} type="button" className={styles.gridToggle} aria-expanded={gridOpen} aria-controls={gridId} onClick={toggleGrid}><LayoutGrid size={18} aria-hidden="true" />{gridOpen ? ar ? 'إخفاء شبكة المؤسسين' : 'Hide founder grid' : ar ? 'عرض جميع المؤسسين' : 'View all founders'} ({ordered.length}){gridOpen ? <ChevronUp size={18} aria-hidden="true" /> : <ChevronDown size={18} aria-hidden="true" />}</button></div>
+      <div className={styles.gridInvitation}><button ref={gridToggle} type="button" className={styles.gridToggle} aria-expanded={gridOpen} aria-controls={gridId} onClick={toggleGrid}><LayoutGrid size={18} aria-hidden="true" />{gridOpen ? ar ? 'إخفاء شبكة المؤسسين' : 'Hide founder grid' : loading ? ar ? 'عرض الملفات المتاحة' : 'View available founders' : ar ? 'عرض جميع المؤسسين' : 'View all founders'} ({ordered.length}){gridOpen ? <ChevronUp size={18} aria-hidden="true" /> : <ChevronDown size={18} aria-hidden="true" />}</button></div>
     </>}
     <section ref={grid} id={gridId} className={styles.founderGridSection} hidden={!gridOpen || !filtered.length} tabIndex={-1} aria-labelledby={`${gridId}-title`}>
       <div className={styles.gridHead}><div><h3 id={`${gridId}-title`}>{ar ? 'جميع ملفات المؤسسين' : 'All founder profiles'}</h3><p>{ordered.length} {ar ? 'ملفًا' : 'profiles'}</p></div><button type="button" className={styles.clearFilters} onClick={toggleGrid}>{ar ? 'إغلاق الشبكة' : 'Close grid'}<ChevronUp size={16} aria-hidden="true" /></button></div>

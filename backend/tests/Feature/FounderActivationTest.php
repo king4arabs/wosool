@@ -42,6 +42,7 @@ class FounderActivationTest extends TestCase
     public function test_import_is_repeatable_preserves_edits_and_never_creates_accounts_or_sends_mail(): void
     {
         $count = User::count(); $first = app(FounderDirectoryImporter::class)->run();
+        $this->assertSame(562, $first['public_total']);
         $this->assertSame(562, $first['founders_created']); $this->assertSame(298, $first['companies_created']); $this->assertSame($count, User::count());
         $profile = FounderProfile::first(); $profile->update(['bio' => 'Owner edited biography']);
         $second = app(FounderDirectoryImporter::class)->run();
@@ -67,7 +68,7 @@ class FounderActivationTest extends TestCase
         $this->postJson('/api/v1/founder-activation/preview', ['token' => $token])->assertOk()->assertJsonPath('data.existing_account', false);
         $this->activate($token)->assertOk(); $user = User::where('email', 'owner@example.com')->firstOrFail();
         $this->assertNotNull($user->email_verified_at); $this->assertFalse($user->hasRole('member')); $this->assertNull($p->fresh()->user_id);
-        $this->assertSame($p->id, \App\Models\FounderIdentityReview::where('user_id', $user->id)->firstOrFail()->candidates[0]['id']);
+        $this->assertFalse(\App\Models\FounderIdentityReview::where('user_id', $user->id)->exists());
         $this->activate($token)->assertUnprocessable();
         $this->actingAs($user)->getJson('/api/v1/member/founder-profile')->assertForbidden();
         $this->getJson('/api/v1/member/chat/rooms')->assertForbidden();

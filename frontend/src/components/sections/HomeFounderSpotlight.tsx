@@ -26,6 +26,6 @@ export function HomeFounderSpotlight() {
     {!collection.loading && !collection.error && !rows.length && <p role="status">{linkedSlug
       ? ar ? "هذا الملف غير متاح للعامة." : "This profile is not publicly available."
       : ar ? "لا توجد ملفات عامة حالياً." : "No public profiles yet."}</p>}
-    <div hidden={!rows.length}><FounderShowcase founders={rows.map(mapFounder)} randomize /></div>
+    <div hidden={!rows.length}><FounderShowcase founders={rows.map(mapFounder)} loading={collection.loading || collection.hasMore || Boolean(collection.error)} randomize /></div>
   </div>
 }

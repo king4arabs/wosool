@@ -36,6 +36,8 @@ final class FounderIdentityService
             $review = FounderIdentityReview::firstOrNew(['user_id' => $user->id]);
             if ($review->reviewed_at || $user->founderProfile()->exists()) return $review->exists ? $review : null;
             $application = Application::where('user_id', $user->id)->latest('id')->first();
+            // OTP and invitation acceptance prove email control only.
+            if (empty($application?->onboarding_data['public_profile_consent_at'])) return null;
             $review->candidates = $this->candidates($user, $application);
             $review->save();
             return $review;

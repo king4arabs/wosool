@@ -1,3 +1,15 @@
+## Founder search — 13 December 2026
+
+[Founder search](docs/PUBLIC-FOUNDER-DIRECTORY.md) adds a single-row toolbar, bilingual company and role filters, location, verification and measured engagement on the homepage and directory.
+
+## Founder import and matching — 13 December 2026
+
+[Admin imports](docs/PUBLIC-FOUNDER-DIRECTORY.md) report actual public totals. [Matching](docs/MEMBER-IDENTITY-REVIEW.md) waits for completed registration and consent.
+
+## News & Insights — 13 December 2026
+
+The [newsroom](docs/WEEKLY-NEWSROOM.md) and homepage now cover founders and companies at every stage. Search includes practical guidance in English and Arabic. The existing API, publication permissions and sources are unchanged. No migration is required.
+
 ## Founder discovery — 13 December 2026
 
 The [homepage and directory](docs/PUBLIC-FOUNDER-DIRECTORY.md) now load all published pages, shuffle the complete set and show the result count. The 24-record API batch size is unchanged.

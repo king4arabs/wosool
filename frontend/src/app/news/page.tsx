@@ -11,6 +11,7 @@ import { WeeklyNewsBriefing } from "@/components/sections/WeeklyNewsBriefing"
 import styles from "./Newsroom.module.css"
 import { usePublicCollection } from "@/lib/use-public-collection"
 import { mapNewsItem, type ApiNewsItem } from "@/lib/content-api"
+import { matchingInsights } from "@/lib/news-insights"
 import { mergeNews, curatedNews } from "@/lib/news-feed"
 import { createNewsVisitStore, newsVisitPageOrder } from "@/lib/news-discovery"
 import { localizeNewsSource } from "@/lib/news-source"
@@ -58,6 +59,7 @@ function Newsroom({ params }: { params: SearchParamsLike }) {
     return newsVisitPageOrder(rows, visitSeed, PAGE_SIZE)
   }, [items, query, locale, visitSeed])
 
+  const insights = matchingInsights(query, ar)
   const showLead = !query.trim()
 
   return <div dir={direction} lang={locale} className="min-h-screen bg-[var(--page-bg)]">
@@ -65,7 +67,8 @@ function Newsroom({ params }: { params: SearchParamsLike }) {
       <div aria-hidden="true" className={styles.skyline} />
       <div className={styles.mastheadInner}>
         <p className={styles.eyebrow}>{ar ? "غرفة أخبار وصول" : "The Wosool newsroom"}</p>
-        <h1>{ar ? "أخبار الشركات الناشئة" : "Startup news"}</h1>
+        <h1>{ar ? "أخبار ورؤى" : "News & Insights"}</h1>
+        <p className="mb-5 max-w-md min-[45rem]:w-1/2 text-lg leading-8 text-white">{ar ? "قصص المؤسسين وأخبار الشركات ورؤى في ريادة الأعمال، من أول عميل إلى التوسع في أسواق جديدة." : "Founder stories, company news and insights on entrepreneurship, from the first customer to expansion into new markets."}</p>
         <nav className={styles.heroLinks} aria-label={ar ? "أقسام الأخبار" : "Newsroom sections"}>
           {!query.trim() && <a href="#weekly-briefing"><BookOpen size={17} aria-hidden="true" />{ar ? "الموجز الأسبوعي" : "Weekly briefing"}</a>}
           <a href="#latest-news"><Newspaper size={17} aria-hidden="true" />{ar ? "آخر الأخبار" : "Latest news"}</a>
@@ -78,15 +81,27 @@ function Newsroom({ params }: { params: SearchParamsLike }) {
     <section id="latest-news" className={styles.feed} aria-labelledby="stories-title" data-visit-ready={Boolean(visitSeed)}>
       <header className={styles.feedHeader}>
         <h2 id="stories-title">{ar ? "اكتشف آخر الأخبار" : "Explore the latest"}</h2>
-        <label className={styles.searchLabel}>{ar ? "ابحث في الأخبار اليومية عن خبر أو شركة أو مستثمر" : "Search daily stories, companies or investors"}
+        <label className={styles.searchLabel}>{ar ? "ابحث عن مؤسس أو شركة أو موضوع" : "Search founders, companies or topics"}
           <span className={styles.searchField}><Search size={19} aria-hidden="true" />
-            <input type="search" value={query} onChange={event => setParams({ q: event.target.value || null })} placeholder={ar ? "تابي، تمويل، ماغنيت…" : "Tabby, funding, MAGNiTT…"} />
+            <input type="search" value={query} onChange={event => setParams({ q: event.target.value || null })} placeholder={ar ? "تابي، التوظيف، ريادة الأعمال…" : "Tabby, hiring, entrepreneurship…"} />
           </span>
         </label>
       </header>
 
+      {insights.length > 0 && <section aria-labelledby="insights-title" className="mb-8">
+        <h3 id="insights-title" className="mb-3 text-xl font-bold text-[var(--text-strong)]">{ar ? "رؤى عملية" : "Practical insights"}</h3>
+        <div className="grid items-start gap-4 md:grid-cols-3">
+          {insights.map(([topic, title, body]) => <details key={topic} className="rounded-2xl border border-[var(--border-soft)] bg-[var(--surface)] p-5">
+            <summary className="cursor-pointer font-bold text-[var(--link)]">{topic}
+              <span className="mt-2 block text-lg leading-7 text-[var(--text-strong)]">{title}</span>
+            </summary>
+            <p className="mt-3 leading-7 text-[var(--text)]">{body}</p>
+          </details>)}
+        </div>
+      </section>}
+
       <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
-        {collection.loading ? "" : filtered.length ? (ar ? "تتوفر أخبار مطابقة للبحث." : "Matching news stories are available.") : (ar ? "لا توجد أخبار مطابقة. جرّب بحثًا آخر." : "No matching stories. Try a different search.")}
+        {collection.loading ? "" : filtered.length || insights.length ? (ar ? "تتوفر نتائج مطابقة للبحث." : "Matching results are available.") : (ar ? "لا توجد أخبار مطابقة. جرّب بحثًا آخر." : "No matching stories. Try a different search.")}
       </p>
       {query && <div className="mb-6 mt-6 flex justify-end">
         <button type="button" onClick={() => router.replace(pathname, { scroll: false })} className="min-h-11 text-sm font-bold text-[var(--link)]">{ar ? "مسح البحث" : "Clear search"}</button>
@@ -97,7 +112,7 @@ function Newsroom({ params }: { params: SearchParamsLike }) {
       <NewsGrid>
         {filtered.map((item, index) => <NewsCard key={item.sourceUrl || item.slug} item={item} variant={showLead && index === 0 ? "lead" : "default"} />)}
       </NewsGrid>
-      {!collection.loading && !collection.error && !filtered.length && <div className="rounded-2xl border border-[var(--border-soft)] bg-[var(--surface)] p-10 text-center"><p>{ar ? "لا توجد أخبار مطابقة. جرّب بحثاً آخر." : "No matching stories. Try a different search."}</p><button onClick={() => router.replace(pathname, { scroll: false })} className="mt-4 min-h-11 font-bold text-[var(--link)]">{ar ? "مسح البحث" : "Clear search"}</button></div>}
+      {!collection.loading && !collection.error && !filtered.length && !insights.length && <div className="rounded-2xl border border-[var(--border-soft)] bg-[var(--surface)] p-10 text-center"><p>{ar ? "لا توجد أخبار مطابقة. جرّب بحثاً آخر." : "No matching stories. Try a different search."}</p><button onClick={() => router.replace(pathname, { scroll: false })} className="mt-4 min-h-11 font-bold text-[var(--link)]">{ar ? "مسح البحث" : "Clear search"}</button></div>}
       {!collection.error && <CollectionStatus {...collection} empty={false} />}
     </section>
   </div>

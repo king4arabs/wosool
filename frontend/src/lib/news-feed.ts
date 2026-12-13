@@ -40,7 +40,7 @@ export function safeNewsUrl(value?: string) {
 }
 
 /** Editorial pillars: every new story carries at least one of these tags. See docs/WEEKLY-NEWSROOM.md. */
-export const NEWS_PILLARS = ["Entrepreneurship", "Private investment", "Community"] as const
+export const NEWS_PILLARS = ["Founders", "Companies", "Entrepreneurship", "Private investment", "Community"] as const
 /** Pillar tagging is enforced for stories published from this date. */
 export const NEWS_PILLARS_SINCE = "2026-12-01"
 

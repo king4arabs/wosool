@@ -37,7 +37,7 @@ const content = {
     ],
     events: "لقاءات المجتمع", eventsTitle: "اللقاءات القادمة",
     program: "مسار مستقل للنمو", programTitle: "EO Riyadh Accelerator", programText: "برنامج النمو ومعايير الأهلية وخطوات التقديم في بوابته المخصصة. عضوية وصول لا تعني القبول في المسرّعة أو عضوية EO.", programLink: "اكتشف المسرّعة",
-    news: "الأخبار", newsTitle: "آخر أخبار الشركات الناشئة", allNews: "جميع الأخبار",
+    news: "الأخبار", newsTitle: "أخبار ورؤى", allNews: "جميع الأخبار والرؤى",
   },
   en: {
     eyebrow: "WOSOOL · THE FOUNDER COMMUNITY", title: "Founders", highlight: "to Founders",
@@ -57,7 +57,7 @@ const content = {
     ],
     events: "GATHERINGS", eventsTitle: "Upcoming sessions",
     program: "A SEPARATE GROWTH PATHWAY", programTitle: "EO Riyadh Accelerator", programText: "The growth program, eligibility and application steps are on its own gateway. Wosool membership does not mean Accelerator admission or EO membership.", programLink: "Explore the Accelerator",
-    news: "NEWS", newsTitle: "Latest startup news", allNews: "All news",
+    news: "NEWS", newsTitle: "News & Insights", allNews: "All news & insights",
   },
 }
 

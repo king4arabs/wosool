@@ -38,7 +38,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 - [Historical README updates](docs/history/README-UPDATES-2026-11-24.md): preserved editorial and engineering reports.
 - [Research and source evidence](docs/research/): dated founder, company and news verification.
 - [Saudi events refresh](docs/research/SAUDI-EVENTS-REFRESH-2026-12-08.md): rescheduled and added Saudi conferences, with sources and open items.
-- [Newsroom focus and sources](docs/WEEKLY-NEWSROOM.md#editorial-focus-and-source-priority): entrepreneurship, private investment and community; Saudi first; Zero to One and Jawlah checked daily; a reference on every story. Latest update: [8 December 2026](docs/research/NEWS-SOURCES-2026-12-08.md).
+- [Newsroom focus and sources](docs/WEEKLY-NEWSROOM.md#editorial-focus-and-source-priority): founders, companies, entrepreneurship, private investment and community; Saudi first; Zero to One and Jawlah checked daily; a reference on every story. Latest update: [8 December 2026](docs/research/NEWS-SOURCES-2026-12-08.md).
 - [Latest Saudi founder review](docs/research/FOUNDER-REVIEW-2026-12-01.md): current official Mozn leadership and website evidence.
 - [Owner founder list review, Saudi section](docs/research/FOUNDER-LIST-REVIEW-2026-12-10.md): 24 founders added, names not confirmed and the reasons.
 - [Owner founder list review, UAE and Gulf rows](docs/research/FOUNDER-LIST-REVIEW-2026-12-11.md): 27 founders added, 8 held, and the rows not confirmed or not yet checked.

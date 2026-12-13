@@ -1,9 +1,12 @@
 "use client"
 
+import { FounderSearchBar } from "@/components/sections/FounderSearchBar"
+import { FounderDetailFilters } from "@/components/sections/FounderDetailFilters"
+import { emptyFounderDetails, filterFounderDetails } from "@/lib/founder-filters"
 import { useEffect, useState, useSyncExternalStore } from "react"
 import { PageHero, heroPrimary, heroSecondary } from "@/components/sections/PageHero"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, Search } from "lucide-react"
+import { ArrowLeft, ArrowRight } from "lucide-react"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { FounderShowcase } from "@/components/sections/CommunityShowcase"
 import { type FounderRegionFilter } from "@/lib/founder-filters"
@@ -34,11 +37,11 @@ function FounderDirectory({ visitSeed }: { visitSeed: number }) {
   const [settledSearch, setSettledSearch] = useState('')
   const searchPending = search.trim() !== settledSearch
   useEffect(() => { const timer = window.setTimeout(() => setSettledSearch(search.trim()), 250); return () => window.clearTimeout(timer) }, [search])
+  const [details, setDetails] = useState(emptyFounderDetails)
   const [sector, setSector] = useState("")
   const [stage, setStage] = useState("")
   const [location, setLocation] = useState("")
   const linkedSlug = useLinkedFounderSlug()
-  // Kept here because the showcase below is remounted whenever the search or dropdowns change.
   const [region, setRegion] = useState<FounderRegionFilter>("all")
   const params = new URLSearchParams({ facets: '1' })
   if (linkedSlug) params.set('slug', linkedSlug)
@@ -49,15 +52,15 @@ function FounderDirectory({ visitSeed }: { visitSeed: number }) {
   const founders: FounderCardProfile[] = collection.items.filter(row => row.is_public === true && row.status === "active" && isDirectoryRecordVisible(row)).map(mapFounder)
   const countries = directoryCountryGroups(locale)
   const Arrow = ar ? ArrowLeft : ArrowRight
-  const featured = linkedSlug ? [] : founders.filter(founder => founder.isFeatured)
-  const hasFilters = Boolean(linkedSlug || search || sector || stage || location || region !== 'all')
+  const hasFilters = Boolean(Object.values(details).some(Boolean) || linkedSlug || search || sector || stage || location || region !== 'all')
   // The API searches both languages and every public linked company. Rechecking
   // only the translated card would incorrectly remove valid server matches.
   // Guard the deep link on the client as well: older API releases may ignore
   // the new slug parameter, but must never present an unrelated founder card.
   const filtered = searchPending ? [] : linkedSlug
     ? exactLinkedFounderCards(founders, linkedSlug)
-    : founders
+    : filterFounderDetails(founders, details)
+  const featured = hasFilters ? [] : filtered.filter(founder => founder.isFeatured)
   const options = (key: 'sector' | 'stage') => [...new Set([
     ...(key === 'sector' ? collection.meta.sectors?.map(item => item[locale]) ?? [] : collection.meta.stages ?? []),
     ...founders.map(founder => founder[key]),
@@ -66,7 +69,7 @@ function FounderDirectory({ visitSeed }: { visitSeed: number }) {
   function changeRegion(value: FounderRegionFilter) { setLocation(''); setRegion(value) }
   const control = "min-h-12 w-full min-w-0 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-base sm:text-sm text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
   const label = "grid min-w-0 gap-2 text-xs font-bold text-[var(--text)]"
-  const filtersKey = `${linkedSlug}-${search}-${sector}-${stage}-${location}`
+
 
   return <PublicLayout><div className={styles.home} dir={direction} lang={locale}>
     <PageHero
@@ -88,17 +91,19 @@ function FounderDirectory({ visitSeed }: { visitSeed: number }) {
         : filtered.length
         ? ar ? 'ملف المؤسس' : 'Founder profile'
         : ar ? 'هذا الملف غير متاح في الدليل العام حالياً.' : 'This profile is not currently available in the public directory.'}</p><Link href="/founders#founder-directory" onClick={event => { event.preventDefault(); window.location.assign("/founders#founder-directory") }} className="inline-flex min-h-11 items-center font-bold underline">{ar ? 'عرض جميع المؤسسين' : 'Browse all founders'}</Link></div>}
-      {!linkedSlug && <div className="mt-7 grid min-w-0 gap-4 rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-soft)] p-4 sm:p-5 lg:grid-cols-2">
-        <label className={label}><span>{copy.searchAria}</span><span className="relative flex min-w-0 items-center"><Search size={17} aria-hidden="true" className="pointer-events-none absolute start-3 text-[var(--text-muted)]" /><input type="search" maxLength={120} value={search} onChange={event => setSearch(event.target.value)} placeholder={copy.searchPlaceholder} className={`${control} ps-10`} /></span></label>
-        <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+      {!linkedSlug && <FounderSearchBar ar={ar} search={search} onSearch={setSearch} label={copy.searchAria} active={hasFilters}
+        reset={() => { setDetails(emptyFounderDetails); setSearch(''); setSector(''); setStage(''); setLocation(''); setRegion('all') }}>
+        <div className="mt-3 grid min-w-0 gap-4 rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-soft)] p-4 sm:p-5">
+        <div className="grid min-w-0 gap-3 sm:grid-cols-3">
           <label className={label}><span>{ar ? 'القطاع' : 'Sector'}</span><select value={sector} onChange={event => setSector(event.target.value)} className={control}><option value="">{copy.sectors[0]}</option>{options('sector').map(value => <option value={value} key={value}>{value}</option>)}</select></label>
           <label className={label}><span>{ar ? 'الدولة' : 'Country'}</span><select value={location} onChange={event => { const value = event.target.value; setLocation(value); setRegion(value ? countryRegion(value) : 'all') }} className={control}><option value="">{ar ? 'جميع الدول' : 'All countries'}</option>{countries.map(group => <optgroup label={group.label} key={group.region}>{group.countries.map(country => <option value={country.code} key={country.code}>{country.label}</option>)}</optgroup>)}</select></label>
           {options('stage').length > 0 && <label className={label}><span>{ar ? 'المرحلة' : 'Stage'}</span><select value={stage} onChange={event => setStage(event.target.value)} className={control}><option value="">{copy.stages[0]}</option>{options('stage').map(value => <option value={value} key={value}>{programStageLabel(value, locale)}</option>)}</select></label>}
         </div>
-        {hasFilters && <button type="button" className="min-h-11 justify-self-start px-3 text-sm font-bold text-[var(--action-bg)] underline underline-offset-4" onClick={() => { setSearch(''); setSector(''); setStage(''); setLocation(''); setRegion('all') }}>{ar ? 'مسح الفلاتر' : 'Clear filters'}</button>}
-      </div>}
+        <FounderDetailFilters founders={founders} value={details} onChange={setDetails} ar={ar} />
+        </div>
+      </FounderSearchBar>}
       {(searchPending || collection.loading && founders.length === 0) && <p role="status" className="py-8 text-center">{ar ? 'جارٍ تحميل الملفات العامة…' : 'Loading public profiles…'}</p>}
-      <FounderShowcase key={filtersKey} founders={filtered} showFilters={false} region={region} onRegionChange={changeRegion} visitSeed={visitSeed} allRegions loading={searchPending || Boolean(collection.error) || collection.loading && !founders.length} />
+      <FounderShowcase key={linkedSlug} founders={filtered} showFilters={false} region={region} onRegionChange={changeRegion} visitSeed={visitSeed} allRegions loading={searchPending || Boolean(collection.error) || collection.loading || collection.hasMore} />
     </section>
 
     <section className="border-t border-[var(--border-soft)] bg-[var(--surface-soft)] px-4 py-14" aria-labelledby="founder-join-title"><div className="mx-auto max-w-3xl text-center"><p className={styles.eyebrow}>{ar ? 'مجتمع من المؤسسين إلى المؤسسين' : 'A FOUNDER-TO-FOUNDER COMMUNITY'}</p><h2 id="founder-join-title">{copy.ctaTitle}</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[var(--text-muted)]">{copy.ctaBody}</p><div className={`${styles.actions} justify-center`}><Link className={styles.primary} href="/apply">{copy.apply}</Link><Link className={styles.secondary} href="/contact">{copy.contact}</Link></div></div></section>

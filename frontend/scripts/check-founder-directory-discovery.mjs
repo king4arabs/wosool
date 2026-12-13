@@ -59,7 +59,7 @@ try {
       await eventually(async () => requests.length > before && (await ids()).length === 1)
       assert.deepEqual(await ids(), ['/founders/fixture-1'], `${locale}: ${query}`)
     }
-    await directory.getByRole('button', { name: locale === 'ar' ? 'عرض جميع المؤسسين' : 'View all founders', exact: true }).click()
+    await directory.getByRole('button', { name: locale === 'ar' ? 'عرض جميع المؤسسين' : 'View all founders', exact: false }).click()
     const approvedGrid = directory.locator('section[id]')
     assert.equal(await approvedGrid.locator('h3 a[href="/founders/fixture-1"]').count(), 1, 'An approved co-founder without a featured flag or public score appears in the grid and carousel')
     await approvedGrid.getByRole('button', { name: locale === 'ar' ? 'إغلاق الشبكة' : 'Close grid', exact: true }).click()
@@ -69,9 +69,9 @@ try {
     await search.fill('')
     await eventually(async () => (await ids()).length === 24)
     assert.deepEqual(await ids(), original, 'Clearing search preserves the visit order')
-    await directory.getByRole('button', { name: locale === 'ar' ? 'عرض جميع المؤسسين' : 'View all founders', exact: true }).click()
+    await directory.getByRole('button', { name: locale === 'ar' ? 'عرض جميع المؤسسين' : 'View all founders', exact: false }).click()
     const grid = directory.locator('section[id]')
-    assert.deepEqual(await grid.locator('h3 a').evaluateAll(links => links.map(link => link.getAttribute('href'))), original.slice(0, 6), 'Expanded grid uses the same shuffled order')
+    assert.deepEqual(await grid.locator('h3 a').evaluateAll(links => links.map(link => link.getAttribute('href'))), original, 'Expanded grid uses the same shuffled order')
     await grid.getByRole('button', { name: locale === 'ar' ? 'إغلاق الشبكة' : 'Close grid', exact: true }).click()
 
     await rail.scrollIntoViewIfNeeded()

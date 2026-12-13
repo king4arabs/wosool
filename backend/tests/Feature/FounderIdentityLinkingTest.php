@@ -211,7 +211,10 @@ class FounderIdentityLinkingTest extends TestCase
     public function test_arabic_name_normalization_finds_alias_without_relying_on_company_only(): void
     {
         $source = $this->source(); $user = $this->member('مُحَمَّد أَحْمَد');
-        $review = app(FounderIdentityService::class)->refresh($user);
+        $this->assertNull(app(FounderIdentityService::class)->refresh($user));
+        $this->submit($user, ['full_name' => $user->name, 'linkedin_url' => null,
+            'company_name' => 'Different Company', 'company_website' => 'https://different.example.org']);
+        $review = FounderIdentityReview::where('user_id', $user->id)->firstOrFail();
         $this->assertSame($source->id, $review->candidates[0]['id']);
         $this->assertSame(['name'], $review->candidates[0]['signals']);
         $this->assertNull(FounderIdentityService::website('https://linkedin.com.evil.test/in/person', true));

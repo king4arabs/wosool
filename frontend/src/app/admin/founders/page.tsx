@@ -65,6 +65,17 @@ export default function AdminFoundersPage() {
     catch (error) { setError(error instanceof Error ? error.message : 'Unable to complete action.') }
     finally { setBusy(false) }
   }
+  async function importFounders() {
+    if (busy) return
+    setBusy(true); setError(null); setNotice(null)
+    try {
+      const { data } = await api.post<{data: {founders_created: number; public_total?: number}}>('/admin/founders/import')
+      const total = data.public_total ?? '—'
+      setNotice(ar ? `تمت إضافة ${data.founders_created} · إجمالي الملفات المنشورة ${total}` : `Added ${data.founders_created} · Public profiles ${total}`)
+      refresh()
+    } catch (error) { setError(error instanceof Error ? error.message : (ar ? 'تعذر الاستيراد' : 'Import failed')) }
+    finally { setBusy(false) }
+  }
   async function bulk(kind: 'invite' | 'research' | 'cancel') {
     if (busy || (!allInactive && !checked.length)) return
     setBusy(true); setError(null); setNotice(null)
@@ -94,7 +105,7 @@ export default function AdminFoundersPage() {
 
   return <div dir={ar ? 'rtl' : 'ltr'} className="space-y-6">
     <header className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-bold tracking-widest text-indigo-600">WOSOOL · COMMUNITY</p><h2 className="mt-2 text-3xl font-bold text-slate-950">{ar ? 'المؤسسون وتفعيل العضوية' : 'Founders and activation'}</h2><p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500">{ar ? 'راجع الملفات والمصادر، أرسل دعوة إلى بريد موثّق، وتابع تفعيل العضوية وظهور الملفات.' : 'Review profiles and sources, invite a verified recipient, and manage activation and directory visibility.'}</p></div>
-      <div className="flex flex-wrap gap-2"><Button variant="outline" disabled={busy || loading} onClick={refresh}><RefreshCw className="me-2 h-4 w-4" />{ar ? 'تحديث' : 'Refresh'}</Button><Button disabled={busy} onClick={() => action(() => api.post('/admin/founders/import'), ar ? 'اكتمل استيراد الملفات مع حفظ البيانات الحالية.' : 'Import complete. Existing records and member edits were preserved.')}><Users className="me-2 h-4 w-4" />{ar ? 'استيراد الملفات الموثقة بالمصادر' : 'Import researched profiles'}</Button></div>
+      <div className="flex flex-wrap gap-2"><Button variant="outline" disabled={busy || loading} onClick={refresh}><RefreshCw className="me-2 h-4 w-4" />{ar ? 'تحديث' : 'Refresh'}</Button><Button disabled={busy} onClick={importFounders}><Users className="me-2 h-4 w-4" />{ar ? 'استيراد الملفات الموثقة بالمصادر' : 'Import researched profiles'}</Button></div>
     </header>
     {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div>}
     {notice && <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">{notice}</div>}

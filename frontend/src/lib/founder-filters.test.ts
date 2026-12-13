@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
-import { arabicProfileCount, filterFounders, founderRegion, regionOptions, sectorOptions } from './founder-filters'
+import { arabicProfileCount, filterFounderDetails, filterFounders, founderRegion, regionOptions, sectorOptions } from './founder-filters'
 import { getFounderSpotlights } from './founder-spotlight'
 
 const founder = (name: string, countryCode: string | undefined, sector: string) => ({ name, companyName: `${name} Co`, position: 'Founder', bio: '', location: '', sector, countryCode })
@@ -95,4 +95,24 @@ test('public founder and organization filters show labels without numeric databa
   assert.doesNotMatch(showcase, /profiles? to explore|\$\{filtered\.length\} founder/)
   assert.doesNotMatch(partnerSection, /roster\.length/)
   assert.doesNotMatch(partnerSection, /selected\.length|category === key\)\.length/)
+})
+
+test('company aliases, roles and locations narrow the same founder without mixing roles across companies', () => {
+  const rows = [{ ...sample[0], location: 'Riyadh', directoryCompanies: [
+    { name: 'Sara Co', aliases: ['سارة'], primary: true, role: 'CEO' },
+    { name: 'Second', aliases: ['الثانية'], primary: false, role: 'Chair' },
+  ] }]
+  assert.deepEqual(filterFounderDetails(rows, { company: 'الثانيه', role: 'chair', location: 'السعودية' }), rows)
+  assert.deepEqual(filterFounderDetails(rows, { company: 'second', role: 'CEO', location: '' }), [])
+  assert.deepEqual(filterFounderDetails(rows, { company: 'سارة', role: 'Founder', location: 'riyadh' }), rows)
+  assert.deepEqual(filterFounderDetails(rows, { company: '', role: '', location: 'Dubai' }), [])
+  assert.deepEqual(filterFounderDetails(rows, { company: '', role: '', location: '' }), rows)
+})
+
+test('verification and engagement require public evidence and never use generated scores', () => {
+  const active = { ...sample[0], activationStatus: 'active' as const, isVerified: true, communityEngagementScore: 80 }
+  const rows = [active, { ...active, communityEngagementScore: null }, { ...active, isVerified: false }, { ...active, activationStatus: 'unclaimed' as const }]
+  const details = { company: '', location: '', role: '', verified: 'yes', minimum: '80' }
+  assert.deepEqual(filterFounderDetails(rows, details), [active])
+  assert.deepEqual(filterFounderDetails(rows, { ...details, minimum: '90' }), [])
 })

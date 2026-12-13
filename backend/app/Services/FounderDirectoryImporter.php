@@ -98,6 +98,8 @@ class FounderDirectoryImporter
                 $counts['founders_created']++;
             }
         });
+        $counts['catalog_records'] = count($records);
+        $counts['public_total'] = FounderProfile::publiclyListed()->count();
         return $counts;
     }
 

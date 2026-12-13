@@ -21,3 +21,15 @@ Rollback: deploy the prior application revisions through the existing process. I
 The frontend public-copy/accessibility check visits public pages in both languages at mobile and desktop sizes, with representative dynamic routes. Admin-only research notes remain available to editors; evidence, credits, eligibility and recovery instructions stay available to visitors.
 
 The 3 December 2026 catalog adds [Ahmed Bukhamseen](https://www.wamda.com/2020/03/quant-secures-pre-series-investment) and [Taiba Al-Humaidhi](https://taibaalhumaidhi.com/sections/experience/floward/) as unclaimed bilingual profiles.
+
+## Import verification, 13 December 2026
+
+The pre-import API returned 30 public profiles. The 31 source files contain 562 unique slugs across 298 company keys. After backend release, use the administrator import on /admin/founders. Compare public_total with meta.total on /api/v1/founders?per_page=24 and reconcile differences against preserved or hidden records. Confirm a fresh visit changes card order. This change needs no schema or environment updates. Reverting code leaves imported records intact. Source counts alone do not confirm release or production import.
+
+## Founder search, 13 December 2026
+
+The homepage and directory share one row for search, filters and reset. The panel supports company aliases, role, city or country, verification and a minimum 90-day engagement score. Sector, stage when available and region refine results. The directory also provides a country selector. Company and role must match the same public relationship. The threshold uses measured active-account scores only. Cards with missing measurements remain visible when no threshold is selected.
+
+Escape closes the panel and restores focus to Filters. Reset returns focus to search. Controls target 48 CSS pixels and retain accessible names at compact widths. While pages are still arriving, the button counts available records. The final count follows the public results.
+
+Local checks covered 83 founder tests, type checking, targeted lint and server rendering 562 source profiles. A 100-run local filter benchmark after ten warmups measured a 3.2 ms median and 11.4 ms p95 for Unifonic, CEO and Saudi. These timings exclude network and rendering. Browser layout and production publication remain unverified. No migration or API change is required for the controls. Revert the frontend commit to roll back.

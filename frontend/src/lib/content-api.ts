@@ -233,6 +233,7 @@ export function mapFounder(founder: ApiFounder): Founder {
     stage: founder.stage ?? "",
     avatarUrl: founder.avatar_url ?? "",
     companyName: company?.name ?? "",
+    directoryCompanies: founder.companies?.map(item => ({ name: item.name, aliases: item.name_aliases ?? [], role: item.pivot?.role ?? undefined, primary: item === company })),
     primaryCompany: company ? mapCompany(company) : undefined,
     joinedAt: founder.created_at ?? "",
     score: founder.scorecard?.overall_score ?? 0,
