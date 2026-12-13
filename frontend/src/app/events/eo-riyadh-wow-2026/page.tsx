@@ -13,6 +13,7 @@ import { useLocale } from "@/lib/locale"
 import { glanceAgenda as agenda, type AgendaTone } from "@/lib/glance-agenda"
 import { glanceSpeakers as speakers, glanceModerator as moderator, glanceHostPartner as host, glancePanel as panel, glanceShortTalks as shortTalks, glanceSpeakerXLabel, type GlanceShortTalk } from "@/lib/glance-speakers"
 
+const posterUrl = "/events/wow-2026/eo-riyadh-poster.webp"
 const eventUrl = "https://wosool.org/events/eo-riyadh-wow-2026"
 const venueEn = "Visitors Center, Mohammed Bin Salman Nonprofit City “Misk City”"
 const venueAr = "مركز الزوار، مدينة محمد بن سلمان غير الربحية \"مدينة مسك\""
@@ -135,5 +136,15 @@ export default function WowEventPage() {
  <h2 className="mt-8 text-lg font-bold text-indigo-950">{ar?"مجتمعنا":"Our community"}</h2>
  <div className="mt-4 flex flex-wrap gap-4"><Link className="font-bold text-indigo-700 underline" href="/register">{ar?"التسجيل في وصول":"Join Wosool"}</Link><Link className="font-bold text-indigo-700 underline" href="/eoa/account">{ar?"حساب مسرّعة EO":"EO Accelerator account"}</Link><a className="font-bold text-indigo-700 underline" href="https://eonetwork.org/chapter/riyadh">EO Riyadh</a></div>
  <p className="mt-3 text-sm"><a className="font-medium text-indigo-700 underline" href="mailto:info@wosool.org">info@wosool.org</a></p>
- </section><EventPartners slug="eo-riyadh-wow-2026" showEmpty fallbackPartners={glanceEventPartners} /></div></PublicLayout>
+ </section><EventPartners slug="eo-riyadh-wow-2026" showEmpty fallbackPartners={glanceEventPartners} />
+ <a id="poster" href={posterUrl} target="_blank" rel="noopener noreferrer"
+   className="mt-8 block w-full scroll-mt-28 overflow-hidden rounded-2xl focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 sm:rounded-3xl"
+   title={ar ? "فتح الملصق بالحجم الكامل" : "Open full-size poster"}>
+   <Image src={posterUrl} width={1745} height={901} unoptimized loading="lazy"
+     className="block h-auto w-full object-contain"
+     alt={ar
+       ? "ملصق لقاء EO الرياض في لمحة، من الفرصة الأولى إلى الإنجاز: من فتح الباب؟ مع د. مشاري الوشمي والأستاذ نبيل برهانو، السبت ١٩ ديسمبر ٢٠٢٦ من الساعة ٢:٤٥ عصرًا في مدينة مسك."
+       : "EO Riyadh at a Glance poster — From First Break to Breakthrough: Who Opened the Door? Dr. Mishari Alwashmi and Mr. Nabil Borhanu, Saturday 19 December 2026 from 2:45 PM at Misk City."} />
+ </a>
+ </div></PublicLayout>
 }
