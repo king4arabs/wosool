@@ -14,8 +14,8 @@ No public copy, API contract, schema, content catalog, founder record, role, pri
 
 ## Verification and release boundary
 
-- Before: `npm run content:test` failed 13/14 with `entry point drift for EOA-CONTACT-001: /eoa/contact`.
-- Before: hosted run 1128 failed all PHP 8.3.36, 8.4.27 and 8.5.12 jobs in the same `WowDirectRegistrationTest` assertion; 437 tests / 4,240 assertions passed before that failure on PHP 8.3.
+- Before: `npm run content:test` reported 13 passed and 1 failed with `entry point drift for EOA-CONTACT-001: /eoa/contact`.
+- Before: hosted run 1128 failed all PHP 8.3.36, 8.4.27 and 8.5.12 jobs in the same `WowDirectRegistrationTest` assertion; the PHP 8.3 suite reported 437 passed, 1 failed and 4,240 assertions in total.
 - After locally: Feature Map/content tests 14/14, frontend unit tests 554/554, hosting tests 14/14, production-operation tests 23/23, lint and type-check all pass.
 - After locally: the documented loopback production build compiles and generates 101/101 routes with one worker.
 - Repository content remains 562 founders / 298 companies / 184 stories with zero integrity problems; 379 founder reviews are due under the unchanged 30-day rule.
