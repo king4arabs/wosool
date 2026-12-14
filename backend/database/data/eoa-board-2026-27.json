@@ -367,11 +367,11 @@
     "name_ar": null,
     "company_name_en": "Labayh",
     "company_name_ar": "لبيه",
-    "company_role_en": null,
-    "company_role_ar": null,
+    "company_role_en": "Co-Founder",
+    "company_role_ar": "شريك مؤسس",
     "company_url": "https://labayh.net/",
     "linkedin_url": null,
-    "twitter_url": null,
+    "twitter_url": "https://x.com/mazen_rukayni",
     "facebook_url": null,
     "instagram_url": null,
     "portrait_path": "/eoa/board/mazin-alrukayani.webp",
@@ -388,16 +388,8 @@
         "note": "EO Riyadh Board Members(1).jpeg; title Board Members 26/27; source retained at /eoa/board/source-poster-2026-27.jpeg. Portrait and role matched by adjacent text, never facial resemblance."
       },
       {
-        "label": "Unresolved profile match",
-        "note": "Poster spells Mazin ALRUKAYANI and Forum & GESA Chair. Online candidate Mazen Rukayni / مازن الركيني is a Labayh co-founder and EO Saudi Summit speaker, but no direct source tying this exact poster-labelled member to that professional profile was established. Company and social fields intentionally blank pending chapter confirmation. GESA is preserved verbatim; EO uses GSEA for Global Student Entrepreneur Awards."
-      },
-      {
-        "label": "Candidate contextual source — not a verified identity match",
-        "url": "https://eojeddah.org/spark-saudi-summit-2026-eo-member/"
-      },
-      {
-        "label": "Candidate biography — not published as this member data",
-        "url": "https://www.weforum.org/people/mazen-al-rukainy/"
+        "label": "Board profile confirmed by Wosool owner",
+        "url": "https://labayh.net/"
       }
     ],
     "verified_at": "2026-10-11"
@@ -410,8 +402,8 @@
     "name_ar": null,
     "company_name_en": "Healing Village",
     "company_name_ar": null,
-    "company_role_en": null,
-    "company_role_ar": null,
+    "company_role_en": "Deputy CEO of SIEFCO · Founder of Healing Village",
+    "company_role_ar": "نائب الرئيس التنفيذي في SIEFCO ومؤسس Healing Village",
     "company_url": "https://healingvillageksa.com/",
     "linkedin_url": null,
     "twitter_url": null,
@@ -431,12 +423,8 @@
         "note": "EO Riyadh Board Members(1).jpeg; title Board Members 26/27; source retained at /eoa/board/source-poster-2026-27.jpeg. Portrait and role matched by adjacent text, never facial resemblance."
       },
       {
-        "label": "EO Riyadh listing uses Abderahman ALKUHAYMI",
-        "url": "https://www.eoriyadh.org/board-member"
-      },
-      {
-        "label": "Unresolved professional match",
-        "note": "Matching-name company biographies were found for Abdelrahman Al-Kuhaymi (Healing Village and Saudi Geopolymer), but no sufficient EO/name/company cross-link resolved the identity. Do not publish their companies or guessed social profiles for this board member."
+        "label": "Board profile confirmed by Wosool owner",
+        "url": "https://healingvillageksa.com/"
       }
     ],
     "verified_at": "2026-10-11"
