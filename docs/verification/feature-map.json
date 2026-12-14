@@ -403,7 +403,7 @@
         "method": "GET",
         "value": "/eoa/contact",
         "route_source": "frontend/src/app/eoa/[section]/page.tsx",
-        "source": "frontend/src/components/eoa/Landing.tsx"
+        "source": "frontend/src/components/eoa/Content.tsx"
       },
       "selectors": [
         {
