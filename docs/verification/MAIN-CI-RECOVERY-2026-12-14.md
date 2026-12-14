@@ -10,6 +10,7 @@ Post-merge `main` SHA `600428a4829df35953e04e28e2fe5e31f3b04972` failed CI run 1
 - The canonical WOW event assertion now matches the guarded `2026_12_13_130000_update_wow_visitor_center_directions` migration and describes the current 14:30–18:30 Riyadh schedule accurately.
 - A focused synthetic migration regression proves that the previous published map URL is updated idempotently while a later administrator-supplied URL is preserved.
 - The isolated public-collection browser fixture now holds the reviewed founder-card feed behind the same synthetic response gate as the live founder collection. This makes the empty loading-state assertion deterministic without changing public application behavior.
+- The founder-discovery fixture now selects the `Country` control by its exact accessible name so Playwright cannot also match the distinct `City or country` combobox.
 
 No public copy, API contract, schema, content catalog, founder record, role, privilege, production data or hosting configuration changes in this repair.
 
@@ -21,6 +22,7 @@ No public copy, API contract, schema, content catalog, founder record, role, pri
 - After locally: the documented loopback production build compiles and generates 101/101 routes with one worker.
 - Repository content remains 562 founders / 298 companies / 184 stories with zero integrity problems; 379 founder reviews are due under the unchanged 30-day rule.
 - Exact-head run 1132 passed production guardrails, dependency packaging and all PHP 8.3–8.5 jobs (439 tests / 4,247 assertions per PHP version), then exposed a race in the English founder loading-state fixture: the static card feed could resolve before the deliberately gated API response. The fixture-only synchronization above addresses that hosted failure; the refreshed exact head must rerun the complete matrix.
+- Follow-up run 1133 passed all 84 collection fallback scenarios and all PHP jobs, then stopped in founder discovery because Playwright's non-exact `Country` query also matched `City or country`. The exact selector above preserves both controls and the intended country-filter assertion; the final exact head still requires the complete matrix.
 - PHP and Composer are unavailable in the local environment. Exact-head hosted PHP 8.3–8.5 and browser jobs remain mandatory.
 - Merge still requires two approved different-model 10/10 evaluations and an independent GitHub approval on the exact head. Source merge is not deployment, migration execution, production import or live verification.
 
