@@ -94,9 +94,9 @@ class WowDirectRegistrationTest extends TestCase
         $this->assertFalse($user->fresh()->hasVerifiedEmail());
     }
 
-    public function test_canonical_event_is_at_misk_city_from_4pm_to_11pm_riyadh_time(): void
+    public function test_canonical_event_is_at_the_visitor_center_from_2_30pm_to_6_30pm_riyadh_time(): void
     {
-        // 13:00–20:00 UTC is 4:00–11:00 PM in Riyadh.
+        // 11:30–15:30 UTC is 2:30–6:30 PM in Riyadh.
         $this->assertDatabaseHas('events', [
             'slug' => 'eo-riyadh-wow-2026',
             'title' => 'EO Riyadh at a Glance',
@@ -106,7 +106,7 @@ class WowDirectRegistrationTest extends TestCase
             'location' => 'Visitor Center, Misk City',
             'venue_name' => 'Visitor Center',
             'city' => 'Riyadh',
-            'google_maps_url' => 'https://maps.app.goo.gl/ixQDoptVQPPJrTvn9',
+            'google_maps_url' => 'https://maps.app.goo.gl/i9NnbjgV14UZ3g537',
             'cover_image_url' => 'https://wosool.org/events/wow-2026/hero-winter-evening.jpg',
         ]);
         $event = \Illuminate\Support\Facades\DB::table('events')->where('slug', 'eo-riyadh-wow-2026')->first();
@@ -240,6 +240,29 @@ class WowDirectRegistrationTest extends TestCase
         $migration->up();
         $this->assertSame('Admin venue', $event()->first()->location);
         $this->assertSame('Admin hall', $event()->first()->venue_name);
+    }
+
+    public function test_visitor_center_directions_migration_replaces_only_the_previous_link(): void
+    {
+        $event = fn () => \Illuminate\Support\Facades\DB::table('events')->where('slug', 'eo-riyadh-wow-2026');
+        $before = $event()->first();
+        $migration = require database_path('migrations/2026_12_13_130000_update_wow_visitor_center_directions.php');
+
+        $event()->update(['google_maps_url' => 'https://maps.app.goo.gl/ixQDoptVQPPJrTvn9']);
+        $migration->up();
+        $migration->up();
+        $after = $event()->first();
+        $this->assertSame('https://maps.app.goo.gl/i9NnbjgV14UZ3g537', $after->google_maps_url);
+        $this->assertSame($before->location, $after->location);
+        $this->assertSame($before->rsvp_settings, $after->rsvp_settings);
+
+        $migration->down();
+        $this->assertSame('https://maps.app.goo.gl/ixQDoptVQPPJrTvn9', $event()->first()->google_maps_url);
+
+        // A link an administrator has since changed is left alone.
+        $event()->update(['google_maps_url' => 'https://maps.example.test/admin']);
+        $migration->up();
+        $this->assertSame('https://maps.example.test/admin', $event()->first()->google_maps_url);
     }
 
     public function test_december_19_reschedule_updates_the_previous_schedule_and_keeps_admin_edits(): void
