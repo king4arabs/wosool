@@ -35,6 +35,13 @@ try {
         await context.route("**/*", async route => {
           const url = new URL(route.request().url())
           if (url.origin !== origin) return route.abort()
+          // Hold the reviewed editorial cards behind the same gate as the live
+          // collection. Otherwise a fast static-card response can legitimately
+          // replace the empty loading state before this fixture observes it.
+          if (url.pathname === `/founder-cards/${locale}`) {
+            await gate
+            return route.continue()
+          }
           if (!url.pathname.startsWith("/api/")) return route.continue()
           // SiFi has associated briefs in the reviewed snapshot; Unifonic has none.
           if (url.pathname === "/api/v1/founders/fixture-founder") return route.fulfill({ json: { data: { id: 1, slug: "fixture-founder", name: "Fixture founder", bio: "Fixture biography", status: "active", is_public: true, companies: [{ id: 1, slug: "sifi", name: "SiFi" }] } } })
