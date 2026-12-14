@@ -35,6 +35,9 @@ try {
         await context.route("**/*", async route => {
           const url = new URL(route.request().url())
           if (url.origin !== origin) return route.abort()
+          // The directory also merges the packaged editorial card feed. Keep it
+          // empty so the page state depends only on the API response under test.
+          if (url.pathname.startsWith("/founder-cards/")) return route.fulfill({ json: { data: [] } })
           if (!url.pathname.startsWith("/api/")) return route.continue()
           // SiFi has associated briefs in the reviewed snapshot; Unifonic has none.
           if (url.pathname === "/api/v1/founders/fixture-founder") return route.fulfill({ json: { data: { id: 1, slug: "fixture-founder", name: "Fixture founder", bio: "Fixture biography", status: "active", is_public: true, companies: [{ id: 1, slug: "sifi", name: "SiFi" }] } } })

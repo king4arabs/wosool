@@ -61,7 +61,8 @@ try {
           assert.match(card.label, /^(Unavailable|غير متاح)$/, `region ${regionIndex} card ${i}: a dash must be announced as unavailable`)
           assert.equal(card.links, 0, `region ${regionIndex} card ${i}: an unavailable figure must not cite a source`)
         } else {
-          assert.match(card.text, i < 2 ? /^\d[\d,.]*(?:\s?[^\s\d]+)?\+?$/ : /^[+-]?\d+(?:\.\d+)?%$/, `region ${regionIndex} card ${i}: ${card.text}`)
+          // An approximate figure (the worldwide founder cohort) starts with ≈.
+          assert.match(card.text, i < 2 ? /^≈?\d[\d,.]*(?:\s?[^\s\d]+)?\+?$/ : /^[+-]?\d+(?:\.\d+)?%$/, `region ${regionIndex} card ${i}: ${card.text}`)
           assert.equal(card.links, 1, `region ${regionIndex} card ${i}: a figure needs its source link`)
         }
       }
