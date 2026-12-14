@@ -5,6 +5,7 @@
 - Made the isolated founder loading-state browser fixture deterministic by gating the static founder-card feed with its synthetic API response; public application behavior is unchanged.
 - Made the founder-discovery browser fixture target the exact `Country` combobox after Playwright also matched `City or country`.
 - Scoped the newsroom's removed-filter regression to the retired Region, Topic and Sort controls instead of the three Practical Insights disclosure groups elsewhere in the feed.
+- Allowed the homepage metric browser check to recognize the explicit approximation marker on the sourced worldwide founder total.
 - Baseline evidence: main run 1128 failed the Feature Map gate and the same stale assertion on PHP 8.3–8.5; repository content remains 562 founders / 298 companies / 184 stories with zero integrity problems and 379 reviews due. Exact-head CI, two 10/10 model evaluations and independent approval remain mandatory. No production migration, import or deployment occurred. See [the recovery record](docs/verification/MAIN-CI-RECOVERY-2026-12-14.md).
 
 ## Accelerator pages and board — 13 December 2026
