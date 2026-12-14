@@ -84,13 +84,49 @@ export function formatResponseDiagnostics(response) {
   return values.length ? ` [${values.join("; ")}]` : ""
 }
 
+const networkErrorReasons = {
+  ENOTFOUND: "DNS lookup failed",
+  EAI_AGAIN: "DNS lookup timed out",
+  ECONNREFUSED: "connection refused",
+  ECONNRESET: "connection reset",
+  EHOSTUNREACH: "host unreachable",
+  ENETUNREACH: "network unreachable",
+  ETIMEDOUT: "connection timed out",
+  UND_ERR_CONNECT_TIMEOUT: "connection timed out",
+  UND_ERR_HEADERS_TIMEOUT: "no response headers in time",
+  UND_ERR_SOCKET: "connection closed by the server",
+  CERT_HAS_EXPIRED: "TLS certificate expired",
+  ERR_TLS_CERT_ALTNAME_INVALID: "TLS certificate does not match the host name",
+  DEPTH_ZERO_SELF_SIGNED_CERT: "self-signed TLS certificate",
+  UNABLE_TO_VERIFY_LEAF_SIGNATURE: "TLS certificate chain incomplete",
+}
+
+// Node's fetch reports every transport failure as "fetch failed" and keeps the
+// reason in error.cause. Name the reason so an outage can be told apart from
+// DNS, TLS or timeout problems. Only a known-shape error code is printed.
+export function describeNetworkError(error) {
+  if (error?.name === "TimeoutError" || error?.name === "AbortError") {
+    return "No response within 12 seconds"
+  }
+  let cause = error?.cause
+  for (let depth = 0; depth < 3 && cause && typeof cause.code !== "string"; depth += 1) cause = cause.cause
+  const code = typeof cause?.code === "string" && /^[A-Z][A-Z0-9_]{1,40}$/.test(cause.code) ? cause.code : null
+  if (!code) return "Network request failed before any HTTP response"
+  return "Network request failed before any HTTP response: " + (networkErrorReasons[code] ? networkErrorReasons[code] + " (" + code + ")" : code)
+}
+
 export async function probeEndpoint(spec, fetchImpl = fetch) {
-  const response = await fetchImpl(spec.url, {
-    method: spec.method || "GET", redirect: "manual",
-    headers: { Accept: spec.kind === "html" ? "text/html" : "application/json", ...(spec.kind === "validation" ? { "Content-Type": "application/json" } : {}) },
-    ...(spec.kind === "validation" ? { body: "{}" } : {}),
-    signal: AbortSignal.timeout(12000),
-  })
+  let response
+  try {
+    response = await fetchImpl(spec.url, {
+      method: spec.method || "GET", redirect: "manual",
+      headers: { Accept: spec.kind === "html" ? "text/html" : "application/json", ...(spec.kind === "validation" ? { "Content-Type": "application/json" } : {}) },
+      ...(spec.kind === "validation" ? { body: "{}" } : {}),
+      signal: AbortSignal.timeout(12000),
+    })
+  } catch (error) {
+    throw new Error(describeNetworkError(error))
+  }
   const expectedStatus = spec.expectedStatus || 200
   if (response.status !== expectedStatus) {
     throw new Error("Expected HTTP " + expectedStatus + "; got HTTP " + response.status + formatResponseDiagnostics(response))

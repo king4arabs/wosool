@@ -2,6 +2,7 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import {
   buildProbes,
+  describeNetworkError,
   expectedReleaseRevision,
   formatResponseDiagnostics,
   normalizeReleaseRevision,
@@ -148,6 +149,29 @@ test("reports safe Hostinger request diagnostics without logging response bodies
     () => probeEndpoint({ url: "https://wosool.org/", kind: "html" }, async () => response),
     (error) => error.message.includes("HTTP 500") && error.message.includes("abc-123") && !error.message.includes("private"),
   )
+})
+
+test("names the network failure behind fetch failed without logging arbitrary text", async () => {
+  const fetchFailed = (cause) => Object.assign(new TypeError("fetch failed"), { cause })
+  const spec = { url: "https://wosool.org/health", kind: "json", status: "healthy" }
+  await assert.rejects(
+    () => probeEndpoint(spec, async () => { throw fetchFailed(Object.assign(new Error("getaddrinfo ENOTFOUND wosool.org"), { code: "ENOTFOUND" })) }),
+    { message: "Network request failed before any HTTP response: DNS lookup failed (ENOTFOUND)" },
+  )
+  assert.equal(
+    describeNetworkError(fetchFailed(Object.assign(new Error("connect"), { code: "ECONNREFUSED" }))),
+    "Network request failed before any HTTP response: connection refused (ECONNREFUSED)",
+  )
+  // undici may nest the system error one level deeper.
+  assert.match(
+    describeNetworkError(fetchFailed(new Error("wrapper", { cause: Object.assign(new Error("x"), { code: "CERT_HAS_EXPIRED" }) }))),
+    /TLS certificate expired \(CERT_HAS_EXPIRED\)$/,
+  )
+  assert.equal(describeNetworkError(new DOMException("The operation was aborted due to timeout", "TimeoutError")), "No response within 12 seconds")
+  assert.equal(describeNetworkError(fetchFailed(Object.assign(new Error("x"), { code: "E_NEW_CODE" }))), "Network request failed before any HTTP response: E_NEW_CODE")
+  // Unknown shapes and injected text fall back to a fixed message.
+  assert.equal(describeNetworkError(fetchFailed(Object.assign(new Error("x"), { code: "bad\nforged-log" }))), "Network request failed before any HTTP response")
+  assert.equal(describeNetworkError(new TypeError("fetch failed")), "Network request failed before any HTTP response")
 })
 
 test("drops malformed diagnostic headers instead of allowing log injection", () => {
