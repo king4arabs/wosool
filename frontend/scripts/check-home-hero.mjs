@@ -5,6 +5,9 @@ import { once } from 'node:events'
 import { chromium } from 'playwright'
 
 const origin = process.env.HERO_ORIGIN || 'http://127.0.0.1:18082'
+const countMetricPattern = /^≈?\d[\d,.]*(?:\s?[\p{L}]+)?\+?$/u
+for (const value of ['≈1\u00a0مليون', '≈1 million', '1.2M', '25,000+']) assert.match(value, countMetricPattern)
+for (const value of ['8%', '≈8%', '+8%', 'about 1 million', '—']) assert.doesNotMatch(value, countMetricPattern)
 const app = process.env.HERO_ORIGIN ? null : spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', '18082'], { stdio: ['ignore', 'pipe', 'pipe'] })
 if (app) {
   await new Promise((resolve, reject) => {
@@ -61,8 +64,7 @@ try {
           assert.match(card.label, /^(Unavailable|غير متاح)$/, `region ${regionIndex} card ${i}: a dash must be announced as unavailable`)
           assert.equal(card.links, 0, `region ${regionIndex} card ${i}: an unavailable figure must not cite a source`)
         } else {
-          // An approximate figure (the worldwide founder cohort) starts with ≈.
-          assert.match(card.text, i < 2 ? /^≈?\d[\d,.]*(?:\s?[^\s\d]+)?\+?$/ : /^[+-]?\d+(?:\.\d+)?%$/, `region ${regionIndex} card ${i}: ${card.text}`)
+          assert.match(card.text, i < 2 ? countMetricPattern : /^[+-]?\d+(?:\.\d+)?%$/, `region ${regionIndex} card ${i}: ${card.text}`)
           assert.equal(card.links, 1, `region ${regionIndex} card ${i}: a figure needs its source link`)
         }
       }
