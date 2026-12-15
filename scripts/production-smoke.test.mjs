@@ -168,10 +168,56 @@ test("names the network failure behind fetch failed without logging arbitrary te
     /TLS certificate expired \(CERT_HAS_EXPIRED\)$/,
   )
   assert.equal(describeNetworkError(new DOMException("The operation was aborted due to timeout", "TimeoutError")), "No response within 12 seconds")
-  assert.equal(describeNetworkError(fetchFailed(Object.assign(new Error("x"), { code: "E_NEW_CODE" }))), "Network request failed before any HTTP response: E_NEW_CODE")
-  // Unknown shapes and injected text fall back to a fixed message.
+  // Unknown codes, shapes and injected text fall back to a fixed message.
+  assert.equal(describeNetworkError(fetchFailed(Object.assign(new Error("x"), { code: "E_NEW_CODE" }))), "Network request failed before any HTTP response")
+  assert.equal(describeNetworkError(fetchFailed(Object.assign(new Error("x"), { code: "HOLDOUT_MARKER" }))), "Network request failed before any HTTP response")
   assert.equal(describeNetworkError(fetchFailed(Object.assign(new Error("x"), { code: "bad\nforged-log" }))), "Network request failed before any HTTP response")
   assert.equal(describeNetworkError(new TypeError("fetch failed")), "Network request failed before any HTTP response")
+})
+
+test("keeps unknown network codes out of final smoke logs", async () => {
+  const marker = "HOLDOUT_MARKER"
+  const messages = []
+  const originalError = console.error
+  const originalLog = console.log
+  console.error = (...parts) => messages.push(parts.join(" "))
+  console.log = () => {}
+  try {
+    assert.equal(await runSmoke({
+      WOSOOL_SITE_ORIGIN: "https://wosool.org",
+      WOSOOL_API_ORIGIN: "https://api.wosool.org",
+    }, async () => {
+      throw Object.assign(new TypeError("fetch failed"), { cause: Object.assign(new Error("private"), { code: marker }) })
+    }), false)
+  } finally {
+    console.error = originalError
+    console.log = originalLog
+  }
+  assert.ok(messages.some(message => message.includes("Network request failed before any HTTP response")))
+  assert.ok(messages.every(message => !message.includes(marker) && !message.includes("private")))
+})
+
+test("keeps malformed response bodies out of final smoke logs", async () => {
+  const marker = "SyntheticBodyMarker"
+  const messages = []
+  const originalError = console.error
+  const originalLog = console.log
+  console.error = (...parts) => messages.push(parts.join(" "))
+  console.log = () => {}
+  try {
+    assert.equal(await runSmoke({
+      WOSOOL_SITE_ORIGIN: "https://wosool.org",
+      WOSOOL_API_ORIGIN: "https://api.wosool.org",
+    }, async (_url, options) => new Response(marker, {
+      status: options.method === "POST" ? (options.headers["Content-Type"] ? 422 : 401) : 200,
+      headers: { "content-type": "application/json" },
+    })), false)
+  } finally {
+    console.error = originalError
+    console.log = originalLog
+  }
+  assert.ok(messages.some(message => message.includes("Response body was not valid JSON")))
+  assert.ok(messages.every(message => !message.includes(marker) && !message.includes("Unexpected token")))
 })
 
 test("drops malformed diagnostic headers instead of allowing log injection", () => {
