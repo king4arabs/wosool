@@ -308,4 +308,34 @@ class NewsletterTest extends TestCase
             }
         }
     }
+
+    public function test_arabic_digest_keeps_english_record_text_in_its_own_direction_and_heading_order(): void
+    {
+        $html = (new NewsletterMail('digest', 'ar', 'https://wosool.org/founders', 'https://wosool.org/newsletter/unsubscribe', [
+            ['title' => 'Barq raises $329M Series A', 'excerpt' => '6 weekly workshops.', 'date' => '2026-10-02', 'url' => 'https://wosool.org/news/barq'],
+        ], [['name' => 'Sara Ali', 'company' => 'Acme Labs', 'url' => 'https://wosool.org/founders/sara']], [
+            ['title' => 'Demo Day 2026', 'date' => '2026-11-20', 'url' => 'https://wosool.org/events/demo-day'],
+        ], 'أكتوبر 2026'))->render();
+
+        $this->assertStringContainsString('dir="rtl"', $html);
+        // Untranslated English records must not inherit the email's right-to-left direction.
+        foreach (['Barq raises $329M Series A</h3>', '6 weekly workshops.</p>', 'Sara Ali</a>', 'Acme Labs</span>', 'Demo Day 2026</a>'] as $record) {
+            $this->assertMatchesRegularExpression('/dir="auto"[^>]*>'.preg_quote($record, '/').'/', $html, $record);
+        }
+        // Story titles sit under the "Key updates" section heading.
+        $this->assertSame(1, preg_match_all('/<h1[ >]/', $html));
+        $this->assertMatchesRegularExpression('/<h2[^>]*>أهم التحديثات<\/h2>.*<h3[^>]*>Barq raises/s', $html);
+    }
+
+    public function test_confirmation_email_does_not_describe_the_reader_as_a_subscriber_yet(): void
+    {
+        foreach (['ar', 'en'] as $locale) {
+            $html = (new NewsletterMail('confirm', $locale, 'https://wosool.org/newsletter/confirm#token=x', ''))->render();
+            $this->assertStringNotContainsString('as a newsletter subscriber', $html);
+            $this->assertStringNotContainsString('لاشتراكك في النشرة', $html);
+            $this->assertStringContainsString($locale === 'ar' ? 'إذا لم تطلب الاشتراك' : 'If you did not subscribe', $html);
+        }
+        $digest = (new NewsletterMail('digest', 'en', 'https://wosool.org/founders', 'https://wosool.org/u'))->render();
+        $this->assertStringContainsString('as a newsletter subscriber', $digest);
+    }
 }
