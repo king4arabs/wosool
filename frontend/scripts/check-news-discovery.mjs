@@ -98,7 +98,8 @@ try {
     const section = page.locator('section[aria-labelledby="stories-title"]')
     const ids = () => section.locator('article h3 a').evaluateAll(links => links.map(link => link.getAttribute('href')))
     await eventually(async () => (await ids()).length === 12)
-    assert.equal(await section.getByRole('group').count(), 0)
+    // No filter groups. The practical-insight <details> panels are groups by role, not filters.
+    assert.equal(await section.locator('fieldset, [role="group"], [role="radiogroup"]').count(), 0)
     assert.equal(await section.getByRole('combobox').count(), 0)
     const cards = section.locator('article')
     const checkCards = total => assertRows(cards, expectedRows(total, width), `${locale} / ${width}px / ${total} stories`)

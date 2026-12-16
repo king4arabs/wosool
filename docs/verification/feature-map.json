@@ -403,7 +403,7 @@
         "method": "GET",
         "value": "/eoa/contact",
         "route_source": "frontend/src/app/eoa/[section]/page.tsx",
-        "source": "frontend/src/components/eoa/Landing.tsx"
+        "source": "frontend/src/lib/eoa-policy.ts"
       },
       "selectors": [
         {
@@ -464,7 +464,7 @@
         }
       ],
       "steps": [
-        "Open /eoa/contact (linked from Ask the team on /eoa); ?category= and ?subject= prefill the inquiry type and subject",
+        "Open /eoa/contact (linked from Ask about the next intake on /eoa while applications are closed); ?category= and ?subject= prefill the inquiry type and subject",
         "Fill Name, Email and optionally Organization; the inputs carry autocomplete name, email and organization, and Email reads left to right on Arabic pages",
         "Choose an Inquiry type, enter Subject and Message, and activate Submit inquiry",
         "Confirm the status message replaces the form and shows the submitted email address in left-to-right order"

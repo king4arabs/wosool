@@ -184,7 +184,7 @@ try {
     await eventually(async () => await cards.count() === 70)
     assert.notDeepEqual(await cards.allTextContents(), before)
     await page.getByRole('button', { name: 'Filters', exact: true }).click()
-    await page.getByRole('combobox', { name: 'Country' }).selectOption('AE')
+    await page.getByRole('combobox', { name: 'Country', exact: true }).selectOption('AE')
     await eventually(() => requests.some(request => request.country === 'AE'))
     await page.getByRole('button', { name: 'Clear filters' }).click()
     await eventually(async () => await cards.count() === 70)
