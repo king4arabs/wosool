@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { CheckCircle2, Loader2 } from "lucide-react"
-import { api, ApiError } from "@/lib/api"
+import { api } from "@/lib/api"
+import { focusFirstInvalid, serverFieldErrors } from "@/lib/form-errors"
 import { gatewayError } from "@/lib/gateway"
 
 type Labels = {
@@ -11,6 +12,8 @@ type Labels = {
 }
 type Fields = { company: string; name: string; email: string; tier: string; message: string }
 type Errors = Partial<Record<keyof Fields | "form", string>>
+// Fields in on-screen order; a failed submit moves focus to the first one with an error.
+const order = ["company", "name", "email", "tier", "message"] as const
 
 const field = "min-h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm text-[var(--text)] focus:border-[var(--action-bg)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]"
 
@@ -46,7 +49,11 @@ export function SponsorInquiryForm({ labels, tiers, locale }: { labels: Labels; 
     event.preventDefault()
     if (inFlight.current) return
     const found = validate()
-    if (Object.keys(found).length) { setErrors(found); return }
+    if (Object.keys(found).length) {
+      setErrors(found)
+      focusFirstInvalid(found, order, "sponsor")
+      return
+    }
     inFlight.current = true
     setBusy(true)
     try {
@@ -60,8 +67,13 @@ export function SponsorInquiryForm({ labels, tiers, locale }: { labels: Labels; 
       })
       setSent(true)
     } catch (error) {
-      const server = error instanceof ApiError && error.data && typeof error.data === "object" && "errors" in error.data ? (error.data as { errors?: Record<string, string[]> }).errors : undefined
-      setErrors(server ? { email: server.email?.[0], name: server.name?.[0], company: server.company?.[0], message: server.message?.[0], form: Object.values(server).flat()[0] } : { form: gatewayError(error, ar) })
+      const server = serverFieldErrors(error, order)
+      if (server) {
+        setErrors({ ...server.fields, form: server.form })
+        focusFirstInvalid(server.fields, order, "sponsor")
+      } else {
+        setErrors({ form: gatewayError(error, ar) })
+      }
     } finally {
       inFlight.current = false
       setBusy(false)
@@ -72,7 +84,7 @@ export function SponsorInquiryForm({ labels, tiers, locale }: { labels: Labels; 
     return <div role="status" className="rounded-2xl border border-[var(--border-soft)] bg-[var(--surface)] p-8 text-center">
       <CheckCircle2 className="mx-auto text-[var(--success-text)]" size={40} aria-hidden="true" />
       <h3 className="mt-4 text-xl font-bold text-[var(--text-strong)]">{ar ? "وصلنا طلبك" : "We have your inquiry"}</h3>
-      <p className="mt-2 text-sm leading-7 text-[var(--text-muted)]">{ar ? `أرسلنا تأكيداً إلى ${values.email}، وسيتواصل معك الفريق خلال يومين إلى ثلاثة أيام عمل.` : `We sent a confirmation to ${values.email}. The team will be in touch within 2–3 business days.`}</p>
+      <p className="mt-2 text-sm leading-7 text-[var(--text-muted)]">{ar ? "أرسلنا تأكيداً إلى" : "We sent a confirmation to"} <span dir="ltr" className="font-semibold text-[var(--text)]">{values.email}</span>{ar ? "، وسيتواصل معك الفريق خلال يومين إلى ثلاثة أيام عمل." : ". The team will be in touch within 2–3 business days."}</p>
     </div>
   }
 
@@ -88,7 +100,7 @@ export function SponsorInquiryForm({ labels, tiers, locale }: { labels: Labels; 
     {row("name", labels.contactName, <input id="sponsor-name" className={field} placeholder={labels.contactPlaceholder} value={values.name} onChange={e => set("name", e.target.value)} maxLength={255} autoComplete="name" {...described("name")} />)}
     {row("email", labels.email, <input id="sponsor-email" type="email" dir="ltr" className={field} placeholder="name@company.com" value={values.email} onChange={e => set("email", e.target.value)} maxLength={255} autoComplete="email" {...described("email")} />)}
     {row("tier", labels.tier, <select id="sponsor-tier" className={field} value={values.tier} onChange={e => set("tier", e.target.value)}>{tiers.map(option => <option key={option}>{option}</option>)}</select>)}
-    {row("message", labels.message, <textarea id="sponsor-message" rows={5} className={`${field} py-3`} placeholder={labels.messagePlaceholder} value={values.message} onChange={e => set("message", e.target.value)} {...described("message")} />)}
+    {row("message", labels.message, <textarea id="sponsor-message" rows={5} className={`${field} py-3`} placeholder={labels.messagePlaceholder} value={values.message} onChange={e => set("message", e.target.value)} maxLength={2800} {...described("message")} />)}
     {errors.form && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{errors.form}</p>}
     <button type="submit" disabled={busy} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--action-bg)] px-6 font-bold text-[var(--action-fg)] hover:bg-[var(--action-hover)] disabled:opacity-60">
       {busy && <Loader2 size={18} className="animate-spin" aria-hidden="true" />}{labels.submit}

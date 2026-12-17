@@ -23,6 +23,7 @@ The command runs deployment/asset guard tests, environment-loader regression tes
 | Password recovery | Real notification dispatch through the broker, frontend link origin, password validation, expired and single-use tokens |
 | Public/member/admin API | Submission validation, profile/company ownership, event RSVP, program applications, settings, moderation and authorization |
 | Dataset validation | Explicitly fictional entrepreneur profiles and avatar/data constraints |
+| Public form errors | `/contact` and the sponsor inquiry form show Laravel 422 messages beside their fields without repeating them, keep other messages as one form message, and move focus to the first invalid field after client or server validation (`src/lib/form-errors.test.ts`) |
 
 The Laravel suite uses in-memory SQLite and the array mail driver. Notifications are faked in password tests; running the tests does not send user email. Positive member fixtures use `User::factory()->member()`; an ordinary factory user must remain forbidden from member endpoints.
 

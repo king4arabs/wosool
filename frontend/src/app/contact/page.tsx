@@ -5,7 +5,8 @@ import Link from "next/link"
 import { Building, CheckCircle2, Clock, Handshake, Loader2, Mail, Newspaper, Rocket, Users, type LucideIcon } from "lucide-react"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { PageHero } from "@/components/sections/PageHero"
-import { api, ApiError } from "@/lib/api"
+import { api } from "@/lib/api"
+import { focusFirstInvalid, serverFieldErrors } from "@/lib/form-errors"
 import { gatewayError } from "@/lib/gateway"
 import { useLocale } from "@/lib/locale"
 
@@ -27,6 +28,8 @@ const categories: { value: Category; icon: LucideIcon; ar: [string, string]; en:
 type Fields = { name: string; email: string; company: string; category: Category; subject: string; message: string }
 type Errors = Partial<Record<keyof Fields, string>>
 const empty: Fields = { name: "", email: "", company: "", category: "general", subject: "", message: "" }
+// Text fields in on-screen order; a failed submit moves focus to the first one with an error.
+const textFields = ["name", "email", "company", "subject", "message"] as const
 
 const input = "min-h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm text-[var(--text)] placeholder:text-[var(--text-subtle)] focus:border-[var(--action-bg)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)] aria-[invalid=true]:border-red-500"
 
@@ -75,7 +78,7 @@ export default function ContactPage() {
     const found = validate()
     if (Object.keys(found).length) {
       setErrors(found)
-      document.getElementById(`contact-${Object.keys(found)[0]}`)?.focus()
+      focusFirstInvalid(found, textFields, "contact")
       return
     }
     inFlight.current = true
@@ -84,13 +87,11 @@ export default function ContactPage() {
       await api.post("/contact", { ...values, name: values.name.trim(), email: values.email.trim(), subject: values.subject.trim(), message: values.message.trim() })
       setSent(true)
     } catch (error) {
-      const server = error instanceof ApiError && error.data && typeof error.data === "object" && "errors" in error.data
-        ? (error.data as { errors?: Record<string, string[]> }).errors : undefined
+      const server = serverFieldErrors(error, textFields)
       if (server) {
-        const mapped: Errors = {}
-        for (const key of Object.keys(empty) as (keyof Fields)[]) if (server[key]?.[0]) mapped[key] = server[key][0]
-        setErrors(mapped)
-        setFormError(Object.keys(mapped).length ? "" : Object.values(server).flat()[0] ?? "")
+        setErrors(server.fields)
+        setFormError(server.form ?? "")
+        focusFirstInvalid(server.fields, textFields, "contact")
       } else {
         setFormError(gatewayError(error, ar))
       }
