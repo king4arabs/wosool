@@ -91,7 +91,7 @@ function Newsroom({ params }: { params: SearchParamsLike }) {
       {insights.length > 0 && <section aria-labelledby="insights-title" className="mb-8">
         <h3 id="insights-title" className="mb-3 text-xl font-bold text-[var(--text-strong)]">{ar ? "رؤى عملية" : "Practical insights"}</h3>
         <div className="grid items-start gap-4 md:grid-cols-3">
-          {insights.map(([topic, title, body]) => <details key={topic} className="rounded-2xl border border-[var(--border-soft)] bg-[var(--surface)] p-5">
+          {insights.map(([topic, title, body]) => <details key={title} className="rounded-2xl border border-[var(--border-soft)] bg-[var(--surface)] p-5">
             <summary className="cursor-pointer font-bold text-[var(--link)]">{topic}
               <span className="mt-2 block text-lg leading-7 text-[var(--text-strong)]">{title}</span>
             </summary>
