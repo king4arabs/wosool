@@ -1,3 +1,9 @@
+## News & Insights: Mnzil and December updates — 17 December 2026
+
+- **Six sourced stories** in both catalog mirrors (184 → 190), Arabic and English, each linked to its article: Mnzil’s $61.4 million Series B (Wamda, 16 December) and its SAR 1 billion worker-housing fund with TDG and Capital Partners (6 October), SILQ’s SAR 162 million in financing and investment (8 December), the SAR 360,000 pre-seed of farm-robotics startup Robots (17 December), HUMAIN’s plans for its first AI complex (17 December) and Codebase Technologies’ $5 million facility from Shorooq (17 December).
+- **New practical insight** on licensed housing for companies with 20 or more workers, based on the Ministry of Municipalities and Housing’s published rule.
+- Sources, cross-checks and items left out are recorded in the [17 December evidence register](docs/research/NEWS-SOURCES-2026-12-17.md). Source data only: no founder profile, API or database change. Production needs the usual frontend release and `php artisan wosool:import-news` (try `--dry-run` first) to show the stories.
+
 ## Nightly loop: phpdotenv advisory, newsletter email direction and confirmation footer — 2026-12-16
 
 - **CI fix (backend, all PHP versions):** `composer audit` began failing on 16 December with two low-severity advisories in `vlucas/phpdotenv` 5.7.0 (excessive CPU time on multiline values and nested variable references; [GHSA-v37r-475v-c294](https://github.com/phpdotenv/phpdotenv/security/advisories/GHSA-v37r-475v-c294), [GHSA-3jfq-76j9-qmgg](https://github.com/phpdotenv/phpdotenv/security/advisories/GHSA-3jfq-76j9-qmgg)). The lock now pins the fixed 5.8.1 release (tag `ba37876e`), whose requirements match 5.7.0. Packagist is not reachable from this session, so the entry was updated from the tagged source; `composer validate` passes, `composer install` from the lock installs 5.8.1 and the Laravel suite passes (441 tests). `composer.json`, the frontend and the Hostinger baseline are unchanged.
