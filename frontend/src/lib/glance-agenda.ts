@@ -1,5 +1,8 @@
 // EO Riyadh at a Glance programme (19 December 2026, Riyadh time).
 // Arabic times follow the event hero: Arabic-Indic digits, "عصراً" before Maghrib, "مساءً" after.
+/** End of the event. The API stops accepting registrations at the same instant (WowRegistrationController::ensureOpen). */
+export const glanceEndsAt = "2026-12-19T18:30:00+03:00"
+
 export type AgendaTone = "regular" | "welcome" | "maghrib" | "formal" | "isha" | "main" | "dinner"
 
 export type AgendaItem = {

@@ -10,7 +10,8 @@ import { WowRegistration } from "@/components/events/WowRegistration"
 import { EoaLogo } from "@/components/eoa/Logo"
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { useLocale } from "@/lib/locale"
-import { glanceAgenda as agenda, type AgendaTone } from "@/lib/glance-agenda"
+import { useHasPassed } from "@/lib/use-event-now"
+import { glanceAgenda as agenda, glanceEndsAt, type AgendaTone } from "@/lib/glance-agenda"
 import { glanceSpeakers as speakers, glanceModerator as moderator, glanceHostPartner as host, glancePanel as panel, glanceShortTalks as shortTalks, glanceSpeakerXLabel, type GlanceShortTalk } from "@/lib/glance-speakers"
 
 const posterUrl = "/events/wow-2026/eo-riyadh-poster.webp"
@@ -41,6 +42,7 @@ function ShortTalkRow({talks,direction,ar}:{talks:GlanceShortTalk[];direction:"l
 export default function WowEventPage() {
  const { locale } = useLocale()
  const ar = locale === "ar"
+ const ended = useHasPassed(Date.parse(glanceEndsAt))
  const action = "inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-6 py-3 font-bold text-indigo-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
  return <PublicLayout><div dir={ar ? "rtl" : "ltr"} className="bg-[#f5f7fb]">
  <section aria-labelledby="wow-title" className="relative isolate overflow-hidden bg-[#161b11] px-4 py-10 text-white sm:px-6 sm:py-14 lg:py-20">
@@ -60,8 +62,8 @@ export default function WowEventPage() {
  ].map(({label,value,Icon})=><div key={label} className="min-w-0 rounded-xl border border-white/25 bg-[#12160d]/80 p-3"><dt className="flex items-center gap-2 text-xs font-medium text-[#f3e3bd]"><Icon size={18} aria-hidden="true"/>{label}</dt><dd className="mt-1 text-sm font-bold leading-snug sm:text-base">{value}</dd></div>)}
  </dl>
  <p className="mt-3 text-sm font-medium text-white">{ar?"البرنامج الرسمي: ٣:٠٠ عصراً – ٥:٠٠ مساءً":"Official program: 3:00 PM – 5:00 PM"}</p>
- <div className="mt-6 grid gap-2 sm:flex sm:flex-wrap sm:gap-3"><a className={action} href="#registration">{ar?"احجز مكانك":"Reserve your place"}</a><a className={action+" !border !border-white/40 !bg-[#12160d]/80 !text-white"} href={map} target="_blank" rel="noopener noreferrer">{ar?"الموقع والاتجاهات":"Location & directions"}</a></div>
- <p className="mt-3 text-xs leading-5 text-white sm:text-sm">{ar?"التسجيل المسبق وموافقة المنظمين مطلوبان.":"Advance RSVP and organizer approval required."}</p>
+ <div className="mt-6 grid gap-2 sm:flex sm:flex-wrap sm:gap-3">{ended?<Link className={action} href="/events">{ar?"تصفّح الفعاليات القادمة":"See upcoming events"}</Link>:<a className={action} href="#registration">{ar?"احجز مكانك":"Reserve your place"}</a>}<a className={action+" !border !border-white/40 !bg-[#12160d]/80 !text-white"} href={map} target="_blank" rel="noopener noreferrer">{ar?"الموقع والاتجاهات":"Location & directions"}</a></div>
+ <p className="mt-3 text-xs leading-5 text-white sm:text-sm">{ended?(ar?"انتهت هذه الفعالية وأُغلق التسجيل.":"This event has ended and registration is closed."):(ar?"التسجيل المسبق وموافقة المنظمين مطلوبان.":"Advance RSVP and organizer approval required.")}</p>
  </div></section>
  <section aria-labelledby="hosting-partner" className="border-y border-[#d9b36a]/60 bg-gradient-to-b from-[#fbf6e9] to-[#f4ead0]"><div className="mx-auto max-w-6xl px-4 py-7 text-center sm:px-6 sm:py-9">
   <div className="mx-auto max-w-3xl rounded-3xl border-2 border-[#d9b36a] bg-white px-5 py-6 shadow-md sm:px-8 sm:py-8">
@@ -69,7 +71,7 @@ export default function WowEventPage() {
    <Image src={host.logo} width={host.logoWidth} height={host.logoHeight} unoptimized alt={ar?host.logoAltAr:host.logoAltEn} className="mx-auto mt-4 h-auto w-full max-w-[26rem]"/>
   </div>
  </div></section>
- <nav aria-label={ar?"أقسام الفعالية":"Event sections"} className="border-b border-slate-200 bg-white"><div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto overscroll-x-contain px-4 py-2 text-sm font-semibold text-indigo-950 md:justify-center sm:gap-4">{[["agenda",ar?"البرنامج":"Agenda"],["speakers",ar?"المتحدثون":"Speakers"],["dress",ar?"الزي":"Dress code"],["weather",ar?"الطقس":"Weather"],["partners",ar?"الشركاء":"Partners"],["actions",ar?"المشاركة":"Share & save"],["registration",ar?"التسجيل":"Register"]].map(([id,label])=><a key={id} href={"#"+id} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">{label}</a>)}</div></nav>
+ <nav aria-label={ar?"أقسام الفعالية":"Event sections"} className="border-b border-slate-200 bg-white"><div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto overscroll-x-contain px-4 py-2 text-sm font-semibold text-indigo-950 md:justify-center sm:gap-4">{[["agenda",ar?"البرنامج":"Agenda"],["speakers",ar?"المتحدثون":"Speakers"],["dress",ar?"الزي":"Dress code"],["weather",ar?"الطقس":"Weather"],["partners",ar?"الشركاء":"Partners"],["actions",ar?"المشاركة":"Share & save"],["registration",ar?"التسجيل":"Register"]].filter(([id])=>!ended||id!=="registration").map(([id,label])=><a key={id} href={"#"+id} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">{label}</a>)}</div></nav>
  <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
  <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]"><div className="min-w-0">
  <a href={map} target="_blank" rel="noopener noreferrer" className="mb-7 flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:border-indigo-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">

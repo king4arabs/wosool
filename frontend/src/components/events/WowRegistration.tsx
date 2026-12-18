@@ -3,6 +3,8 @@ import { useEffect, useState, type FormEvent } from "react"
 import { useAuth } from "@/lib/auth"
 import { api } from "@/lib/api"
 import { useLocale } from "@/lib/locale"
+import { glanceEndsAt } from "@/lib/glance-agenda"
+import { useHasPassed } from "@/lib/use-event-now"
 import Link from "next/link"
 
 export function WowRegistration() {
@@ -10,6 +12,7 @@ export function WowRegistration() {
  const {locale}=useLocale()
  const ar=locale==="ar"
  const t=(a:string,e:string)=>ar?a:e
+ const ended=useHasPassed(Date.parse(glanceEndsAt))
  const [mode,setMode]=useState<"login"|"register">("register")
  const [busy,setBusy]=useState(false)
  const [error,setError]=useState("")
@@ -50,6 +53,12 @@ export function WowRegistration() {
   }catch(err){setError(err instanceof Error?err.message:t("تعذر إكمال الطلب","Unable to complete your request"))}
   finally{setBusy(false)}
  }
+ // The API refuses registrations from this moment, so do not ask for a password or phone number.
+ if(ended)return <section id="registration" aria-labelledby="wow-registration-title" className="min-w-0 scroll-mt-28 rounded-2xl border border-indigo-100 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-6">
+ <h2 id="wow-registration-title" className="text-xl font-extrabold leading-snug text-indigo-950 sm:text-2xl">{t("أُغلق التسجيل","Registration closed")}</h2>
+ <p className="mt-2 text-slate-600">{t("انتهت هذه الفعالية.","This event has ended.")}</p>
+ <Link className={button+" mt-5"} href="/events">{t("تصفّح الفعاليات القادمة","See upcoming events")}</Link>
+ </section>
  return <section id="registration" aria-labelledby="wow-registration-title" className="min-w-0 scroll-mt-28 rounded-2xl border border-indigo-100 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-6">
  <h2 id="wow-registration-title" className="text-xl font-extrabold leading-snug text-indigo-950 sm:text-2xl">{t("احجز مكانك","Reserve your place")}</h2>
  <p className="mt-2 text-slate-600">{t("التسجيل ثم حجز التذكرة عبر Luma.","Register, then complete your RSVP on Luma.")}</p>

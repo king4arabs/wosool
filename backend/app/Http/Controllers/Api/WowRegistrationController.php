@@ -69,7 +69,7 @@ class WowRegistrationController extends Controller
 
     private function ensureOpen(): void
     {
-        abort_if(now()->gte(\Carbon\Carbon::parse('2026-12-19T18:30:00+03:00')), 410, 'Registration is closed.');
+        abort_if(now()->gte(\Carbon\Carbon::parse('2026-12-19T18:30:00+03:00')), 410, __('messages.registration.event_closed'));
     }
 
     private function details(Request $request): array

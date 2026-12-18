@@ -13,6 +13,7 @@ return [
     'registration' => [
         'admin_verification_required' => 'Verify your email before accessing administration.',
         'email_taken' => 'This email is already registered. Sign in instead, or reset your password.',
+        'event_closed' => 'This event has ended and registration is closed.',
         'code_sent' => 'We sent a verification code to your email.',
         'code_resent' => 'We sent a new verification code to your email.',
         'email_verified' => 'Your email is verified.',
