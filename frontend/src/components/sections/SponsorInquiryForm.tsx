@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { CheckCircle2, Loader2 } from "lucide-react"
 import { api } from "@/lib/api"
+import { flushSync } from "react-dom"
 import { focusFirstInvalid, serverFieldErrors } from "@/lib/form-errors"
 import { gatewayError } from "@/lib/gateway"
 
@@ -50,7 +51,7 @@ export function SponsorInquiryForm({ labels, tiers, locale }: { labels: Labels; 
     if (inFlight.current) return
     const found = validate()
     if (Object.keys(found).length) {
-      setErrors(found)
+      flushSync(() => setErrors(found))
       focusFirstInvalid(found, order, "sponsor")
       return
     }
@@ -69,7 +70,7 @@ export function SponsorInquiryForm({ labels, tiers, locale }: { labels: Labels; 
     } catch (error) {
       const server = serverFieldErrors(error, order)
       if (server) {
-        setErrors({ ...server.fields, form: server.form })
+        flushSync(() => setErrors({ ...server.fields, form: server.form }))
         focusFirstInvalid(server.fields, order, "sponsor")
       } else {
         setErrors({ form: gatewayError(error, ar) })
@@ -99,7 +100,7 @@ export function SponsorInquiryForm({ labels, tiers, locale }: { labels: Labels; 
     {row("company", labels.orgName, <input id="sponsor-company" className={field} placeholder={labels.orgPlaceholder} value={values.company} onChange={e => set("company", e.target.value)} maxLength={255} autoComplete="organization" {...described("company")} />)}
     {row("name", labels.contactName, <input id="sponsor-name" className={field} placeholder={labels.contactPlaceholder} value={values.name} onChange={e => set("name", e.target.value)} maxLength={255} autoComplete="name" {...described("name")} />)}
     {row("email", labels.email, <input id="sponsor-email" type="email" dir="ltr" className={field} placeholder="name@company.com" value={values.email} onChange={e => set("email", e.target.value)} maxLength={255} autoComplete="email" {...described("email")} />)}
-    {row("tier", labels.tier, <select id="sponsor-tier" className={field} value={values.tier} onChange={e => set("tier", e.target.value)}>{tiers.map(option => <option key={option}>{option}</option>)}</select>)}
+    {row("tier", labels.tier, <select id="sponsor-tier" className={field} value={values.tier} onChange={e => set("tier", e.target.value)} {...described("tier")}>{tiers.map(option => <option key={option}>{option}</option>)}</select>)}
     {row("message", labels.message, <textarea id="sponsor-message" rows={5} className={`${field} py-3`} placeholder={labels.messagePlaceholder} value={values.message} onChange={e => set("message", e.target.value)} maxLength={2800} {...described("message")} />)}
     {errors.form && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{errors.form}</p>}
     <button type="submit" disabled={busy} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--action-bg)] px-6 font-bold text-[var(--action-fg)] hover:bg-[var(--action-hover)] disabled:opacity-60">

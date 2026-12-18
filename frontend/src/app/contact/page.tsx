@@ -6,6 +6,7 @@ import { Building, CheckCircle2, Clock, Handshake, Loader2, Mail, Newspaper, Roc
 import { PublicLayout } from "@/components/layout/PublicLayout"
 import { PageHero } from "@/components/sections/PageHero"
 import { api } from "@/lib/api"
+import { flushSync } from "react-dom"
 import { focusFirstInvalid, serverFieldErrors } from "@/lib/form-errors"
 import { gatewayError } from "@/lib/gateway"
 import { useLocale } from "@/lib/locale"
@@ -77,7 +78,7 @@ export default function ContactPage() {
     if (inFlight.current) return
     const found = validate()
     if (Object.keys(found).length) {
-      setErrors(found)
+      flushSync(() => setErrors(found))
       focusFirstInvalid(found, textFields, "contact")
       return
     }
@@ -89,8 +90,10 @@ export default function ContactPage() {
     } catch (error) {
       const server = serverFieldErrors(error, textFields)
       if (server) {
-        setErrors(server.fields)
-        setFormError(server.form ?? "")
+        flushSync(() => {
+          setErrors(server.fields)
+          setFormError(server.form ?? "")
+        })
         focusFirstInvalid(server.fields, textFields, "contact")
       } else {
         setFormError(gatewayError(error, ar))

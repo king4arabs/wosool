@@ -845,6 +845,183 @@
         "test": "frontend/src/lib/glance-agenda.test.ts",
         "hosted": "PR #367 frontend passed; PR #379 corrected-head rerun pending"
       }
+    },
+    {
+      "id": "WOW-REGISTRATION-CLOSING-001",
+      "status": "verified-source-pending-hosted-test",
+      "description": "A visitor can register until EO Riyadh at a Glance ends, then sees that registration is closed and where to find upcoming events.",
+      "platforms": [
+        "web"
+      ],
+      "locales": [
+        "ar",
+        "en"
+      ],
+      "role": "visitor",
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/events/eo-riyadh-wow-2026",
+        "route_source": "frontend/src/app/events/eo-riyadh-wow-2026/page.tsx",
+        "source": "frontend/src/app/events/eo-riyadh-wow-2026/page.tsx"
+      },
+      "steps": [
+        "Open the EO Riyadh event page before 18:30 Riyadh time on 19 December 2026",
+        "Confirm the registration form is shown",
+        "Keep the page open until 18:30",
+        "Confirm the form is replaced by the closed message",
+        "Follow the link to upcoming events and confirm the featured card is gone"
+      ],
+      "selectors": [
+        {
+          "role": "heading",
+          "name": {
+            "ar": "أُغلق التسجيل",
+            "en": "Registration closed"
+          }
+        },
+        {
+          "role": "link",
+          "name": {
+            "ar": "تصفّح الفعاليات القادمة",
+            "en": "See upcoming events"
+          }
+        }
+      ],
+      "keyboard": "Tab reaches the upcoming events link and Enter opens it.",
+      "states": {
+        "open": "Form and Reserve your place link shown",
+        "closed": "Closed message, upcoming events link, no form; /events drops the featured card",
+        "denied": "The API answers 410 in the visitor language",
+        "signed_in": "unverified in the browser"
+      },
+      "synthetic_data": "Simulated browser clock around the closing time; API stubbed",
+      "evidence": {
+        "selector_sources": [
+          "frontend/src/app/events/eo-riyadh-wow-2026/page.tsx",
+          "frontend/src/components/events/WowRegistration.tsx"
+        ],
+        "implementation": "frontend/src/components/events/WowRegistration.tsx",
+        "test": "frontend/scripts/check-public-forms.mjs",
+        "hosted": "PR #387 frontend check pending"
+      }
+    },
+    {
+      "id": "CONTACT-FORM-ERRORS-001",
+      "status": "verified-source-pending-hosted-test",
+      "description": "A visitor whose contact message is rejected is taken to the first invalid field with its message announced.",
+      "platforms": [
+        "web"
+      ],
+      "locales": [
+        "ar",
+        "en"
+      ],
+      "role": "visitor",
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/contact",
+        "route_source": "frontend/src/app/contact/page.tsx",
+        "source": "frontend/src/app/contact/page.tsx"
+      },
+      "steps": [
+        "Open the contact page",
+        "Send the empty form",
+        "Confirm focus and the message on the name field",
+        "Complete the form and send it with a stubbed email rejection",
+        "Confirm focus and the server message on the email field"
+      ],
+      "selectors": [
+        {
+          "role": "textbox",
+          "name": {
+            "ar": "البريد الإلكتروني",
+            "en": "Email"
+          }
+        },
+        {
+          "role": "button",
+          "name": {
+            "ar": "إرسال الرسالة",
+            "en": "Send message"
+          }
+        }
+      ],
+      "keyboard": "Enter submits; focus moves to the first invalid field.",
+      "states": {
+        "client_invalid": "First invalid field focused with its message already rendered",
+        "server_invalid": "Laravel 422 message beside its field and focused",
+        "success": "unverified by this check"
+      },
+      "synthetic_data": "Synthetic visitor details; contact API stubbed with 422",
+      "evidence": {
+        "selector_sources": [
+          "frontend/src/app/contact/page.tsx"
+        ],
+        "implementation": "frontend/src/app/contact/page.tsx",
+        "test": "frontend/scripts/check-public-forms.mjs",
+        "hosted": "PR #387 frontend check pending"
+      }
+    },
+    {
+      "id": "SPONSOR-FORM-ERRORS-001",
+      "status": "verified-source-pending-hosted-test",
+      "description": "A visitor whose sponsorship inquiry is rejected is taken to the first invalid field with its message announced.",
+      "platforms": [
+        "web"
+      ],
+      "locales": [
+        "ar",
+        "en"
+      ],
+      "role": "visitor",
+      "entry_point": {
+        "type": "http",
+        "method": "GET",
+        "value": "/sponsors",
+        "route_source": "frontend/src/app/sponsors/page.tsx",
+        "source": "frontend/src/app/sponsors/page.tsx"
+      },
+      "steps": [
+        "Open the sponsors page",
+        "Send the empty inquiry form",
+        "Confirm focus and the message on the organisation field",
+        "Complete the form and send it with a stubbed email rejection",
+        "Confirm focus and the server message on the email field"
+      ],
+      "selectors": [
+        {
+          "role": "textbox",
+          "name": {
+            "ar": "اسم الجهة",
+            "en": "Organization name"
+          }
+        },
+        {
+          "role": "button",
+          "name": {
+            "ar": "إرسال الطلب",
+            "en": "Send inquiry"
+          }
+        }
+      ],
+      "keyboard": "Enter submits; focus moves to the first invalid field.",
+      "states": {
+        "client_invalid": "First invalid field focused with its message already rendered",
+        "server_invalid": "Laravel 422 message beside its field and focused",
+        "success": "unverified by this check"
+      },
+      "synthetic_data": "Synthetic organisation details; contact API stubbed with 422",
+      "evidence": {
+        "selector_sources": [
+          "frontend/src/components/sections/SponsorInquiryForm.tsx",
+          "frontend/src/data/localized-seed.ts"
+        ],
+        "implementation": "frontend/src/components/sections/SponsorInquiryForm.tsx",
+        "test": "frontend/scripts/check-public-forms.mjs",
+        "hosted": "PR #387 frontend check pending"
+      }
     }
   ]
 }

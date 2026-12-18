@@ -47,6 +47,7 @@ test("both public contact forms move focus to the first invalid field after clie
     const source = read(path)
     const calls = source.match(new RegExp(`focusFirstInvalid\\([^)]*"${prefix}"\\)`, "g")) ?? []
     assert.equal(calls.length, 2, `${path}: focus after client validation and after server validation`)
+    assert.equal((source.match(/flushSync\(\(\) =>/g) ?? []).length, 2, `${path}: messages are rendered before focus moves`)
     assert.match(source, /serverFieldErrors\(error,/, `${path}: server messages are mapped by the shared helper`)
     assert.doesNotMatch(source, /Object\.values\(server\)\.flat\(\)/, `${path}: field messages are not repeated as a form message`)
   }

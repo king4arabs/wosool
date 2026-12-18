@@ -36,7 +36,8 @@ export function firstInvalidField<K extends string>(errors: Partial<Record<K, st
 
 /**
  * Move keyboard and screen-reader focus to the first invalid field (WCAG 3.3.1), so a failed
- * submit is never silent. Field ids are `${prefix}-${field}`.
+ * submit is never silent. Field ids are `${prefix}-${field}`. Commit the messages with
+ * `flushSync` first: a field focused before its message is rendered is announced without it.
  */
 export function focusFirstInvalid<K extends string>(errors: Partial<Record<K, string | undefined>>, order: readonly K[], prefix: string): void {
   const key = firstInvalidField(errors, order)
