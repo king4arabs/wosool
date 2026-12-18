@@ -13,7 +13,7 @@
 
 Wosool is an Arabic/English founders platform connecting Saudi Arabia, the GCC, MENA and the world. It brings founder and company profiles, events, news, introductions and community services together, with a dedicated EO Riyadh Accelerator experience.
 
-**Project version:** 0.6.0 (root package and [version register](VERSION.md)). **Documentation revision:** 15 December 2026. Source versions, CI and serving deployment revisions are separate.
+**Project version:** 0.6.0 (root package and [version register](VERSION.md)). **Documentation revision:** 16 December 2026. Source versions, CI and serving deployment revisions are separate.
 
 ## Platform
 
@@ -21,7 +21,7 @@ Wosool is an Arabic/English founders platform connecting Saudi Arabia, the GCC, 
 | --- | --- |
 | Founder and company directory (new founders shown on each visit) | [Founders](https://wosool.org/founders) · [How the visit order works](docs/PUBLIC-FOUNDER-DIRECTORY.md) · [Identity review](docs/MEMBER-IDENTITY-REVIEW.md) |
 | Community account | [Registration](https://wosool.org/register) · [Registration QA](docs/REGISTRATION-QA.md) |
-| Events | [Calendar and events](https://wosool.org/events) · [EO Riyadh at a Glance](https://wosool.org/events/eo-riyadh-wow-2026) · [Event artwork and release checks](docs/WOW-EVENT-ARTWORK.md) (hero: [Misk City evening view](docs/WOW-EVENT-ARTWORK.md#misk-city-hero-background--8-december-2026), 8 December 2026; [Hena Experience Center venue, speakers and schedule](docs/WOW-EVENT-ARTWORK.md#hena-experience-center-speakers-and-schedule--10-december-2026), 10 December 2026) |
+| Events | [Calendar and events](https://wosool.org/events) · [EO Riyadh at a Glance](https://wosool.org/events/eo-riyadh-wow-2026) · [Event artwork and release checks](docs/WOW-EVENT-ARTWORK.md) (hero: [Misk City evening view](docs/WOW-EVENT-ARTWORK.md#misk-city-hero-background--8-december-2026), 8 December 2026; [Hena Experience Center venue, speakers and schedule](docs/WOW-EVENT-ARTWORK.md#hena-experience-center-speakers-and-schedule--10-december-2026), 10 December 2026; [registration closing and the page after the event](docs/WOW-EVENT-ARTWORK.md#after-the-event--18-december-2026)) |
 | Accelerator | [EOA](https://wosool.org/eoa) · [Operations](docs/EOA.md) |
 | News and ecosystem | [News](https://wosool.org/news) · [Partners](https://wosool.org/partners) · [Newsroom rules and sources](docs/WEEKLY-NEWSROOM.md#editorial-focus-and-source-priority) |
 | Administration | [Operations guide](docs/ADMIN-OPERATIONS.md) · `/admin/services` |
@@ -30,6 +30,7 @@ Account identity, community membership, Accelerator admission, event attendance 
 
 ## Updates and release status
 
+- [16 December production revision gate](docs/verification/PRODUCTION-REVISION-GATE-2026-12-16.md): main CI is green and the public frontend/API health endpoints recovered, but the live OpenAPI download remains 404 and both services report no deployed revision. Scheduled monitoring now rejects unreported release identities. No deployment or production mutation is claimed.
 - [15 December main-CI recovery](docs/verification/MAIN-CI-RECOVERY-2026-12-15.md): rebases the broken-journey repair onto current `main`, covers the new board-profile fallback, names sanitized production network failures and closes the homepage count/percentage fixture boundary. Refreshed exact-head CI, two 10/10 evaluations and an independent approval remain merge gates; no deployment or production mutation is claimed.
 - [13 December CI and database-gate integration](docs/verification/CI-RECOVERY-INTEGRATION-2026-12-13.md): current `main` plus the bounded browser/journey repairs, audited Composer lock, route-bound Feature Map evidence and synthetic database-assurance gate. This is source-only acceptance evidence; hosted CI, independent evaluation/review, deployment and production data remain separate.
 - Database access-boundary checks now have a dedicated `composer test:database-assurance` command and required PHP 8.3–8.5 CI step using synthetic fixtures only. It does not grant production access, run a live migration or establish backup/restore evidence; see [database assurance](docs/verification/DATABASE-ASSURANCE-2026-11-28.md).

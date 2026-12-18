@@ -11,6 +11,27 @@ import {
   validateOrigin,
 } from "./production-smoke.mjs"
 
+function healthySmokeFetcher() {
+  const probes = buildProbes("https://wosool.org", "https://api.wosool.org")
+  const responses = new Map(probes.map((probe) => [probe.url + "|" + (probe.method || "GET"), probe]))
+  return async (url, options) => {
+    const probe = responses.get(url + "|" + options.method)
+    if (probe.kind === "html") return new Response("<title>Wosool</title>", { headers: { "content-type": "text/html" } })
+    if (probe.kind === "validation") {
+      const fields = probe.fields || ["email", "locale", "consent"]
+      return Response.json({ errors: Object.fromEntries(fields.map((field) => [field, ["Required"]])) }, { status: 422 })
+    }
+    if (probe.kind === "protected") return Response.json({ message: "Unauthenticated." }, { status: 401 })
+    if (probe.kind === "empty-founder-list") return Response.json({ data: [], meta: { total: 0 } })
+    if (probe.kind === "openapi") return Response.json({
+      openapi: probe.openapiVersion,
+      info: { version: probe.apiVersion },
+      paths: Object.fromEntries(Object.entries(probe.operations).map(([path, operationId]) => [path, { get: { operationId } }])),
+    })
+    return Response.json({ status: probe.status, service: probe.service, revision: probe.revisionRole === "frontend" ? "1111111" : "2222222" })
+  }
+}
+
 test("covers website, direct Laravel endpoints, and the frontend proxy", () => {
   const probes = buildProbes("https://wosool.org", "https://api.wosool.org")
   assert.equal(probes.length, 19)
@@ -90,25 +111,6 @@ test("validates reported and expected release revisions without accepting arbitr
 })
 
 test("fails the production run when a configured expected revision does not match", async () => {
-  const probes = buildProbes("https://wosool.org", "https://api.wosool.org")
-  const responses = new Map(probes.map((probe) => [probe.url + "|" + (probe.method || "GET"), probe]))
-  const fetcher = async (url, options) => {
-    const probe = responses.get(url + "|" + options.method)
-    if (probe.kind === "html") return new Response("<title>Wosool</title>", { headers: { "content-type": "text/html" } })
-    if (probe.kind === "validation") {
-      const fields = probe.fields || ["email", "locale", "consent"]
-      return Response.json({ errors: Object.fromEntries(fields.map((field) => [field, ["Required"]])) }, { status: 422 })
-    }
-    if (probe.kind === "protected") return Response.json({ message: "Unauthenticated." }, { status: 401 })
-    if (probe.kind === "empty-founder-list") return Response.json({ data: [], meta: { total: 0 } })
-    if (probe.kind === "openapi") return Response.json({
-      openapi: probe.openapiVersion,
-      info: { version: probe.apiVersion },
-      paths: Object.fromEntries(Object.entries(probe.operations).map(([path, operationId]) => [path, { get: { operationId } }])),
-    })
-    return Response.json({ status: probe.status, service: probe.service, revision: probe.revisionRole === "frontend" ? "1111111" : "2222222" })
-  }
-
   const originalError = console.error
   const originalLog = console.log
   console.error = () => {}
@@ -119,11 +121,39 @@ test("fails the production run when a configured expected revision does not matc
       WOSOOL_API_ORIGIN: "https://api.wosool.org",
       WOSOOL_EXPECTED_FRONTEND_REVISION: "3333333",
       WOSOOL_EXPECTED_BACKEND_REVISION: "2222222",
-    }, fetcher), false)
+    }, healthySmokeFetcher()), false)
   } finally {
     console.error = originalError
     console.log = originalLog
   }
+})
+
+test("scheduled monitoring rejects healthy endpoints with unreported release revisions", async () => {
+  const baseFetcher = healthySmokeFetcher()
+  const fetcher = async (url, options) => {
+    const response = await baseFetcher(url, options)
+    if (!url.endsWith("/health") && !url.endsWith("/ready")) return response
+    const data = await response.json()
+    return Response.json({ ...data, revision: null })
+  }
+  const errors = []
+  const originalError = console.error
+  const originalLog = console.log
+  console.error = (...parts) => errors.push(parts.join(" "))
+  console.log = () => {}
+  try {
+    const env = {
+      WOSOOL_SITE_ORIGIN: "https://wosool.org",
+      WOSOOL_API_ORIGIN: "https://api.wosool.org",
+    }
+    assert.equal(await runSmoke(env, fetcher), true, "default mode keeps the documented release transition")
+    assert.equal(await runSmoke({ ...env, WOSOOL_REQUIRE_RELEASE_REVISIONS: "1" }, fetcher), false)
+  } finally {
+    console.error = originalError
+    console.log = originalLog
+  }
+  assert.ok(errors.some(message => message.includes("Missing frontend release revision")))
+  assert.ok(errors.some(message => message.includes("Missing backend release revision")))
 })
 
 test("rejects server errors, wrong types, and unhealthy dependencies", async () => {

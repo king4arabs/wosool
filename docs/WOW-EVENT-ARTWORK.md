@@ -136,3 +136,9 @@ The owner supplied an evening architectural rendering of Misk City for the event
 ## 13 December 2026 — Hosting partner
 
 The hosting partner stands alone. The previous Special Thanks message and both portrait cards have been removed in both languages.
+
+## After the event — 18 December 2026
+
+Registration closes at 6:30 PM Riyadh on 19 December 2026. `glanceEndsAt` in `frontend/src/lib/glance-agenda.ts` controls the event page, its registration panel and the featured card on `/events`; `WowRegistrationController::ensureOpen` and `event.ics` hold the same instant, and a frontend test fails if they differ. If the schedule moves, change all three and the stored event record together.
+
+From that time the event page shows "Registration closed" with a link to upcoming events, and `/events` drops the featured card. Verify after deployment by opening both pages after 6:30 PM in Arabic and English: no form, no console errors.

@@ -203,6 +203,7 @@ export async function runSmoke(env = process.env, fetchImpl = fetch) {
     frontend: expectedReleaseRevision(env.WOSOOL_EXPECTED_FRONTEND_REVISION, "WOSOOL_EXPECTED_FRONTEND_REVISION"),
     backend: expectedReleaseRevision(env.WOSOOL_EXPECTED_BACKEND_REVISION, "WOSOOL_EXPECTED_BACKEND_REVISION"),
   }
+  const requireReleaseRevisions = env.WOSOOL_REQUIRE_RELEASE_REVISIONS === "1"
   const probes = buildProbes(site, api)
   const observedRevisions = new Map()
   let failures = 0
@@ -213,6 +214,9 @@ export async function runSmoke(env = process.env, fetchImpl = fetch) {
         const revision = result.revision
         const expected = expectedRevisions[spec.revisionRole]
         const observed = observedRevisions.get(spec.revisionRole)
+        if (requireReleaseRevisions && !revision) {
+          throw new Error(`Missing ${spec.revisionRole} release revision`)
+        }
         if (expected && revision !== expected) {
           throw new Error(`Expected ${spec.revisionRole} revision ${expected}; got ${revision || "unreported"}`)
         }

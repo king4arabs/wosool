@@ -23,6 +23,7 @@ The command runs deployment/asset guard tests, environment-loader regression tes
 | Password recovery | Real notification dispatch through the broker, frontend link origin, password validation, expired and single-use tokens |
 | Public/member/admin API | Submission validation, profile/company ownership, event RSVP, program applications, settings, moderation and authorization |
 | Dataset validation | Explicitly fictional entrepreneur profiles and avatar/data constraints |
+| Public form errors | `/contact` and the sponsor inquiry form show Laravel 422 messages beside their fields without repeating them, keep other messages as one form message, and move focus to the first invalid field after client or server validation (`src/lib/form-errors.test.ts`) |
 
 The Laravel suite uses in-memory SQLite and the array mail driver. Notifications are faked in password tests; running the tests does not send user email. Positive member fixtures use `User::factory()->member()`; an ordinary factory user must remain forbidden from member endpoints.
 
@@ -78,5 +79,7 @@ The bilingual browser crawl (`cd frontend && npm run qa:crawl`) checks visible p
 Programs, sponsors and events are often entered in English only. On an Arabic page that text inherits right-to-left direction, which moves punctuation and leading numbers to the wrong end ("6 weekly workshops" renders as "weekly workshops 6"). Card components wrap record text in `<bdi>` so the text takes its own direction while the card keeps the page's alignment. `src/lib/record-text-direction.test.ts` checks `ProgramCard`, `SponsorCard` and `EventCard`; extend it when another card prints record text. Detail pages that use `dir="auto"` on whole paragraphs are also correct.
 
 Fields that ask for a visitor's own name, email, phone, organisation or password set an `autoComplete` token so browsers and password managers can fill them (WCAG 1.3.5). Email and phone inputs also set `dir="ltr"`. `src/lib/form-autocomplete.test.ts` scans every `.tsx` file outside `admin/`, finding fields by name, id suffix or type (including show/hide password toggles), and fails when such an input lacks either. A field that only shares the name, such as a cohort name, uses `autoComplete="off"`.
+
+`cd frontend && node scripts/check-public-forms.mjs` (after `build:local`) checks that a rejected contact or sponsor form moves focus to the first invalid field with its message already rendered, and that event registration closes at the published end time. CI runs it in the frontend job. Remove the event part when that page is retired.
 
 Pages opened from a personal emailed link (password reset, founder activation, newsletter confirm and unsubscribe) must not be indexed. `src/lib/single-use-link-metadata.test.ts` finds every public `page.tsx` that reads a link token or renders the recovery or activation form and fails unless its `page.tsx` or `layout.tsx` sets `robots: { index: false }`. The CI SEO smoke (`scripts/check-seo.mjs`) also checks the served `noindex` on `/reset-password`, `/activate-founder` and `/newsletter`.
