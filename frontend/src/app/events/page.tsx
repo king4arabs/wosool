@@ -13,7 +13,8 @@ import { Button } from "@/components/ui/button"
 import { eventsPageCopy } from "@/data/localized-seed"
 import { usePublicEvents } from "@/lib/use-public-events"
 import { eventsForPeriod } from "@/lib/event-time"
-import { useEventNow } from "@/lib/use-event-now"
+import { glanceEndsAt } from "@/lib/glance-agenda"
+import { useEventNow, useHasPassed } from "@/lib/use-event-now"
 import { useLocale } from "@/lib/locale"
 
 export default function EventsPage() {
@@ -35,7 +36,7 @@ export default function EventsPage() {
   )
   const hasFilters = activeTab !== 0 || Boolean(query.trim())
 
-  const showGlance = now < Date.parse("2026-12-19T18:30:00+03:00")
+  const showGlance = !useHasPassed(Date.parse(glanceEndsAt))
 
   return (
     <PublicLayout>

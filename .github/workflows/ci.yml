@@ -118,6 +118,8 @@ jobs:
         run: node scripts/check-news-discovery.mjs
       - name: Verify newsletter signup, confirmation and unsubscribe
         run: node scripts/check-newsletter.mjs
+      - name: Verify contact and sponsor form errors and event registration closing
+        run: node scripts/check-public-forms.mjs
       - name: Verify membership registration, OTP and application screens
         run: node scripts/check-member-onboarding.mjs
       - name: Verify partner logo sources, filters and continuous rightward motion

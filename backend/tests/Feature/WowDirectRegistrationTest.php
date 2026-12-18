@@ -291,7 +291,12 @@ class WowDirectRegistrationTest extends TestCase
     {
         Queue::fake();
         $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-19T18:30:00+03:00'));
-        $this->postJson('/api/v1/auth/wow-register', $this->signup())->assertStatus(410);
+        $messages = ['ar' => 'انتهت هذه الفعالية وأُغلق التسجيل.', 'en' => 'This event has ended and registration is closed.'];
+        foreach ($messages as $locale => $message) {
+            $this->withHeaders(['X-Locale' => $locale])
+                ->postJson('/api/v1/auth/wow-register', $this->signup())
+                ->assertStatus(410)->assertJsonPath('message', $message);
+        }
         $this->assertDatabaseMissing('users', ['email' => 'wow-guest@example.test']);
         Queue::assertNothingPushed();
     }

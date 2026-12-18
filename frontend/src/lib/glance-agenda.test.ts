@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { agendaClockValues, glanceAgenda } from './glance-agenda'
-import { existsSync } from 'node:fs'
+import { agendaClockValues, glanceAgenda, glanceEndsAt } from './glance-agenda'
+import { existsSync, readFileSync } from 'node:fs'
 import { glanceHostPartner, glanceModerator, glancePanel, glanceShortTalks, glanceSpeakers, glanceSpeakerXLabel } from './glance-speakers'
 
 test('every agenda slot has Arabic text and an Arabic time without Latin letters or digits', () => {
@@ -77,13 +77,31 @@ test('the host partner has bilingual labels and a local logo with its real propo
   assert.ok(glanceHostPartner.logoWidth > glanceHostPartner.logoHeight)
 })
 
-test('speaker X links keep the visible handle at the start of their accessible name (WCAG 2.5.3)', async () => {
-  const { readFileSync } = await import('node:fs')
+test('speaker X links keep the visible handle at the start of their accessible name (WCAG 2.5.3)', () => {
   const page = readFileSync(new URL('../app/events/eo-riyadh-wow-2026/page.tsx', import.meta.url), 'utf8')
   const links = page.match(/<a [^>]*href=\{"https:\/\/x\.com\/"\+\w+\.xHandle\}[^>]*>@\{\w+\.xHandle\}<\/a>/g) ?? []
   assert.ok(links.length >= 2, 'speaker and moderator X links')
   for (const link of links) {
     const person = link.match(/href=\{"https:\/\/x\.com\/"\+(\w+)\.xHandle\}/)![1]
     assert.ok(link.includes(`aria-label={glanceSpeakerXLabel(${person}, ar)}`), link)
+  }
+})
+
+test('the page, the calendar file and the registration API share one closing time', () => {
+  const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
+  const end = new Date(glanceEndsAt)
+  assert.ok(Number.isFinite(end.getTime()))
+  const calendarEnd = end.toISOString().replace(/[-:]|\.\d{3}/g, '')
+  assert.match(read('../../public/events/wow-2026/event.ics'), new RegExp(`^DTEND:${calendarEnd}\\r?$`, 'm'))
+  assert.ok(read('../../../backend/app/Http/Controllers/Api/WowRegistrationController.php').includes(`parse('${glanceEndsAt}')`))
+})
+
+test('event pages stop offering registration at the closing time without reading the clock during render', () => {
+  const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
+  // A render-time clock check differs from HTML prerendered before the event and fails hydration.
+  for (const path of ['../app/events/page.tsx', '../app/events/eo-riyadh-wow-2026/page.tsx', '../components/events/WowRegistration.tsx']) {
+    const source = read(path)
+    assert.match(source, /useHasPassed\(Date\.parse\(glanceEndsAt\)\)/, path)
+    assert.doesNotMatch(source, /Date\.now\(\)|2026-12-19T18:30/, path)
   }
 })
