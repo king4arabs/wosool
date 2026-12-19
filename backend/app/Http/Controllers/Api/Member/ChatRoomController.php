@@ -78,8 +78,9 @@ class ChatRoomController extends Controller
             'type' => ['required', 'string', 'max:60'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'related_type' => ['nullable', 'string', 'max:80'],
-            'related_id' => ['nullable', 'integer'],
+            // Rooms linked to an introduction, help request, event or program are opened by those workflows only.
+            'related_type' => ['prohibited'],
+            'related_id' => ['prohibited'],
             'visibility' => ['nullable', 'in:private,community,circle,admins_only'],
             'is_ai_assisted' => ['nullable', 'boolean'],
             'participants' => ['nullable', 'array'],
@@ -92,12 +93,10 @@ class ChatRoomController extends Controller
             'role' => 'owner',
         ])->unique('user_id')->values()->all();
 
-        $room = $this->rooms->ensureRoom([
+        $room = $this->rooms->createRoom([
             'type' => $data['type'],
             'title' => $data['title'],
             'description' => $data['description'] ?? null,
-            'related_type' => $data['related_type'] ?? null,
-            'related_id' => $data['related_id'] ?? null,
             'visibility' => $data['visibility'] ?? 'private',
             'is_ai_assisted' => (bool) ($data['is_ai_assisted'] ?? false),
             'created_by_user_id' => $request->user()->id,

@@ -9,6 +9,9 @@ class MessageResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
+        // Members see each other's names; email addresses are for administrators only.
+        $showEmail = (bool) $request->user()?->isPlatformAdmin();
+
         return [
             'id' => $this->id,
             'thread_id' => $this->thread_id,
@@ -17,12 +20,12 @@ class MessageResource extends JsonResource
             'sender' => $this->whenLoaded('sender', fn () => [
                 'id' => $this->sender?->id,
                 'name' => $this->sender?->name,
-                'email' => $this->sender?->email,
+                ...($showEmail ? ['email' => $this->sender?->email] : []),
             ]),
             'recipient' => $this->whenLoaded('recipient', fn () => [
                 'id' => $this->recipient?->id,
                 'name' => $this->recipient?->name,
-                'email' => $this->recipient?->email,
+                ...($showEmail ? ['email' => $this->recipient?->email] : []),
             ]),
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),

@@ -79,4 +79,61 @@ class ChatReliabilityTest extends TestCase
         $this->actingAs($user)->postJson("/api/v1/chat/rooms/{$room->id}/messages", ['body' => 'Saved successfully'])->assertCreated();
         $this->assertDatabaseCount('chat_messages', 1);
     }
+
+    public function test_a_member_created_conversation_never_reuses_an_existing_room(): void
+    {
+        $owner = $this->member();
+        $existing = $this->room($owner);
+        $other = $this->member();
+
+        $created = $this->actingAs($other)->postJson('/api/v1/chat/rooms', ['type' => 'direct', 'title' => 'New conversation'])->assertCreated();
+
+        $this->assertNotSame($existing->id, $created->json('data.id'));
+        $this->assertSame([$owner->id], $existing->participants()->pluck('user_id')->all());
+        $this->getJson("/api/v1/chat/rooms/{$existing->id}")->assertNotFound();
+    }
+
+    public function test_rooms_linked_to_platform_records_are_not_opened_by_members(): void
+    {
+        $owner = $this->member();
+        $linked = $this->room($owner);
+        $linked->update(['type' => 'intro_room', 'related_type' => 'introduction', 'related_id' => 7]);
+
+        foreach (['/api/v1/chat/rooms', '/api/v1/member/chat/rooms'] as $path) {
+            $this->actingAs($this->member())->postJson($path, ['type' => 'intro_room', 'title' => 'Linked', 'related_type' => 'introduction', 'related_id' => 7])
+                ->assertUnprocessable()->assertJsonValidationErrors(['related_type', 'related_id']);
+        }
+
+        $this->assertSame(1, $linked->participants()->count());
+        $this->assertDatabaseCount('chat_rooms', 1);
+    }
+
+    public function test_member_messaging_shows_names_without_email_addresses(): void
+    {
+        Event::fake();
+        $user = $this->member();
+        $other = $this->member();
+
+        $room = $this->actingAs($user)->postJson('/api/v1/chat/rooms', ['type' => 'direct', 'title' => 'Hello', 'participants' => [['user_id' => $other->id]]])->assertCreated();
+        $id = $room->json('data.id');
+        $responses = [
+            $room,
+            $this->postJson("/api/v1/chat/rooms/{$id}/messages", ['body' => 'Hello'])->assertCreated(),
+            $this->getJson("/api/v1/chat/rooms/{$id}")->assertOk(),
+            $this->getJson('/api/v1/chat/rooms')->assertOk(),
+            $thread = $this->postJson('/api/v1/member/threads', ['recipient_id' => $other->id, 'body' => 'Hello'])->assertCreated(),
+            $this->getJson('/api/v1/member/threads')->assertOk(),
+            $this->getJson('/api/v1/member/threads/'.$thread->json('data.thread_id'))->assertOk(),
+        ];
+        foreach ($responses as $response) {
+            $this->assertStringNotContainsString($other->email, $response->getContent());
+            $this->assertStringNotContainsString($user->email, $response->getContent());
+        }
+
+        $this->assertContains($other->name, array_column(array_column($responses[2]->json('data.room.participants'), 'user'), 'name'));
+
+        $admin = User::factory()->create();
+        $admin->assignRole(Role::findOrCreate('admin', 'web'));
+        $this->actingAs($admin)->getJson('/api/v1/admin/chat/rooms')->assertOk()->assertJsonFragment(['email' => $other->email]);
+    }
 }

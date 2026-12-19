@@ -58,3 +58,7 @@ See [registration QA and operational gates](docs/REGISTRATION-QA.md). Hosted WAF
 ## Account login abuse protection — 24 November 2026
 
 The community login API adds an account-scoped HMAC-keyed failure limiter (ten failed attempts per five-minute window), shared between the canonical and mounted routes, alongside the existing route throttle. Successful authentication clears the account counter. Requests with oversized credentials are rejected before authentication. The same limiter is used for unknown addresses. Production must use a shared, persistent rate-limit cache across application workers. This control can temporarily delay a legitimate account under targeted abuse; monitor throttling and provide secure account recovery. It does not replace MFA, edge bot mitigation or independent penetration testing. Regression tests are included in `AccountLoginSecurityTest`; CI and production verification are separate release gates.
+
+## Member messaging access — 19 December 2026
+
+Conversations started by a member are always new rooms. Rooms linked to an introduction, help request, event or program are opened only by those server workflows, and members cannot supply the link. Member chat and thread responses, and the presence channel, no longer include other members' email addresses. Regression tests are in `ChatReliabilityTest`. This takes effect only once the backend is deployed; CI and production verification are separate release gates.

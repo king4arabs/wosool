@@ -9,6 +9,9 @@ class ChatMessageResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
+        // Members see each other's names; email addresses are for administrators only.
+        $showEmail = (bool) $request->user()?->isPlatformAdmin();
+
         return [
             'id' => $this->id,
             'room_id' => $this->room_id,
@@ -23,7 +26,7 @@ class ChatMessageResource extends JsonResource
             'sender' => $this->whenLoaded('sender', fn () => [
                 'id' => $this->sender?->id,
                 'name' => $this->sender?->name,
-                'email' => $this->sender?->email,
+                ...($showEmail ? ['email' => $this->sender?->email] : []),
             ]),
             'reactions' => $this->whenLoaded('reactions', fn () => $this->reactions->map(fn ($reaction) => [
                 'id' => $reaction->id,

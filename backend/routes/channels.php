@@ -24,7 +24,7 @@ Broadcast::channel('chat.room.presence.{roomId}', function ($user, int $roomId) 
         return false;
     }
 
-    return ['id' => $user->id, 'name' => $user->name, 'email' => $user->email];
+    return ['id' => $user->id, 'name' => $user->name];
 });
 
 Broadcast::channel('user.{userId}.notifications', function ($user, int $userId) {

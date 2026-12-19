@@ -41,7 +41,6 @@ class ThreadController extends Controller
                 'counterparty' => [
                     'id' => $counterparty?->id,
                     'name' => $counterparty?->name,
-                    'email' => $counterparty?->email,
                 ],
             ];
         })->values();
