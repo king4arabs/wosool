@@ -1,3 +1,7 @@
+## EO Riyadh at a Glance: Aiman Said's title — 19 December 2026
+
+- The short-talks card on the [event page](docs/WOW-EVENT-ARTWORK.md) now lists Aiman Said as "KPMG" instead of "Partner, KPMG", in Arabic and English, as the owner asked. Frontend text only; it needs a frontend release.
+
 ## Nightly loop: member messaging access and signed-out API requests — 2026-12-19
 
 - **Security fix: member conversations.** A conversation started by a member is now always a new room, and rooms linked to an introduction, help request, event or program can be opened only by those workflows. Member chat and thread responses and the presence channel no longer carry other members' email addresses; administrators still see them in moderation. No page used the removed fields. See [Security policy](SECURITY.md#member-messaging-access--19-december-2026) and [API](docs/API.md). Backend code only: no migration, and existing rooms are unchanged. **The backend must be deployed for this to take effect.**
