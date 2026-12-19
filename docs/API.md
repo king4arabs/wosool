@@ -89,12 +89,13 @@ Existing accounts use authenticated `GET/POST /api/v1/wow-registration`. These e
 | POST | `/api/v1/member/introductions` | Request an introduction (`target_founder_id`, `payload_context_brief` ≥20 chars; max 3 pending, no duplicate pending pair) |
 | PATCH | `/api/v1/member/introductions/{intro}/approve` | Target founder accepts; opens a private conversation and emails both sides separately |
 | PATCH | `/api/v1/member/introductions/{intro}/decline` | Target declines or requester withdraws a pending request |
+| POST | `/api/v1/member/chat/rooms` | Start a new conversation (`type`, `title`, optional `participants`). Always creates a room. `related_type` and `related_id` are rejected with `422`; introduction, help-request, event and program rooms are opened by their own workflows |
 
 ---
 
 ## Member Workflows
 
-All member endpoints require an authenticated session (Sanctum SPA cookie) and an approved member/admin role. They are scoped under `/api/v1/member/*`.
+All member endpoints require an authenticated session (Sanctum SPA cookie) and an approved member/admin role. Signed-out requests receive a JSON `401` whatever their `Accept` header. Chat and thread responses identify other members by ID and name; email addresses are included only for administrators. They are scoped under `/api/v1/member/*`.
 
 ### Founder Profile
 

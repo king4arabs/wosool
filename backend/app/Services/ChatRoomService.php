@@ -8,6 +8,7 @@ use Illuminate\Support\Str;
 
 class ChatRoomService
 {
+    /** Finds or creates the room of a server-managed record. Never pass client-supplied keys. */
     public function ensureRoom(array $attributes, array $participants = []): ChatRoom
     {
         $room = ChatRoom::query()
@@ -17,14 +18,31 @@ class ChatRoomService
             ->first();
 
         if (! $room) {
-            $room = ChatRoom::create(array_merge([
-                'uuid' => (string) Str::uuid(),
-                'status' => 'open',
-                'visibility' => 'private',
-                'is_ai_assisted' => false,
-            ], $attributes));
+            return $this->createRoom($attributes, $participants);
         }
 
+        $this->addParticipants($room, $participants);
+
+        return $room;
+    }
+
+    /** Always starts a new conversation; never joins anyone to an existing one. */
+    public function createRoom(array $attributes, array $participants = []): ChatRoom
+    {
+        $room = ChatRoom::create(array_merge([
+            'uuid' => (string) Str::uuid(),
+            'status' => 'open',
+            'visibility' => 'private',
+            'is_ai_assisted' => false,
+        ], $attributes));
+
+        $this->addParticipants($room, $participants);
+
+        return $room;
+    }
+
+    private function addParticipants(ChatRoom $room, array $participants): void
+    {
         foreach ($participants as $participant) {
             $this->addParticipant(
                 roomId: $room->id,
@@ -32,8 +50,6 @@ class ChatRoomService
                 role: (string) ($participant['role'] ?? 'participant')
             );
         }
-
-        return $room;
     }
 
     public function addParticipant(int $roomId, int $userId, string $role = 'participant'): ChatRoomParticipant

@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -25,11 +26,14 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
         $middleware->api(prepend: [\App\Http\Middleware\SetLocaleFromHeader::class, \App\Http\Middleware\ApiSecurityHeaders::class]);
+        $middleware->redirectGuestsTo(fn () => null);
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
             'member' => \App\Http\Middleware\EnsureUserHasMemberAccess::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // The sign-in page belongs to the frontend, so there is no login route
+        // to redirect to. Every signed-out request gets a 401, not a 500.
+        $exceptions->render(fn (AuthenticationException $exception) => response()->json(['message' => $exception->getMessage()], 401));
     })->create();
