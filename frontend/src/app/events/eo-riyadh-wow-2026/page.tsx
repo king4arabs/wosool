@@ -18,6 +18,8 @@ const posterUrl = "/events/wow-2026/eo-riyadh-poster.webp"
 const eventUrl = "https://wosool.org/events/eo-riyadh-wow-2026"
 const venueEn = "Visitors Center, Mohammed Bin Salman Nonprofit City “Misk City”"
 const venueAr = "مركز الزوار، مدينة محمد بن سلمان غير الربحية \"مدينة مسك\""
+/** Sections that only help someone planning to attend. They leave the page when the event ends. */
+const planningSections = ["dress", "weather", "registration"]
 const map = "https://maps.app.goo.gl/i9NnbjgV14UZ3g537"
 
 const agendaStyles: Record<AgendaTone, {row:string; time:string; label:string; detail:string}> = {
@@ -71,7 +73,7 @@ export default function WowEventPage() {
    <Image src={host.logo} width={host.logoWidth} height={host.logoHeight} unoptimized alt={ar?host.logoAltAr:host.logoAltEn} className="mx-auto mt-4 h-auto w-full max-w-[26rem]"/>
   </div>
  </div></section>
- <nav aria-label={ar?"أقسام الفعالية":"Event sections"} className="border-b border-slate-200 bg-white"><div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto overscroll-x-contain px-4 py-2 text-sm font-semibold text-indigo-950 md:justify-center sm:gap-4">{[["agenda",ar?"البرنامج":"Agenda"],["speakers",ar?"المتحدثون":"Speakers"],["dress",ar?"الزي":"Dress code"],["weather",ar?"الطقس":"Weather"],["partners",ar?"الشركاء":"Partners"],["actions",ar?"المشاركة":"Share & save"],["registration",ar?"التسجيل":"Register"]].filter(([id])=>!ended||id!=="registration").map(([id,label])=><a key={id} href={"#"+id} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">{label}</a>)}</div></nav>
+ <nav aria-label={ar?"أقسام الفعالية":"Event sections"} className="border-b border-slate-200 bg-white"><div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto overscroll-x-contain px-4 py-2 text-sm font-semibold text-indigo-950 md:justify-center sm:gap-4">{[["agenda",ar?"البرنامج":"Agenda"],["speakers",ar?"المتحدثون":"Speakers"],["dress",ar?"الزي":"Dress code"],["weather",ar?"الطقس":"Weather"],["partners",ar?"الشركاء":"Partners"],["actions",ended?(ar?"المشاركة":"Share"):(ar?"المشاركة":"Share & save")],["registration",ar?"التسجيل":"Register"]].filter(([id])=>!ended||!planningSections.includes(id)).map(([id,label])=><a key={id} href={"#"+id} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-3 hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">{label}</a>)}</div></nav>
  <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
  <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]"><div className="min-w-0">
  <a href={map} target="_blank" rel="noopener noreferrer" className="mb-7 flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:border-indigo-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">
@@ -111,6 +113,7 @@ export default function WowEventPage() {
   <ShortTalkRow talks={shortTalks.slice(0,3)} direction="left" ar={ar}/>
   <ShortTalkRow talks={shortTalks.slice(3)} direction="right" ar={ar}/>
  </div>
+ {!ended&&<>
  <h2 id="dress" className="mt-10 scroll-mt-28 text-2xl font-bold">{ar?"الزي المقترح للحضور الكرام":"Suggested attire for our guests"}</h2>
  <div className="mt-4 rounded-2xl border border-[#e3dcc6] bg-[#f8f4e8] p-4 sm:p-5">
  <p className="text-lg font-extrabold text-[#2f351d]">{ar?"أنيق غير رسمي":"Smart casual"}</p>
@@ -126,15 +129,16 @@ export default function WowEventPage() {
  </figure>)}</div></div>)}
  </div>
  <div id="weather" className="scroll-mt-28"><WowWeather /></div>
+ </>}
  </div><aside className="min-w-0 lg:sticky lg:top-24"><WowRegistration /></aside></div>
- <section id="actions" className="mt-10 scroll-mt-28 rounded-3xl bg-[#101e50] p-5 text-white sm:p-8"><h2 className="text-2xl font-bold">{ar?"احفظ وشارك الفعالية":"Save & share the event"}</h2><div className="mt-4 flex min-w-0 gap-2 overflow-x-auto overscroll-x-contain pb-2 sm:gap-3" aria-label={ar?"اختصارات حفظ ومشاركة الفعالية":"Event save and share shortcuts"}>{[
- {label:"Google",description:"Google Calendar",Icon:CalendarPlus,href:"https://calendar.google.com/calendar/render?action=TEMPLATE&text=EO%20Riyadh%20at%20a%20Glance&dates=20261219T113000Z%2F20261219T153000Z&location="+encodeURIComponent(venueEn+", Riyadh")+"&ctz=Asia%2FRiyadh&details="+encodeURIComponent(eventUrl)},
- {label:ar?"التقويم":"Calendar",description:ar?"تقويم Apple أو Outlook":"Apple or Outlook calendar",Icon:CalendarDays,href:"/events/wow-2026/event.ics"},
+ <section id="actions" className="mt-10 scroll-mt-28 rounded-3xl bg-[#101e50] p-5 text-white sm:p-8"><h2 className="text-2xl font-bold">{ended?(ar?"شارك الفعالية":"Share the event"):(ar?"احفظ وشارك الفعالية":"Save & share the event")}</h2><div className="mt-4 flex min-w-0 gap-2 overflow-x-auto overscroll-x-contain pb-2 sm:gap-3" aria-label={ended?(ar?"اختصارات مشاركة الفعالية":"Event share shortcuts"):(ar?"اختصارات حفظ ومشاركة الفعالية":"Event save and share shortcuts")}>{[
+ {label:"Google",saves:true,description:"Google Calendar",Icon:CalendarPlus,href:"https://calendar.google.com/calendar/render?action=TEMPLATE&text=EO%20Riyadh%20at%20a%20Glance&dates=20261219T113000Z%2F20261219T153000Z&location="+encodeURIComponent(venueEn+", Riyadh")+"&ctz=Asia%2FRiyadh&details="+encodeURIComponent(eventUrl)},
+ {label:ar?"التقويم":"Calendar",saves:true,description:ar?"تقويم Apple أو Outlook":"Apple or Outlook calendar",Icon:CalendarDays,href:"/events/wow-2026/event.ics"},
  {label:"WhatsApp",description:ar?"مشاركة عبر واتساب":"Share on WhatsApp",Icon:MessageCircle,href:"https://wa.me/?text="+encodeURIComponent("EO Riyadh at a Glance | "+eventUrl)},
  {label:"LinkedIn",description:ar?"مشاركة عبر LinkedIn":"Share on LinkedIn",Icon:Briefcase,href:"https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(eventUrl)},
  {label:"X",description:ar?"مشاركة عبر X":"Share on X",Icon:Share2,href:"https://twitter.com/intent/tweet?text="+encodeURIComponent("EO Riyadh at a Glance")+"&url="+encodeURIComponent(eventUrl)},
- {label:ar?"البريد":"Email",description:ar?"مشاركة الدعوة بالبريد الإلكتروني":"Share invitation by email",Icon:Mail,href:"mailto:?subject="+encodeURIComponent("EO Riyadh at a Glance")+"&body="+encodeURIComponent("Saturday, December 19, 2026 | 2:30 PM – 6:30 PM | "+venueEn+", Riyadh\n"+map+"\n"+eventUrl)}
- ].map(({label,description,Icon,href})=><a key={label} aria-label={label + " · " + description} title={description} className="flex min-h-16 min-w-[76px] flex-1 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-white/30 bg-white/10 px-2 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-cyan-300 sm:min-w-[90px]" href={href}><Icon size={21} aria-hidden="true"/><span>{label}</span></a>)}</div></section>
+ {label:ar?"البريد":"Email",description:ended?(ar?"مشاركة بالبريد الإلكتروني":"Share by email"):(ar?"مشاركة الدعوة بالبريد الإلكتروني":"Share invitation by email"),Icon:Mail,href:"mailto:?subject="+encodeURIComponent("EO Riyadh at a Glance")+"&body="+encodeURIComponent("Saturday, December 19, 2026 | 2:30 PM – 6:30 PM | "+venueEn+", Riyadh\n"+map+"\n"+eventUrl)}
+ ].filter(item=>!ended||!item.saves).map(({label,description,Icon,href})=><a key={label} aria-label={label + " · " + description} title={description} className="flex min-h-16 min-w-[76px] flex-1 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-white/30 bg-white/10 px-2 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-cyan-300 sm:min-w-[90px]" href={href}><Icon size={21} aria-hidden="true"/><span>{label}</span></a>)}</div></section>
  <h2 className="mt-8 text-lg font-bold text-indigo-950">{ar?"مجتمعنا":"Our community"}</h2>
  <div className="mt-4 flex flex-wrap gap-4"><Link className="font-bold text-indigo-700 underline" href="/register">{ar?"التسجيل في وصول":"Join Wosool"}</Link><Link className="font-bold text-indigo-700 underline" href="/eoa/account">{ar?"حساب مسرّعة EO":"EO Accelerator account"}</Link><a className="font-bold text-indigo-700 underline" href="https://eonetwork.org/chapter/riyadh">EO Riyadh</a></div>
  <p className="mt-3 text-sm"><a className="font-medium text-indigo-700 underline" href="mailto:info@wosool.org">info@wosool.org</a></p>
