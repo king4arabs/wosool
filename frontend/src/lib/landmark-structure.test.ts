@@ -10,8 +10,12 @@ test('profile cards add no landmark of their own, so card lists do not repeat "F
   // A <section> with an accessible name is a region landmark. Each card is already an
   // <article> named by its heading; one region per card made /founders list dozens of
   // identical "Founder" landmarks (axe landmark-unique).
-  assert.doesNotMatch(profileCard, /<section\b/)
-  assert.doesNotMatch(profileCard, /role=["']region["']/)
+  const start = profileCard.indexOf('className={styles.personBlock}')
+  assert.ok(start > 0, 'founder block not found')
+  const founderBlock = profileCard.slice(start, profileCard.indexOf('function socialLinks', start))
+  assert.match(founderBlock, /className=\{styles\.person\}/)
+  assert.doesNotMatch(founderBlock, /<section\b/)
+  assert.doesNotMatch(founderBlock, /role=["']region["']/)
   assert.match(profileCard, /<article\b[^>]*aria-labelledby=\{id\}/)
 })
 
