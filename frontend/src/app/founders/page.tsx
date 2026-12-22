@@ -89,7 +89,7 @@ function FounderDirectory({ visitSeed }: { visitSeed: number }) {
 
     {featured.length > 0 && <section className={`${styles.container} ${styles.section}`} aria-labelledby="featured-founders-title">
       <h2 id="featured-founders-title">{copy.featuredTitle}</h2>
-      <FounderShowcase founders={featured} showFilters={false} visitSeed={visitSeed} focusLinkedFounder={false} />
+      <FounderShowcase founders={featured} title={copy.featuredTitle} showFilters={false} visitSeed={visitSeed} focusLinkedFounder={false} />
     </section>}
 
     <section id="founder-directory" className={`${styles.container} ${styles.section}`} aria-labelledby="founder-results-title" style={{ scrollMarginTop: 100 }}>
@@ -111,7 +111,7 @@ function FounderDirectory({ visitSeed }: { visitSeed: number }) {
         </div>
       </FounderSearchBar>}
       {(searchPending || collection.loading && founders.length === 0) && <p role="status" className="py-8 text-center">{ar ? 'جارٍ تحميل الملفات العامة…' : 'Loading public profiles…'}</p>}
-      <FounderShowcase key={linkedSlug} founders={filtered} showFilters={false} region={region} onRegionChange={changeRegion} visitSeed={visitSeed} allRegions loading={searchPending || editorial.loading || Boolean(editorial.failed || collection.error) || collection.loading || collection.hasMore} />
+      <FounderShowcase key={linkedSlug} founders={filtered} title={copy.directoryTitle} showFilters={false} region={region} onRegionChange={changeRegion} visitSeed={visitSeed} allRegions loading={searchPending || editorial.loading || Boolean(editorial.failed || collection.error) || collection.loading || collection.hasMore} />
     </section>
 
     <section className="border-t border-[var(--border-soft)] bg-[var(--surface-soft)] px-4 py-14" aria-labelledby="founder-join-title"><div className="mx-auto max-w-3xl text-center"><p className={styles.eyebrow}>{ar ? 'مجتمع من المؤسسين إلى المؤسسين' : 'A FOUNDER-TO-FOUNDER COMMUNITY'}</p><h2 id="founder-join-title">{copy.ctaTitle}</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[var(--text-muted)]">{copy.ctaBody}</p><div className={`${styles.actions} justify-center`}><Link className={styles.primary} href="/apply">{copy.apply}</Link><Link className={styles.secondary} href="/contact">{copy.contact}</Link></div></div></section>

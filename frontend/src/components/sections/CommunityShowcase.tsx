@@ -9,7 +9,7 @@ import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, LayoutGrid, Pause, Play,
 import { PartnerCarousel } from "@/components/eoa/PartnerCarousel"
 import { homePartnerLogos } from "@/lib/partner-logos"
 import { useLocale } from "@/lib/locale"
-import { renderRailCard } from "@/lib/founder-window"
+import { founderRailLabels, renderRailCard } from "@/lib/founder-window"
 import { FounderCard, type FounderCardProfile } from "./FounderCard"
 import { filterFounders, regionOptions, sectorOptions, type FounderRegionFilter } from "@/lib/founder-filters"
 import { createFounderMixStore, founderVisitOrder } from "@/lib/founder-discovery"
@@ -27,9 +27,10 @@ function motionSnapshot() { return window.matchMedia('(prefers-reduced-motion: r
 
 const RailCard = memo(FounderCard)
 
-function FounderRow({ founders, suspended, onShuffle }: { founders: FounderCardProfile[]; suspended: boolean; onShuffle?: () => void }) {
+function FounderRow({ founders, suspended, onShuffle, title }: { founders: FounderCardProfile[]; suspended: boolean; onShuffle?: () => void; title?: string }) {
   const { locale, direction } = useLocale()
   const ar = locale === 'ar'
+  const labels = founderRailLabels(ar, title)
   const id = useId()
   const rail = useRef<HTMLDivElement>(null)
   const reducedMotion = useSyncExternalStore(subscribeMotion, motionSnapshot, () => true)
@@ -102,14 +103,14 @@ function FounderRow({ founders, suspended, onShuffle }: { founders: FounderCardP
   return <div className={styles.founderRow}>
     <div className={styles.founderRowHead}>
       <span>{ar ? 'تعرّف على المؤسسين' : 'Meet the founders'}</span>
-      <div role="group" className={styles.controls} dir="ltr" aria-label={ar ? 'التحكم ببطاقات المؤسسين' : 'Founder carousel controls'}>
+      <div role="group" className={styles.controls} dir="ltr" aria-label={labels.controls}>
         {onShuffle && <button type="button" onClick={onShuffle} aria-label={ar ? 'اعرض مجموعة أخرى من المؤسسين' : 'Show another founder mix'} title={ar ? 'اعرض مجموعة أخرى' : 'Show another mix'}><Shuffle size={18} aria-hidden="true" /></button>}
         <button type="button" aria-controls={id} aria-label={ar ? 'تحريك بطاقات المؤسسين إلى اليسار' : 'Move founder cards left'} disabled={!overflow} onClick={() => manualMove('left')}><ArrowLeft size={19} aria-hidden="true" /></button>
         {!reducedMotion && <button type="button" aria-controls={id} aria-label={paused ? ar ? 'تشغيل حركة بطاقات المؤسسين' : 'Resume founder movement' : ar ? 'إيقاف حركة بطاقات المؤسسين' : 'Pause founder movement'} disabled={!overflow || suspended} onClick={() => setPaused(value => !value)}>{paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}</button>}
         <button type="button" aria-controls={id} aria-label={ar ? 'تحريك بطاقات المؤسسين إلى اليمين' : 'Move founder cards right'} disabled={!overflow} onClick={() => manualMove('right')}><ArrowRight size={19} aria-hidden="true" /></button>
       </div>
     </div>
-    <div id={id} ref={rail} className={styles.founderRail} dir="ltr" role="region" aria-roledescription={ar ? 'عارض بطاقات' : 'carousel'} tabIndex={overflow ? 0 : undefined} onKeyDown={keyboard} aria-label={ar ? 'صف بطاقات المؤسسين. استخدم الأسهم للتنقل.' : 'Founder card row. Use arrow keys to browse.'} onPointerEnter={event => { if (event.pointerType !== 'touch') setHovered(true) }} onPointerLeave={() => setHovered(false)} onPointerDown={event => { if (event.pointerType === 'touch') setPaused(true) }} onWheel={() => setPaused(true)} onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}>
+    <div id={id} ref={rail} className={styles.founderRail} dir="ltr" role="region" aria-roledescription={ar ? 'عارض بطاقات' : 'carousel'} tabIndex={overflow ? 0 : undefined} onKeyDown={keyboard} aria-label={labels.row} onPointerEnter={event => { if (event.pointerType !== 'touch') setHovered(true) }} onPointerLeave={() => setHovered(false)} onPointerDown={event => { if (event.pointerType === 'touch') setPaused(true) }} onWheel={() => setPaused(true)} onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}>
       <ul className={styles.founderTrack}>{founders.map((founder, index) => {
         const mounted = renderRailCard(index, founders.length, start)
         return <li key={founder.id} dir={direction} aria-hidden={!mounted || undefined} aria-posinset={index + 1} aria-setsize={founders.length}>
@@ -120,8 +121,10 @@ function FounderRow({ founders, suspended, onShuffle }: { founders: FounderCardP
   </div>
 }
 
-export function FounderShowcase({ founders: suppliedFounders, showFilters = true, region: controlledRegion, onRegionChange, randomize = false, visitSeed, allRegions = false, loading = false, focusLinkedFounder = true }: {
+export function FounderShowcase({ founders: suppliedFounders, title, showFilters = true, region: controlledRegion, onRegionChange, randomize = false, visitSeed, allRegions = false, loading = false, focusLinkedFounder = true }: {
   founders: FounderCardProfile[]
+  /** Section title, used to name this rail when a page shows more than one. */
+  title?: string
   allRegions?: boolean
   loading?: boolean
   focusLinkedFounder?: boolean
@@ -240,7 +243,7 @@ export function FounderShowcase({ founders: suppliedFounders, showFilters = true
     </>}
     <div className={!loading && !filtered.length ? styles.founderResults : 'sr-only'}><p role="status" aria-live="polite">{!loading && !filtered.length ? ar ? 'لا توجد ملفات مطابقة. جرّب اسمًا أو قطاعًا أو منطقة أخرى.' : 'No matching profiles. Try another name, sector or region.' : ''}</p></div>
     {!!filtered.length && <>
-      <FounderRow key={`${locale}-${search}-${sector}-${region}`} founders={ordered} suspended={gridOpen} onShuffle={randomize ? mixStore.shuffle : undefined} />
+      <FounderRow key={`${locale}-${search}-${sector}-${region}`} founders={ordered} title={title} suspended={gridOpen} onShuffle={randomize ? mixStore.shuffle : undefined} />
       <div className={styles.gridInvitation}><button ref={gridToggle} type="button" className={styles.gridToggle} aria-expanded={gridOpen} aria-controls={gridId} onClick={toggleGrid}><LayoutGrid size={18} aria-hidden="true" />{gridOpen ? ar ? 'إخفاء شبكة المؤسسين' : 'Hide founder grid' : loading ? ar ? 'عرض الملفات المتاحة' : 'View available founders' : ar ? 'عرض جميع المؤسسين' : 'View all founders'} ({ordered.length}){gridOpen ? <ChevronUp size={18} aria-hidden="true" /> : <ChevronDown size={18} aria-hidden="true" />}</button></div>
     </>}
     <section ref={grid} id={gridId} className={styles.founderGridSection} hidden={!gridOpen || !filtered.length} tabIndex={-1} aria-labelledby={`${gridId}-title`}>

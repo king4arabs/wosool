@@ -30,3 +30,15 @@ test('the /eoa founder path card has an h2 above its step h3 headings', () => {
   assert.match(card, /مسار نمو المؤسس/)
   assert.match(card, /Founder growth path/)
 })
+
+test('the two founder rails on /founders are named by their own section titles', () => {
+  // With featured founders, /founders shows two carousel regions. Both were named
+  // "Founder card row", so axe reported landmark-unique once the API returned (22 December 2026).
+  const page = readFileSync(new URL('../app/founders/page.tsx', import.meta.url), 'utf8')
+  const showcase = readFileSync(new URL('../components/sections/CommunityShowcase.tsx', import.meta.url), 'utf8')
+  assert.match(page, /<FounderShowcase founders=\{featured\} title=\{copy\.featuredTitle\}/)
+  assert.match(page, /<FounderShowcase key=\{linkedSlug\} founders=\{filtered\} title=\{copy\.directoryTitle\}/)
+  assert.match(showcase, /role="region"[^>]*aria-label=\{labels\.row\}/)
+  assert.match(showcase, /<FounderRow [^>]*title=\{title\}/)
+  assert.doesNotMatch(showcase, /aria-label=\{ar \? 'صف بطاقات المؤسسين/)
+})
