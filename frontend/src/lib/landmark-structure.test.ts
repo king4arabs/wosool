@@ -31,6 +31,18 @@ test('the /eoa founder path card has an h2 above its step h3 headings', () => {
   assert.match(card, /Founder growth path/)
 })
 
+test('the full /startups directory has an h2 between its h1 and the company card h3s', () => {
+  // On /startups the directory heading is the page h1 and each company card title is an h3,
+  // so axe reported heading-order on the first card (23 December 2026). The homepage preview
+  // (compact) already uses an h2 and must not gain a second one.
+  const directory = readFileSync(new URL('../components/sections/StartupDirectory.tsx', import.meta.url), 'utf8')
+  assert.match(directory, /const Heading = compact \? 'h2' : 'h1'/)
+  const h2 = directory.indexOf("{!compact && <h2 className=\"sr-only\">")
+  assert.ok(h2 > 0, 'the full directory needs an h2 before its cards (axe heading-order)')
+  assert.ok(h2 < directory.indexOf('<CardBrowser'), 'the h2 must come before the card list')
+  assert.match(directory.slice(h2), /^[^\n]*نتائج دليل الشركات[^\n]*Business directory results/)
+})
+
 test('the two founder rails on /founders are named by their own section titles', () => {
   // With featured founders, /founders shows two carousel regions. Both were named
   // "Founder card row", so axe reported landmark-unique once the API returned (22 December 2026).
