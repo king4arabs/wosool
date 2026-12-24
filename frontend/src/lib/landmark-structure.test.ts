@@ -54,3 +54,16 @@ test('the two founder rails on /founders are named by their own section titles',
   assert.match(showcase, /<FounderRow [^>]*title=\{title\}/)
   assert.doesNotMatch(showcase, /aria-label=\{ar \? 'صف بطاقات المؤسسين/)
 })
+
+test('partner marquee links are named once, by the visible organization name', () => {
+  // axe image-redundant-alt (23 December 2026 scan): each link repeated the name as its
+  // aria-label, the logo alt text and the visible caption.
+  const marquee = readFileSync(new URL('../components/sections/PartnerLogoMarquee.tsx', import.meta.url), 'utf8')
+  const brandLogo = readFileSync(new URL('../components/ui/BrandLogo.tsx', import.meta.url), 'utf8')
+  const link = marquee.slice(marquee.indexOf('<a '), marquee.indexOf('</a>'))
+  assert.ok(link.length > 0, 'marquee link not found')
+  assert.doesNotMatch(link.slice(0, link.indexOf('>')), /aria-label=/)
+  assert.match(link, /<BrandLogo\b[^>]*\bdecorative\b/)
+  assert.match(link, /<span className=\{styles\.name\}>\{partner\.name_ar \|\| partner\.name_en\}<\/span>/)
+  assert.match(brandLogo, /data-brand-logo[^>]*aria-hidden=\{decorative \|\| undefined\}/)
+})
