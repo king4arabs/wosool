@@ -67,3 +67,21 @@ test('partner marquee links are named once, by the visible organization name', (
   assert.match(link, /<span className=\{styles\.name\}>\{partner\.name_ar \|\| partner\.name_en\}<\/span>/)
   assert.match(brandLogo, /data-brand-logo[^>]*aria-hidden=\{decorative \|\| undefined\}/)
 })
+
+test('the /eoa/about and /eoa/contact cards use an h2 directly under the page h1', () => {
+  // Both pages go from the page h1 straight to a card title; as h3 that skipped a level
+  // (axe heading-order, 25 December 2026). The h2 keeps the card size via .eoa-card-title.
+  const content = readFileSync(new URL('../components/eoa/Content.tsx', import.meta.url), 'utf8')
+  for (const [start, end, title] of [
+    ["{section === 'about' && (", "{section === 'about' && <div", 'Learn from a founder who faced the same decision'],
+    ["{section === 'contact' && (", '<footer className="eoa-source">', 'Contact us'],
+  ]) {
+    const from = content.indexOf(start)
+    assert.ok(from > 0, `${start} not found`)
+    const block = content.slice(from, content.indexOf(end, from))
+    assert.doesNotMatch(block, /<h3\b/, `${title}: card title must not skip from h1 to h3`)
+    assert.match(block, new RegExp(`<h2 className="eoa-card-title">[^\\n]*${title}`))
+  }
+  const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8')
+  assert.match(css, /\.eoa \.eoa-card-title \{ font-size:22px;/)
+})

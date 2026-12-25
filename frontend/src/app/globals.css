@@ -458,6 +458,8 @@ input, select, textarea {
 .eoa h1 { font-size:clamp(34px,4.6vw,62px); font-weight:700; margin-bottom:22px; }
 .eoa h2 { font-size:clamp(26px,3vw,40px); font-weight:700; margin-bottom:20px; white-space:pre-line; }
 .eoa h3 { font-size:22px; font-weight:700; margin-bottom:10px; }
+/* A card's own h2 when it follows the page h1 directly (/eoa/about, /eoa/contact): keeps the h3 size. */
+.eoa .eoa-card-title { font-size:22px; margin-bottom:10px; white-space:normal; }
 .eoa p { font-size:16px; line-height:1.95; color:var(--text-muted); margin-bottom:18px; overflow-wrap:anywhere; }
 .eoa a,.eoa button { transition:background .18s,color .18s; }
 .eoa :focus-visible { outline:3px solid var(--focus-ring); outline-offset:4px; }
