@@ -192,6 +192,18 @@ export const statusNames: Record<string, [string, string]> = {
 export function statusLabel(status: string, ar: boolean) {
   return statusNames[status]?.[ar ? 0 : 1] ?? status
 }
+
+// The API stores one mixed Arabic/English message per account notification.
+// Known workflow events get copy in the reader's language; anything else keeps the stored text.
+const notificationText: Record<string, [string, string]> = {
+  submitted: ['تم استلام طلبك. تابع تقدّمه من هذه الصفحة.', 'We received your application. Follow its progress on this page.'],
+  review_updated: ['يوجد تحديث على طلبك. تجد التفاصيل في بطاقة حالة الطلب.', 'Your application has an update. See the application status card for details.'],
+  onboarding_updated: ['تغيّرت حالة انضمامك إلى المسرّعة.', 'Your accelerator onboarding status has changed.'],
+}
+export function eoaNotificationText(notification: { event?: string | null; message: string }, ar: boolean) {
+  const copy = notification.event ? notificationText[notification.event] : undefined
+  return copy ? copy[ar ? 0 : 1] : notification.message
+}
 export function errorText(error: unknown) {
   if (error instanceof ApiError) {
     const data = error.data as { errors?: Record<string, string[]> } | undefined
