@@ -83,7 +83,7 @@ export function EoaContent({ section }: { section: string }) {
               <div className="eoa-actions"><Link href="/eoa/eligibility" className="eoa-btn">{ar ? 'تحقق من الأهلية' : 'Check your eligibility'}</Link><Link href="/eoa/program" className="eoa-text-link">{ar ? 'استكشف رحلة التعلم' : 'Explore the learning journey'}</Link></div>
             </div>
             <div className="eoa-card">
-              <h3>{ar ? 'تعلّم من مؤسس واجه القرار نفسه' : 'Learn from a founder who faced the same decision'}</h3>
+              <h2 className="eoa-card-title">{ar ? 'تعلّم من مؤسس واجه القرار نفسه' : 'Learn from a founder who faced the same decision'}</h2>
               <p>
                 {ar
                   ? 'في الدفعة، ستسمع كيف تعامل مؤسسون آخرون مع تحديات تشبه تحدياتك. وقد تتاح فرص للتعلم من تجارب عبر شبكة EO؛ تتحدد المشاركة وفق البرنامج.'
@@ -194,7 +194,7 @@ export function EoaContent({ section }: { section: string }) {
               </p>
             </div>
             <div className="eoa-card">
-              <h3>{ar ? 'تواصل معنا' : 'Contact us'}</h3>
+              <h2 className="eoa-card-title">{ar ? 'تواصل معنا' : 'Contact us'}</h2>
               <EoaContact />
               {program?.contact_email && (
                 <p>
