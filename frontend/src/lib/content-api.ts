@@ -1,5 +1,5 @@
 import { sessionFetch } from "./session-request"
-import { readResponse, requestErrorMessage } from "./response"
+import { apiErrorMessage, readResponse } from "./response"
 import { eventTranslations } from "./event-text"
 import type {
   Company,
@@ -394,13 +394,7 @@ export async function fetchJson<T>(input: string, init?: RequestInit): Promise<T
       errors?: Record<string, string[]>
     } | null
 
-    const firstFieldError = errorPayload?.errors
-      ? Object.values(errorPayload.errors).flat()[0]
-      : null
-
-    throw new Error(
-      firstFieldError || (response.status < 500 ? errorPayload?.message : null) || requestErrorMessage(response.status)
-    )
+    throw new Error(apiErrorMessage(response.status, errorPayload))
   }
 
   return readResponse<T>(response)

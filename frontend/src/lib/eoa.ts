@@ -2,6 +2,7 @@ import type { EoaBoardMember } from './eoa-board'
 import type { EoaEditorial } from './eoa-editorial'
 import type { EoaMentor } from './eoa-mentors'
 import { ApiError } from './api'
+import { networkErrorMessage, requestErrorMessage } from './response'
 import { eoaDateLocale } from "./date-locale"
 
 export type EoaTrack = { id: number; name_ar: string; name_en: string; description_ar?: string | null; description_en?: string | null; is_active?: boolean }
@@ -209,9 +210,9 @@ export function errorText(error: unknown) {
     const data = error.data as { errors?: Record<string, string[]> } | undefined
     return Object.values(data?.errors ?? {}).flat()[0] || error.message
   }
-  return error instanceof Error
-    ? error.message
-    : 'Please try again / يرجى المحاولة مرة أخرى'
+  // fetch() rejects with a TypeError ("Failed to fetch", "Load failed") in the browser's language, not the page's.
+  if (error instanceof TypeError) return networkErrorMessage()
+  return error instanceof Error && error.message ? error.message : requestErrorMessage(0)
 }
 export function eligibility(amount: number, currency: string, owner: boolean, basis = 'revenue') {
   if (
