@@ -87,4 +87,33 @@ class ValidationLocaleTest extends TestCase
             ->assertUnprocessable()
             ->assertJsonPath('errors.motivation.0', 'يرجى كتابة 20 حرفًا على الأقل في حقل الدافع.');
     }
+
+    public function test_accelerator_forms_name_every_field_in_the_requested_language(): void
+    {
+        $this->postJson('/api/v1/accelerator/eligibility', [], ['X-Locale' => 'ar'])
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.annual_revenue_usd.0', 'حقل الإيراد السنوي بالدولار مطلوب.')
+            ->assertJsonPath('errors.is_owner.0', 'حقل ملكية الشركة مطلوب.');
+
+        $this->postJson('/api/v1/accelerator/eligibility', [], ['X-Locale' => 'en'])
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.annual_revenue_usd.0', 'The annual revenue (USD) field is required.');
+
+        $this->postJson('/api/v1/eoa/auth/register', ['privacy_consent' => false], ['X-Locale' => 'ar'])
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.privacy_consent.0', 'يجب قبول سياسة الخصوصية.');
+
+        // Every field the accelerator application, account and participant forms send
+        // has an Arabic name, so no message falls back to the snake_case key.
+        $this->artisan('eoa:install')->assertSuccessful();
+        $fields = array_merge(
+            array_keys(\App\Http\Requests\Eoa\ApplicationRequest::fields(true)),
+            ['annual_revenue_usd', 'private_funding_usd', 'venture_backed', 'is_owner', 'is_operating', 'privacy_consent', 'version', 'revision', 'acknowledged', 'document',
+                'participation_agreed', 'profile_confirmed', 'self_assessment', 'milestones', 'milestones.*.title', 'milestones.*.due_date', 'milestones.*.completed', 'milestones.*.pillar',
+                'satisfaction_score', 'what_improved', 'what_missing', 'type'],
+        );
+        $arabic = (require lang_path('ar/validation.php'))['attributes'];
+
+        $this->assertSame([], array_values(array_diff($fields, array_keys($arabic))), 'These accelerator fields have no Arabic name.');
+    }
 }
