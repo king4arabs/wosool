@@ -14,7 +14,7 @@ import {
 } from '@/lib/eoa'
 import { Field, Notice, useEoaProgram } from './Shared'
 import { eoaDateLocale } from "@/lib/date-locale"
-import { eoaApplyAccountCard } from '@/lib/eoa-policy'
+import { eoaApplyAccountCard, eoaApplyIntro } from '@/lib/eoa-policy'
 
 export function Application() {
   const { user } = useAuth()
@@ -178,22 +178,23 @@ function ApplicationSession() {
       />
     </Field>
   )
+  const intro = eoaApplyIntro(
+    program,
+    isLoading ? 'loading' : !user ? 'signed-out' : user.email_verified_at ? 'verified' : 'unverified',
+    ar,
+  )
   return (
     <section className="eoa-section">
       <div className="eoa-container eoa-form-width">
         <div className="eoa-page-heading">
           <span className="eoa-eyebrow">EO RIYADH ACCELERATOR</span>
           <h1>{ar ? 'طلب الالتحاق' : 'Your application'}</h1>
-          <p>
-            {ar
-              ? 'احفظ في كل خطوة، ثم عد لاستكمال طلبك من أي جهاز.'
-              : 'Save each step and return to your application from any device.'}
-          </p>
+          <p>{intro.lead}</p>
         </div>
         {(isLoading || (user && !loaded)) && !error && (
           <Notice>{ar ? 'جارٍ التحميل…' : 'Loading…'}</Notice>
         )}
-        {program && !program.applications_open && <Notice>{ar?'التقديم غير مفتوح حالياً. تواصل مع الفريق عن الدفعة القادمة؛ القبول المحلي والسداد والتسجيل الرسمي خطوات منفصلة.':'Applications are not currently open. Ask the team about the next intake; local acceptance, payment and official enrollment are separate steps.'} <Link href="/eoa/contact" className="eoa-text-link">{ar?'تواصل معنا':'Contact us'}</Link></Notice>}
+        {intro.closedNotice && <Notice>{ar?'التقديم غير مفتوح حالياً. تواصل مع الفريق عن الدفعة القادمة؛ القبول المحلي والسداد والتسجيل الرسمي خطوات منفصلة.':'Applications are not currently open. Ask the team about the next intake; local acceptance, payment and official enrollment are separate steps.'} <Link href="/eoa/contact" className="eoa-text-link">{ar?'تواصل معنا':'Contact us'}</Link></Notice>}
         {!isLoading && !user && (() => {
           const card = eoaApplyAccountCard(program, ar)
           return (

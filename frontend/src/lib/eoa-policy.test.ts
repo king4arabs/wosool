@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { eoaApplyAccountCard, eoaIntakeAction, eoaPolicy, eoaDeliveryStage } from './eoa-policy'
+import { eoaApplyAccountCard, eoaApplyIntro, eoaIntakeAction, eoaPolicy, eoaDeliveryStage } from './eoa-policy'
 import { eoaGlobalSessions, registrationOpen } from './eoa-calendar'
 import { eoaFaqs } from './eoa-editorial'
 import { eligibility } from './eoa'
@@ -69,5 +69,26 @@ test('the signed-out apply card only invites an account when registration is ope
     assert.match(open.body, ar ? /أنشئ حساباً/ : /Create an account/)
     // Older API responses without registration_open fall back to data collection.
     assert.equal(eoaApplyAccountCard({ data_collection_open: true }, ar).href, '/eoa/account')
+  }
+})
+
+test('/eoa/apply says once that the intake is closed and promises drafts only while they can be saved', () => {
+  const closed = { applications_open: false, registration_open: false, data_collection_open: false }
+  const draftsOnly = { applications_open: false, registration_open: true, data_collection_open: true }
+  const open = { applications_open: true, registration_open: true, data_collection_open: true }
+  for (const ar of [true, false]) {
+    // Signed out and closed: the account card already says registration is not open.
+    assert.equal(eoaApplyIntro(closed, 'signed-out', ar).closedNotice, false)
+    assert.doesNotMatch(eoaApplyIntro(closed, 'signed-out', ar).lead, /^(Save each step|احفظ في كل خطوة)/)
+    // Signed out, registration open but submissions closed: the card invites an account, so the notice stays.
+    assert.equal(eoaApplyIntro(draftsOnly, 'signed-out', ar).closedNotice, true)
+    assert.match(eoaApplyIntro(draftsOnly, 'signed-out', ar).lead, /^(Save each step|احفظ في كل خطوة)/)
+    // Unverified members see no other closed message; verified ones get their own draft notices.
+    assert.equal(eoaApplyIntro(closed, 'unverified', ar).closedNotice, true)
+    assert.equal(eoaApplyIntro(closed, 'verified', ar).closedNotice, false)
+    assert.equal(eoaApplyIntro(draftsOnly, 'verified', ar).closedNotice, false)
+    assert.equal(eoaApplyIntro(closed, 'loading', ar).closedNotice, false)
+    assert.equal(eoaApplyIntro(open, 'signed-out', ar).closedNotice, false)
+    assert.equal(eoaApplyIntro(null, 'signed-out', ar).closedNotice, false)
   }
 })

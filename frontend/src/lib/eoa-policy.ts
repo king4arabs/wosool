@@ -45,6 +45,32 @@ export function eoaApplyAccountCard(
         label: ar ? 'استفسر عن الدفعة القادمة' : 'Ask about the next intake',
       }
 }
+// The lead and the general "applications are not open" notice on /eoa/apply.
+// The lead promises draft saving only while drafts can be saved. The general
+// notice appears only when nothing more specific already says the intake is
+// closed: the signed-out "registration is not open" card, or the verified
+// applicant's own draft notices.
+export type EoaApplyViewer = 'loading' | 'signed-out' | 'unverified' | 'verified'
+export function eoaApplyIntro(
+  program: { applications_open?: boolean; registration_open?: boolean; data_collection_open?: boolean } | null | undefined,
+  viewer: EoaApplyViewer,
+  ar: boolean,
+) {
+  const draftsClosed = Boolean(program) && !program?.data_collection_open
+  const lead = draftsClosed
+    ? ar
+      ? 'عند فتح الدفعة، يمكنك حفظ كل خطوة هنا واستكمال طلبك من أي جهاز.'
+      : 'When an intake opens, you can save each step here and finish your application from any device.'
+    : ar
+      ? 'احفظ في كل خطوة، ثم عد لاستكمال طلبك من أي جهاز.'
+      : 'Save each step and return to your application from any device.'
+  const closed = Boolean(program) && !program?.applications_open
+  const closedNotice =
+    closed &&
+    (viewer === 'unverified' ||
+      (viewer === 'signed-out' && eoaApplyAccountCard(program, ar).href === '/eoa/account'))
+  return { lead, closedNotice }
+}
 export function eoaDeliveryStage(paid: number) {
   return paid >= 15
     ? 'in_person'
