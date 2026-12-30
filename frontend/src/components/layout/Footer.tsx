@@ -7,6 +7,7 @@ import { useState } from "react"
 import { ArrowUp, ArrowUpRight, ChevronDown } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { useLocale } from "@/lib/locale"
+import { wosoolLogoAlt } from "@/lib/wosool-brand"
 import { footerPromotions, publicJourney } from "@/lib/navigation"
 import styles from "./footer.module.css"
 
@@ -137,10 +138,10 @@ export function Footer() {
 
         <div className={styles.main}>
           <div className={styles.brand}>
-            <Link href="/" prefetch={false} className={styles.logo} aria-label={locale === "ar" ? "وصول — من مؤسس إلى مؤسس" : "Wosool — Founders to Founders"}>
+            <Link href="/" prefetch={false} className={styles.logo}>
               <Image
                 src="/wosool-logo-white.svg"
-                alt="Wosool — Founders to Founders"
+                alt={wosoolLogoAlt(locale)}
                 width={914}
                 height={205}
                 unoptimized

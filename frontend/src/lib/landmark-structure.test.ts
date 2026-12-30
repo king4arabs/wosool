@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { wosoolLogoAlt } from './wosool-brand'
 
 // axe-core (moderate) findings from the 21 December 2026 loop, kept out by source checks.
 const profileCard = readFileSync(new URL('../components/sections/ProfileCard.tsx', import.meta.url), 'utf8')
@@ -84,4 +85,19 @@ test('the /eoa/about and /eoa/contact cards use an h2 directly under the page h1
   }
   const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8')
   assert.match(css, /\.eoa \.eoa-card-title \{ font-size:22px;/)
+})
+
+test('the Wosool logo names its link in the page language, once', () => {
+  // On Arabic pages the header and footer home links had an Arabic aria-label around an
+  // image named "Wosool — Founders to Founders", and the admin sidebar link was named only
+  // by that English alt text (30 December 2026). The image now names the link.
+  assert.equal(wosoolLogoAlt('ar'), 'وصول — من مؤسس إلى مؤسس')
+  assert.equal(wosoolLogoAlt('en'), 'Wosool — Founders to Founders')
+  for (const [file, locale] of [['../components/layout/Header.tsx', 'locale'], ['../components/layout/Footer.tsx', 'locale'], ['../app/admin/layout.tsx', 'activeLocale']]) {
+    const source = readFileSync(new URL(file, import.meta.url), 'utf8')
+    assert.doesNotMatch(source, /alt="Wosool/, `${file}: logo alt must follow the page language`)
+    assert.match(source, new RegExp(`alt=\\{wosoolLogoAlt\\(${locale}\\)\\}`), file)
+    const logo = source.lastIndexOf('<Link', source.indexOf('wosoolLogoAlt('))
+    assert.doesNotMatch(source.slice(logo, source.indexOf('>', logo)), /aria-label/, `${file}: the image already names the link`)
+  }
 })
