@@ -14,7 +14,12 @@ function NewsletterAction() {
   const [busy, setBusy] = useState(false); const [done, setDone] = useState(false); const [message, setMessage] = useState('')
   // The token sits in the URL fragment, which only the browser sees: undefined until read, null when there is no usable link.
   const [link, setLink] = useState<NewsletterLink | null | undefined>(undefined)
-  useEffect(() => { setLink(newsletterLink(window.location.search, window.location.hash)) }, [params])
+  useEffect(() => {
+    const read = () => setLink(newsletterLink(window.location.search, window.location.hash))
+    read()
+    window.addEventListener('hashchange', read)
+    return () => window.removeEventListener('hashchange', read)
+  }, [params])
   async function action(current: NewsletterLink) {
     if (busy) return
     setBusy(true); setMessage('')

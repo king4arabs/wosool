@@ -13,6 +13,7 @@ export function newsletterLink(search: string, hash: string): NewsletterLink | n
   const raw = query.get(kind) ?? ''
   const id = /^\d+$/.test(raw) ? Number(raw) : 0
   const token = new URLSearchParams(hash.replace(/^#/, '')).get('token')?.trim() ?? ''
-  if (!Number.isSafeInteger(id) || id < 1 || !token) return null
+  // Both tokens are 64 letters and digits (Str::random(64) or a SHA-256 hex HMAC); the API rejects any other size.
+  if (!Number.isSafeInteger(id) || id < 1 || !/^[A-Za-z0-9]{64}$/.test(token)) return null
   return { kind, id, token }
 }
