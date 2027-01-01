@@ -3,7 +3,7 @@
 import Image from "next/image"
 import { NewsletterSignup } from "./NewsletterSignup"
 import Link from "next/link"
-import { useState } from "react"
+import { useState, useSyncExternalStore } from "react"
 import { ArrowUp, ArrowUpRight, ChevronDown } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { useLocale } from "@/lib/locale"
@@ -86,10 +86,18 @@ const footerCopy = {
   },
 } as const
 
+// Pages are prerendered at build time, so their HTML can carry last year's date on 1 January.
+// Reading the year during hydration would then throw React error #418 (text mismatch), so the
+// server and the hydration pass render no year and the browser fills it in straight after.
+const noSubscription = () => () => {}
+const browserYear = () => new Date().getFullYear()
+const serverYear = () => null
+
 export function Footer() {
   const { locale } = useLocale()
   const copy = footerCopy[locale]
   const pathname = usePathname()
+  const year = useSyncExternalStore(noSubscription, browserYear, serverYear)
   const { isEoa } = publicJourney(pathname)
   const promotions = footerPromotions(pathname)
   const ar = locale === "ar"
@@ -178,7 +186,7 @@ export function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <p className={`text-sm ${styles.muted}`}>© {new Date().getFullYear()} Wosool. {copy.copyright}</p>
+          <p className={`text-sm ${styles.muted}`}>© {year ? `${year} ` : ""}Wosool. {copy.copyright}</p>
           <div className={styles.legalLinks}>
             <Link href={isEoa ? "/eoa/privacy" : "/privacy"} prefetch={false} className={`text-sm ${styles.muted}`}>{copy.privacy}</Link>
             <Link href="/terms" prefetch={false} className={`text-sm ${styles.muted}`}>{copy.terms}</Link>
