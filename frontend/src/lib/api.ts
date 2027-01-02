@@ -1,6 +1,6 @@
 import { env } from "./env"
 import { currentLocale, sessionFetch } from "./session-request"
-import { readResponse, requestErrorMessage } from "./response"
+import { apiErrorMessage, readResponse } from "./response"
 
 export class ApiError extends Error {
   constructor(
@@ -57,11 +57,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => null)
-    throw new ApiError(
-      response.status,
-      (errorData?.errors ? Object.values(errorData.errors).flat().find(value => typeof value === "string") : null) || (response.status < 500 ? errorData?.message : null) || requestErrorMessage(response.status),
-      errorData
-    )
+    throw new ApiError(response.status, apiErrorMessage(response.status, errorData), errorData)
   }
 
   if (response.status === 204) {

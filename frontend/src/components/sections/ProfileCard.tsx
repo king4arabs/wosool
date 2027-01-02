@@ -139,14 +139,14 @@ export function ProfileCard({ data, variant = "company", layout = "carousel" }: 
   )
 
   const person = data.founder && <div className={styles.personBlock}>
-    <section className={styles.person} aria-label={ar ? "المؤسس" : "Founder"}>
+    <div className={styles.person}>
       <Portrait src={data.portrait} name={data.founder} />
       <div className={styles.personCopy}>
         <p className={styles.kicker}><UserRound size={14} aria-hidden="true" />{ar ? "المؤسس" : "Founder"}</p>
         <PersonHeading id={founderFirst ? id : undefined}>{data.founderHref ? <Link href={data.founderHref}>{data.founder}</Link> : data.founder}</PersonHeading>
         {data.role && <p>{data.role}</p>}
       </div>
-    </section>
+    </div>
     {!founderFirst && data.founderBrief && <p className={styles.founderBrief}>{data.founderBrief}</p>}
   </div>
 

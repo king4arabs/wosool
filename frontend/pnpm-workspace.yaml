@@ -1,6 +1,8 @@
 overrides:
-  # GHSA-37g9-w4hg-h9qr: engine.io-client pins ws ~8.21; 8.23.0+ is patched.
-  ws: 8.23.1
+  # engine.io-client pins ws ~8.21. GHSA-37g9-w4hg-h9qr is fixed in 8.23.0;
+  # GHSA-rx28-c24h-x234 and GHSA-w7p6-25gg-jppr are fixed in 8.23.2,
+  # GHSA-8862-65x6-997w and GHSA-25qv-j4h4-x525 in 8.23.4.
+  ws: 8.23.4
 
 allowBuilds:
   esbuild: true

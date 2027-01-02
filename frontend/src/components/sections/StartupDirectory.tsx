@@ -49,6 +49,7 @@ export function StartupDirectory({ compact = false }: { compact?: boolean }) {
         {query && <button className="self-end min-h-12 px-4 text-blue-700 underline" onClick={clear}>{ar ? 'مسح الفلاتر' : 'Clear filters'}</button>}
       </div>
     </>}
+    {!compact && <h2 className="sr-only">{ar ? 'نتائج دليل الشركات' : 'Business directory results'}</h2>}
     <CardBrowser key={query} items={collection.items.filter(p => isDirectoryRecordVisible({ country_code: p.country_code, location: p.country_en })).map(p=>({id:p.slug,content:<ProfileCard data={{
       company:p[`company_name_${lang}`],companyBrief:p[`company_brief_${lang}`],founder:p[`founder_name_${lang}`],
       founderBrief:p[`founder_brief_${lang}`],role:p[`role_${lang}`],sector:p[`sector_${lang}`],location:p[`country_${lang}`],countryCode:p.country_code,

@@ -19,7 +19,8 @@ const frames: Record<string, { width: number; height: number; viewBox: string }>
 }
 
 /** Display original logo colors and alpha in a stable, uncropped contain box. */
-export function BrandLogo({ src, name, website, className = "", loading }: { src?: string; name: string; website?: string; className?: string; loading?: 'eager' | 'lazy' }) {
+/** `decorative`: the logo sits beside visible text that already names the organization, so assistive tech skips it. */
+export function BrandLogo({ src, name, website, className = "", loading, decorative = false }: { src?: string; name: string; website?: string; className?: string; loading?: 'eager' | 'lazy'; decorative?: boolean }) {
   const [detectedDarkSource, setDetectedDarkSource] = useState<string>()
   const [failed, setFailed] = useState<string[]>([])
   const officialWebsite = publicWebsite(website)
@@ -45,7 +46,7 @@ export function BrandLogo({ src, name, website, className = "", loading }: { src
   const eo = source && ['/partners/eo-riyadh.png', '/partners/eo-riyadh-inverse.png', '/partners/eo-riyadh-supplied.png'].includes(source)
   const frame = source ? frames[source] : undefined
 
-  return <span className={`${styles.logo} ${dark ? styles.darkSurface : ''} ${className}`} data-brand-logo data-logo-tone={dark ? 'dark' : 'light'} data-compact={source === '/startup-directory/rasan-logo.png' || undefined}>
+  return <span className={`${styles.logo} ${dark ? styles.darkSurface : ''} ${className}`} data-brand-logo data-logo-tone={dark ? 'dark' : 'light'} data-compact={source === '/startup-directory/rasan-logo.png' || undefined} aria-hidden={decorative || undefined}>
     {eo ? <EoaLogo inverse={source === '/partners/eo-riyadh-inverse.png'} className={styles.eo} loading={loading} /> : source ? frame ? <svg
       className={styles.framed}
       viewBox={frame.viewBox}

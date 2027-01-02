@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { useAuth } from "@/lib/auth"
 import { publicJourney, workspacePath } from "@/lib/navigation"
 import { localeOptions, type Locale, useLocale } from "@/lib/locale"
+import { wosoolLogoAlt } from "@/lib/wosool-brand"
 
 const headerCopy = {
   ar: {
@@ -165,12 +166,11 @@ export function Header() {
         <div className="flex h-[88px] items-center justify-between gap-5">
           <Link
             href="/"
-            aria-label={locale === "ar" ? "وصول — من مؤسس إلى مؤسس" : "Wosool — Founders to Founders"}
             className="flex min-w-0 shrink-0 items-center"
           >
             <Image
               src="/wosool-logo-eo.svg"
-              alt="Wosool — Founders to Founders"
+              alt={wosoolLogoAlt(locale)}
               width={914}
               height={205}
               priority

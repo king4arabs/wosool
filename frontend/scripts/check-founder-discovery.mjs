@@ -139,6 +139,8 @@ try {
     const randomRequestsBeforeLinks = starts.length
     await page.goto(origin + '/?founder=shared-founder#founder-community')
     await spotlight.locator('[data-founder-focus="true"] a[href="/founders/shared-founder"]').first().waitFor()
+    // The focused link can appear before the rail has rendered its card; wait for the rail itself.
+    await eventually(async () => (await ids()).join() === '/founders/shared-founder')
     assert.deepEqual(await ids(), ['/founders/shared-founder'])
     await page.goto(origin + '/?founder=withdrawn-founder#founder-community')
     await spotlight.getByText(nextLocale === 'ar' ? 'هذا الملف غير متاح للعامة.' : 'This profile is not publicly available.', { exact: true }).waitFor()

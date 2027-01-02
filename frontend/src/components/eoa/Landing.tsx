@@ -118,7 +118,8 @@ export function EoaLanding() {
               {failed && <button type="button" className="eoa-btn eoa-btn-outline eoa-hero-retry" onClick={retry}>{ar ? "إعادة المحاولة" : "Try again"}</button>}
             </div>
 
-            <aside className="eoa-path-card" aria-label={ar ? "مسار نمو المؤسس" : "Founder growth path"}>
+            <aside className="eoa-path-card" aria-labelledby="eoa-path-title">
+              <h2 id="eoa-path-title" className="sr-only">{ar ? "مسار نمو المؤسس" : "Founder growth path"}</h2>
               <div className="eoa-path-head"><strong>EO ACCELERATOR</strong><span>{ar ? "مسار المؤسس" : "THE FOUNDER PATH"}</span></div>
               <div className="eoa-growth-mark" aria-hidden="true"><MoveUpRight size={92} strokeWidth={1} /></div>
               {[

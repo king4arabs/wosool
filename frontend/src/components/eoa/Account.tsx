@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth'
 import { useLocale } from '@/lib/locale'
 import { api } from '@/lib/api'
 import {
+  eoaNotificationText,
   errorText,
   statusLabel,
   type EoaApplication,
@@ -19,7 +20,7 @@ import { PrivacyRequests } from './PrivacyRequests'
 
 type AccountData = {
   data: Participant | null
-  notifications: { id: number; message: string; read_at: string | null }[]
+  notifications: { id: number; message: string; event?: string | null; read_at: string | null }[]
 }
 export function Account({ initialMode = 'register', redirectTo }: { initialMode?: 'login' | 'register'; redirectTo?: string }) {
   const { user } = useAuth()
@@ -411,7 +412,7 @@ function AccountSession({ initialMode, redirectTo }: { initialMode: 'login' | 'r
                 )}
                 {account?.notifications.map((n) => (
                   <div className="eoa-notification" key={n.id}>
-                    <p>{n.message}</p>
+                    <p>{eoaNotificationText(n, ar)}</p>
                     {!n.read_at && (
                       <button
                         className="eoa-text-link"

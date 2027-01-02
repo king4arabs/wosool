@@ -2,6 +2,7 @@ import type { EoaBoardMember } from './eoa-board'
 import type { EoaEditorial } from './eoa-editorial'
 import type { EoaMentor } from './eoa-mentors'
 import { ApiError } from './api'
+import { isTimeoutError, networkErrorMessage, requestErrorMessage, timeoutErrorMessage } from './response'
 import { eoaDateLocale } from "./date-locale"
 
 export type EoaTrack = { id: number; name_ar: string; name_en: string; description_ar?: string | null; description_en?: string | null; is_active?: boolean }
@@ -192,14 +193,28 @@ export const statusNames: Record<string, [string, string]> = {
 export function statusLabel(status: string, ar: boolean) {
   return statusNames[status]?.[ar ? 0 : 1] ?? status
 }
+
+// The API stores one mixed Arabic/English message per account notification.
+// Known workflow events get copy in the reader's language; anything else keeps the stored text.
+const notificationText: Record<string, [string, string]> = {
+  submitted: ['تم استلام طلبك. تابع تقدّمه من هذه الصفحة.', 'We received your application. Follow its progress on this page.'],
+  review_updated: ['يوجد تحديث على طلبك. تجد التفاصيل في بطاقة حالة الطلب.', 'Your application has an update. See the application status card for details.'],
+  onboarding_updated: ['تغيّرت حالة انضمامك إلى المسرّعة.', 'Your accelerator onboarding status has changed.'],
+}
+export function eoaNotificationText(notification: { event?: string | null; message: string }, ar: boolean) {
+  const copy = notification.event ? notificationText[notification.event] : undefined
+  return copy ? copy[ar ? 0 : 1] : notification.message
+}
 export function errorText(error: unknown) {
   if (error instanceof ApiError) {
     const data = error.data as { errors?: Record<string, string[]> } | undefined
     return Object.values(data?.errors ?? {}).flat()[0] || error.message
   }
-  return error instanceof Error
-    ? error.message
-    : 'Please try again / يرجى المحاولة مرة أخرى'
+  // fetch() rejects with a TypeError ("Failed to fetch", "Load failed") in the browser's language, not the page's.
+  if (error instanceof TypeError) return networkErrorMessage()
+  // sessionFetch's deadline rejects with a TimeoutError whose text is the browser's, in its language.
+  if (isTimeoutError(error)) return timeoutErrorMessage()
+  return error instanceof Error && error.message ? error.message : requestErrorMessage(0)
 }
 export function eligibility(amount: number, currency: string, owner: boolean, basis = 'revenue') {
   if (

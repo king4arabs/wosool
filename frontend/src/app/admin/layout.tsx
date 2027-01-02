@@ -4,6 +4,7 @@ import { useRef, useState, type ReactNode } from "react"
 import { Menu, Search } from "lucide-react"
 import { adminLabels as labels, adminGroups as groups, adminRouteActive as routeActive } from "@/lib/admin-navigation"
 import Image from "next/image"
+import { wosoolLogoAlt } from "@/lib/wosool-brand"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { AdminGuard } from "@/components/admin/AdminGuard"
@@ -38,7 +39,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             <Link href="/admin" className="block rounded-[var(--radius-control)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
               <Image
                 src="/wosool-logo-white.svg"
-                alt="Wosool — Founders to Founders"
+                alt={wosoolLogoAlt(activeLocale)}
                 width={820}
                 height={180}
                 unoptimized

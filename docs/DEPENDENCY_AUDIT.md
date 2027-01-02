@@ -20,6 +20,12 @@ Historical-base [CI run 957](https://github.com/king4arabs/wosool/actions/runs/4
 
 Composer was unavailable in the original candidate workspace, so the hosted evidence above is authoritative for that candidate. Rollback is a normal revert of the lock/documentation commit; no data rollback is required. The production API is not patched until the independently approved backend revision is deployed with the established release process and `APP_REVISION` is verified.
 
+## Patched production advisories: `ws` 8.23.4 (31 December 2026)
+
+Four new high-severity `ws` advisories made the frontend production audit gate (`npm audit --omit=dev --audit-level=high`) fail on 31 December, on `main` and on every branch: [`GHSA-rx28-c24h-x234`](https://github.com/advisories/GHSA-rx28-c24h-x234) (memory exhaustion through retained buffers) and [`GHSA-w7p6-25gg-jppr`](https://github.com/advisories/GHSA-w7p6-25gg-jppr) (uncaught `TypeError` on malformed frames), fixed in 8.23.2, and [`GHSA-8862-65x6-997w`](https://github.com/advisories/GHSA-8862-65x6-997w) (decompression not aborted after the payload limit) and [`GHSA-25qv-j4h4-x525`](https://github.com/advisories/GHSA-25qv-j4h4-x525) (event-loop blocking while parsing frames), fixed in 8.23.4. The path is unchanged: `laravel-echo` → `socket.io-client` → `engine.io-client` 6.6.7 → `ws`. The browser bundle does not use `ws`; the advisories apply to Node.
+
+The override moves from 8.23.1 to **8.23.4**, the first release that clears all four, in `frontend/package.json`, `frontend/pnpm-workspace.yaml` and the root `pnpm-workspace.yaml`. In all three lockfiles only `ws` changed. Local results: clean `npm ci`, the production audit gate passing (one moderate `semver` advisory under `sharp` remains, below the gate), frozen pnpm 11.24.0 installs of both pnpm lockfiles resolving `ws@8.23.4`, and `npm run verify` (hosting 14, frontend unit 579, both builds). The Hostinger baseline is unchanged. Rollback restores the previous manifests and all three lockfiles together.
+
 ## Patched production advisory: `ws` (2 December 2026)
 
 [`GHSA-37g9-w4hg-h9qr`](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) (high, CVSS 7.5): `ws` from 8.0.0 up to but not including 8.23.0 can exhaust memory through unbounded automatic pong responses. It reached the frontend production tree through `laravel-echo` → `socket.io-client` → `engine.io-client` → `ws@8.21.3`. The latest `engine.io-client` (6.6.8) still pins `ws ~8.21.0`, so there is no upstream upgrade path yet. The advisory made the CI audit gate fail on every branch.

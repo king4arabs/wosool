@@ -37,7 +37,9 @@ test('home and founder discovery omit nonessential public instructions in both l
     'استكشف الملفات في شبكة مرتّبة مع صفحات',
     'Browse the full collection in a paginated grid',
   ]) assert.ok(!founder.includes(phrase), phrase)
-  assert.match(founder, /aria-label=\{ar \? 'صف بطاقات المؤسسين/)
+  // The rail keeps its bilingual name; it now comes from founderRailLabels so each rail on a page is unique.
+  assert.match(founder, /aria-label=\{labels\.row\}/)
+  assert.match(readFileSync(new URL('./founder-window.ts', import.meta.url), 'utf8'), /صف بطاقات المؤسسين/)
   assert.match(founder, /aria-expanded=\{gridOpen\}/)
   assert.match(home, /<UpcomingEvents/)
 })
