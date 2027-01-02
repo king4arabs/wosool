@@ -310,7 +310,7 @@
     {
       "id": "EOA-APPLY-AVAILABILITY-001",
       "status": "verified-source-pending-hosted-test",
-      "description": "A signed-out visitor on /eoa/apply is invited to create an account only when registration is open; otherwise the bilingual card and button both direct the visitor to the next-intake inquiry.",
+      "description": "A signed-out visitor on /eoa/apply is invited to create an account only when registration is open; otherwise the bilingual card and button both direct the visitor to the next-intake inquiry. The page lead promises draft saving only while drafts can be saved, and the general \"applications are not open\" notice appears only when no more specific message on the page already says the intake is closed.",
       "platforms": [
         "web"
       ],
@@ -330,6 +330,8 @@
         "Open /eoa/apply while signed out",
         "When registration is open, confirm the account card invites account creation and links to /eoa/account",
         "When registration is closed or unavailable, confirm the card says registration is not open and links to /eoa/contact",
+        "With drafts closed, confirm the lead says drafts can be saved once an intake opens, not now",
+        "With registration closed, confirm only the \"registration is not open\" card says so and the general closed notice is absent; with registration open but applications closed, confirm the general notice is shown above the account card",
         "Repeat in Arabic and English and confirm the heading, explanation and button agree"
       ],
       "selectors": [
@@ -368,6 +370,8 @@
         "registration_open",
         "registration_closed",
         "legacy_data_collection_fallback",
+        "drafts_closed_lead",
+        "closed_notice_once",
         "arabic",
         "english"
       ],
