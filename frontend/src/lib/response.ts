@@ -27,11 +27,28 @@ export function apiErrorMessage(status: number, payload: { message?: unknown; er
   return requestErrorMessage(status)
 }
 
-/** Copy for a request that never got a response (offline, DNS, blocked); the browser's own text is English. */
+/**
+ * Copy for a request that never got a response (offline, DNS, blocked, reset).
+ * The browser's own text is English. A write may still have been saved before
+ * the connection dropped, so the visitor checks before retrying instead of
+ * creating a duplicate.
+ */
 export function networkErrorMessage(): string {
   return currentLocale() === "ar"
-    ? "تعذر الاتصال بالخدمة. تحقق من اتصالك بالإنترنت ثم حاول مجددًا."
-    : "Could not reach the service. Check your internet connection and try again."
+    ? "تعذر الاتصال بالخدمة. تحقق من اتصالك بالإنترنت. إن كنت تحفظ شيئًا، فحدّث الصفحة وتأكد منه قبل إعادة المحاولة."
+    : "Could not reach the service. Check your internet connection. If you were saving something, reload the page and check it before trying again."
+}
+
+/** Copy for a request that passed `sessionFetch`'s deadline; the write may have completed on the server. */
+export function timeoutErrorMessage(): string {
+  return currentLocale() === "ar"
+    ? "لم تستجب الخدمة في الوقت المحدد. إن كنت تحفظ شيئًا، فحدّث الصفحة وتأكد منه قبل إعادة المحاولة."
+    : "The service did not respond in time. If you were saving something, reload the page and check it before trying again."
+}
+
+/** `AbortSignal.timeout()` rejects with a DOMException named "TimeoutError", not a TypeError. */
+export function isTimeoutError(error: unknown): boolean {
+  return typeof error === "object" && error !== null && (error as { name?: unknown }).name === "TimeoutError"
 }
 
 export async function readResponse<T>(response: Response): Promise<T> {

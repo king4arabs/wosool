@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import test from "node:test"
 import { ApiError } from "./api"
 import { errorText } from "./eoa"
-import { apiErrorMessage, networkErrorMessage } from "./response"
+import { apiErrorMessage, networkErrorMessage, timeoutErrorMessage } from "./response"
 
 function withLang<T>(lang: "ar" | "en", run: () => T): T {
   const previous = (globalThis as { document?: unknown }).document
@@ -50,4 +50,28 @@ test("EOA forms show network failures in the page language instead of the browse
     assert.match(errorText(new TypeError("Failed to fetch")), /Could not reach the service/)
     assert.equal(errorText(new ApiError(422, "ignored", { errors: { name: ["Enter your name."] } })), "Enter your name.")
   })
+})
+
+test("EOA forms show sessionFetch's timeout in the page language", () => {
+  // AbortSignal.timeout() rejects with a DOMException named TimeoutError, not a TypeError.
+  const timeout = new DOMException("signal timed out", "TimeoutError")
+  withLang("ar", () => {
+    assert.equal(errorText(timeout), timeoutErrorMessage())
+    assert.doesNotMatch(errorText(timeout), /[A-Za-z]/)
+  })
+  withLang("en", () => {
+    assert.match(errorText(timeout), /did not respond in time/)
+    assert.doesNotMatch(errorText(timeout), /signal timed out/)
+  })
+})
+
+test("connection and timeout copy asks for a check before retrying a save", () => {
+  // A write can commit before the response is lost; retrying blindly can create a duplicate.
+  for (const message of [withLang("en", networkErrorMessage), withLang("en", timeoutErrorMessage)]) {
+    assert.match(message, /check it before trying again/)
+    assert.doesNotMatch(message, /and try again\.$/)
+  }
+  for (const message of [withLang("ar", networkErrorMessage), withLang("ar", timeoutErrorMessage)]) {
+    assert.match(message, /تأكد منه قبل إعادة المحاولة/)
+  }
 })
