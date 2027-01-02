@@ -246,7 +246,7 @@ return [
         'accuracy_confirmed' => 'إقرار صحة البيانات',
         'attendance_commitment' => 'التعهد بالحضور',
         'locale' => 'اللغة',
-        'version' => 'إصدار الطلب',
+        'version' => 'إصدار السجل',
         'revision' => 'إصدار الطلب',
         'acknowledged' => 'الإقرار',
         'document' => 'المستند',

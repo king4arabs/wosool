@@ -22,7 +22,7 @@ return [
         'attendance_commitment' => 'attendance commitment',
         'participation_agreed' => 'participation terms',
         'profile_confirmed' => 'profile confirmation',
-        'version' => 'application version',
+        'version' => 'record version',
         'revision' => 'application version',
         'milestones.*.title' => 'milestone title',
         'milestones.*.due_date' => 'milestone due date',

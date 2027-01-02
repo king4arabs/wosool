@@ -116,4 +116,16 @@ class ValidationLocaleTest extends TestCase
 
         $this->assertSame([], array_values(array_diff($fields, array_keys($arabic))), 'These accelerator fields have no Arabic name.');
     }
+
+    public function test_the_shared_version_field_is_not_named_after_applications(): void
+    {
+        // `version` guards relationship, board, mentor-profile and readiness edits as
+        // well as applications, so its name must fit all of them.
+        foreach (['en' => 'The record version field is required.', 'ar' => 'حقل إصدار السجل مطلوب.'] as $locale => $message) {
+            app()->setLocale($locale);
+            $errors = \Illuminate\Support\Facades\Validator::make([], ['version' => 'required'])->errors();
+
+            $this->assertSame($message, $errors->first('version'));
+        }
+    }
 }
